@@ -3,8 +3,8 @@
 
   const CONFIG = window.FFWS_GLOBAL_2026_CONFIG || {
     teamsUrl: 'ffws-global-2026/teams.json',
-    stagesUrl: 'ffws-global-2026/stages.json?v=20261127-final-pronta-v1',
-    playersUrl: 'ffws-global-2026/players.json?v=20261127-final-pronta-v1',
+    stagesUrl: 'ffws-global-2026/stages.json?v=20261128-fluxo-campeao-v1',
+    playersUrl: 'ffws-global-2026/players.json?v=20261128-fluxo-campeao-v1',
     datesUrl: 'ffws-global-2026/dates.json?v=20261118-fase2-09h-v1'
   };
   const PAGE_PREFIX = 'ffws-global-2026-';
@@ -178,7 +178,7 @@
       <h1>${escapeHtml(title)}</h1>
       <p>${escapeHtml(subtitle)}</p>
       <div class="ffws-global-event-meta"><span>6 a 28 de novembro de 2026</span><span>Bangkok, Tailândia</span><span>24 equipes • Presencial • Garena</span><span>Reach Your Prime</span></div>
-      <a class="ffws-global-pred-link" href="/interacoes.html#palpites" aria-label="Participar dos palpites da rodada do Mundial">🎯 Fazer meus palpites <span aria-hidden="true">↗</span></a>
+      ${state.stages.finished?'':'<a class="ffws-global-pred-link" href="/interacoes.html#palpites" aria-label="Participar dos palpites da rodada do Mundial">🎯 Fazer meus palpites <span aria-hidden="true">↗</span></a>'}
     </section>`;
   }
 
@@ -329,14 +329,15 @@
     const payload = state.stages?.[stageKey] || {};
     if(payload.finished&&payload.coverage?.collective==='totals'&&!payload.rounds?.length)return [];
     if (stageKey === 'final') {
-      if(live.length)return live;
+      if(live.length&&!payload.finished)return live;
       const direct = Array.isArray(payload.days) ? payload.days : [];
-      return direct.flatMap((day, dayIndex) => {
+      const days=direct.flatMap((day, dayIndex) => {
         if (!day || typeof day !== 'object') return [];
         const matches = Array.isArray(day?.matches) ? day.matches : (Array.isArray(day?.rounds) ? day.rounds : []);
         if (matches.length) return matches.flatMap((match, index) => match && typeof match === 'object' ? [{ ...match, day: number(match.day) || number(day.day) || dayIndex + 1, number: number(match.number) || number(match.drop) || index + 1 }] : []);
         return Array.isArray(day?.results) ? [{ ...day, day: number(day.day) || dayIndex + 1, number: number(day.number) || dayIndex + 1 }] : [];
       });
+      return days.length?days:(payload.rounds||[]).filter(Boolean);
     }
     const archived=Array.isArray(payload.rounds)?payload.rounds.filter(event=>event&&typeof event==='object'):[];
     if(!archived.length)return live;
@@ -576,8 +577,12 @@
     const rows = filterStageRows(stageKey);
     const pageId = rootId.replace(/-content$/, '');
     const live = LIVE_PAGES.has(pageId);
+    const finalResult=stageKey==='final'&&state.stages.final?.finished;
+    const winner=finalResult?teamByName(state.stages.final.rows?.[0]?.team):null;
+    const finalMvp=finalResult?((state.players.players||[]).find(p=>p.id===state.stages.final.mvp?.playerId)||{id:state.stages.final.mvp?.playerId,name:state.stages.final.mvp?.name}):null;
+    const resultBanner=winner?`<section class="ffws-global-panel global-champion-banner"><div class="ffws-global-panel-inner"><img src="${escapeHtml(logo(winner.name))}" alt="" width="80" height="80"><div><span>CAMPEÃO MUNDIAL 2026</span><h2>${escapeHtml(winner.name)}</h2><p>Título confirmado na 10ª queda pelo Champion Rush.${finalMvp?` MVP da Grande Final: <a href="/ffws-global-2026/jogador?id=${encodeURIComponent(finalMvp.id)}&etapa=final">${escapeHtml(finalMvp.name)}</a>.`:''}</p></div></div></section>`:'';
     const totalsOnly=state.stages[stageKey]?.coverage?.collective==='totals'&&!stageEvents(stageKey).length;
-    root.innerHTML = `<div class="ffws-global-shell">${hero(title, subtitle)}${stageNavigation(stageKey)}${stageParticipants(stageKey)}${formatPanel(stageKey)}
+    root.innerHTML = `<div class="ffws-global-shell">${hero(title, subtitle)}${stageNavigation(stageKey)}${resultBanner}${stageParticipants(stageKey)}${formatPanel(stageKey)}
       <section class="ffws-global-panel"><div class="ffws-global-panel-inner">
         <div class="ffws-global-panel-head"><div><h2>Classificação${state.stages[stageKey]?.finished?' final':''}</h2><p>${totalsOnly?'Resultado oficial · 10 quedas · Top 4 classificado para a final':'Resultados atualizados por rodada, mapa e queda.'}</p></div>${live?`<button type="button" class="ffws-global-badge" onclick="refreshFFWSGlobalResults('${pageId.slice(PAGE_PREFIX.length)}')">↻ Atualizar</button>`:`<span class="ffws-global-badge">${rows.length} equipes</span>`}</div>
         ${live?liveStatus():''}
@@ -2783,7 +2788,7 @@
     if(stageKey==='final'){
       const qualified=state.stages.final?.qualifiedTeams||[];
       if(!qualified.length)return '';
-      return `<section class="ffws-global-panel global-finalists-panel"><div class="ffws-global-panel-inner"><div class="ffws-global-panel-head"><div><h2>Os 12 finalistas</h2><p>28 de novembro · 07h (Brasília) · BITEC LIVE, Bangkok</p></div><span class="ffws-global-badge">Champion Rush · 110 pontos</span></div><p>Todos começam com zero pontos. Alcance 110 para ficar elegível; um Booyah a partir da queda seguinte garante o título.</p><ul class="global-phase-fixture-teams">${qualified.map(item=>{const team=state.teams.find(t=>t.id===item.id);return team?`<li><a class="global-knockout-team" href="/ffws-global-2026/equipe?time=${encodeURIComponent(team.id)}"><img src="${escapeHtml(logo(team.name))}" alt="" width="40" height="40" loading="lazy"><span><strong>${escapeHtml(team.name)}</strong><small class="global-finalist-source">${escapeHtml(item.source)}</small></span></a></li>`:'';}).join('')}</ul></div></section>`;
+      return `<section class="ffws-global-panel global-finalists-panel"><div class="ffws-global-panel-inner"><div class="ffws-global-panel-head"><div><h2>Os 12 finalistas</h2><p>28 de novembro · 07h (Brasília) · BITEC LIVE, Bangkok</p></div><span class="ffws-global-badge">Champion Rush · 110 pontos</span></div><p>${state.stages.final.finished?'Final encerrada. O Fluxo W7M conquistou o título na décima queda.':'Todos começam com zero pontos. Alcance 110 para ficar elegível; um Booyah a partir da queda seguinte garante o título.'}</p><ul class="global-phase-fixture-teams">${qualified.map(item=>{const team=state.teams.find(t=>t.id===item.id);return team?`<li><a class="global-knockout-team" href="/ffws-global-2026/equipe?time=${encodeURIComponent(team.id)}"><img src="${escapeHtml(logo(team.name))}" alt="" width="40" height="40" loading="lazy"><span><strong>${escapeHtml(team.name)}</strong><small class="global-finalist-source">${escapeHtml(item.source)}</small></span></a></li>`:'';}).join('')}</ul></div></section>`;
     }
     if (stageKey!=='segundaFase'&&stageKey!=='lastChance') return '';
     const calendar=state.dates.rounds||[];

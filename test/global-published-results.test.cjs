@@ -17,7 +17,7 @@ test('Classificatória and Stats share published scores, preserve session filter
   w.requestAnimationFrame=()=>0;
   w.fetch=async url=>{const path=String(url);if(path.includes('fixture.invalid')){calls++;assert.match(path,/\/ffwsLive\/global-2026\/rounds\.json$/);return {ok:!fail,json:async()=>published};}
    const name=path.split('/').at(-1).split('.')[0],data=json(name);
-   if(name==='stages')Object.assign(data.classificatoria,{rounds:[],rows:[],finished:false});
+   if(name==='stages'){data.finished=false;data.final={...data.final,rounds:[],days:[],rows:[],finished:false};Object.assign(data.classificatoria,{rounds:[],rows:[],finished:false});}
    return {ok:true,json:async()=>data};
   };
   const source=fs.readFileSync('ffws-global-2026/global.js','utf8').replace("  if (document.readyState === 'loading')","  window.__resultTest={state,loadData,loadLiveResults,stageEvents,renderPage,aggregateStatsTeams,statsStageEvents,statsTeamStandings};\n  if (document.readyState === 'loading')");

@@ -1,5 +1,5 @@
 const root=document.getElementById('annual-ranking');
-const VERSION='20261020-annual-editor-v1';
+const VERSION='20261128-fluxo-campeao-v1';
 const params=new URLSearchParams(location.search);
 const YEARS=[2026,2025];
 const state={year:YEARS.includes(Number(params.get('ano')))?Number(params.get('ano')):2026,view:params.get('visao')==='competicoes'?'competicoes':'total',search:(params.get('busca')||'').slice(0,80)};

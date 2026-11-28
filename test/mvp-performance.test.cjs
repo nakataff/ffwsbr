@@ -23,12 +23,12 @@ test('home waits for its route and uses two static summaries without Firebase',a
   assert.equal(leader.querySelector('.home-rank-identity b').textContent,(finalists?summary.finalists:summary.teams)[0].name);
   if(finalists){assert.equal(d.querySelectorAll('#home-tbody-teams tr').length,12);assert.equal(leader.querySelector('.home-rank-points'),null);}
   else assert.equal(Number(leader.querySelector('.home-rank-points').textContent),summary.teams[0].points);
-  assert.match(d.getElementById('home-tbody-players').textContent,/BuTziN/);
+  assert(d.getElementById('home-tbody-players').textContent.includes(summary.rankings.kills[0].name));
   assert.equal(d.querySelectorAll('.cff-gsel-home-row').length,5);
   const dailySelection=d.getElementById('global-selection-home-widget');
   const coach=[...dailySelection.querySelectorAll('.cff-gsel-home-row')].at(-1);
   assert.match(coach.textContent,/COACH/);const lastIndividual=read('ffws-global-2026/selecoes-resumo.json').days.at(-1);
-  const individualLeader=read('ffws-global-2026/inicio-resumo.json').tables[lastIndividual.stage].days.find(day=>day.date===lastIndividual.date).rows[0];
+  const individualLeader=read('ffws-global-2026/inicio-resumo.json').tables[lastIndividual.stage].days.find(day=>day.date===lastIndividual.date).rows.toSorted((a,b)=>b.points-a.points||b.booyahs-a.booyahs||b.kills-a.kills)[0];
   assert(coach.textContent.includes(individualLeader.team));assert(coach.textContent.includes(String(individualLeader.points)));
   assert(d.querySelector('.cff-gsel-home-row img[src*="/160/"]'));
   w.cffHomeRenderFinalStats();w.cffHomeRenderFinalStats();assert.equal(calls.length,2);
@@ -149,4 +149,15 @@ test('publication rejects duplicate drop rows and a conflicting team total',()=>
  assert.throws(()=>build({edition:'global',stages:['classificatoria'],teams:data.teams.teams,roster:data.players.players,entries:[entry,entry],periods:data.dates.rounds}),/duplicado/);
  entry.kills++;
  assert.throws(()=>verifyWorld(data,standings),/Abates não batem/);
+});
+
+
+test('the official final MVP has its own spotlight without changing statistical rankings',async()=>{
+ const w=new JSDOM('<main id="ffws-global-2026-mvp-content"></main>',{runScripts:'outside-only',url:'https://centralfreefire.com.br/ffws-global-2026/mvp/'}).window;
+ try{
+  w.fetch=async url=>response(read(file(url)));w.eval(code('js/mvp-ranking.js'));
+  await w.CFFMvpRanking.boot(w.document.querySelector('main'),'global');
+  const d=w.document;assert.match(d.querySelector('.cff-mvp-official').textContent,/Bops.*23 abates.*14.889/s);
+  assert.equal(d.querySelector('.cff-mvp-official a').getAttribute('href'),'/ffws-global-2026/jogador?id=fx-bops&etapa=final');
+ }finally{w.close()}
 });

@@ -99,6 +99,7 @@ test('phase-one participants follow the official four groups with native team-pa
 test('fixture pages link the known teams and replace pending slots only when the qualifiers are known',()=>{
  const x=ui();try{
   Object.assign(x.api.state.stages.segundaFase,{rounds:[],rows:[]});
+  x.api.state.stages.lastChance.rounds=[];x.api.state.stages.lastChance.rows=[];
   const ids=fixture=>[...fixture.querySelectorAll('a.global-knockout-team')].map(a=>new URL(a.href).searchParams.get('time'));
   let second=x.render('segunda-fase');
   const first=second.querySelector('[data-fixture="segundaFase-1"]');

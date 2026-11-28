@@ -23,7 +23,7 @@
   function load(key,config){
     if(!cache.has(key)){
       const base='/'+config.path+'/mvp-resumo.json';
-      const version=key==='global'?'20261127-final-pronta-v1':'20261106-shared-mvp-v1';
+      const version=key==='global'?'20261128-fluxo-campeao-v1':'20261106-shared-mvp-v1';
       const parse=async(url,mode)=>{
         const response=await fetch(url,{cache:mode});
         if(!response.ok)throw Error('Ranking indisponível');
@@ -94,6 +94,8 @@
   function render(root,s){
     const {config:c}=s,p=c.prefix,rows=rowsOf(s),id=c.path+'-mvp';
     const world=s.data.edition==='global',columns=world?10:9;
+    const award=world?s.data.finalMvp:null;
+    const spotlight=award?`<section class="ffws-global-panel global-champion-banner cff-mvp-official" aria-label="MVP oficial da Grande Final"><div class="ffws-global-panel-inner"><img src="${esc(asset(award.photo))}" alt="" width="80" height="96"><div><span>MVP DA GRANDE FINAL</span><h2><a href="/ffws-global-2026/jogador?id=${encodeURIComponent(award.id)}&etapa=final">${esc(award.name)}</a></h2><p>${award.stats.kills} abates · ${format.format(award.stats.damage)} de dano · ${award.stats.assists} assistências</p><p>Premiação oficial da decisão. O ranking abaixo é ordenado pelas estatísticas escolhidas.</p></div></div></section>`:'';
     const latestGlobalDate=world?s.data.periods.filter(period=>s.data.rows.some(row=>row[0]===s.data.stages.indexOf(period.stage)&&row[1]===period.day)).map(period=>period.date).sort().at(-1):'';
     const max=Math.max(0,Math.ceil(rows.length/pageSize)-1);
     s.page=Math.max(0,Math.min(max,s.page));
@@ -110,7 +112,7 @@
       return `<tr class="${p}-mvp-main-row"><td class="${p}-rank ${p}-mvp-rank-col">${rank}º</td><td class="team-col ${p}-mvp-player-col"><a class="${p}-inline-link" href="${esc(playerUrl)}">${esc(r.name)}</a></td>${world?`<td class="hide-mobile cff-mvp-role-col">${position}</td>`:''}<td><span class="${p}-team-cell" title="${esc(team)}"><img src="${esc(asset(logo))}" data-team-logo="${esc(team)}" data-team-date="${c.date}" alt="${esc(abbr)}" loading="lazy" width="28" height="28"><span class="${p}-team-name">${esc(abbr)}</span></span></td><td>${r.kills}</td><td>${(r.damage===null?'—':format.format(r.damage))}</td><td>${r.assists}</td><td>${r.matches}</td><td class="hide-mobile">${r.mvps}</td><td class="hide-mobile">${average}</td></tr>
       <tr class="${p}-mvp-details-row"><td colspan="${columns}"><div class="${p}-mvp-details-grid">${[[world?'Colocação':'Posição',rank+'º'],['MVP da queda',r.mvps],['Abates por queda',average],['Recorde em queda',r.best??'—']].map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('')}${world?`<div class="cff-mvp-role-detail"><span>Posição</span><strong>${position}</strong></div>`:''}</div></td></tr>`;
     }).join('');
-    root.innerHTML=`<div class="${p}-shell"><section class="${p}-hero">${s.data.edition==='global'?'<div class="ffws-global-brand"><img src="/ffws-global-2026/Free_Fire_World_Series_2021_icon_allmode.png" width="86" height="67" alt=""><div class="ffws-global-kicker">'+c.kicker+'</div></div>':'<div class="ffws-s2-kicker">'+c.kicker+'</div>'}<h1>Ranking MVP</h1><p>Classificação individual da ${c.title}</p>${s.data.edition==='global'?'<a class="ffws-global-pred-link" href="/interacoes.html#palpites">🎯 Fazer meus palpites ↗</a>':''}</section>
+    root.innerHTML=`<div class="${p}-shell"><section class="${p}-hero">${s.data.edition==='global'?'<div class="ffws-global-brand"><img src="/ffws-global-2026/Free_Fire_World_Series_2021_icon_allmode.png" width="86" height="67" alt=""><div class="ffws-global-kicker">'+c.kicker+'</div></div>':'<div class="ffws-s2-kicker">'+c.kicker+'</div>'}<h1>Ranking MVP</h1><p>Classificação individual da ${c.title}</p>${s.data.edition==='global'&&!s.data.finished?'<a class="ffws-global-pred-link" href="/interacoes.html#palpites">🎯 Fazer meus palpites ↗</a>':''}</section>${spotlight}
     <section class="${p}-panel ${p}-mvp-panel${s.details?' show-details':''}"><div class="${p}-panel-inner">
       <div class="${p}-panel-head"><div><h2>Classificação Geral de Jogadores</h2><p>Filtre o ranking e toque nas setas das colunas para ordenar.${world&&latestGlobalDate?'<span style="display:block;margin-top:5px;color:#74d9f2">Dados até '+esc(latestGlobalDate.slice(8,10)+'/'+latestGlobalDate.slice(5,7))+' · classificação acumulada</span>':''}</p></div><span class="${p}-badge" aria-live="polite">${rows.length} jogadores</span></div>
       <div class="${p}-filters cff-mvp-filters">${filters}</div>

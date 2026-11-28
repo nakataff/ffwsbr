@@ -3,6 +3,7 @@ const {JSDOM}=require('jsdom');
 const read=file=>fs.readFileSync(file,'utf8');
 const calendar=JSON.parse(read('ffws-global-2026/dates.json')),teamData=JSON.parse(read('ffws-global-2026/teams.json')),groupData=JSON.parse(read('ffws-global-2026/groups.json'));
 const summary=JSON.parse(read('ffws-global-2026/inicio-resumo.json'));
+delete summary.conclusion;summary.finished=false;summary.tables.final.finished=false;summary.tables.final.rows=[];summary.tables.final.days.forEach(day=>day.rows=[]);
 summary.tables.lastChance.rows=[];summary.tables.lastChance.days.forEach(day=>day.rows=[]);summary.tables.lastChance.finished=false;
 const beforePhaseTwo=structuredClone(summary);beforePhaseTwo.tables.segundaFase.days.forEach(day=>{day.rows=[];});
 const sleep=()=>new Promise(resolve=>setImmediate(resolve));

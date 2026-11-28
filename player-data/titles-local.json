@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-11-28",
   "source": "novos-torneios/index.json",
   "collective": [
     {
@@ -226,6 +226,21 @@
       ],
       "date": "2026-02-22",
       "source": "https://www.cnnbrasil.com.br/esportes/esports/fluxo-w7m-e-bicampeao-da-copa-free-fire-2026/"
+    },
+    {
+      "event": "FFWS Global Finals 2026",
+      "type": "Campeão",
+      "team": "FLUXO W7M",
+      "players": [
+        "Bops",
+        "BuTziN",
+        "MT7",
+        "Giuh",
+        "Proxx7"
+      ],
+      "date": "2026-11-28",
+      "source": "ffws-global-2026/stages.json",
+      "logo": "ffws-global-2026/Free_Fire_World_Series_2021_icon_allmode.png"
     }
   ],
   "individual": [
@@ -1324,6 +1339,14 @@
       "player": "LUUUKING",
       "date": "2026-05-31",
       "source": "https://liquipedia.net/freefire/LUUUKING"
+    },
+    {
+      "event": "FFWS Global Finals 2026",
+      "type": "MVP da Grande Final",
+      "team": "FLUXO W7M",
+      "player": "Bops",
+      "date": "2026-11-28",
+      "source": "ffws-global-2026/stages.json"
     }
   ]
 }

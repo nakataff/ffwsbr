@@ -19,14 +19,14 @@ test('compact summaries derive from existing sources and retain all 24 teams and
   const summary=output['inicio-resumo.json'];assert.equal(summary.teams.length,24);assert.equal(summary.rounds.length,18);
   for(const team of summary.teams)assert(fs.existsSync(team.logo),team.logo);
   assert(summary.format.classificatoria.description.includes('36 quedas'));assert(summary.format.final.description.includes('110'));
-  assert(require('node:zlib').gzipSync(JSON.stringify(summary)).length<5500);
+  assert(require('node:zlib').gzipSync(JSON.stringify(summary)).length<6500);
   assert.deepEqual(summary.rounds.filter(round=>round.seededTeams).map(round=>round.seededTeams.length),[12,2,2,2,2]);
   const home=output['home-resumo.json'];
   const latest=summary.tables[home.stage].days.filter(day=>day.rows.length).at(-1);
   assert.equal(home.date,latest.date);
   assert.deepEqual(home.teams.map(({name,points})=>[name,points]),(home.stage==='segundaFase'?latest.rows:summary.tables[home.stage].rows).slice(0,6).map(({team,points})=>[team,points]));
   assert(Object.values(home.rankings).every(rows=>rows.length===6));
-  assert(Buffer.byteLength(JSON.stringify(home))<7500);
+  assert(Buffer.byteLength(JSON.stringify(home))<9000);
 });
 test('offline results keep independent phase-two days and official Champion Rush final order',()=>{
   const input=sources();
@@ -37,12 +37,13 @@ test('offline results keep independent phase-two days and official Champion Rush
   assert.equal(summary.tables.segundaFase.days[1].rows[0].points,50);assert.equal(summary.tables.final.rows[0].team,'LOUD');
 });
 test('MVP aggregates only the same player and team, sorts by kills/damage/assists and caps Top 10',()=>{
-  const input=sources();input.players.entries=[...Array.from({length:13},(_,i)=>({name:'P'+i,team:'LOS',stage:'classificatoria',kills:i,damage:100,assists:1})),{name:'P12',team:'LOS',stage:'final',kills:20,damage:100,assists:1},{name:'P12',team:'LOUD',stage:'final',kills:99,damage:100,assists:1}];
+  const input=sources();input.stages.final.finished=false;input.players.entries=[...Array.from({length:13},(_,i)=>({name:'P'+i,team:'LOS',stage:'classificatoria',kills:i,damage:100,assists:1})),{name:'P12',team:'LOS',stage:'final',kills:20,damage:100,assists:1},{name:'P12',team:'LOUD',stage:'final',kills:99,damage:100,assists:1}];
   const top=build(input)['inicio-mvp-top10.json'].top10;
   assert.equal(top.geral.length,10);assert.equal(top.geral[0].team,'LOUD');assert.equal(top.geral[0].kills,99);assert.equal(top.geral[1].kills,32);assert.equal(top.final.length,2);assert.equal(top.segundaFase.length,0);
 });
 test('format comes first, before selections, fixtures and three tabs; the overview module only fetches its summary',async()=>{
-  const u=await ui();try{
+  const historic=read(BASE+'inicio-resumo.json');historic.finished=false;delete historic.conclusion;
+  const u=await ui({overrides:{[BASE+'inicio-resumo.json']:()=>({ok:true,json:async()=>historic})}});try{
     assert.deepEqual(u.calls,[BASE+'inicio-resumo.json']);
     const children=u.$('.global-start').children;assert(children[1].classList.contains('global-start-format'));assert(children[2].querySelector('#global-start-selection'));assert(children[3].querySelector('#global-start-next'));
     assert.equal(u.all('.global-start-phase').length,4);assert.equal(u.all('.global-start-phase[open]').length,0);
@@ -75,7 +76,7 @@ test('fetch failures retry and a delayed MVP response cannot overwrite another t
   try{assert(retry.$('[data-global-start-boot]'));await retry.click('[data-global-start-boot]');assert(retry.$('.global-start-format'));}finally{retry.close();}
 });
 test('countdown advances locally at Brasília session boundaries without new fetches or an invented live claim',async()=>{
-  const historic=read(BASE+'inicio-resumo.json');Object.values(historic.tables).forEach(phase=>phase.finished=false);
+  const historic=read(BASE+'inicio-resumo.json');historic.finished=false;delete historic.conclusion;Object.values(historic.tables).forEach(phase=>phase.finished=false);
   const u=await ui({now:'2026-11-06T03:59:59-03:00',overrides:{[BASE+'inicio-resumo.json']:()=>({ok:true,json:async()=>historic})}});try{
     assert(u.$('[role=timer]').textContent.includes('01s'));u.tick('2026-11-06T04:00:00-03:00');assert(!u.$('[role=timer]'));assert(u.$('#global-start-next').textContent.includes('No horário programado'));
     u.tick('2026-11-06T08:30:00-03:00');assert(u.$('#global-start-next-title').textContent.includes('Grupo C × Grupo D'));assert(!u.$('#global-start-next').textContent.includes('AO VIVO'));

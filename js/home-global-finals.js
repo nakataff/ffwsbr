@@ -70,7 +70,7 @@
   let rounds=[],groups={},teams=new Map(),lastRoundKey='',timer=null,boundary=null,target=Date.parse(countdown.dataset.start);
   const completed=new Map();
   const lobbySize=12, finalistsPerDay=2, finalistsFromLastChance=4;
-  let loaded=false,showClock=true;
+  let loaded=false,showClock=true,conclusion=null;
 
   function setCountdown(round,index,started=false){
     showClock=!!round&&!started;
@@ -166,8 +166,26 @@
     output.querySelectorAll('.home-global-fixture[open]').forEach(other=>{if(other!==opened)other.open=false;});
   },true);
 
+  function championPanel(c){
+    const champ=c.champion,mvp=c.mvp,s=mvp.stats;
+    const athlete=p=>'<a class="home-world-athlete'+(p.id===mvp.id?' is-mvp':'')+'" href="/ffws-global-2026/jogador?id='+encodeURIComponent(p.id)+'"><img src="/'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="eager" decoding="async" width="180" height="240"><strong>'+esc(p.name)+'</strong><small>'+esc(p.id===mvp.id?'MVP DA FINAL':p.role)+'</small></a>';
+    return '<section class="home-world-champion" aria-label="Fluxo campeão mundial de 2026"><div class="home-world-champion-copy"><a class="home-world-champion-brand" href="/ffws-global-2026/equipe?time='+encodeURIComponent(champ.id)+'"><img src="'+urlImage(champ.logo)+'" alt="" width="72" height="72"><span>O TÍTULO É DO<strong>'+esc(champ.name)+'</strong></span></a><p class="home-world-champion-story">O quarto Booyah, na décima queda, confirmou a conquista em Bangkok.</p><div class="home-world-champion-stats"><div><strong>'+champ.booyahs+'</strong><span>BOOYAHS</span></div><div><strong>'+champ.kills+'</strong><span>ABATES</span></div><div><strong>'+champ.matches+'</strong><span>QUEDAS</span></div></div><a class="home-world-mvp" href="/ffws-global-2026/jogador?id='+encodeURIComponent(mvp.id)+'&etapa=final"><small>'+esc(mvp.label.toUpperCase())+'</small><strong>'+esc(mvp.name)+'</strong><span>'+s.kills+' abates · '+Number(s.damage).toLocaleString('pt-BR')+' de dano · '+s.assists+' assistências</span></a></div><div class="home-world-lineup" aria-label="Jogadores do Fluxo na Grande Final">'+c.lineup.map(athlete).join('')+'</div></section><div class="home-global-final-actions home-world-actions"><a class="home-global-final-cta" href="/ffws-global-2026/final">VER A GRANDE FINAL</a><a href="/ffws-global-2026/equipe?time='+encodeURIComponent(champ.id)+'">ELENCO CAMPEÃO</a><a href="/ffws-global-2026/stats/raio-x/">RAIO-X DO MUNDIAL</a></div><p class="home-global-final-rule">Campeão pelo Champion Rush de 110 pontos. Veja a classificação final e os números completos da decisão.</p>';
+  }
   function renderUpcoming(){
     if(!loaded)return;
+    if(conclusion){
+      if(lastRoundKey==='champion')return;
+      lastRoundKey='champion';setCountdown(null,-1);showClock=false;target=NaN;
+      board.classList.add('is-world-champion');
+      const predictions=board.querySelector('.home-global-predictions-link');if(predictions)predictions.hidden=true;
+      const heading=board.querySelector('.home-global-heading');
+      heading.querySelector('span').textContent='FFWS GLOBAL FINALS 2026';
+      heading.querySelector('h2').innerHTML='FLUXO <b>CAMPEÃO</b>';
+      heading.querySelector('p').textContent='CAMPEÃO MUNDIAL DE FREE FIRE · BANGKOK · 28 DE NOVEMBRO';
+      if(tabUpcoming)tabUpcoming.textContent='CAMPEÃO E MVP';
+      const slots=board.querySelector('#home-global-tab-slots');if(slots)slots.textContent='PARTICIPANTES DO MUNDIAL';
+      output.innerHTML=championPanel(conclusion);return;
+    }
     const idx=focusedRoundAt(Date.now());
     const next=idx>=0?rounds[idx]:null;
     const started=!!next&&Date.now()>=startOf(next);
@@ -251,7 +269,7 @@
         if(new Set(ids).size!==lobbySize||ids.includes(undefined))continue;
         if(ordered.every((row,index)=>row.position===index+1&&row.matches===round.matches))completed.set(round.key,ids);
       }
-      groups=groupList;teams=teamList;rounds=upcoming;loaded=true;
+      groups=groupList;teams=teamList;rounds=upcoming;loaded=true;conclusion=calendar.finished?calendar.conclusion:null;
       if(finalQualifiers().size===12&&!calendar.tables.final.finished){
         board.classList.add('is-grand-final');
         const heading=board.querySelector('.home-global-heading');

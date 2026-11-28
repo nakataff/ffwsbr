@@ -13,12 +13,12 @@ async function ui({search='',failure=false,delayed=false}={}){
   await tick();
   return {w,calls,copies,cards,pending,year:async value=>{const e=w.document.querySelector('[data-annual-year]');e.value=String(value);e.dispatchEvent(new w.Event('change',{bubbles:true}));await tick();},$:s=>w.document.querySelector(s),all:s=>[...w.document.querySelectorAll(s)],click:async s=>{w.document.querySelector(s).click();await tick();},search:async value=>{const e=w.document.querySelector('[data-annual-search]');e.value=value;e.dispatchEvent(new w.Event('input',{bubbles:true}));await tick();},close:()=>w.close()};
 }
-test('year ranking matches all 27 reviewed totals, merges sponsor aliases and omits the upcoming Global',()=>{
+test('year ranking matches all 27 reviewed totals, merges sponsor aliases and includes the finished Global',()=>{
   const generated=build(inputs()),stored=read('ranking-data/brasil-2026.json');const {sources,...body}=stored;assert.deepEqual(body,generated);assert.equal(generated.rows.length,27);
   const expected={'LOUD':1705,'FLUXO W7M':1190,'LOS':775,'RUSH GAMING':735,'TEAM SOLID':390,'INFLUENCE RAGE':285,'ALPHA7':225,'RISE GAMING':218,'INTZ':215,'E1 SPORTS':130,'LINE 10':150,'SX TET':75,'CPT VOX':75,'VIRTUS PRO':70,'CIVIS':56,'LOOPS':56,'AXS FUSION':49,'AFROGAMES':45,'ALFA 34':35,'VASCO ESPORTS':32,'ANGELS OUTPLAY':28,'ANTISOCIAL TEAM':8,'XLD GAMING':8,'INCO GAMING':4,'DR3 PIT':4,'MG7 ESPORTS':4,'SIX EIGHT':4};
-  for(const r of generated.rows){if(read('ranking-data/brasil-2026-source.json').methodVersion===2)assert.equal(r.total,expected[r.team],r.team);assert.equal(r.total,r.results.reduce((s,x)=>s+x.points,0));for(const x of r.results)assert.equal(x.points,generated.pointsByEvent?.[x.event]?.[x.position-1]??generated.basePoints[x.position-1]*generated.events.find(e=>e.id===x.event).weight);assert(!r.results.some(x=>x.event==='global'));assert(r.logo.startsWith('https://')||fs.existsSync(r.logo),r.logo);}
+  for(const r of generated.rows){if(read('ranking-data/brasil-2026-source.json').methodVersion===2)assert.equal(r.total,expected[r.team],r.team);assert.equal(r.total,r.results.reduce((s,x)=>s+x.points,0));for(const x of r.results)assert.equal(x.points,generated.pointsByEvent?.[x.event]?.[x.position-1]??generated.basePoints[x.position-1]*generated.events.find(e=>e.id===x.event).weight);assert(r.logo.startsWith('https://')||fs.existsSync(r.logo),r.logo);}
   assert.equal(generated.rows.filter(r=>r.results.some(x=>x.event==='copa')).length,24);assert.equal(generated.rows.filter(r=>r.results.some(x=>x.event==='s1')).length,16);assert.equal(generated.rows.filter(r=>r.results.some(x=>x.event==='s2')).length,14);assert.equal(generated.rows.filter(r=>r.results.some(x=>x.event==='ewc')).length,3);
-  assert.equal(generated.events.find(e=>e.id==='global').weight,7);assert.equal(generated.partial,true);assert(fs.statSync('ranking-data/brasil-2026.json').size<9000);
+  assert.equal(generated.events.find(e=>e.id==='global').weight,7);assert.equal(generated.partial,false);assert(fs.statSync('ranking-data/brasil-2026.json').size<9000);
 });
 test('Champion Rush uses official places, equal unresolved scores share a rank, duplicates fail generation',()=>{
   const data=build(inputs()),team=n=>data.rows.find(r=>r.team===n);
@@ -29,7 +29,7 @@ test('Champion Rush uses official places, equal unresolved scores share a rank, 
 test('one static fetch supports both complete views, search and the team calculation dialog',async()=>{
   const u=await ui();try{
     assert.equal(u.calls.length,1);assert.equal(u.all('.annual-table tbody tr').length,27);assert.equal(u.all('.annual-event').length,0);
-    await u.click('[data-annual-view="competicoes"]');assert.equal(u.all('.annual-event').length,27*4);assert.equal(u.calls.length,1);
+    await u.click('[data-annual-view="competicoes"]');assert.equal(u.all('.annual-event').length,27*5);assert.equal(u.calls.length,1);
     await u.search('loud');assert.equal(u.all('.annual-table tbody tr').length,1);assert(u.$('.annual-table').textContent.includes('600'));assert.equal(new URL(u.w.location.href).searchParams.get('busca'),'loud');
     const b=u.$('[data-annual-team="LOUD"]');b.focus();await u.click('[data-annual-team="LOUD"]');assert(u.$('dialog').open);const loud=read('ranking-data/brasil-2026.json').rows.find(r=>r.team==='LOUD');assert(u.$('#annual-campaign').textContent.includes(loud.results.map(r=>r.points).join(' + ')+' = '+loud.total));assert(u.$('#annual-campaign').textContent.includes('pontuação personalizada da competição'));
     await u.click('[data-annual-close]');assert(!u.$('dialog').open);assert.equal(u.w.document.activeElement,b);assert.equal(u.calls.length,1);
@@ -39,7 +39,7 @@ test('one static fetch supports both complete views, search and the team calcula
 test('deep links restore the view and search; sharing freezes visible rows without fetching or renumbering',async()=>{
   const u=await ui({search:'?ano=2026&visao=competicoes&busca=SX'});try{
     assert.equal(u.all('.annual-table tbody tr').length,1);assert(u.$('.annual-detailed'));await u.click('[data-annual-link]');const url=new URL(u.copies[0]);assert.equal(url.searchParams.get('visao'),'competicoes');assert.equal(url.searchParams.get('busca'),'SX');
-    await u.click('[data-annual-share]');const p=u.cards[0],selected=p.views.find(v=>v.id===p.viewId);assert(selected);assert.equal(selected.annualColumns.length,4);assert.equal(selected.rows[0].rank,read('ranking-data/brasil-2026.json').rows.find(r=>r.team==='SX TET').rank);const sx=read('ranking-data/brasil-2026.json').rows.find(r=>r.team==='SX TET');assert.equal(selected.rows[0].points,sx.total);assert.deepEqual(Array.from(selected.rows[0].annualValues),[null,null,sx.results.find(r=>r.event==='s2').points,null]);assert.equal(u.calls.length,1);
+    await u.click('[data-annual-share]');const p=u.cards[0],selected=p.views.find(v=>v.id===p.viewId);assert(selected);assert.equal(selected.annualColumns.length,5);assert.equal(selected.rows[0].rank,read('ranking-data/brasil-2026.json').rows.find(r=>r.team==='SX TET').rank);const sx=read('ranking-data/brasil-2026.json').rows.find(r=>r.team==='SX TET');assert.equal(selected.rows[0].points,sx.total);assert.deepEqual(Array.from(selected.rows[0].annualValues),[null,null,sx.results.find(r=>r.event==='s2').points,null,null]);assert.equal(u.calls.length,1);
   }finally{u.close();}
 });
 test('a failed static download can be retried without account or database calls',async()=>{
@@ -100,7 +100,7 @@ test('year selection loads only the chosen static file, caches each year and pre
   const u=await ui({search:'?ano=2025&visao=competicoes'});try{
     assert.equal(u.calls.length,1);assert(u.calls[0].includes('brasil-2025'));assert(u.$('h1').textContent.includes('2025'));assert(u.w.document.title.includes('2025'));assert(!u.$('.annual-upcoming'));assert.equal(u.all('.annual-event').length,20*5);assert(u.$('.annual-odd-events'));
     await u.click('[data-annual-share]');const p=u.cards[0],v=p.views.find(v=>v.id===p.viewId);assert.equal(v.annualColumns.length,5);assert(new URL(v.url).searchParams.get('ano')==='2025');assert.equal(v.rows[0].points,read('ranking-data/brasil-2025.json').rows[0].total);
-    await u.year(2026);assert(u.$('.annual-upcoming'));assert.equal(u.calls.length,2);assert.equal(new URL(u.w.location.href).searchParams.get('ano'),'2026');
+    await u.year(2026);assert(!u.$('.annual-upcoming'));assert.equal(u.calls.length,2);assert.equal(new URL(u.w.location.href).searchParams.get('ano'),'2026');
     await u.year(2025);assert.equal(u.calls.length,2);assert(u.$('h1').textContent.includes('2025'));assert(u.$('.annual-detailed'));
     await u.click('[data-annual-link]');assert.equal(new URL(u.copies[0]).searchParams.get('ano'),'2025');
   }finally{u.close();}

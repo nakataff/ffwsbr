@@ -39,7 +39,7 @@ const url=v=>/^https:\/\//i.test(String(v||''))?String(v):'/'+String(v||'').repl
 const state={page:{tab:'semanal',mode:'day',day:'',week:''},home:{mode:'day',day:'',week:''},start:{mode:'day',day:'',week:''}};
 let DATA=null,playersPromise=null,officialRecords=null,staticDays=[],officialPromise=null,officialAt=0;
 let phaseCompletion={},publishedDays=[],homeSummary=null,homeSummaryAt=0,homeSummaryPromise=null;
-const SUMMARY_URL=BASE+'selecoes-resumo.json?v=20261127-final-pronta-v1';
+const SUMMARY_URL=BASE+'selecoes-resumo.json?v=20261128-fluxo-campeao-v1';
 function setData(players,teams){
  if(!Array.isArray(players?.entries)||!Array.isArray(players?.players))return false;
  const list=Array.isArray(teams?.teams)?teams.teams:Array.isArray(teams)?teams:[];
@@ -343,7 +343,7 @@ function miniCard(p,color){
  '<span><em>'+html(p.slot)+'</em><b>'+html(p.name)+'</b><small>'+html(p.team||'')+'</small></span><strong>'+html(detail)+'</strong></a>';
 }
 function miniSelection(context){
- const ui=state[context],days=MATCH_DAYS.filter(d=>['classificatoria','segundaFase'].includes(d.stage)),found=availableDates();
+ const ui=state[context],days=MATCH_DAYS,found=availableDates();
  const choices=ui.mode==='week'?WEEKS:days,attribute=ui.mode==='week'?'week':'day';
  const candidates=choices.filter(c=>ui.mode==='week'?c.days.some(d=>found.has(d.key)):found.has(c.key));
  if(!candidates.some(c=>c.key===ui[attribute]))ui[attribute]=candidates.at(-1)?.key||choices[0]?.key||'';

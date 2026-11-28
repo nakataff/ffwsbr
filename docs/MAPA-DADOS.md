@@ -880,3 +880,20 @@ Cada card é um único link acessível; o Instagram abre a consulta de valores n
 `admin-camp-ao-vivo/drop-controls.js`, carregado pelo loader após o núcleo, disponibiliza **Nova Queda** abaixo do seletor quando Champion Rush sem limite está ativo. O seletor lista somente as quedas já criadas; a extensão automática do núcleo aguarda resultados em todas as anteriores. O botão permite acrescentar a 10ª e seguintes manualmente, captura a edição atual, preserva o histórico e salva no navegador usando os mecanismos existentes. Não publica resultados, não altera o Champion Point e não acrescenta quedas depois de um campeão definido. Testes integrados em `test/camp-infinite-drops.test.cjs`.
 
 Antes de iniciar o núcleo, o loader restaura `ffws_v68_champion_rush.unlimited` a partir de `config.v68ChampionRushUnlimited` do backup protegido. Isso evita reabrir uma final infinita como se tivesse um total fixo de quedas; as demais preferências visuais são mantidas. Backups antigos sem esse campo não mudam a preferência existente.
+
+### Mundial encerrado — 28/11/2026
+
+`scripts/import-global-finals.py` importa **Repescagem** e **Grande Final** da planilha recebida, reaproveitando o validador Garena. A prévia confere quatro jogadores por time/queda, mapas, abates coletivos e individuais, identidades e pontos de colocação. Os dez placares da repescagem precisam reproduzir os totais já publicados. A final é validada por `global-camp-core.js`: a primeira vitória com ativação anterior em 110 pontos é do Fluxo, na Q10.
+
+A final usa `stages.final.rounds` como fonte única por queda. `final.rows` preserva o campeão em primeiro: Fluxo 145 pontos; P Esports 160; LOUD 148; Team Flash 147. As posições do dia também seguem essa ordem oficial, sem reordenar o campeão pelos pontos. `stages.finished` encerra as consultas de rodadas pendentes. `final.mvp` registra Bops como MVP oficial informado pelo administrador; o ranking estatístico continua por abates, sem mudar os resultados de SAIFA ou LBT.
+
+```sh
+python scripts/import-global-finals.py /caminho/planilha.xlsx
+python scripts/import-global-finals.py /caminho/planilha.xlsx --write
+node scripts/prepare-competition-publication.cjs global --write
+node scripts/prepare-competition-publication.cjs global --check
+```
+
+A importação adiciona 480 participações em cada etapa, preserva todas as anteriores e mantém a planilha fora do Git. `home-resumo.json` e `inicio-resumo.json` recebem `conclusion`: campeão, quatro atletas que disputaram a final e o MVP com suas métricas. A home substitui a contagem da final encerrada pelo destaque do campeão; mantém as estatísticas e a tabela final no resumo estático pequeno. `equipes-resumo.json` e os perfis recebem `result` e as conquistas do campeão/MVP. O elenco reserva é registrado sem criar estatísticas de participação na final.
+
+`player-data/titles-local.json` também inclui o título coletivo dos cinco jogadores cadastrados do Fluxo e o prêmio individual de Bops. O bridge dos perfis de carreira reutiliza as estatísticas consolidadas e apresenta o resultado, sem somar duas vezes a mesma edição.

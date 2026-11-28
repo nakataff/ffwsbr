@@ -3,7 +3,7 @@
   if (window.CFFGlobalInicio) return;
   const root=document.getElementById('ffws-global-2026-inicio-content');
   if (!root) return;
-  const VERSION = '20261127-final-pronta-v1', BASE='/ffws-global-2026/';
+  const VERSION = '20261128-fluxo-campeao-v1', BASE='/ffws-global-2026/';
   const stages=[['classificatoria','Fase 1'],['segundaFase','Fase 2'],['lastChance','Repescagem'],['final','Grande Final']];
   const tabs=[['tabela','Tabela'],['mvp','Ranking MVP'],['equipes','Equipes']];
   const paths={classificatoria:'classificatoria',segundaFase:'segunda-fase',lastChance:'last-chance',final:'final'};
@@ -46,6 +46,7 @@
     return `<section class="ffws-global-panel global-start-format" aria-labelledby="global-start-format-title"><div class="ffws-global-panel-inner"><div class="ffws-global-panel-head"><div><h2 id="global-start-format-title">Como funciona o Mundial</h2><p>Da fase de grupos ao título. Toque em uma etapa para ver as regras.</p></div><span class="ffws-global-badge">4 etapas</span></div><div class="global-start-format-grid">${stages.map(([key,label],i)=>{const f=summary.format[key];return `<details class="global-start-phase"><summary><span class="ffws-global-format-step">${i+1}</span><span><strong>${label}</strong><small>${esc(f.dateLabel)}</small><span class="global-start-brief">${briefs[key]}</span></span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="global-start-rules"><p>${esc(f.description)}</p><ul>${f.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${key==='classificatoria'?`<div class="global-start-pools">${f.pools.map(p=>`<p><strong>${esc(p.positions)}</strong><span>${esc(p.entry)}</span></p>`).join('')}</div>`:''}${key==='segundaFase'?`<ol class="global-start-pools">${f.matchdays.map(d=>`<li><strong>${esc(d.dateLabel)}</strong> ${esc(d.entrants)}</li>`).join('')}</ol>`:''}<p class="global-start-time">${esc(f.timeLabel)}</p>${link(paths[key],'Ver etapa')}</div></details>`;}).join('')}</div><div class="global-start-under"><small>Todos os horários são de Brasília (UTC−3).</small>${link('formato','Formato completo')}</div></div></section>`;
   }
   function layout() {
+    if(summary.finished&&!params.has('etapa'))state.stage='final';
     root.innerHTML=`<div class="ffws-global-shell global-start"><section class="ffws-global-hero global-start-hero"><div class="ffws-global-brand"><img src="${BASE}Free_Fire_World_Series_2021_icon_allmode.png" width="86" height="67" alt="Free Fire World Series"><div class="ffws-global-kicker">FFWS GLOBAL FINALS 2026</div></div><h1>Início do Mundial</h1><p>6 a 28 de novembro · Bangkok, Tailândia · 24 equipes</p>${navigation()}</section>${format()}<section class="ffws-global-panel global-start-selection-section" aria-label="Seleções do Mundial"><div id="global-start-selection" class="ffws-global-panel-inner">Carregando seleções do Mundial…</div></section><section class="ffws-global-panel" aria-labelledby="global-start-next-title"><div class="ffws-global-panel-inner" id="global-start-next"></div></section><section class="ffws-global-panel"><div class="global-start-tabs" role="tablist" aria-label="Informações do Mundial">${tabs.map(([id,label])=>`<button type="button" role="tab" id="global-start-tab-${id}" data-global-start-tab="${id}" aria-controls="global-start-pane" aria-selected="${id===state.tab}" tabindex="${id===state.tab?0:-1}">${label}</button>`).join('')}</div><div id="global-start-pane" class="ffws-global-panel-inner" role="tabpanel" aria-labelledby="global-start-tab-${state.tab}" aria-live="polite" tabindex="0"></div></section></div>`;
     window.CFFGlobalSelections?.renderStart();
     tick();
@@ -83,7 +84,11 @@
   function tick() {
     if (!summary || document.hidden || !document.getElementById('ffws-global-2026-inicio')?.classList.contains('active')) return;
     const now=Date.now(),i=summary.rounds.findIndex((r,index)=>now<endOf(r,index)&&!(now>=startOf(r)&&summary.tables[r.stage]?.finished)),r=summary.rounds[i],started=r&&now>=startOf(r);
-    const key=(r?.key||'ended')+(started?'-started':'');
+    const key=(summary.finished?'finished:':'')+(r?.key||'ended')+(started?'-started':'');
+    if(summary.conclusion){
+      const c=summary.conclusion,el=query('#global-start-next');
+      el.innerHTML=`<div class="ffws-global-panel-head"><div><span class="ffws-global-kicker">MUNDIAL ENCERRADO</span><h2 id="global-start-next-title">${esc(c.champion.name)} · Campeão mundial</h2><p>${c.champion.booyahs} Booyahs · ${c.champion.kills} abates · ${c.champion.matches} quedas na final</p></div>${image(c.champion)}</div><p>MVP da Grande Final: <a class="global-start-link" href="${BASE}jogador?id=${esc(c.mvp.id)}">${esc(c.mvp.name)}</a></p>${link('final','Ver a decisão do Mundial')}`;return;
+    }
     if (key!==fixtureKey) {
       fixtureKey=key;
       const el=query('#global-start-next');
@@ -145,7 +150,7 @@
     if(initialized){tick();return;}
     initialized=true;
     root.innerHTML='<div class="ffws-global-empty">Carregando o Mundial…</div>';
-    try {summary=await get('summary');layout();await pane(false);if(!timer)timer=setInterval(tick,1000);}
+    try {summary=await get('summary');layout();await pane(false);if(!timer&&!summary.finished)timer=setInterval(tick,1000);}
     catch(_){initialized=false;root.innerHTML=empty('Não foi possível abrir o Mundial','Tente novamente em instantes.')+'<button type="button" class="ffws-global-stage-tab" data-global-start-boot>Tentar novamente</button>';}
   }
   root.addEventListener('click',event=>{

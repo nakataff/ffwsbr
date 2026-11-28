@@ -1,7 +1,7 @@
 {
   "tournament": "FFWS Global Finals 2026",
-  "updatedAt": "2026-11-27",
-  "finished": false,
+  "updatedAt": "2026-11-28",
+  "finished": true,
   "formatConfirmed": true,
   "format": {
     "classificatoria": {
@@ -11182,9 +11182,130 @@
     ]
   },
   "final": {
-    "finished": false,
+    "finished": true,
     "days": [],
-    "rows": [],
+    "rows": [
+      {
+        "team": "FLUXO W7M",
+        "position": 1,
+        "day": 1,
+        "points": 145,
+        "kills": 83,
+        "booyahs": 4,
+        "matches": 10,
+        "placementPoints": 62
+      },
+      {
+        "team": "P Esports",
+        "position": 2,
+        "day": 1,
+        "points": 160,
+        "kills": 102,
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 58
+      },
+      {
+        "team": "LOUD",
+        "position": 3,
+        "day": 1,
+        "points": 148,
+        "kills": 73,
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 75
+      },
+      {
+        "team": "Team Flash",
+        "position": 4,
+        "day": 1,
+        "points": 147,
+        "kills": 77,
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 70
+      },
+      {
+        "team": "All Gamers Global",
+        "position": 5,
+        "day": 1,
+        "points": 130,
+        "kills": 80,
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 50
+      },
+      {
+        "team": "Bigetron by Vitality",
+        "position": 6,
+        "day": 1,
+        "points": 124,
+        "kills": 75,
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 49
+      },
+      {
+        "team": "GunDynasty",
+        "position": 7,
+        "day": 1,
+        "points": 110,
+        "kills": 65,
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 45
+      },
+      {
+        "team": "LYON",
+        "position": 8,
+        "day": 1,
+        "points": 105,
+        "kills": 72,
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 33
+      },
+      {
+        "team": "Buriram United Esports",
+        "position": 9,
+        "day": 1,
+        "points": 92,
+        "kills": 47,
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 45
+      },
+      {
+        "team": "Blue Cheese",
+        "position": 10,
+        "day": 1,
+        "points": 87,
+        "kills": 41,
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 46
+      },
+      {
+        "team": "Resurrection Esports",
+        "position": 11,
+        "day": 1,
+        "points": 69,
+        "kills": 52,
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 17
+      },
+      {
+        "team": "RRQ",
+        "position": 12,
+        "day": 1,
+        "points": 63,
+        "kills": 43,
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 20
+      }
+    ],
     "qualifiedTeams": [
       {
         "id": "p-esports",
@@ -11234,7 +11355,1099 @@
         "id": "btr",
         "source": "Repescagem · 4º"
       }
-    ]
+    ],
+    "championTeamId": "fx",
+    "mvp": {
+      "playerId": "fx-bops",
+      "teamId": "fx",
+      "label": "MVP da Grande Final",
+      "source": "Informado pelo administrador",
+      "name": "Bops"
+    },
+    "rounds": [
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 1,
+        "drop": 1,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Nexterra",
+        "results": [
+          {
+            "team": "Blue Cheese",
+            "position": 1,
+            "kills": 12,
+            "points": 24,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "LOUD",
+            "position": 2,
+            "kills": 7,
+            "points": 16,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "FLUXO W7M",
+            "position": 3,
+            "kills": 15,
+            "points": 23,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Buriram United Esports",
+            "position": 4,
+            "kills": 6,
+            "points": 13,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "GunDynasty",
+            "position": 5,
+            "kills": 5,
+            "points": 11,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "P Esports",
+            "position": 6,
+            "kills": 8,
+            "points": 13,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "Team Flash",
+            "position": 7,
+            "kills": 8,
+            "points": 12,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 8,
+            "kills": 13,
+            "points": 16,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "LYON",
+            "position": 9,
+            "kills": 9,
+            "points": 11,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 10,
+            "kills": 5,
+            "points": 6,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 11,
+            "kills": 2,
+            "points": 2,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 12,
+            "kills": 2,
+            "points": 2,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 2,
+        "drop": 2,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Solara",
+        "results": [
+          {
+            "team": "Team Flash",
+            "position": 1,
+            "kills": 11,
+            "points": 23,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 2,
+            "kills": 12,
+            "points": 21,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "GunDynasty",
+            "position": 3,
+            "kills": 10,
+            "points": 18,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "LOUD",
+            "position": 4,
+            "kills": 8,
+            "points": 15,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 5,
+            "kills": 2,
+            "points": 8,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "Buriram United Esports",
+            "position": 6,
+            "kills": 1,
+            "points": 6,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "P Esports",
+            "position": 7,
+            "kills": 11,
+            "points": 15,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 8,
+            "kills": 8,
+            "points": 11,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 9,
+            "kills": 2,
+            "points": 4,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "LYON",
+            "position": 10,
+            "kills": 3,
+            "points": 4,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "FLUXO W7M",
+            "position": 11,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 12,
+            "kills": 2,
+            "points": 2,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 3,
+        "drop": 3,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Purgatório",
+        "results": [
+          {
+            "team": "FLUXO W7M",
+            "position": 1,
+            "kills": 9,
+            "points": 21,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Team Flash",
+            "position": 2,
+            "kills": 10,
+            "points": 19,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "LOUD",
+            "position": 3,
+            "kills": 2,
+            "points": 10,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 4,
+            "kills": 6,
+            "points": 13,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "P Esports",
+            "position": 5,
+            "kills": 14,
+            "points": 20,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "LYON",
+            "position": 6,
+            "kills": 11,
+            "points": 16,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 7,
+            "kills": 4,
+            "points": 8,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 8,
+            "kills": 1,
+            "points": 4,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 9,
+            "kills": 6,
+            "points": 8,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "GunDynasty",
+            "position": 10,
+            "kills": 5,
+            "points": 6,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 11,
+            "kills": 10,
+            "points": 10,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Buriram United Esports",
+            "position": 12,
+            "kills": 0,
+            "points": 0,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 4,
+        "drop": 4,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Kalahari",
+        "results": [
+          {
+            "team": "LOUD",
+            "position": 1,
+            "kills": 15,
+            "points": 27,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "GunDynasty",
+            "position": 2,
+            "kills": 15,
+            "points": 24,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 3,
+            "kills": 6,
+            "points": 14,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Buriram United Esports",
+            "position": 4,
+            "kills": 4,
+            "points": 11,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 5,
+            "kills": 9,
+            "points": 15,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "LYON",
+            "position": 6,
+            "kills": 11,
+            "points": 16,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 7,
+            "kills": 10,
+            "points": 14,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "P Esports",
+            "position": 8,
+            "kills": 8,
+            "points": 11,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "FLUXO W7M",
+            "position": 9,
+            "kills": 7,
+            "points": 9,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Team Flash",
+            "position": 10,
+            "kills": 6,
+            "points": 7,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 11,
+            "kills": 3,
+            "points": 3,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 12,
+            "kills": 0,
+            "points": 0,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 5,
+        "drop": 5,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Bermuda",
+        "results": [
+          {
+            "team": "FLUXO W7M",
+            "position": 1,
+            "kills": 9,
+            "points": 21,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "LOUD",
+            "position": 2,
+            "kills": 12,
+            "points": 21,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Team Flash",
+            "position": 3,
+            "kills": 17,
+            "points": 25,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 4,
+            "kills": 2,
+            "points": 9,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "Buriram United Esports",
+            "position": 5,
+            "kills": 4,
+            "points": 10,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "P Esports",
+            "position": 6,
+            "kills": 10,
+            "points": 15,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "GunDynasty",
+            "position": 7,
+            "kills": 7,
+            "points": 11,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 8,
+            "kills": 1,
+            "points": 4,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 9,
+            "kills": 5,
+            "points": 7,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 10,
+            "kills": 10,
+            "points": 11,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 11,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "LYON",
+            "position": 12,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 6,
+        "drop": 6,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Nexterra",
+        "results": [
+          {
+            "team": "P Esports",
+            "position": 1,
+            "kills": 23,
+            "points": 35,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Team Flash",
+            "position": 2,
+            "kills": 10,
+            "points": 19,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 3,
+            "kills": 6,
+            "points": 14,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "LOUD",
+            "position": 4,
+            "kills": 9,
+            "points": 16,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 5,
+            "kills": 14,
+            "points": 20,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 6,
+            "kills": 6,
+            "points": 11,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 7,
+            "kills": 9,
+            "points": 13,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "GunDynasty",
+            "position": 8,
+            "kills": 8,
+            "points": 11,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Buriram United Esports",
+            "position": 9,
+            "kills": 11,
+            "points": 13,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 10,
+            "kills": 6,
+            "points": 7,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "FLUXO W7M",
+            "position": 11,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "LYON",
+            "position": 12,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 7,
+        "drop": 7,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Bermuda",
+        "results": [
+          {
+            "team": "LYON",
+            "position": 1,
+            "kills": 11,
+            "points": 23,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 2,
+            "kills": 11,
+            "points": 20,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Team Flash",
+            "position": 3,
+            "kills": 11,
+            "points": 19,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "P Esports",
+            "position": 4,
+            "kills": 7,
+            "points": 14,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "LOUD",
+            "position": 5,
+            "kills": 10,
+            "points": 16,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 6,
+            "kills": 11,
+            "points": 16,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 7,
+            "kills": 6,
+            "points": 10,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "GunDynasty",
+            "position": 8,
+            "kills": 8,
+            "points": 11,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 9,
+            "kills": 6,
+            "points": 8,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Buriram United Esports",
+            "position": 10,
+            "kills": 1,
+            "points": 2,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 11,
+            "kills": 4,
+            "points": 4,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "FLUXO W7M",
+            "position": 12,
+            "kills": 5,
+            "points": 5,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 8,
+        "drop": 8,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Kalahari",
+        "results": [
+          {
+            "team": "FLUXO W7M",
+            "position": 1,
+            "kills": 18,
+            "points": 30,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Team Flash",
+            "position": 2,
+            "kills": 3,
+            "points": 12,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 3,
+            "kills": 9,
+            "points": 17,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "LOUD",
+            "position": 4,
+            "kills": 5,
+            "points": 12,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 5,
+            "kills": 3,
+            "points": 9,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "GunDynasty",
+            "position": 6,
+            "kills": 2,
+            "points": 7,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 7,
+            "kills": 4,
+            "points": 8,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 8,
+            "kills": 6,
+            "points": 9,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Buriram United Esports",
+            "position": 9,
+            "kills": 7,
+            "points": 9,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "P Esports",
+            "position": 10,
+            "kills": 1,
+            "points": 2,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "LYON",
+            "position": 11,
+            "kills": 0,
+            "points": 0,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 12,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 9,
+        "drop": 9,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Solara",
+        "results": [
+          {
+            "team": "Buriram United Esports",
+            "position": 1,
+            "kills": 11,
+            "points": 23,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 2,
+            "kills": 13,
+            "points": 22,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 3,
+            "kills": 15,
+            "points": 23,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "P Esports",
+            "position": 4,
+            "kills": 6,
+            "points": 13,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "GunDynasty",
+            "position": 5,
+            "kills": 4,
+            "points": 10,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "LOUD",
+            "position": 6,
+            "kills": 3,
+            "points": 8,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "FLUXO W7M",
+            "position": 7,
+            "kills": 7,
+            "points": 11,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "Team Flash",
+            "position": 8,
+            "kills": 0,
+            "points": 3,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "LYON",
+            "position": 9,
+            "kills": 9,
+            "points": 11,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 10,
+            "kills": 3,
+            "points": 4,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 11,
+            "kills": 3,
+            "points": 3,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 12,
+            "kills": 0,
+            "points": 0,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 10,
+        "drop": 10,
+        "date": "2026-11-28",
+        "time": "07h00",
+        "map": "Purgatório",
+        "results": [
+          {
+            "team": "FLUXO W7M",
+            "position": 1,
+            "kills": 11,
+            "points": 23,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 2,
+            "kills": 6,
+            "points": 15,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "P Esports",
+            "position": 3,
+            "kills": 14,
+            "points": 22,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Team Flash",
+            "position": 4,
+            "kills": 1,
+            "points": 8,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "LYON",
+            "position": 5,
+            "kills": 16,
+            "points": 22,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "LOUD",
+            "position": 6,
+            "kills": 2,
+            "points": 7,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "All Gamers Global",
+            "position": 7,
+            "kills": 5,
+            "points": 9,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "Buriram United Esports",
+            "position": 8,
+            "kills": 2,
+            "points": 5,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 9,
+            "kills": 6,
+            "points": 8,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 10,
+            "kills": 4,
+            "points": 5,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 11,
+            "kills": 0,
+            "points": 0,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "GunDynasty",
+            "position": 12,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      }
+    ],
+    "day": 1,
+    "date": "2026-11-28",
+    "coverage": {
+      "collective": "drops",
+      "drops": true,
+      "individual": true
+    },
+    "source": {
+      "type": "garena-workbook",
+      "sheet": "Grande Final",
+      "sha256": "85e930a4591cc87d8cbd12e62c98fa54494616dec3f65f250f40a0b0eb8a4a96"
+    }
   },
   "event": {
     "name": "FFWS Global Finals 2026",
@@ -11272,139 +12485,1211 @@
   },
   "lastChance": {
     "finished": true,
-    "rounds": [],
+    "rounds": [
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 1,
+        "drop": 1,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Bermuda",
+        "results": [
+          {
+            "team": "Horaa Esports",
+            "position": 1,
+            "kills": 10,
+            "points": 22,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "GOW",
+            "position": 2,
+            "kills": 13,
+            "points": 22,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 3,
+            "kills": 4,
+            "points": 12,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "xProjekt",
+            "position": 4,
+            "kills": 14,
+            "points": 21,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 5,
+            "kills": 7,
+            "points": 13,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 6,
+            "kills": 0,
+            "points": 5,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 7,
+            "kills": 16,
+            "points": 20,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 8,
+            "kills": 2,
+            "points": 5,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Team INF",
+            "position": 9,
+            "kills": 8,
+            "points": 10,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 10,
+            "kills": 8,
+            "points": 9,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "ONIC",
+            "position": 11,
+            "kills": 4,
+            "points": 4,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "LOS",
+            "position": 12,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 2,
+        "drop": 2,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Nexterra",
+        "results": [
+          {
+            "team": "RRQ",
+            "position": 1,
+            "kills": 16,
+            "points": 28,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Team INF",
+            "position": 2,
+            "kills": 9,
+            "points": 18,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 3,
+            "kills": 11,
+            "points": 19,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 4,
+            "kills": 10,
+            "points": 17,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "Horaa Esports",
+            "position": 5,
+            "kills": 10,
+            "points": 16,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 6,
+            "kills": 7,
+            "points": 12,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 7,
+            "kills": 16,
+            "points": 20,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "xProjekt",
+            "position": 8,
+            "kills": 10,
+            "points": 13,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "LOS",
+            "position": 9,
+            "kills": 9,
+            "points": 11,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "GOW",
+            "position": 10,
+            "kills": 10,
+            "points": 11,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "ONIC",
+            "position": 11,
+            "kills": 4,
+            "points": 4,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 12,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 3,
+        "drop": 3,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Solara",
+        "results": [
+          {
+            "team": "ONIC",
+            "position": 1,
+            "kills": 12,
+            "points": 24,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 2,
+            "kills": 14,
+            "points": 23,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 3,
+            "kills": 18,
+            "points": 26,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Team INF",
+            "position": 4,
+            "kills": 5,
+            "points": 12,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 5,
+            "kills": 2,
+            "points": 8,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 6,
+            "kills": 4,
+            "points": 9,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "xProjekt",
+            "position": 7,
+            "kills": 4,
+            "points": 8,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 8,
+            "kills": 10,
+            "points": 13,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 9,
+            "kills": 0,
+            "points": 2,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "LOS",
+            "position": 10,
+            "kills": 5,
+            "points": 6,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "GOW",
+            "position": 11,
+            "kills": 0,
+            "points": 0,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Horaa Esports",
+            "position": 12,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 4,
+        "drop": 4,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Kalahari",
+        "results": [
+          {
+            "team": "RRQ",
+            "position": 1,
+            "kills": 12,
+            "points": 24,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "ONIC",
+            "position": 2,
+            "kills": 11,
+            "points": 20,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 3,
+            "kills": 8,
+            "points": 16,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Team INF",
+            "position": 4,
+            "kills": 11,
+            "points": 18,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 5,
+            "kills": 11,
+            "points": 17,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "LOS",
+            "position": 6,
+            "kills": 16,
+            "points": 21,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 7,
+            "kills": 3,
+            "points": 7,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "Horaa Esports",
+            "position": 8,
+            "kills": 5,
+            "points": 8,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 9,
+            "kills": 1,
+            "points": 3,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "xProjekt",
+            "position": 10,
+            "kills": 9,
+            "points": 10,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 11,
+            "kills": 5,
+            "points": 5,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "GOW",
+            "position": 12,
+            "kills": 6,
+            "points": 6,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 5,
+        "drop": 5,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Purgatório",
+        "results": [
+          {
+            "team": "Blue Cheese",
+            "position": 1,
+            "kills": 19,
+            "points": 31,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "LOS",
+            "position": 2,
+            "kills": 11,
+            "points": 20,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 3,
+            "kills": 3,
+            "points": 11,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 4,
+            "kills": 7,
+            "points": 14,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "ONIC",
+            "position": 5,
+            "kills": 6,
+            "points": 12,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 6,
+            "kills": 7,
+            "points": 12,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "Horaa Esports",
+            "position": 7,
+            "kills": 8,
+            "points": 12,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "Team INF",
+            "position": 8,
+            "kills": 3,
+            "points": 6,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "GOW",
+            "position": 9,
+            "kills": 0,
+            "points": 2,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 10,
+            "kills": 6,
+            "points": 7,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "xProjekt",
+            "position": 11,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 12,
+            "kills": 0,
+            "points": 0,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 6,
+        "drop": 6,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Kalahari",
+        "results": [
+          {
+            "team": "RRQ",
+            "position": 1,
+            "kills": 21,
+            "points": 33,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 2,
+            "kills": 4,
+            "points": 13,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 3,
+            "kills": 4,
+            "points": 12,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 4,
+            "kills": 7,
+            "points": 14,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "ONIC",
+            "position": 5,
+            "kills": 5,
+            "points": 11,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "Horaa Esports",
+            "position": 6,
+            "kills": 7,
+            "points": 12,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "Team INF",
+            "position": 7,
+            "kills": 0,
+            "points": 4,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "LOS",
+            "position": 8,
+            "kills": 4,
+            "points": 7,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "xProjekt",
+            "position": 9,
+            "kills": 3,
+            "points": 5,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 10,
+            "kills": 0,
+            "points": 1,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "GOW",
+            "position": 11,
+            "kills": 3,
+            "points": 3,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 12,
+            "kills": 2,
+            "points": 2,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 7,
+        "drop": 7,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Solara",
+        "results": [
+          {
+            "team": "LOS",
+            "position": 1,
+            "kills": 17,
+            "points": 29,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 2,
+            "kills": 15,
+            "points": 24,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "GOW",
+            "position": 3,
+            "kills": 16,
+            "points": 24,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 4,
+            "kills": 8,
+            "points": 15,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 5,
+            "kills": 8,
+            "points": 14,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "ONIC",
+            "position": 6,
+            "kills": 9,
+            "points": 14,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 7,
+            "kills": 6,
+            "points": 10,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "xProjekt",
+            "position": 8,
+            "kills": 18,
+            "points": 21,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Team INF",
+            "position": 9,
+            "kills": 0,
+            "points": 2,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 10,
+            "kills": 7,
+            "points": 8,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "Horaa Esports",
+            "position": 11,
+            "kills": 2,
+            "points": 2,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 12,
+            "kills": 3,
+            "points": 3,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 8,
+        "drop": 8,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Nexterra",
+        "results": [
+          {
+            "team": "xProjekt",
+            "position": 1,
+            "kills": 17,
+            "points": 29,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 2,
+            "kills": 11,
+            "points": 20,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "LOS",
+            "position": 3,
+            "kills": 7,
+            "points": 15,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 4,
+            "kills": 11,
+            "points": 18,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 5,
+            "kills": 5,
+            "points": 11,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 6,
+            "kills": 3,
+            "points": 8,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "ONIC",
+            "position": 7,
+            "kills": 4,
+            "points": 8,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 8,
+            "kills": 5,
+            "points": 8,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Team INF",
+            "position": 9,
+            "kills": 7,
+            "points": 9,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 10,
+            "kills": 7,
+            "points": 8,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "GOW",
+            "position": 11,
+            "kills": 13,
+            "points": 13,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Horaa Esports",
+            "position": 12,
+            "kills": 0,
+            "points": 0,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 9,
+        "drop": 9,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Purgatório",
+        "results": [
+          {
+            "team": "LOS",
+            "position": 1,
+            "kills": 13,
+            "points": 25,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 2,
+            "kills": 15,
+            "points": 24,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "ONIC",
+            "position": 3,
+            "kills": 9,
+            "points": 17,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 4,
+            "kills": 6,
+            "points": 13,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "Resurrection Esports",
+            "position": 5,
+            "kills": 6,
+            "points": 12,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 6,
+            "kills": 10,
+            "points": 15,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "GOW",
+            "position": 7,
+            "kills": 2,
+            "points": 6,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 8,
+            "kills": 3,
+            "points": 6,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 9,
+            "kills": 1,
+            "points": 3,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "xProjekt",
+            "position": 10,
+            "kills": 9,
+            "points": 10,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "Horaa Esports",
+            "position": 11,
+            "kills": 2,
+            "points": 2,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Team INF",
+            "position": 12,
+            "kills": 0,
+            "points": 0,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      },
+      {
+        "day": 1,
+        "round": 1,
+        "roundDrop": 10,
+        "drop": 10,
+        "date": "2026-11-27",
+        "time": "07h00",
+        "map": "Bermuda",
+        "results": [
+          {
+            "team": "Resurrection Esports",
+            "position": 1,
+            "kills": 21,
+            "points": 33,
+            "placementPoints": 12,
+            "booyah": 1
+          },
+          {
+            "team": "ONIC",
+            "position": 2,
+            "kills": 7,
+            "points": 16,
+            "placementPoints": 9,
+            "booyah": 0
+          },
+          {
+            "team": "Blue Cheese",
+            "position": 3,
+            "kills": 2,
+            "points": 10,
+            "placementPoints": 8,
+            "booyah": 0
+          },
+          {
+            "team": "RRQ",
+            "position": 4,
+            "kills": 9,
+            "points": 16,
+            "placementPoints": 7,
+            "booyah": 0
+          },
+          {
+            "team": "Bigetron by Vitality",
+            "position": 5,
+            "kills": 13,
+            "points": 19,
+            "placementPoints": 6,
+            "booyah": 0
+          },
+          {
+            "team": "Stellar Esport",
+            "position": 6,
+            "kills": 9,
+            "points": 14,
+            "placementPoints": 5,
+            "booyah": 0
+          },
+          {
+            "team": "GOW",
+            "position": 7,
+            "kills": 10,
+            "points": 14,
+            "placementPoints": 4,
+            "booyah": 0
+          },
+          {
+            "team": "xProjekt",
+            "position": 8,
+            "kills": 3,
+            "points": 6,
+            "placementPoints": 3,
+            "booyah": 0
+          },
+          {
+            "team": "LOS",
+            "position": 9,
+            "kills": 1,
+            "points": 3,
+            "placementPoints": 2,
+            "booyah": 0
+          },
+          {
+            "team": "Horaa Esports",
+            "position": 10,
+            "kills": 5,
+            "points": 6,
+            "placementPoints": 1,
+            "booyah": 0
+          },
+          {
+            "team": "Team INF",
+            "position": 11,
+            "kills": 1,
+            "points": 1,
+            "placementPoints": 0,
+            "booyah": 0
+          },
+          {
+            "team": "Team Apex Gaming",
+            "position": 12,
+            "kills": 3,
+            "points": 3,
+            "placementPoints": 0,
+            "booyah": 0
+          }
+        ]
+      }
+    ],
     "rows": [
       {
         "team": "RRQ",
         "position": 1,
         "day": 1,
-        "matches": 10,
-        "booyahs": 3,
-        "placementPoints": 76,
+        "points": 161,
         "kills": 85,
-        "points": 161
+        "booyahs": 3,
+        "matches": 10,
+        "placementPoints": 76
       },
       {
         "team": "Blue Cheese",
         "position": 2,
         "day": 1,
-        "matches": 10,
-        "booyahs": 1,
-        "placementPoints": 69,
+        "points": 155,
         "kills": 86,
-        "points": 155
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 69
       },
       {
         "team": "Resurrection Esports",
         "position": 3,
         "day": 1,
-        "matches": 10,
-        "booyahs": 1,
-        "placementPoints": 45,
+        "points": 149,
         "kills": 104,
-        "points": 149
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 45
       },
       {
         "team": "Bigetron by Vitality",
         "position": 4,
         "day": 1,
-        "matches": 10,
-        "booyahs": 0,
-        "placementPoints": 63,
+        "points": 139,
         "kills": 76,
-        "points": 139
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 63
       },
       {
         "team": "LOS",
         "position": 5,
         "day": 1,
-        "matches": 10,
-        "booyahs": 2,
-        "placementPoints": 54,
+        "points": 138,
         "kills": 84,
-        "points": 138
+        "booyahs": 2,
+        "matches": 10,
+        "placementPoints": 54
       },
       {
         "team": "ONIC",
         "position": 6,
         "day": 1,
-        "matches": 10,
-        "booyahs": 1,
-        "placementPoints": 59,
+        "points": 130,
         "kills": 71,
-        "points": 130
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 59
       },
       {
         "team": "xProjekt",
         "position": 7,
         "day": 1,
-        "matches": 10,
-        "booyahs": 1,
-        "placementPoints": 36,
+        "points": 124,
         "kills": 88,
-        "points": 124
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 36
       },
       {
         "team": "GOW",
         "position": 8,
         "day": 1,
-        "matches": 10,
-        "booyahs": 0,
-        "placementPoints": 28,
+        "points": 101,
         "kills": 73,
-        "points": 101
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 28
       },
       {
         "team": "Stellar Esport",
         "position": 9,
         "day": 1,
-        "matches": 10,
-        "booyahs": 0,
-        "placementPoints": 43,
+        "points": 101,
         "kills": 58,
-        "points": 101
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 43
       },
       {
         "team": "Horaa Esports",
         "position": 10,
         "day": 1,
-        "matches": 10,
-        "booyahs": 1,
-        "placementPoints": 31,
+        "points": 81,
         "kills": 50,
-        "points": 81
+        "booyahs": 1,
+        "matches": 10,
+        "placementPoints": 31
       },
       {
         "team": "Team INF",
         "position": 11,
         "day": 1,
-        "matches": 10,
-        "booyahs": 0,
-        "placementPoints": 36,
+        "points": 80,
         "kills": 44,
-        "points": 80
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 36
       },
       {
         "team": "Team Apex Gaming",
         "position": 12,
         "day": 1,
-        "matches": 10,
-        "booyahs": 0,
-        "placementPoints": 30,
+        "points": 74,
         "kills": 44,
-        "points": 74
+        "booyahs": 0,
+        "matches": 10,
+        "placementPoints": 30
       }
     ],
     "date": "2026-11-27",
     "day": 1,
     "coverage": {
-      "collective": "totals",
-      "drops": false,
-      "individual": false
+      "collective": "drops",
+      "drops": true,
+      "individual": true
     },
     "source": {
-      "type": "official-standings",
-      "description": "Classificação oficial da repescagem enviada pelo administrador em 27/11/2026. Totais por equipe em dez quedas; resultados por queda e individuais ainda não disponíveis."
+      "type": "garena-workbook",
+      "sheet": "Repescagem",
+      "sha256": "85e930a4591cc87d8cbd12e62c98fa54494616dec3f65f250f40a0b0eb8a4a96"
     }
   }
 }

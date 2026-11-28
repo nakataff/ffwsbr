@@ -11,10 +11,11 @@ const norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '
 function eventsFor(source, key) {
   const phase = source[key] || {};
   if (key !== 'final') return (phase.rounds || []).filter(Boolean);
-  return (phase.days || []).flatMap((day, i) => {
+  const daily = (phase.days || []).flatMap((day, i) => {
     const matches = day.matches || day.rounds || [];
     return matches.length ? matches.map(match => ({...match, day: num(match.day) || num(day.day) || i + 1})) : day.results ? [{...day, day:num(day.day) || i + 1}] : [];
   });
+  return daily.length ? daily : (phase.rounds || []).filter(Boolean);
 }
 const results = event => event.results || event.rows || [];
 function aggregate(events, penalties = []) {
@@ -43,7 +44,21 @@ function aggregate(events, penalties = []) {
 function compactRows(rows) {
   return rows.filter(r => !r.placeholder && num(r.matches) > 0).map((r,i) => ({team:r.team, position:num(r.position)||i+1, points:num(r.points), kills:num(r.kills), booyahs:num(r.booyahs), matches:num(r.matches)}));
 }
-function homeSummary(tables, teams, roster, entries, stages, calendar) {
+function conclusionFor(stages, teams, roster, entries) {
+  const final=stages.final;
+  if(!final?.finished||!final.championTeamId)return null;
+  const champion=teams.find(t=>t.id===final.championTeamId),mvp=roster.find(p=>p.id===final.mvp?.playerId);
+  if(!champion||final.rows?.[0]?.team!==champion.name||!mvp||mvp.team!==champion.name)throw Error('Campeão ou MVP incompatível com o cadastro');
+  const totals=id=>{
+    const rows=entries.filter(e=>e.stage==='final'&&e.playerId===id);
+    return rows.length?{kills:rows.reduce((s,e)=>s+num(e.kills),0),damage:rows.reduce((s,e)=>addKnown(s,e.damage),0),assists:rows.reduce((s,e)=>addKnown(s,e.assists),0),matches:rows.length}:null;
+  };
+  const person=p=>({id:p.id,name:p.name,role:p.role,photo:p.photoLarge||p.photo,stats:totals(p.id)});
+  const stats=totals(mvp.id);if(!stats)throw Error('MVP sem participação na final');
+  const row=final.rows[0];
+  return {date:final.date,champion:{id:champion.id,name:champion.name,logo:champion.logo,points:row.points,kills:row.kills,booyahs:row.booyahs,matches:row.matches,winningDrop:eventsFor(stages,'final').length},mvp:{...person(mvp),label:final.mvp.label},lineup:roster.filter(p=>p.team===champion.name&&totals(p.id)).map(person)};
+}
+function homeSummary(tables, teams, roster, entries, stages, calendar, conclusion) {
   const latest = keys.flatMap(stage => tables[stage].days.filter(day => day.rows.length).map(day => ({stage, ...day})))
     .sort((a, b) => a.date.localeCompare(b.date)).at(-1);
   if (!latest) return null;
@@ -78,7 +93,7 @@ function homeSummary(tables, teams, roster, entries, stages, calendar) {
     const drops=stages[round.stage]?.rounds?.filter(drop=>drop.round===round.round&&drop.date===round.date)||[];
     return !round.matches||drops.length<round.matches;
   }).map(round=>({stage:round.stage,date:round.date,startAt:round.date+'T'+round.time24+':00-03:00'}));
-  return {updatedAt:date, source:'Resultados oficiais do Mundial', stage, date, day:latest.day, partial:false,pendingSessions,finalists,
+  return {updatedAt:date, source:'Resultados oficiais do Mundial', stage, date, day:latest.day, partial:false,pendingSessions,finalists,...(conclusion?{conclusion}:{}),
     teams:table.slice(0, 6).map(({team, points, kills, booyahs, matches}) => {
       const {id, name, logo} = teamsByName.get(norm(team));
       return {id, name, logo, points, kills, booyahs, matches};
@@ -128,7 +143,7 @@ function build({stages, dates, teams, groups, players, standingsDay1, includeMvp
     const byDay = Object.fromEntries(days.map(day => {
       const entries = events.filter(e=>num(e.day || e.round)===day);
       const fallback = (phase.rows||[]).filter(r=>num(r.day || phase.day)===day);
-      const rows=entries.some(e=>results(e).length)?aggregate(entries,phase.penalties):fallback;
+      const rows=key==='final'&&phase.finished&&fallback.length?fallback:entries.some(e=>results(e).length)?aggregate(entries,phase.penalties):fallback;
       const date=schedule.find(r=>num(r.day)===day)?.date;
       if(date&&rows.length)teamDays.push({stage:key,date,teams:rows.map(r=>[idByName.get(norm(r.team)),r.points,r.kills,r.booyahs,r.matches,r.lastPlace||99]).filter(r=>r[0])});
       return [day,compactRows(rows)];
@@ -172,20 +187,24 @@ function build({stages, dates, teams, groups, players, standingsDay1, includeMvp
       // Phase 2 totals are descriptive statistics only, never a cumulative standing.
       return [key,rows.length?Object.fromEntries(['points','kills','booyahs','matches'].map(k=>[k,rows[0][k]])):fallback?Object.fromEntries(['points','kills','booyahs','matches'].map(k=>[k,fallback[k]])):null];
     }));
-    return {...metadata.find(m=>m.id===t.id),region:t.region,qualification:t.qualification,statsByStage,
+    const finalPosition=stages.final?.rows?.find(row=>sameTeam(row.team,t))?.position;
+    const elimination=['lastChance','classificatoria'].map(stage=>({stage,row:stages[stage]?.rows?.find(row=>sameTeam(row.team,t))})).find(({stage,row})=>row&&(stage==='lastChance'?row.position>4:row.position>20));
+    const result=stages.finished&&finalPosition?{stage:'final',position:finalPosition,champion:stages.final.championTeamId===t.id,label:stages.final.championTeamId===t.id?'Campeão mundial':finalPosition===2?'Vice-campeão mundial':finalPosition+'º na Grande Final'}:stages.finished&&elimination?{stage:elimination.stage,position:elimination.row.position,champion:false,label:'Eliminado na '+(elimination.stage==='lastChance'?'repescagem':'Fase 1')}:null;
+    return {...metadata.find(m=>m.id===t.id),region:t.region,qualification:t.qualification,statsByStage,...(result?{result}:{}),
       players:members.map(p=>({id:p.id||'',name:p.name,type:p.type==='staff'||/coach|analista|manager|treinador/i.test(p.role||'')?'staff':'player',role:p.role||p.roleShort||'',country:p.country||p.flag||'',...(p.photo?{photo:p.photo}:{}),
         statsByStage:Object.fromEntries(['geral',...keys].map(key=>[key,sumEntries(entries.filter(e=>sameTeam(e.team,t)&&norm(e.name||e.player)===norm(p.name)&&(key==='geral'?keys.includes(e.stage):e.stage===key)))]))})),
       fixtures:dates.rounds.filter(r=>r.stage==='classificatoria'&&r.groups?.includes(groupById.get(t.id))).map(r=>({date:r.date,time:r.time24,label:r.label,groups:r.groups}))};
   });
-  const home=homeSummary(tables,metadata,roster,entries,stages,dates.rounds);
+  const conclusion=conclusionFor(stages,metadata,roster,entries);
+  const home=homeSummary(tables,metadata,roster,entries,stages,dates.rounds,conclusion);
   return {
     ...(home?{'home-resumo.json':home}:{}),
-    'equipes-resumo.json':{updatedAt,teams:teamProfiles},
-    'inicio-resumo.json':{tournament:stages.tournament,updatedAt,finished:!!stages.finished,format,teams:metadata,tables,rounds:dates.rounds.map(r=>({key:r.key,stage:r.stage,day:r.day,label:r.label,date:r.date,time24:r.time24,groups:r.groups,matches:r.matches,seededTeams:r.seededTeams}))},
+    'equipes-resumo.json':{updatedAt,teams:teamProfiles,...(conclusion?{conclusion}:{})},
+    'inicio-resumo.json':{tournament:stages.tournament,updatedAt,finished:!!stages.finished,...(conclusion?{conclusion}:{}),format,teams:metadata,tables,rounds:dates.rounds.map(r=>({key:r.key,stage:r.stage,day:r.day,label:r.label,date:r.date,time24:r.time24,groups:r.groups,matches:r.matches,seededTeams:r.seededTeams}))},
     'inicio-mvp-top10.json':{updatedAt,top10},
     'inicio-elencos.json':{updatedAt,teams:squads},
     'selecoes-resumo.json':{...selectionSummary(roster,entries,metadata,dates.rounds,standingsDay1,stages),teamDays},
-    ...(includeMvp?{'mvp-resumo.json':buildMvp({edition:'global',stages:keys,teams:metadata,roster,entries,periods:dates.rounds.map(({stage,day,round,session,groups,date})=>({stage,day,round,session,groups,date}))})}:{})
+    ...(includeMvp?{'mvp-resumo.json':{...(conclusion?{finalMvp:conclusion.mvp,finished:true}:{}),...buildMvp({edition:'global',stages:keys,teams:metadata,roster,entries,periods:dates.rounds.map(({stage,day,round,session,groups,date})=>({stage,day,round,session,groups,date}))})}}:{})
   };
 }
 if (require.main === module) {

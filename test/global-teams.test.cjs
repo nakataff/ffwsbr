@@ -16,11 +16,12 @@ test('supplied rosters cover all 24 teams and 120 players without guessed staff 
  assert.deepEqual(s.teams.find(t=>t.id==='lyon').players.map(p=>p.name),['Haax','SoyDella','Gamezking','Joacozd','Joker']);
  assert(s.teams.every(t=>t.fixtures.length===6));
  const drops=sources().stages.classificatoria.rounds;
- assert(s.teams.every(t=>t.statsByStage.classificatoria.matches===drops.filter(d=>d.results.some(r=>r.team===t.name)).length&&t.statsByStage.final===null));assert(s.teams.flatMap(t=>t.players).every(p=>p.type==='player'));
- assert.equal(s.teams.find(t=>t.id==='btr').players[2].name,'C1b3nk');assert(Buffer.byteLength(JSON.stringify(s))<70000);
+ assert(s.teams.every(t=>t.statsByStage.classificatoria.matches===drops.filter(d=>d.results.some(r=>r.team===t.name)).length&&Boolean(t.statsByStage.final)===sources().stages.final.qualifiedTeams.some(q=>q.id===t.id)));assert(s.teams.flatMap(t=>t.players).every(p=>p.type==='player'));
+ assert.equal(s.teams.find(t=>t.id==='btr').players[2].name,'C1b3nk');assert(Buffer.byteLength(JSON.stringify(s))<85000);
 });
 test('snapshot stats isolate name AND team, include real zero, and preserve independent daily phase-two tables',()=>{
  const i=sources(),team=i.teams.teams.find(t=>t.id==='btr');
+ i.stages.final.finished=false;
  i.players.entries=[{name:'Fellow',team:team.name,stage:'classificatoria',kills:0,matches:2},{name:'Fellow',team:team.name,stage:'final',kills:7,matches:1},{name:'Fellow',team:'LOUD',stage:'final',kills:999}];
  i.stages.segundaFase.rounds=[{day:1,results:[{team:team.name,kills:3,points:12,position:1}]},{day:2,results:[{team:team.name,kills:4,points:10,position:2}]}];
  const o=build(i),t=o['equipes-resumo.json'].teams.find(t=>t.id==='btr');
@@ -40,7 +41,7 @@ test('directory uses native team-page links, searchable players and group filter
  }finally{u.close();}
 });
 test('direct team page has its own heading, title, navigation, published scores and no floating window',async()=>{
- const u=await ui({page:'equipe',search:'?time=loud'});try{assert(u.$('.gteam-profile'));assert.equal(u.$('h1').textContent,'LOUD');assert(u.w.document.title.startsWith('LOUD · Mundial 2026'));assert.equal(u.all('.gteam-roster>div').length,5);assert(u.$('.gteam-profile').textContent.includes('Nickz7'));const loud=read(base+'equipes-resumo.json').teams.find(team=>team.id==='loud');assert.equal(Number(u.$('.gteam-overview strong').textContent),Object.values(loud.statsByStage).filter(Boolean).reduce((sum,row)=>sum+row.kills,0));assert.equal(u.$('[data-gteam-stage]').value,'geral');assert(!u.$('dialog'));assert.equal(u.all('[data-gteam]').length,0);assert(u.$('.gteam-breadcrumb a[href="/ffws-global-2026/equipes"]'));assert.equal(u.calls.length,1);}finally{u.close();}
+ const u=await ui({page:'equipe',search:'?time=loud'});try{assert(u.$('.gteam-profile'));assert.equal(u.$('h1').textContent,'LOUD');assert(u.w.document.title.startsWith('LOUD · Mundial 2026'));assert.equal(u.all('.gteam-roster>div').length,5);assert(u.$('.gteam-profile').textContent.includes('Nickz7'));const loud=read(base+'equipes-resumo.json').teams.find(team=>team.id==='loud');assert.equal(Number(u.$('.gteam-overview strong').textContent),loud.statsByStage.final.kills);assert.equal(u.$('[data-gteam-stage]').value,'final');assert(!u.$('dialog'));assert.equal(u.all('[data-gteam]').length,0);assert(u.$('.gteam-breadcrumb a[href="/ffws-global-2026/equipes"]'));assert.equal(u.calls.length,1);}finally{u.close();}
  const missing=await ui({page:'equipe',search:'?time=unknown'});try{assert(missing.$('h1').textContent.includes('Equipe não encontrada'));assert(!missing.$('.gteam-profile'));}finally{missing.close();}
 
 });
@@ -61,7 +62,7 @@ test('separate route and refresh entry retain the team ID and old shared links r
 
 test('compact cards show qualified teams, per-player local flags and independent roster/staff tabs',async()=>{
  const u=await ui();try{
-  const btr=u.$('[data-gteam="btr"]');assert.equal(btr.tagName,'ARTICLE');assert(btr.querySelector('.gteam-status').textContent.includes('Classificado'));assert(btr.querySelector('.gteam-qualifier').textContent.includes('1º'));assert.equal(btr.querySelectorAll('.gteam-card-roster li').length,5);
+  const btr=u.$('[data-gteam="btr"]');assert.equal(btr.tagName,'ARTICLE');assert(btr.querySelector('.gteam-status').textContent.includes('6º na final'));assert(btr.querySelector('.gteam-qualifier').textContent.includes('1º'));assert.equal(btr.querySelectorAll('.gteam-card-roster li').length,5);
   for(const img of btr.querySelectorAll('[data-player-flag]')){assert.equal(img.getAttribute('src'),'/flag/id.webp');assert.equal(img.getAttribute('alt'),'Indonésia');}
   const onic=u.$('[data-gteam="onic"]');assert.equal(onic.querySelectorAll('img[src="/flag/th.webp"]').length,1);assert.equal(onic.querySelectorAll('img[src="/flag/id.webp"]').length,4);
   await u.click('[data-gteam="btr"] [data-gteam-card-tab="staff"]');assert(btr.querySelector('[data-gteam-card-panel]').textContent.includes('Comissão técnica a confirmar'));assert.equal(btr.querySelector('[data-gteam-card-tab="staff"]').getAttribute('aria-selected'),'true');assert.equal(onic.querySelector('[data-gteam-card-tab="players"]').getAttribute('aria-selected'),'true');
