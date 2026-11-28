@@ -49,7 +49,7 @@ test('the champion home renders the actual lineup, MVP, final shortcut and no co
    assert.equal(d.querySelectorAll('.home-world-athlete').length,4);assert.equal(d.querySelectorAll('.home-world-athlete.is-mvp').length,1);
    assert.match(d.querySelector('.home-world-mvp').textContent,/Bops.*23 abates.*14.889/);
    assert.equal(d.querySelector('.home-global-final-cta').getAttribute('href'),'/ffws-global-2026/final');
-   assert.equal(d.querySelector('.home-global-countdown').hidden,true);assert.equal(d.querySelector('.home-global-predictions-link').hidden,true);
+   assert.equal(d.querySelector('.home-global-countdown').hidden,true);assert.equal(d.querySelector('.home-global-predictions-link'),null);
    assert.equal(requests.length,1);
    assert.equal(d.querySelector('#home-global-classified').parentElement.className.includes(mobile?'home-left-rail':'home-center-column'),true);
   }finally{w.close();}

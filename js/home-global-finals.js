@@ -177,7 +177,7 @@
       if(lastRoundKey==='champion')return;
       lastRoundKey='champion';setCountdown(null,-1);showClock=false;target=NaN;
       board.classList.add('is-world-champion');
-      const predictions=board.querySelector('.home-global-predictions-link');if(predictions)predictions.hidden=true;
+      const predictions=board.querySelector('.home-global-predictions-link');if(predictions)predictions.remove();
       const heading=board.querySelector('.home-global-heading');
       heading.querySelector('span').textContent='FFWS GLOBAL FINALS 2026';
       heading.querySelector('h2').innerHTML='FLUXO <b>CAMPEÃO</b>';
