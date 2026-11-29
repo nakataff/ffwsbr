@@ -16,6 +16,20 @@
   const format=new Intl.NumberFormat('pt-BR'),countries=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames(['pt-BR'],{type:'region'}):null;
   const pages=new WeakMap(),cache=new Map(),pageSize=10;
   const shortDate=date=>String(date||'').slice(5).split('-').reverse().join('/');
+  // Formatação compacta só quando necessário; valores completos continuam no tooltip.
+  const damageText=value=>value>=100000?Math.floor(value/1000)+'k':format.format(value);
+  function damageCell(row,world){
+    if(row.damage!==null){
+      const text=world?damageText(row.damage):format.format(row.damage);
+      return world?'<span title="'+esc(format.format(row.damage)+' de dano')+'">'+text+'</span>':text;
+    }
+    if(world&&row.knownDamage>0){
+      const lowerBound=row.knownDamage>=1000?Math.floor(row.knownDamage/1000)+'k':format.format(row.knownDamage);
+      const title='Dano parcial: '+format.format(row.knownDamage)+' confirmado(s). Faltam dados de '+row.missingDamageMatches+' queda(s) no recorte.';
+      return '<span class="cff-mvp-partial-damage" title="'+esc(title)+'" aria-label="'+esc(title)+'">≥'+lowerBound+'</span>';
+    }
+    return '—';
+  }
   const asset=value=>{
     const path=String(value||'').replace(/^\//,'');
     return path&&!/[:\\]/.test(path)&&!path.split('/').includes('..')?'/'+path:'/escudo.webp';
@@ -79,8 +93,12 @@
       const [name,team,role,rookie,country,profile]=data.players[id];
       if(!allows('stage',stage)||!allows('day',stage+':'+day)||!allows('round',stage+':'+round)||!allows('team',team)||
          !allows('role',role)||!allows('rookie',rookie)||!allows('country',country))continue;
-      const row=totals.get(id)||{name,team,role,profile,kills:0,damage:0,assists:0,matches:0,mvps:0,best:null};
-      row.kills+=kills;row.damage=row.damage===null||damage===null?null:row.damage+damage;row.assists+=assists;row.matches+=matches;row.mvps+=mvps;
+      const row=totals.get(id)||{name,team,role,profile,kills:0,damage:0,knownDamage:0,missingDamageMatches:0,assists:0,matches:0,mvps:0,best:null};
+      row.kills+=kills;
+      // Se uma rodada não tem dano, não tratar como zero nem esconder os dados válidos das demais.
+      if(damage===null){row.damage=null;row.missingDamageMatches+=matches;}
+      else{row.knownDamage+=damage;if(row.damage!==null)row.damage+=damage;}
+      row.assists+=assists;row.matches+=matches;row.mvps+=mvps;
       if(best!==null)row.best=Math.max(row.best??0,best);
       totals.set(id,row);
     }
@@ -97,6 +115,8 @@
     const award=world?s.data.finalMvp:null;
     const spotlight=award?`<section class="ffws-global-panel global-champion-banner cff-mvp-official" aria-label="MVP oficial da Grande Final"><div class="ffws-global-panel-inner"><img src="${esc(asset(award.photo))}" alt="" width="80" height="96"><div><span>MVP DA GRANDE FINAL</span><h2><a href="/ffws-global-2026/jogador?id=${encodeURIComponent(award.id)}&etapa=final">${esc(award.name)}</a></h2><p>${award.stats.kills} abates · ${format.format(award.stats.damage)} de dano · ${award.stats.assists} assistências</p><p>Premiação oficial da decisão. O ranking abaixo é ordenado pelas estatísticas escolhidas.</p></div></div></section>`:'';
     const latestGlobalDate=world?s.data.periods.filter(period=>s.data.rows.some(row=>row[0]===s.data.stages.indexOf(period.stage)&&row[1]===period.day)).map(period=>period.date).sort().at(-1):'';
+    const damageNote=world&&rows.some(r=>r.missingDamageMatches>0)
+      ?'<p class="cff-mvp-damage-note" role="note"><strong>Dano parcial:</strong> o arquivo da Fase 2 · Dia 1 (19/11) não informou dano. Valores com ≥ mostram apenas a soma confirmada de outras rodadas; não são o total exato. Jogadores com dano parcial ficam após os dados completos na ordenação por dano.</p>':'';
     const max=Math.max(0,Math.ceil(rows.length/pageSize)-1);
     s.page=Math.max(0,Math.min(max,s.page));
     const start=s.page*pageSize,end=Math.min(start+pageSize,rows.length);
@@ -109,13 +129,13 @@
       const [team,abbr,logo]=s.data.teams[r.team],rank=start+i+1,average=(r.kills/r.matches).toFixed(2);
       const playerUrl=world?'/ffws-global-2026/jogador?id='+encodeURIComponent(r.profile):'/jogador.html?'+new URLSearchParams({jogador:r.name,time:team});
       const position=esc(r.role||'—');
-      return `<tr class="${p}-mvp-main-row"><td class="${p}-rank ${p}-mvp-rank-col">${rank}º</td><td class="team-col ${p}-mvp-player-col"><a class="${p}-inline-link" href="${esc(playerUrl)}">${esc(r.name)}</a></td>${world?`<td class="hide-mobile cff-mvp-role-col">${position}</td>`:''}<td><span class="${p}-team-cell" title="${esc(team)}"><img src="${esc(asset(logo))}" data-team-logo="${esc(team)}" data-team-date="${c.date}" alt="${esc(abbr)}" loading="lazy" width="28" height="28"><span class="${p}-team-name">${esc(abbr)}</span></span></td><td>${r.kills}</td><td>${(r.damage===null?'—':format.format(r.damage))}</td><td>${r.assists}</td><td>${r.matches}</td><td class="hide-mobile">${r.mvps}</td><td class="hide-mobile">${average}</td></tr>
+      return `<tr class="${p}-mvp-main-row"><td class="${p}-rank ${p}-mvp-rank-col">${rank}º</td><td class="team-col ${p}-mvp-player-col"><a class="${p}-inline-link" href="${esc(playerUrl)}">${esc(r.name)}</a></td>${world?`<td class="hide-mobile cff-mvp-role-col">${position}</td>`:''}<td><span class="${p}-team-cell" title="${esc(team)}"><img src="${esc(asset(logo))}" data-team-logo="${esc(team)}" data-team-date="${c.date}" alt="${esc(abbr)}" loading="lazy" width="28" height="28"><span class="${p}-team-name">${esc(abbr)}</span></span></td><td>${r.kills}</td><td>${damageCell(r,world)}</td><td>${r.assists}</td><td>${r.matches}</td><td class="hide-mobile">${r.mvps}</td><td class="hide-mobile">${average}</td></tr>
       <tr class="${p}-mvp-details-row"><td colspan="${columns}"><div class="${p}-mvp-details-grid">${[[world?'Colocação':'Posição',rank+'º'],['MVP da queda',r.mvps],['Abates por queda',average],['Recorde em queda',r.best??'—']].map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('')}${world?`<div class="cff-mvp-role-detail"><span>Posição</span><strong>${position}</strong></div>`:''}</div></td></tr>`;
     }).join('');
     root.innerHTML=`<div class="${p}-shell"><section class="${p}-hero">${s.data.edition==='global'?'<div class="ffws-global-brand"><img src="/ffws-global-2026/Free_Fire_World_Series_2021_icon_allmode.png" width="86" height="67" alt=""><div class="ffws-global-kicker">'+c.kicker+'</div></div>':'<div class="ffws-s2-kicker">'+c.kicker+'</div>'}<h1>Ranking MVP</h1><p>Classificação individual da ${c.title}</p>${s.data.edition==='global'&&!s.data.finished?'<a class="ffws-global-pred-link" href="/interacoes.html#palpites">🎯 Fazer meus palpites ↗</a>':''}</section>${spotlight}
     <section class="${p}-panel ${p}-mvp-panel${s.details?' show-details':''}"><div class="${p}-panel-inner">
       <div class="${p}-panel-head"><div><h2>Classificação Geral de Jogadores</h2><p>Filtre o ranking e toque nas setas das colunas para ordenar.${world&&latestGlobalDate?'<span style="display:block;margin-top:5px;color:#74d9f2">Dados até '+esc(latestGlobalDate.slice(8,10)+'/'+latestGlobalDate.slice(5,7))+' · classificação acumulada</span>':''}</p></div><span class="${p}-badge" aria-live="polite">${rows.length} jogadores</span></div>
-      <div class="${p}-filters cff-mvp-filters">${filters}</div>
+      <div class="${p}-filters cff-mvp-filters">${filters}</div>${damageNote}
       <dialog class="cff-mvp-filter-dialog" id="${id}-dialog" aria-labelledby="${id}-dialog-title"><form>
         <div class="cff-mvp-filter-heading"><h3 id="${id}-dialog-title"></h3><button type="button" data-mvp-close aria-label="Fechar sem aplicar">×</button></div>
         <p>Selecione uma ou mais opções. Sem seleção, o filtro mostra tudo.</p><div class="cff-mvp-filter-options"></div>
