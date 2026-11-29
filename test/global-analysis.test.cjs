@@ -30,10 +30,11 @@ async function openPage(t,search=''){
  const dom=new JSDOM(html,{url:'https://centralfreefire.com.br/ffws-global-2026/stats/raio-x/'+search,runScripts:'outside-only'});
  t.after(()=>dom.window.close());
  const {window}=dom,{document}=window;
- window.fetch=async url=>({ok:true,json:async()=>String(url).endsWith('/projecao.json')?require(base+'projecao.json'):summary});
+ window.fetch=async url=>({ok:true,json:async()=>String(url).includes('/inicio-resumo.json')?require('../ffws-global-2026/inicio-resumo.json'):String(url).includes('projecao.json')?require(base+'projecao.json'):summary});
  window.loadProjectionModule=()=>import(base+'projecao.mjs');
  window.loadBetweenModule=()=>import(base+'entre-fases.mjs');
- window.eval(script.replace('export function comparison','function comparison').replaceAll('import.meta.url','location.href').replace("import('./projecao.mjs?v=5')",'window.loadProjectionModule()').replace("import('./entre-fases.mjs?v=3')",'window.loadBetweenModule()'));
+ window.loadPanoramaModule=()=>import(base+'panorama.mjs');
+ window.eval(script.replace('export function comparison','function comparison').replaceAll('import.meta.url','location.href').replace("import('./projecao.mjs?v=5')",'window.loadProjectionModule()').replace("import('./entre-fases.mjs?v=3')",'window.loadBetweenModule()').replace("import('./panorama.mjs?v=20261129-rxpanorama-v1')",'window.loadPanoramaModule()'));
  await new Promise(resolve=>setImmediate(resolve));
  return {window,document};
 }
@@ -426,4 +427,33 @@ test('Projections opens Last Chance, shares its URL and preserves old Phase 2 li
  assert.equal(new URL(direct.window.location.href).searchParams.get('dia'),null);
  const legacy=await openPage(t,'?visao=projecao&dia=2');
  assert.equal(legacy.document.querySelector('#rx-projection-day-title').textContent,'Dia 2');
+});
+
+test('Panorama shows the official champion, full final race, recovered damage and working drill-downs',async t=>{
+ const {window,document}=await openPage(t,'?visao=panorama');
+ for(let i=0;i<40&&!document.querySelector('.rx-panorama');i++)await new Promise(resolve=>setTimeout(resolve,10));
+ assert(document.querySelector('.rx-panorama'));
+ assert.equal(document.querySelector('[data-view="panorama"]').getAttribute('aria-selected'),'true');
+ assert.match(document.querySelector('.rx-pan-top').textContent,/O Mundial, em detalhes/);
+ assert.match(document.querySelector('.rx-pan-top').textContent,/Bops/);
+ assert.match(document.querySelector('.rx-pan-top').textContent,/14.889/);
+ assert.match(document.querySelector('.rx-pan-keyfigures').textContent,/116/);
+ assert.equal(document.querySelectorAll('.rx-pan-phase').length,4);
+ assert.equal(document.querySelectorAll('.rx-pan-final-grid table tbody tr').length,8);
+ assert.match(document.querySelector('.rx-pan-race').textContent,/Q8/);
+ assert.match(document.querySelector('.rx-pan-race').textContent,/Q10/);
+ const change=document.querySelector('[data-pan-metric="damage"]');
+ change.click();
+ assert.equal(change.getAttribute('aria-pressed'),'true');
+ assert.equal(document.querySelectorAll('[data-pan-leaders] li').length,6);
+ assert(!document.querySelector('[data-pan-leaders]').textContent.includes('NaN'));
+ const record=document.querySelector('.rx-pan-record [data-pan-go="rodada"]');
+ assert(record);
+ record.click();
+ assert.equal(new URLSearchParams(window.location.search).get('visao'),'rodada');
+ assert.equal(document.querySelector('[data-view="rodada"]').getAttribute('aria-selected'),'true');
+ const banner=document.getElementById('rx-open-panorama');
+ banner.click();
+ assert.equal(new URLSearchParams(window.location.search).get('visao'),'panorama');
+ assert.equal(document.querySelectorAll('.rx-pan-leader-list li').length,6);
 });
