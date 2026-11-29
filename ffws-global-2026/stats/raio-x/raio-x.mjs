@@ -1,5 +1,5 @@
 const BASE='/ffws-global-2026/';
-const views={media:'Campanha',evolucao:'Evolução',rodada:'Recordes',projecao:'Projeções',fases:'Entre fases'};
+const views={media:'Campanha',evolucao:'Evolução',rodada:'Recordes',projecao:'Projeções',fases:'Entre fases',panorama:'Panorama'};
 const compareLimit=4;
 const phaseLabels={classificatoria:'Fase 1',segundaFase:'Fase 2',lastChance:'Repescagem',final:'Grande Final'};
 const metrics={
@@ -68,7 +68,7 @@ function boot(data){
  const state={};
  const catalog=searchCatalog(data);
  const primarySearch=document.getElementById('rx-search');
- let projection,projectionLoad,betweenModule,betweenLoad;
+ let projection,projectionLoad,betweenModule,betweenLoad,panoramaModule,panoramaLoad,panoramaOverview;
  const meta=id=>data[state.tipo][id];
  const team=id=>data.teams[state.tipo==='teams'?id:meta(id).teamId];
  const emblem=(id,className='rx-shield')=>team(id)?.logo?`<span class="${className}"><img src="${esc(path(team(id).logo))}" alt="" loading="lazy"></span>`:'';
@@ -93,7 +93,7 @@ function boot(data){
  function updateUrl(){
   const next=new URL(location.href);
   for(const key of ['fase','tipo','visao','metrica','id','rodada','quedas']){
-   if(state[key]&&(state.visao!=='projecao'||key==='visao')&&!(state.visao!=='rodada'&&['rodada','quedas'].includes(key)))next.searchParams.set(key,state[key]);
+   if(state[key]&&(state.visao!=='projecao'||key==='visao')&&(state.visao!=='panorama'||key==='visao')&&!(state.visao!=='rodada'&&['rodada','quedas'].includes(key)))next.searchParams.set(key,state[key]);
    else next.searchParams.delete(key);
   }
   next.searchParams.delete('comparar');
@@ -164,12 +164,54 @@ function boot(data){
   });
  }
 
+ function showPanorama(){
+  if(panoramaModule){
+   panoramaModule.renderPanorama(story,data,panoramaOverview,(view,options={})=>{
+    if(!Object.hasOwn(views,view))return;
+    state.visao=view;
+    Object.assign(state,options);
+    if(!options.id && view==='rodada')state.id='';
+    if(!options.fase)state.fase='classificatoria';
+    if(!options.tipo)state.tipo='players';
+    if(!options.metrica)state.metrica='kills';
+    if(!options.rodada)state.rodada=null;
+    if(!options.quedas)state.quedas=null;
+    state.comparar=[];
+    render(true);
+    document.getElementById('rx-tab-'+view)?.focus({preventScroll:true});
+   });
+   announce.textContent='Panorama da FFWS Global Finals 2026 · competição encerrada';
+   return;
+  }
+  story.innerHTML='<div class="rx-empty"><h1 id="rx-headline">Panorama do Mundial</h1><p role="status">Preparando os números do campeonato…</p></div>';
+  panoramaLoad??=Promise.all([
+   import('./panorama.mjs?v=20261129-rxpanorama-v1'),
+   fetch(BASE+'inicio-resumo.json?v=20261129-rxpanorama-v1',{cache:'no-cache'}).then(response=>{
+    if(!response.ok)throw Error('Dados da final indisponíveis');
+    return response.json();
+   })
+  ]);
+  panoramaLoad.then(([module,official])=>{
+   if(!official.conclusion?.champion||!official.tables?.final?.rows?.length)throw Error('Final sem fechamento oficial');
+   panoramaModule=module;panoramaOverview=official;
+   if(state.visao==='panorama')showPanorama();
+  }).catch(error=>{
+   console.error('[Raio-X panorama]',error);
+   panoramaLoad=null;
+   if(state.visao!=='panorama')return;
+   story.innerHTML='<div class="rx-empty"><h1 id="rx-headline">Panorama do Mundial</h1><p>Não foi possível carregar o panorama agora.</p><button type="button" class="rx-empty-record">Tentar novamente</button></div>';
+   story.querySelector('button')?.addEventListener('click',()=>showPanorama());
+  });
+ }
+
  function render(writeUrl=false){
   const isProjection=state.visao==='projecao';
   const isBetween=state.visao==='fases';
-  primarySearch.closest('.rx-search').hidden=isProjection||isBetween;
-  filterToggle.hidden=isProjection||isBetween;
-  filterFields.hidden=isProjection||isBetween||filterToggle.getAttribute('aria-expanded')!=='true';
+  const isPanorama=state.visao==='panorama';
+  document.querySelector('.rx-page')?.setAttribute('data-rx-panorama-active',String(isPanorama));
+  primarySearch.closest('.rx-search').hidden=isProjection||isBetween||isPanorama;
+  filterToggle.hidden=isProjection||isBetween||isPanorama;
+  filterFields.hidden=isProjection||isBetween||isPanorama||filterToggle.getAttribute('aria-expanded')!=='true';
   for(const tab of tabs){
    const active=tab.dataset.view===state.visao;
    tab.setAttribute('aria-selected',String(active));
@@ -182,6 +224,7 @@ function boot(data){
    return;
   }
   if(isBetween){if(writeUrl)updateUrl();showBetween();return;}
+  if(isPanorama){if(writeUrl)updateUrl();showPanorama();return;}
   const phase=data.phases[state.fase],metric=metrics[state.tipo][state.metrica];
   const byRound=state.visao==='rodada',evolution=state.visao==='evolucao';
   const pool=comparison(phase,state.tipo,state.metrica,state.visao,state.quedas);
@@ -374,6 +417,11 @@ function boot(data){
   });
  }
  window.addEventListener('popstate',()=>{read();render();});
+ document.getElementById('rx-open-panorama')?.addEventListener('click',()=>{
+  state.visao='panorama';
+  render(true);
+  document.getElementById('rx-tab-panorama')?.focus({preventScroll:true});
+ });
  read();
  render();
  attachSearch(primarySearch,catalog,({type,id,phases})=>{
@@ -529,7 +577,7 @@ function attachSearch(input,catalog,select){
 }
 
 if(typeof document!=='undefined'){
- const url=new URL('./resumo.json',import.meta.url);
+ const url=new URL('./resumo.json?v=20261129-raiox-damage-complete-v1',import.meta.url);
  fetch(url,{cache:'no-cache'}).then(response=>{
   if(!response.ok)throw Error('Dados indisponíveis');
   return response.json();
