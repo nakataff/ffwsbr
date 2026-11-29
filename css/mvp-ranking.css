@@ -44,3 +44,8 @@
 .cff-mvp-role-col{white-space:nowrap}
 .ffws-global-mvp-details-grid .cff-mvp-role-detail{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ffws-global-mvp-details-grid .cff-mvp-role-detail strong{margin-top:0}
+
+/* Dano parcialmente conhecido não equivale ao total de uma etapa. */
+.cff-mvp-partial-damage{color:#ffdca0;font-variant-numeric:tabular-nums;font-weight:800;text-decoration:underline dotted #f5ba6199;text-underline-offset:3px;white-space:nowrap;cursor:help}
+.cff-mvp-damage-note{margin:0 0 16px!important;padding:10px 13px;border-left:3px solid #e6ac60;border-radius:5px;background:#1b2534;color:#b7cde0;font:500 .8rem/1.5 system-ui}
+.cff-mvp-damage-note strong{color:#ffda9f}
