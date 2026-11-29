@@ -37,7 +37,7 @@
   function load(key,config){
     if(!cache.has(key)){
       const base='/'+config.path+'/mvp-resumo.json';
-      const version=key==='global'?'20261128-fluxo-campeao-v1':'20261106-shared-mvp-v1';
+      const version=key==='global'?'20261129-phase2-damage-complete-v2':'20261106-shared-mvp-v1';
       const parse=async(url,mode)=>{
         const response=await fetch(url,{cache:mode});
         if(!response.ok)throw Error('Ranking indisponível');
