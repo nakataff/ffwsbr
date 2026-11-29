@@ -53194,7 +53194,7 @@
       "map": "Solara",
       "kills": 4,
       "assists": 6,
-      "damage": null
+      "damage": 1525
     },
     {
       "playerId": "onic-crime",
@@ -53209,7 +53209,7 @@
       "map": "Solara",
       "kills": 5,
       "assists": 5,
-      "damage": null
+      "damage": 3058
     },
     {
       "playerId": "onic-poom",
@@ -53224,7 +53224,7 @@
       "map": "Solara",
       "kills": 5,
       "assists": 5,
-      "damage": null
+      "damage": 3136
     },
     {
       "playerId": "onic-adam",
@@ -53239,7 +53239,7 @@
       "map": "Solara",
       "kills": 4,
       "assists": 3,
-      "damage": null
+      "damage": 2089
     },
     {
       "playerId": "team-flash-abcd",
@@ -53254,7 +53254,7 @@
       "map": "Solara",
       "kills": 3,
       "assists": 4,
-      "damage": null
+      "damage": 1531
     },
     {
       "playerId": "team-flash-thegod",
@@ -53269,7 +53269,7 @@
       "map": "Solara",
       "kills": 2,
       "assists": 7,
-      "damage": null
+      "damage": 3605
     },
     {
       "playerId": "team-flash-minkcuog",
@@ -53284,7 +53284,7 @@
       "map": "Solara",
       "kills": 3,
       "assists": 5,
-      "damage": null
+      "damage": 1286
     },
     {
       "playerId": "team-flash-nluann",
@@ -53299,7 +53299,7 @@
       "map": "Solara",
       "kills": 3,
       "assists": 3,
-      "damage": null
+      "damage": 2347
     },
     {
       "playerId": "bru-wassana",
@@ -53314,7 +53314,7 @@
       "map": "Solara",
       "kills": 5,
       "assists": 2,
-      "damage": null
+      "damage": 2436
     },
     {
       "playerId": "bru-getna",
@@ -53329,7 +53329,7 @@
       "map": "Solara",
       "kills": 1,
       "assists": 6,
-      "damage": null
+      "damage": 610
     },
     {
       "playerId": "bru-joena",
@@ -53344,7 +53344,7 @@
       "map": "Solara",
       "kills": 4,
       "assists": 2,
-      "damage": null
+      "damage": 2216
     },
     {
       "playerId": "bru-moshi",
@@ -53359,7 +53359,7 @@
       "map": "Solara",
       "kills": 2,
       "assists": 3,
-      "damage": null
+      "damage": 2435
     },
     {
       "playerId": "ag-al-saifa",
@@ -53374,7 +53374,7 @@
       "map": "Solara",
       "kills": 9,
       "assists": 1,
-      "damage": null
+      "damage": 3936
     },
     {
       "playerId": "ag-al-baros",
@@ -53389,7 +53389,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 2,
-      "damage": null
+      "damage": 703
     },
     {
       "playerId": "ag-al-nameless",
@@ -53404,7 +53404,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 6,
-      "damage": null
+      "damage": 967
     },
     {
       "playerId": "ag-al-dew",
@@ -53419,7 +53419,7 @@
       "map": "Solara",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 1519
     },
     {
       "playerId": "rrq-maal",
@@ -53434,7 +53434,7 @@
       "map": "Solara",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 1048
     },
     {
       "playerId": "rrq-abay",
@@ -53449,7 +53449,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 1760
     },
     {
       "playerId": "rrq-dutzz",
@@ -53464,7 +53464,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 454
     },
     {
       "playerId": "rrq-ranz",
@@ -53479,7 +53479,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 100
     },
     {
       "playerId": "loud-bzp10",
@@ -53494,7 +53494,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 4,
-      "damage": null
+      "damage": 523
     },
     {
       "playerId": "loud-nickz7",
@@ -53509,7 +53509,7 @@
       "map": "Solara",
       "kills": 3,
       "assists": 1,
-      "damage": null
+      "damage": 1069
     },
     {
       "playerId": "loud-trap",
@@ -53524,7 +53524,7 @@
       "map": "Solara",
       "kills": 3,
       "assists": 1,
-      "damage": null
+      "damage": 1414
     },
     {
       "playerId": "loud-hak",
@@ -53539,7 +53539,7 @@
       "map": "Solara",
       "kills": 1,
       "assists": 4,
-      "damage": null
+      "damage": 673
     },
     {
       "playerId": "p-esports-ctuan",
@@ -53554,7 +53554,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 564
     },
     {
       "playerId": "p-esports-nero",
@@ -53569,7 +53569,7 @@
       "map": "Solara",
       "kills": 3,
       "assists": 0,
-      "damage": null
+      "damage": 944
     },
     {
       "playerId": "p-esports-lbt",
@@ -53584,7 +53584,7 @@
       "map": "Solara",
       "kills": 3,
       "assists": 1,
-      "damage": null
+      "damage": 1533
     },
     {
       "playerId": "p-esports-alan",
@@ -53599,7 +53599,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 174
     },
     {
       "playerId": "los-general",
@@ -53614,7 +53614,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 4,
-      "damage": null
+      "damage": 562
     },
     {
       "playerId": "los-yago",
@@ -53629,7 +53629,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 3,
-      "damage": null
+      "damage": 990
     },
     {
       "playerId": "los-rigby",
@@ -53644,7 +53644,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 115
     },
     {
       "playerId": "los-raone7",
@@ -53659,7 +53659,7 @@
       "map": "Solara",
       "kills": 6,
       "assists": 0,
-      "damage": null
+      "damage": 2651
     },
     {
       "playerId": "xprojekt-pokiix",
@@ -53674,7 +53674,7 @@
       "map": "Solara",
       "kills": 7,
       "assists": 1,
-      "damage": null
+      "damage": 2815
     },
     {
       "playerId": "xprojekt-lbehja",
@@ -53689,7 +53689,7 @@
       "map": "Solara",
       "kills": 2,
       "assists": 3,
-      "damage": null
+      "damage": 1122
     },
     {
       "playerId": "xprojekt-z4ck",
@@ -53704,7 +53704,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 5,
-      "damage": null
+      "damage": 499
     },
     {
       "playerId": "xprojekt-skyito",
@@ -53719,7 +53719,7 @@
       "map": "Solara",
       "kills": 3,
       "assists": 3,
-      "damage": null
+      "damage": 1882
     },
     {
       "playerId": "gow-piciu",
@@ -53734,7 +53734,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 2,
-      "damage": null
+      "damage": 358
     },
     {
       "playerId": "gow-gocu",
@@ -53749,7 +53749,7 @@
       "map": "Solara",
       "kills": 3,
       "assists": 0,
-      "damage": null
+      "damage": 1328
     },
     {
       "playerId": "gow-mtai",
@@ -53764,7 +53764,7 @@
       "map": "Solara",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 873
     },
     {
       "playerId": "gow-demon",
@@ -53779,7 +53779,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 314
     },
     {
       "playerId": "lyon-gamezking",
@@ -53794,7 +53794,7 @@
       "map": "Solara",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 585
     },
     {
       "playerId": "lyon-joacozd",
@@ -53809,7 +53809,7 @@
       "map": "Solara",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 708
     },
     {
       "playerId": "lyon-joker",
@@ -53824,7 +53824,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 585
     },
     {
       "playerId": "lyon-soydella",
@@ -53839,7 +53839,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 368
     },
     {
       "playerId": "fx-giuh",
@@ -53854,7 +53854,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 72
     },
     {
       "playerId": "fx-bops",
@@ -53869,7 +53869,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 209
     },
     {
       "playerId": "fx-butzin",
@@ -53884,7 +53884,7 @@
       "map": "Solara",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 511
     },
     {
       "playerId": "fx-mt7",
@@ -53899,7 +53899,7 @@
       "map": "Solara",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 745
     },
     {
       "playerId": "p-esports-lbt",
@@ -53914,7 +53914,7 @@
       "map": "Purgatório",
       "kills": 3,
       "assists": 5,
-      "damage": null
+      "damage": 2395
     },
     {
       "playerId": "p-esports-ctuan",
@@ -53929,7 +53929,7 @@
       "map": "Purgatório",
       "kills": 3,
       "assists": 3,
-      "damage": null
+      "damage": 1562
     },
     {
       "playerId": "p-esports-nero",
@@ -53944,7 +53944,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 6,
-      "damage": null
+      "damage": 2336
     },
     {
       "playerId": "p-esports-alan",
@@ -53959,7 +53959,7 @@
       "map": "Purgatório",
       "kills": 6,
       "assists": 6,
-      "damage": null
+      "damage": 2220
     },
     {
       "playerId": "lyon-joker",
@@ -53974,7 +53974,7 @@
       "map": "Purgatório",
       "kills": 5,
       "assists": 3,
-      "damage": null
+      "damage": 2529
     },
     {
       "playerId": "lyon-haax",
@@ -53989,7 +53989,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 4,
-      "damage": null
+      "damage": 1170
     },
     {
       "playerId": "lyon-gamezking",
@@ -54004,7 +54004,7 @@
       "map": "Purgatório",
       "kills": 4,
       "assists": 2,
-      "damage": null
+      "damage": 3156
     },
     {
       "playerId": "lyon-soydella",
@@ -54019,7 +54019,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 7,
-      "damage": null
+      "damage": 1597
     },
     {
       "playerId": "bru-joena",
@@ -54034,7 +54034,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 7,
-      "damage": null
+      "damage": 1438
     },
     {
       "playerId": "bru-moshi",
@@ -54049,7 +54049,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 5,
-      "damage": null
+      "damage": 2217
     },
     {
       "playerId": "bru-wassana",
@@ -54064,7 +54064,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 7,
-      "damage": null
+      "damage": 1813
     },
     {
       "playerId": "bru-getna",
@@ -54079,7 +54079,7 @@
       "map": "Purgatório",
       "kills": 6,
       "assists": 3,
-      "damage": null
+      "damage": 1789
     },
     {
       "playerId": "loud-trap",
@@ -54094,7 +54094,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 363
     },
     {
       "playerId": "loud-bzp10",
@@ -54109,7 +54109,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 1319
     },
     {
       "playerId": "loud-guaxa7",
@@ -54124,7 +54124,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 2,
-      "damage": null
+      "damage": 570
     },
     {
       "playerId": "loud-nickz7",
@@ -54139,7 +54139,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 763
     },
     {
       "playerId": "team-flash-nluann",
@@ -54154,7 +54154,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 3,
-      "damage": null
+      "damage": 1838
     },
     {
       "playerId": "team-flash-minkcuog",
@@ -54169,7 +54169,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 1255
     },
     {
       "playerId": "team-flash-thegod",
@@ -54184,7 +54184,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 1468
     },
     {
       "playerId": "team-flash-abcd",
@@ -54199,7 +54199,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 872
     },
     {
       "playerId": "xprojekt-pokiix",
@@ -54214,7 +54214,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 415
     },
     {
       "playerId": "xprojekt-z4ck",
@@ -54229,7 +54229,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 3,
-      "damage": null
+      "damage": 225
     },
     {
       "playerId": "xprojekt-lbehja",
@@ -54244,7 +54244,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 2,
-      "damage": null
+      "damage": 896
     },
     {
       "playerId": "xprojekt-skyito",
@@ -54259,7 +54259,7 @@
       "map": "Purgatório",
       "kills": 3,
       "assists": 2,
-      "damage": null
+      "damage": 1346
     },
     {
       "playerId": "fx-butzin",
@@ -54274,7 +54274,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 3,
-      "damage": null
+      "damage": 1412
     },
     {
       "playerId": "fx-mt7",
@@ -54289,7 +54289,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 713
     },
     {
       "playerId": "fx-bops",
@@ -54304,7 +54304,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 1289
     },
     {
       "playerId": "fx-giuh",
@@ -54319,7 +54319,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 4,
-      "damage": null
+      "damage": 867
     },
     {
       "playerId": "rrq-abay",
@@ -54334,7 +54334,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 1479
     },
     {
       "playerId": "rrq-ranz",
@@ -54349,7 +54349,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 1509
     },
     {
       "playerId": "rrq-maal",
@@ -54364,7 +54364,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 442
     },
     {
       "playerId": "rrq-dutzz",
@@ -54379,7 +54379,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 1125
     },
     {
       "playerId": "onic-adam",
@@ -54394,7 +54394,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 644
     },
     {
       "playerId": "onic-poom",
@@ -54409,7 +54409,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 1305
     },
     {
       "playerId": "onic-putraxx",
@@ -54424,7 +54424,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 1189
     },
     {
       "playerId": "onic-crime",
@@ -54439,7 +54439,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 1012
     },
     {
       "playerId": "gow-gocu",
@@ -54454,7 +54454,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 730
     },
     {
       "playerId": "gow-mtai",
@@ -54469,7 +54469,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 567
     },
     {
       "playerId": "gow-demon",
@@ -54484,7 +54484,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 149
     },
     {
       "playerId": "gow-piciu",
@@ -54499,7 +54499,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 233
     },
     {
       "playerId": "ag-al-saifa",
@@ -54514,7 +54514,7 @@
       "map": "Purgatório",
       "kills": 5,
       "assists": 4,
-      "damage": null
+      "damage": 1776
     },
     {
       "playerId": "ag-al-baros",
@@ -54529,7 +54529,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 3,
-      "damage": null
+      "damage": 1011
     },
     {
       "playerId": "ag-al-dew",
@@ -54544,7 +54544,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 2,
-      "damage": null
+      "damage": 764
     },
     {
       "playerId": "ag-al-nameless",
@@ -54559,7 +54559,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 5,
-      "damage": null
+      "damage": 657
     },
     {
       "playerId": "los-raone7",
@@ -54574,7 +54574,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 0
     },
     {
       "playerId": "los-mtsexy",
@@ -54589,7 +54589,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 554
     },
     {
       "playerId": "los-rigby",
@@ -54604,7 +54604,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 444
     },
     {
       "playerId": "los-yago",
@@ -54619,7 +54619,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 491
     },
     {
       "playerId": "rrq-abay",
@@ -54634,7 +54634,7 @@
       "map": "Bermuda",
       "kills": 10,
       "assists": 4,
-      "damage": null
+      "damage": 3192
     },
     {
       "playerId": "rrq-maal",
@@ -54649,7 +54649,7 @@
       "map": "Bermuda",
       "kills": 3,
       "assists": 3,
-      "damage": null
+      "damage": 3642
     },
     {
       "playerId": "rrq-ranz",
@@ -54664,7 +54664,7 @@
       "map": "Bermuda",
       "kills": 2,
       "assists": 12,
-      "damage": null
+      "damage": 1810
     },
     {
       "playerId": "rrq-dutzz",
@@ -54679,7 +54679,7 @@
       "map": "Bermuda",
       "kills": 3,
       "assists": 7,
-      "damage": null
+      "damage": 3542
     },
     {
       "playerId": "p-esports-alan",
@@ -54694,7 +54694,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 4,
-      "damage": null
+      "damage": 816
     },
     {
       "playerId": "p-esports-lbt",
@@ -54709,7 +54709,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 1537
     },
     {
       "playerId": "p-esports-ctuan",
@@ -54724,7 +54724,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 2,
-      "damage": null
+      "damage": 423
     },
     {
       "playerId": "p-esports-nero",
@@ -54739,7 +54739,7 @@
       "map": "Bermuda",
       "kills": 3,
       "assists": 1,
-      "damage": null
+      "damage": 1495
     },
     {
       "playerId": "team-flash-abcd",
@@ -54754,7 +54754,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 5,
-      "damage": null
+      "damage": 959
     },
     {
       "playerId": "team-flash-thegod",
@@ -54769,7 +54769,7 @@
       "map": "Bermuda",
       "kills": 3,
       "assists": 2,
-      "damage": null
+      "damage": 942
     },
     {
       "playerId": "team-flash-minkcuog",
@@ -54784,7 +54784,7 @@
       "map": "Bermuda",
       "kills": 3,
       "assists": 1,
-      "damage": null
+      "damage": 1771
     },
     {
       "playerId": "team-flash-nluann",
@@ -54799,7 +54799,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 4,
-      "damage": null
+      "damage": 2012
     },
     {
       "playerId": "loud-nickz7",
@@ -54814,7 +54814,7 @@
       "map": "Bermuda",
       "kills": 4,
       "assists": 1,
-      "damage": null
+      "damage": 1814
     },
     {
       "playerId": "loud-guaxa7",
@@ -54829,7 +54829,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 5,
-      "damage": null
+      "damage": 1466
     },
     {
       "playerId": "loud-trap",
@@ -54844,7 +54844,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 4,
-      "damage": null
+      "damage": 611
     },
     {
       "playerId": "loud-bzp10",
@@ -54859,7 +54859,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 4,
-      "damage": null
+      "damage": 663
     },
     {
       "playerId": "los-raone7",
@@ -54874,7 +54874,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 4,
-      "damage": null
+      "damage": 1253
     },
     {
       "playerId": "los-general",
@@ -54889,7 +54889,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 7,
-      "damage": null
+      "damage": 270
     },
     {
       "playerId": "los-rigby",
@@ -54904,7 +54904,7 @@
       "map": "Bermuda",
       "kills": 8,
       "assists": 3,
-      "damage": null
+      "damage": 2151
     },
     {
       "playerId": "los-yago",
@@ -54919,7 +54919,7 @@
       "map": "Bermuda",
       "kills": 4,
       "assists": 1,
-      "damage": null
+      "damage": 2438
     },
     {
       "playerId": "gow-demon",
@@ -54934,7 +54934,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 4,
-      "damage": null
+      "damage": 894
     },
     {
       "playerId": "gow-piciu",
@@ -54949,7 +54949,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 1860
     },
     {
       "playerId": "gow-gocu",
@@ -54964,7 +54964,7 @@
       "map": "Bermuda",
       "kills": 3,
       "assists": 1,
-      "damage": null
+      "damage": 1050
     },
     {
       "playerId": "gow-mtai",
@@ -54979,7 +54979,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 404
     },
     {
       "playerId": "bru-wassana",
@@ -54994,7 +54994,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 282
     },
     {
       "playerId": "bru-moshi",
@@ -55009,7 +55009,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 965
     },
     {
       "playerId": "bru-getna",
@@ -55024,7 +55024,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 2,
-      "damage": null
+      "damage": 458
     },
     {
       "playerId": "bru-joena",
@@ -55039,7 +55039,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 514
     },
     {
       "playerId": "xprojekt-lbehja",
@@ -55054,7 +55054,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 889
     },
     {
       "playerId": "xprojekt-pokiix",
@@ -55069,7 +55069,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 1436
     },
     {
       "playerId": "xprojekt-skyito",
@@ -55084,7 +55084,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 1399
     },
     {
       "playerId": "xprojekt-z4ck",
@@ -55099,7 +55099,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 779
     },
     {
       "playerId": "ag-al-dew",
@@ -55114,7 +55114,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 2841
     },
     {
       "playerId": "ag-al-saifa",
@@ -55129,7 +55129,7 @@
       "map": "Bermuda",
       "kills": 2,
       "assists": 4,
-      "damage": null
+      "damage": 1801
     },
     {
       "playerId": "ag-al-baros",
@@ -55144,7 +55144,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 512
     },
     {
       "playerId": "ag-al-nameless",
@@ -55159,7 +55159,7 @@
       "map": "Bermuda",
       "kills": 4,
       "assists": 3,
-      "damage": null
+      "damage": 1221
     },
     {
       "playerId": "onic-poom",
@@ -55174,7 +55174,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 2,
-      "damage": null
+      "damage": 1056
     },
     {
       "playerId": "onic-crime",
@@ -55189,7 +55189,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 818
     },
     {
       "playerId": "onic-putraxx",
@@ -55204,7 +55204,7 @@
       "map": "Bermuda",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 478
     },
     {
       "playerId": "onic-adam",
@@ -55219,7 +55219,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 869
     },
     {
       "playerId": "fx-mt7",
@@ -55234,7 +55234,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 402
     },
     {
       "playerId": "fx-giuh",
@@ -55249,7 +55249,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 203
     },
     {
       "playerId": "fx-bops",
@@ -55264,7 +55264,7 @@
       "map": "Bermuda",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 190
     },
     {
       "playerId": "fx-butzin",
@@ -55279,7 +55279,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 87
     },
     {
       "playerId": "lyon-joker",
@@ -55294,7 +55294,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 193
     },
     {
       "playerId": "lyon-gamezking",
@@ -55309,7 +55309,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 50
     },
     {
       "playerId": "lyon-haax",
@@ -55324,7 +55324,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 144
     },
     {
       "playerId": "lyon-soydella",
@@ -55339,7 +55339,7 @@
       "map": "Bermuda",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 71
     },
     {
       "playerId": "loud-trap",
@@ -55354,7 +55354,7 @@
       "map": "Nexterra",
       "kills": 7,
       "assists": 7,
-      "damage": null
+      "damage": 3858
     },
     {
       "playerId": "loud-guaxa7",
@@ -55369,7 +55369,7 @@
       "map": "Nexterra",
       "kills": 4,
       "assists": 3,
-      "damage": null
+      "damage": 3360
     },
     {
       "playerId": "loud-nickz7",
@@ -55384,7 +55384,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 9,
-      "damage": null
+      "damage": 2337
     },
     {
       "playerId": "loud-bzp10",
@@ -55399,7 +55399,7 @@
       "map": "Nexterra",
       "kills": 4,
       "assists": 10,
-      "damage": null
+      "damage": 1396
     },
     {
       "playerId": "rrq-ranz",
@@ -55414,7 +55414,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 6,
-      "damage": null
+      "damage": 1136
     },
     {
       "playerId": "rrq-maal",
@@ -55429,7 +55429,7 @@
       "map": "Nexterra",
       "kills": 3,
       "assists": 3,
-      "damage": null
+      "damage": 2887
     },
     {
       "playerId": "rrq-abay",
@@ -55444,7 +55444,7 @@
       "map": "Nexterra",
       "kills": 4,
       "assists": 4,
-      "damage": null
+      "damage": 2507
     },
     {
       "playerId": "rrq-dutzz",
@@ -55459,7 +55459,7 @@
       "map": "Nexterra",
       "kills": 3,
       "assists": 3,
-      "damage": null
+      "damage": 2350
     },
     {
       "playerId": "ag-al-nameless",
@@ -55474,7 +55474,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 7,
-      "damage": null
+      "damage": 1270
     },
     {
       "playerId": "ag-al-saifa",
@@ -55489,7 +55489,7 @@
       "map": "Nexterra",
       "kills": 7,
       "assists": 1,
-      "damage": null
+      "damage": 2577
     },
     {
       "playerId": "ag-al-dew",
@@ -55504,7 +55504,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 2693
     },
     {
       "playerId": "ag-al-baros",
@@ -55519,7 +55519,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 3,
-      "damage": null
+      "damage": 888
     },
     {
       "playerId": "los-general",
@@ -55534,7 +55534,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 3,
-      "damage": null
+      "damage": 990
     },
     {
       "playerId": "los-raone7",
@@ -55549,7 +55549,7 @@
       "map": "Nexterra",
       "kills": 0,
       "assists": 4,
-      "damage": null
+      "damage": 594
     },
     {
       "playerId": "los-rigby",
@@ -55564,7 +55564,7 @@
       "map": "Nexterra",
       "kills": 7,
       "assists": 1,
-      "damage": null
+      "damage": 1962
     },
     {
       "playerId": "los-yago",
@@ -55579,7 +55579,7 @@
       "map": "Nexterra",
       "kills": 0,
       "assists": 3,
-      "damage": null
+      "damage": 1972
     },
     {
       "playerId": "gow-gocu",
@@ -55594,7 +55594,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 3,
-      "damage": null
+      "damage": 1145
     },
     {
       "playerId": "gow-piciu",
@@ -55609,7 +55609,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 2,
-      "damage": null
+      "damage": 1400
     },
     {
       "playerId": "gow-demon",
@@ -55624,7 +55624,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 524
     },
     {
       "playerId": "gow-mtai",
@@ -55639,7 +55639,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 1001
     },
     {
       "playerId": "team-flash-minkcuog",
@@ -55654,7 +55654,7 @@
       "map": "Nexterra",
       "kills": 6,
       "assists": 3,
-      "damage": null
+      "damage": 1809
     },
     {
       "playerId": "team-flash-nluann",
@@ -55669,7 +55669,7 @@
       "map": "Nexterra",
       "kills": 3,
       "assists": 3,
-      "damage": null
+      "damage": 2124
     },
     {
       "playerId": "team-flash-thegod",
@@ -55684,7 +55684,7 @@
       "map": "Nexterra",
       "kills": 3,
       "assists": 4,
-      "damage": null
+      "damage": 3696
     },
     {
       "playerId": "team-flash-abcd",
@@ -55699,7 +55699,7 @@
       "map": "Nexterra",
       "kills": 3,
       "assists": 4,
-      "damage": null
+      "damage": 1725
     },
     {
       "playerId": "xprojekt-skyito",
@@ -55714,7 +55714,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 911
     },
     {
       "playerId": "xprojekt-z4ck",
@@ -55729,7 +55729,7 @@
       "map": "Nexterra",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 616
     },
     {
       "playerId": "xprojekt-pokiix",
@@ -55744,7 +55744,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 1768
     },
     {
       "playerId": "xprojekt-lbehja",
@@ -55759,7 +55759,7 @@
       "map": "Nexterra",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 557
     },
     {
       "playerId": "lyon-joker",
@@ -55774,7 +55774,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 1023
     },
     {
       "playerId": "lyon-gamezking",
@@ -55789,7 +55789,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 1621
     },
     {
       "playerId": "lyon-soydella",
@@ -55804,7 +55804,7 @@
       "map": "Nexterra",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 333
     },
     {
       "playerId": "lyon-haax",
@@ -55819,7 +55819,7 @@
       "map": "Nexterra",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 485
     },
     {
       "playerId": "fx-bops",
@@ -55834,7 +55834,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 1668
     },
     {
       "playerId": "fx-giuh",
@@ -55849,7 +55849,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 1214
     },
     {
       "playerId": "fx-butzin",
@@ -55864,7 +55864,7 @@
       "map": "Nexterra",
       "kills": 3,
       "assists": 3,
-      "damage": null
+      "damage": 2110
     },
     {
       "playerId": "fx-mt7",
@@ -55879,7 +55879,7 @@
       "map": "Nexterra",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 439
     },
     {
       "playerId": "p-esports-lbt",
@@ -55894,7 +55894,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 1023
     },
     {
       "playerId": "p-esports-nero",
@@ -55909,7 +55909,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 2,
-      "damage": null
+      "damage": 1295
     },
     {
       "playerId": "p-esports-ctuan",
@@ -55924,7 +55924,7 @@
       "map": "Nexterra",
       "kills": 5,
       "assists": 0,
-      "damage": null
+      "damage": 1847
     },
     {
       "playerId": "p-esports-alan",
@@ -55939,7 +55939,7 @@
       "map": "Nexterra",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 1128
     },
     {
       "playerId": "onic-poom",
@@ -55954,7 +55954,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 3,
-      "damage": null
+      "damage": 1035
     },
     {
       "playerId": "onic-adam",
@@ -55969,7 +55969,7 @@
       "map": "Nexterra",
       "kills": 3,
       "assists": 1,
-      "damage": null
+      "damage": 847
     },
     {
       "playerId": "onic-crime",
@@ -55984,7 +55984,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 1338
     },
     {
       "playerId": "onic-putraxx",
@@ -55999,7 +55999,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 4,
-      "damage": null
+      "damage": 892
     },
     {
       "playerId": "bru-moshi",
@@ -56014,7 +56014,7 @@
       "map": "Nexterra",
       "kills": 1,
       "assists": 2,
-      "damage": null
+      "damage": 2012
     },
     {
       "playerId": "bru-wassana",
@@ -56029,7 +56029,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 963
     },
     {
       "playerId": "bru-getna",
@@ -56044,7 +56044,7 @@
       "map": "Nexterra",
       "kills": 0,
       "assists": 2,
-      "damage": null
+      "damage": 54
     },
     {
       "playerId": "bru-joena",
@@ -56059,7 +56059,7 @@
       "map": "Nexterra",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 578
     },
     {
       "playerId": "ag-al-baros",
@@ -56074,7 +56074,7 @@
       "map": "Kalahari",
       "kills": 2,
       "assists": 4,
-      "damage": null
+      "damage": 1483
     },
     {
       "playerId": "ag-al-dew",
@@ -56089,7 +56089,7 @@
       "map": "Kalahari",
       "kills": 4,
       "assists": 5,
-      "damage": null
+      "damage": 3838
     },
     {
       "playerId": "ag-al-nameless",
@@ -56104,7 +56104,7 @@
       "map": "Kalahari",
       "kills": 5,
       "assists": 3,
-      "damage": null
+      "damage": 1075
     },
     {
       "playerId": "ag-al-saifa",
@@ -56119,7 +56119,7 @@
       "map": "Kalahari",
       "kills": 6,
       "assists": 7,
-      "damage": null
+      "damage": 3297
     },
     {
       "playerId": "rrq-ranz",
@@ -56134,7 +56134,7 @@
       "map": "Kalahari",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 486
     },
     {
       "playerId": "rrq-abay",
@@ -56149,7 +56149,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 860
     },
     {
       "playerId": "rrq-maal",
@@ -56164,7 +56164,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 476
     },
     {
       "playerId": "rrq-dutzz",
@@ -56179,7 +56179,7 @@
       "map": "Kalahari",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 1921
     },
     {
       "playerId": "p-esports-alan",
@@ -56194,7 +56194,7 @@
       "map": "Kalahari",
       "kills": 5,
       "assists": 9,
-      "damage": null
+      "damage": 2872
     },
     {
       "playerId": "p-esports-lbt",
@@ -56209,7 +56209,7 @@
       "map": "Kalahari",
       "kills": 3,
       "assists": 13,
-      "damage": null
+      "damage": 3209
     },
     {
       "playerId": "p-esports-nero",
@@ -56224,7 +56224,7 @@
       "map": "Kalahari",
       "kills": 8,
       "assists": 4,
-      "damage": null
+      "damage": 3834
     },
     {
       "playerId": "p-esports-ctuan",
@@ -56239,7 +56239,7 @@
       "map": "Kalahari",
       "kills": 4,
       "assists": 3,
-      "damage": null
+      "damage": 2616
     },
     {
       "playerId": "xprojekt-skyito",
@@ -56254,7 +56254,7 @@
       "map": "Kalahari",
       "kills": 9,
       "assists": 5,
-      "damage": null
+      "damage": 4460
     },
     {
       "playerId": "xprojekt-lbehja",
@@ -56269,7 +56269,7 @@
       "map": "Kalahari",
       "kills": 5,
       "assists": 7,
-      "damage": null
+      "damage": 1899
     },
     {
       "playerId": "xprojekt-z4ck",
@@ -56284,7 +56284,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 13,
-      "damage": null
+      "damage": 1127
     },
     {
       "playerId": "xprojekt-pokiix",
@@ -56299,7 +56299,7 @@
       "map": "Kalahari",
       "kills": 7,
       "assists": 1,
-      "damage": null
+      "damage": 3545
     },
     {
       "playerId": "bru-wassana",
@@ -56314,7 +56314,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 1247
     },
     {
       "playerId": "bru-getna",
@@ -56329,7 +56329,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 208
     },
     {
       "playerId": "bru-moshi",
@@ -56344,7 +56344,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 1120
     },
     {
       "playerId": "bru-joena",
@@ -56359,7 +56359,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 926
     },
     {
       "playerId": "lyon-joker",
@@ -56374,7 +56374,7 @@
       "map": "Kalahari",
       "kills": 3,
       "assists": 0,
-      "damage": null
+      "damage": 803
     },
     {
       "playerId": "lyon-joacozd",
@@ -56389,7 +56389,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 2,
-      "damage": null
+      "damage": 903
     },
     {
       "playerId": "lyon-soydella",
@@ -56404,7 +56404,7 @@
       "map": "Kalahari",
       "kills": 4,
       "assists": 1,
-      "damage": null
+      "damage": 1558
     },
     {
       "playerId": "lyon-gamezking",
@@ -56419,7 +56419,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 5,
-      "damage": null
+      "damage": 2025
     },
     {
       "playerId": "loud-nickz7",
@@ -56434,7 +56434,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 61
     },
     {
       "playerId": "loud-guaxa7",
@@ -56449,7 +56449,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 766
     },
     {
       "playerId": "loud-bzp10",
@@ -56464,7 +56464,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 491
     },
     {
       "playerId": "loud-trap",
@@ -56479,7 +56479,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 2053
     },
     {
       "playerId": "gow-demon",
@@ -56494,7 +56494,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 456
     },
     {
       "playerId": "gow-piciu",
@@ -56509,7 +56509,7 @@
       "map": "Kalahari",
       "kills": 4,
       "assists": 1,
-      "damage": null
+      "damage": 2650
     },
     {
       "playerId": "gow-gocu",
@@ -56524,7 +56524,7 @@
       "map": "Kalahari",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 1207
     },
     {
       "playerId": "gow-mtai",
@@ -56539,7 +56539,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 5,
-      "damage": null
+      "damage": 468
     },
     {
       "playerId": "onic-crime",
@@ -56554,7 +56554,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 637
     },
     {
       "playerId": "onic-putraxx",
@@ -56569,7 +56569,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 330
     },
     {
       "playerId": "onic-poom",
@@ -56584,7 +56584,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 1182
     },
     {
       "playerId": "onic-adam",
@@ -56599,7 +56599,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 2,
-      "damage": null
+      "damage": 476
     },
     {
       "playerId": "los-general",
@@ -56614,7 +56614,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 3,
-      "damage": null
+      "damage": 513
     },
     {
       "playerId": "los-yago",
@@ -56629,7 +56629,7 @@
       "map": "Kalahari",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 1020
     },
     {
       "playerId": "los-rigby",
@@ -56644,7 +56644,7 @@
       "map": "Kalahari",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 922
     },
     {
       "playerId": "los-raone7",
@@ -56659,7 +56659,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 1076
     },
     {
       "playerId": "team-flash-nluann",
@@ -56674,7 +56674,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 1060
     },
     {
       "playerId": "team-flash-thegod",
@@ -56689,7 +56689,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 890
     },
     {
       "playerId": "team-flash-abcd",
@@ -56704,7 +56704,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 215
     },
     {
       "playerId": "team-flash-minkcuog",
@@ -56719,7 +56719,7 @@
       "map": "Kalahari",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 486
     },
     {
       "playerId": "fx-mt7",
@@ -56734,7 +56734,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 783
     },
     {
       "playerId": "fx-bops",
@@ -56749,7 +56749,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 311
     },
     {
       "playerId": "fx-giuh",
@@ -56764,7 +56764,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 0
     },
     {
       "playerId": "fx-butzin",
@@ -56779,7 +56779,7 @@
       "map": "Kalahari",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 193
     },
     {
       "playerId": "lyon-joacozd",
@@ -56794,7 +56794,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 4,
-      "damage": null
+      "damage": 796
     },
     {
       "playerId": "lyon-joker",
@@ -56809,7 +56809,7 @@
       "map": "Purgatório",
       "kills": 6,
       "assists": 0,
-      "damage": null
+      "damage": 2141
     },
     {
       "playerId": "lyon-soydella",
@@ -56824,7 +56824,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 1341
     },
     {
       "playerId": "lyon-gamezking",
@@ -56839,7 +56839,7 @@
       "map": "Purgatório",
       "kills": 4,
       "assists": 2,
-      "damage": null
+      "damage": 1688
     },
     {
       "playerId": "rrq-ranz",
@@ -56854,7 +56854,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 445
     },
     {
       "playerId": "rrq-abay",
@@ -56869,7 +56869,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 3,
-      "damage": null
+      "damage": 1471
     },
     {
       "playerId": "rrq-dutzz",
@@ -56884,7 +56884,7 @@
       "map": "Purgatório",
       "kills": 3,
       "assists": 0,
-      "damage": null
+      "damage": 2246
     },
     {
       "playerId": "rrq-maal",
@@ -56899,7 +56899,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 2,
-      "damage": null
+      "damage": 546
     },
     {
       "playerId": "loud-nickz7",
@@ -56914,7 +56914,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 7,
-      "damage": null
+      "damage": 1835
     },
     {
       "playerId": "loud-guaxa7",
@@ -56929,7 +56929,7 @@
       "map": "Purgatório",
       "kills": 3,
       "assists": 1,
-      "damage": null
+      "damage": 1802
     },
     {
       "playerId": "loud-bzp10",
@@ -56944,7 +56944,7 @@
       "map": "Purgatório",
       "kills": 6,
       "assists": 7,
-      "damage": null
+      "damage": 3184
     },
     {
       "playerId": "loud-trap",
@@ -56959,7 +56959,7 @@
       "map": "Purgatório",
       "kills": 3,
       "assists": 2,
-      "damage": null
+      "damage": 2457
     },
     {
       "playerId": "p-esports-nero",
@@ -56974,7 +56974,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 1043
     },
     {
       "playerId": "p-esports-alan",
@@ -56989,7 +56989,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 3,
-      "damage": null
+      "damage": 1275
     },
     {
       "playerId": "p-esports-lbt",
@@ -57004,7 +57004,7 @@
       "map": "Purgatório",
       "kills": 4,
       "assists": 1,
-      "damage": null
+      "damage": 1517
     },
     {
       "playerId": "p-esports-ctuan",
@@ -57019,7 +57019,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 3,
-      "damage": null
+      "damage": 2241
     },
     {
       "playerId": "fx-butzin",
@@ -57034,7 +57034,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 6,
-      "damage": null
+      "damage": 1081
     },
     {
       "playerId": "fx-mt7",
@@ -57049,7 +57049,7 @@
       "map": "Purgatório",
       "kills": 5,
       "assists": 3,
-      "damage": null
+      "damage": 3399
     },
     {
       "playerId": "fx-bops",
@@ -57064,7 +57064,7 @@
       "map": "Purgatório",
       "kills": 5,
       "assists": 5,
-      "damage": null
+      "damage": 2548
     },
     {
       "playerId": "fx-giuh",
@@ -57079,7 +57079,7 @@
       "map": "Purgatório",
       "kills": 7,
       "assists": 6,
-      "damage": null
+      "damage": 2248
     },
     {
       "playerId": "ag-al-nameless",
@@ -57094,7 +57094,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 8,
-      "damage": null
+      "damage": 423
     },
     {
       "playerId": "ag-al-saifa",
@@ -57109,7 +57109,7 @@
       "map": "Purgatório",
       "kills": 3,
       "assists": 3,
-      "damage": null
+      "damage": 1128
     },
     {
       "playerId": "ag-al-dew",
@@ -57124,7 +57124,7 @@
       "map": "Purgatório",
       "kills": 3,
       "assists": 0,
-      "damage": null
+      "damage": 1715
     },
     {
       "playerId": "ag-al-baros",
@@ -57139,7 +57139,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 6,
-      "damage": null
+      "damage": 920
     },
     {
       "playerId": "gow-piciu",
@@ -57154,7 +57154,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 649
     },
     {
       "playerId": "gow-gocu",
@@ -57169,7 +57169,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 1666
     },
     {
       "playerId": "gow-mtai",
@@ -57184,7 +57184,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 374
     },
     {
       "playerId": "gow-demon",
@@ -57199,7 +57199,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 319
     },
     {
       "playerId": "onic-crime",
@@ -57214,7 +57214,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 937
     },
     {
       "playerId": "onic-putraxx",
@@ -57229,7 +57229,7 @@
       "map": "Purgatório",
       "kills": 3,
       "assists": 2,
-      "damage": null
+      "damage": 1194
     },
     {
       "playerId": "onic-poom",
@@ -57244,7 +57244,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 686
     },
     {
       "playerId": "onic-adam",
@@ -57259,7 +57259,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 2,
-      "damage": null
+      "damage": 1370
     },
     {
       "playerId": "xprojekt-pokiix",
@@ -57274,7 +57274,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 1,
-      "damage": null
+      "damage": 1775
     },
     {
       "playerId": "xprojekt-z4ck",
@@ -57289,7 +57289,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 9,
-      "damage": null
+      "damage": 1202
     },
     {
       "playerId": "xprojekt-skyito",
@@ -57304,7 +57304,7 @@
       "map": "Purgatório",
       "kills": 7,
       "assists": 2,
-      "damage": null
+      "damage": 2031
     },
     {
       "playerId": "xprojekt-lbehja",
@@ -57319,7 +57319,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 6,
-      "damage": null
+      "damage": 1821
     },
     {
       "playerId": "bru-wassana",
@@ -57334,7 +57334,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 251
     },
     {
       "playerId": "bru-joena",
@@ -57349,7 +57349,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 1,
-      "damage": null
+      "damage": 990
     },
     {
       "playerId": "bru-getna",
@@ -57364,7 +57364,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 2,
-      "damage": null
+      "damage": 953
     },
     {
       "playerId": "bru-moshi",
@@ -57379,7 +57379,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 598
     },
     {
       "playerId": "team-flash-thegod",
@@ -57394,7 +57394,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 1155
     },
     {
       "playerId": "team-flash-minkcuog",
@@ -57409,7 +57409,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 673
     },
     {
       "playerId": "team-flash-nluann",
@@ -57424,7 +57424,7 @@
       "map": "Purgatório",
       "kills": 1,
       "assists": 0,
-      "damage": null
+      "damage": 350
     },
     {
       "playerId": "team-flash-abcd",
@@ -57439,7 +57439,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 0,
-      "damage": null
+      "damage": 1401
     },
     {
       "playerId": "los-rigby",
@@ -57454,7 +57454,7 @@
       "map": "Purgatório",
       "kills": 2,
       "assists": 0,
-      "damage": null
+      "damage": 613
     },
     {
       "playerId": "los-general",
@@ -57469,7 +57469,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 223
     },
     {
       "playerId": "los-raone7",
@@ -57484,7 +57484,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 208
     },
     {
       "playerId": "los-yago",
@@ -57499,7 +57499,7 @@
       "map": "Purgatório",
       "kills": 0,
       "assists": 1,
-      "damage": null
+      "damage": 421
     },
     {
       "playerId": "los-yago",
@@ -84869,10 +84869,9 @@
       "date": "2026-11-19",
       "sheet": "PHASE 2 - DAY 1",
       "rows": 288,
-      "missingMetrics": [
-        "damage"
-      ],
-      "sha256": "2ae75fc067330224d447d378ace0b901282ce63e28c8862c636f583d97711c58"
+      "missingMetrics": [],
+      "sha256": "950d4fb86c332483e22782897b481ed38ef7b31cf4fbb8068ba1cbbab24d267e",
+      "correctedDamageSource": "ffws-global-2026/imports/phase2-day1-damage.json"
     },
     {
       "stage": "segundaFase",
