@@ -1,6 +1,7 @@
 /* Raio-X 2026 — editorial panorama and expanded navigation */
 .cff-analysis-route .rx-page{width:min(1470px,calc(100% - 46px));margin-top:20px}
 .cff-analysis-route .rx-controls{max-width:none;grid-template-columns:minmax(240px,1fr) auto}
+.cff-analysis-route .rx-controls>.rx-search{max-width:640px}
 .cff-analysis-route .rx-tabs{width:100%;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;border-color:#34405e;background:#0d1425;padding:5px}
 .cff-analysis-route .rx-tabs button{font-size:.82rem;min-height:44px;letter-spacing:.01em}
 .cff-analysis-route .rx-tabs button[aria-selected="true"]{border-color:#b88d4b;background:linear-gradient(115deg,#574124,#312b3e);color:#ffe5b0}
