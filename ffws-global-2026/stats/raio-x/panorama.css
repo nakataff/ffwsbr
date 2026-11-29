@@ -26,6 +26,9 @@
 .rx-edition-banner-mvp small{font-size:.72rem}
 .rx-edition-banner-action{appearance:none;border:1px solid #d4a860;background:#dbb76f;color:#211c23;min-height:44px;border-radius:9px;padding:10px 15px;font:850 .82rem system-ui;cursor:pointer;white-space:nowrap;transition:filter .15s}
 .rx-edition-banner-action:hover{filter:brightness(1.08)}
+.rx-page[data-rx-panorama-active="true"] .rx-edition-banner{display:none}
+.rx-page[data-rx-panorama-active="true"] .rx-sheet{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+.rx-page[data-rx-panorama-active="true"] .rx-masthead{display:none}
 .rx-page[data-rx-panorama-active="true"] .rx-search,
 .rx-page[data-rx-panorama-active="true"] #rx-filters-toggle,
 .rx-page[data-rx-panorama-active="true"] #rx-filter-fields{display:none!important}
