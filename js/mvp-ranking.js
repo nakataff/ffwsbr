@@ -25,7 +25,7 @@
     }
     if(world&&row.knownDamage>0){
       const lowerBound=row.knownDamage>=1000?Math.floor(row.knownDamage/1000)+'k':format.format(row.knownDamage);
-      const title='Dano parcial: '+format.format(row.knownDamage)+' confirmado(s). Faltam dados de '+row.missingDamageMatches+' queda(s) no recorte.';
+      const title='Dano confirmado: '+format.format(row.knownDamage)+'. Faltam informações de dano em '+row.missingDamageMatches+' quedas deste recorte.';
       return '<span class="cff-mvp-partial-damage" title="'+esc(title)+'" aria-label="'+esc(title)+'">≥'+lowerBound+'</span>';
     }
     return '—';
