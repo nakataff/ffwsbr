@@ -17,7 +17,8 @@
   <script defer src="/js/public-shell.min.js?v=20261011-header-actions-v2"></script>
   <script type="module" src="/js/public-account.js?v=20261111-account-on-demand-v1"></script>
   <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/raio-x.css?v=11">
-  <script type="module" src="/ffws-global-2026/stats/raio-x/raio-x.mjs?v=13"></script>
+  <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/panorama.css?v=20261129-rxpanorama-v1">
+  <script type="module" src="/ffws-global-2026/stats/raio-x/raio-x.mjs?v=20261129-rxpanorama-v1"></script>
 </head>
 <body class="cff-analysis-route">
 <header class="cff-public-topbar">
@@ -36,6 +37,20 @@
 <div class="cff-public-overlay" id="cff-public-overlay"></div><aside class="cff-public-sidebar" id="cff-public-sidebar" aria-label="Menu lateral"><div class="cff-public-sidebar-head"><span>MENU</span><button class="cff-public-sidebar-close" id="cff-public-menu-close" type="button" aria-label="Fechar menu">✕</button></div><nav class="cff-public-sidebar-nav" id="cff-public-sidebar-nav"></nav></aside>
 <main class="rx-page">
   <nav class="rx-breadcrumb" aria-label="Localização"><a href="/ffws-global-2026/inicio/">Mundial 2026</a><span aria-hidden="true">/</span><a href="/ffws-global-2026/stats/">Estatísticas</a><span aria-hidden="true">/</span><span aria-current="page">Raio-X</span></nav>
+  <section class="rx-edition-banner" aria-label="Mundial 2026 encerrado · Fluxo campeão">
+    <div class="rx-edition-banner-main">
+      <img class="rx-edition-banner-logo" src="/home-assets/teams/global/fx.webp" alt="Escudo do Fluxo W7M" width="68" height="68">
+      <div>
+        <p>FFWS GLOBAL FINALS 2026 · CAMPEONATO ENCERRADO</p>
+        <h2>O Mundial tem dono: <span>Fluxo W7M</span></h2>
+        <small>145 pontos e 4 Booyahs na final · título conquistado na 10ª queda pelo Champion Rush</small>
+      </div>
+    </div>
+    <div class="rx-edition-banner-side">
+      <div class="rx-edition-banner-mvp"><span>MVP DA GRANDE FINAL</span><strong>Bops</strong><small>23 abates · 14.889 de dano</small></div>
+      <button type="button" id="rx-open-panorama" class="rx-edition-banner-action">Ver o panorama</button>
+    </div>
+  </section>
   <div class="rx-controls" id="rx-controls" role="group" aria-label="Explorar os resultados" hidden>
     <div class="rx-search">
       <input id="rx-search" type="search" role="combobox" aria-label="Buscar jogador ou equipe no Raio-X" placeholder="Buscar jogador ou equipe" aria-autocomplete="list" aria-expanded="false" aria-controls="rx-search-results" autocomplete="off">
@@ -56,6 +71,7 @@
       <button type="button" id="rx-tab-rodada" role="tab" data-view="rodada" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Recordes</button>
       <button type="button" id="rx-tab-projecao" role="tab" data-view="projecao" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Projeções</button>
       <button type="button" id="rx-tab-fases" role="tab" data-view="fases" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Entre fases</button>
+      <button type="button" id="rx-tab-panorama" role="tab" data-view="panorama" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Panorama</button>
     </div>
   </div>
   <section class="rx-sheet" id="rx-panel" role="tabpanel" aria-labelledby="rx-tab-media">
