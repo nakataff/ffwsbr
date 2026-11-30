@@ -38,6 +38,8 @@ const RULES = Object.freeze({
   googleAccountPoints: 20,
 });
 
+const instagramRewardsPaused = env => env.PAUSE_INSTAGRAM_REWARDS === 'true';
+
 const GRAPH_VERSION = 'v26.0';
 const TIME_ZONE = 'America/Sao_Paulo';
 const CHECKIN_CODE_TTL_MS = 15 * 60 * 1000;
@@ -112,7 +114,7 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(request) });
-    if (url.pathname === '/health') return json({ ok: true, service: 'Central Free Fire Instagram Community', version: OPTIMIZATION_VERSION, storyReviewVersion: STORY_REVIEW_VERSION, ownerCheckinVersion: "20261117-owner-v1", profileInsightsVersion: PROFILE_INSIGHTS_VERSION, globalPredictionsVersion: '20261104-standalone-v1', adminUidPinned:!!env.CFF_ADMIN_UID,adminIdentityVersion:'20261105-uid-v1', tierSharesVersion: TIER_SHARE_VERSION }, 200, request);
+    if (url.pathname === '/health') return json({ ok: true, service: 'Central Free Fire Instagram Community', version: OPTIMIZATION_VERSION, storyReviewVersion: STORY_REVIEW_VERSION, instagramRewardsPaused: instagramRewardsPaused(env), ownerCheckinVersion: "20261117-owner-v1", profileInsightsVersion: PROFILE_INSIGHTS_VERSION, globalPredictionsVersion: '20261104-standalone-v1', adminUidPinned:!!env.CFF_ADMIN_UID,adminIdentityVersion:'20261105-uid-v1', tierSharesVersion: TIER_SHARE_VERSION }, 200, request);
 
     if (url.pathname.startsWith('/api/') || (url.pathname === '/webhook' && request.method === 'POST')) {
       if (!(await ensurePerformanceIndexes(env))) return json({ok:false,error:"Serviço temporariamente indisponível."},503,request);
@@ -375,6 +377,7 @@ async function receiveWebhook(request, env, ctx) {
 }
 
 async function processComment(env, entry) {
+  if (instagramRewardsPaused(env)) return;
   const value = entry.value || {};
   const from = value.from || {};
   const media = value.media || {};
@@ -467,6 +470,7 @@ function findStoryMention(event) {
 }
 
 async function processStoryMention(env, event, story, ctx) {
+  if (instagramRewardsPaused(env)) return;
   const identity=String(event?.sender?.id||'').trim();if(!identity||!story.storyId)return;
   const timestamp=Number(event.timestamp);if(!Number.isFinite(timestamp)||timestamp<=0)return;
   const eventAt=normalizeTimestamp(timestamp);if(eventAt>Date.now()+300000)return;
@@ -1774,7 +1778,7 @@ async function getAdminStories(request,env,url){
  const result=await env.DB.prepare(`SELECT r.*,t.expires_at AS preview_expires,a.points AS credited_points FROM story_reviews r LEFT JOIN story_thumbnails t ON t.mention_key=r.mention_key AND t.expires_at>?4 LEFT JOIN awards a ON a.award_key=r.mention_key AND a.type='story' WHERE r.status=?1 AND (r.event_at<?2 OR (r.event_at=?2 AND r.mention_key>?3)) ORDER BY r.event_at DESC,r.mention_key ASC LIMIT 51`).bind(status,before,after,Date.now()).all();
  const rows=(result.results||[]).slice(0,50),last=rows.at(-1),counts=await env.DB.prepare("SELECT status,COUNT(*) AS count FROM story_reviews GROUP BY status").all();
  const stories=await Promise.all(rows.map(async row=>({...publicStoryReview(row),previewUrl:row.preview_expires?await previewLink(row.mention_key,Number(row.preview_expires),env.META_APP_SECRET):'',previewArchived:!!row.preview_expires})));
- return json({ok:true,stories,counts:Object.fromEntries((counts.results||[]).map(r=>[r.status,Number(r.count)])),cursor:result.results?.length>50?`${last.event_at}|${last.mention_key}`:'',rules:{points:5,dailyLimit:3,approvalRequired:false,autoApproval:true,currentWeekOnly:false}},200,request);
+ return json({ok:true,stories,counts:Object.fromEntries((counts.results||[]).map(r=>[r.status,Number(r.count)])),cursor:result.results?.length>50?`${last.event_at}|${last.mention_key}`:'',rules:{points:5,dailyLimit:3,approvalRequired:false,autoApproval:!instagramRewardsPaused(env),currentWeekOnly:false}},200,request);
 }
 const storyPostCaches=new WeakMap();
 async function ownStoryPosts(env,row){
@@ -1816,6 +1820,7 @@ async function decideAdminStory(env,row,decision,body,actor){
  return reviewStory(env.DB,row.mention_key,decision,post,actor,body.note);
 }
 async function recoverCurrentWeekStories(env, now = Date.now()) {
+  if (instagramRewardsPaused(env)) return;
  const week=weekKeys(now).weekStartKey;
  const result=await env.DB.prepare(`WITH pending AS MATERIALIZED (
    SELECT r.mention_key,r.event_at,ROW_NUMBER() OVER(PARTITION BY r.user_key,r.day_key ORDER BY r.event_at,r.mention_key) position,
@@ -2153,7 +2158,7 @@ async function getRewardStatus(request, env, url) {
     username: row.username,
     weekStart: snapshot.week.weekStartKey,
     weekEnd: snapshot.week.weekEndKey,
-    storyReview: {pending:Number(storyReview?.pending||0),approvalRequired:false,autoApproval:true},
+    storyReview: {pending:Number(storyReview?.pending||0),approvalRequired:false,autoApproval:!instagramRewardsPaused(env)},
     progress: snapshot.progress,
     bonuses: snapshot.bonuses,
     mission: config.mission,
@@ -2479,7 +2484,8 @@ async function publicRankingResponse(request,env,url) {
   });
   // week= marks an historical request even if its actual week is the current week.
   const historical=normalized==='week'?Boolean(dayKeyTimestamp(url.searchParams.get('week'))):normalized==='month'?month!==dateKeys().monthKey:false;
-  return json({...payload,period:{...payload.period,historical}},200,request,{'Cache-Control':'public, max-age=300'});
+  const rules = instagramRewardsPaused(env) ? {...payload.rules, instagramRewardsPaused:true, storyAutoApproval:false, commentPoints:0, commentPointsOlderThisWeek:0, storyMentionPoints:0, storyPointsYesterday:0, storyPointsEarlierThisWeek:0} : payload.rules;
+  return json({...payload,rules,period:{...payload.period,historical}},200,request,{'Cache-Control':'public, max-age=300'});
 }
 
 async function getRanking(request, env, url) {

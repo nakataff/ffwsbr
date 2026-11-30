@@ -130,7 +130,7 @@
   </style>
 <script defer src="js/config.min.js?v=20261020-chat-layout-v1"></script>
 <link rel="stylesheet" href="/css/community-profile.css?v=20261013-notifications-hub-v1"><link rel="stylesheet" href="/css/shared-navigation.css?v=20261123-dock-sidebar-v2"><link rel="stylesheet" href="css/interaction-guide.css?v=20261029-interaction-guide-v1">
-<script defer src="js/interaction-guide.js?v=20261101-code-policy-v1"></script>
+<script defer src="js/interaction-guide.js?v=20261130-instagram-pause"></script>
 <link rel="stylesheet" href="/css/public-codes.css?v=20261101-code-policy-v2"></head>
 <body>
 <div class="cff-account-toolbar"><a href="conta.html" data-account-entry>Entrar com Google / Minha conta</a><span>Salve seu Instagram confirmado para usar nos outros aparelhos.</span></div>
@@ -153,7 +153,7 @@
     <div class="ig-hero-main">
       <div class="ig-kicker">Comunidade Central Free Fire</div>
       <h1 class="ig-title">Ranking da <span>Comunidade</span></h1>
-      <p class="ig-subtitle">Acompanhe quem mais participa da Central Free Fire. Comentários e check-ins somam pontos automaticamente. Menções em stories também pontuam automaticamente.</p>
+      <p class="ig-subtitle">A pontuação automática de comentários e Stories está pausada. O check-in diário no site continua valendo.</p>
     </div>
     <div class="ig-side-card">
       <small>Período atual</small>
@@ -162,6 +162,8 @@
       <div class="ig-status"><span class="ig-status-dot"></span><span id="ig-status-text">Carregando...</span></div>
     </div>
   </section>
+
+  <section class="ig-integrity" aria-labelledby="ig-pause-title"><h2 id="ig-pause-title">Pausa nas recompensas automáticas do Instagram</h2><p>Pessoal, a Meta restringiu os anúncios da Central e citou atividade automatizada. Como o aviso não diz qual ação gerou a restrição, pausamos por precaução a contagem automática de comentários e Stories. Vamos continuar premiando manualmente quem participa das conversas no nosso Instagram de forma espontânea. Não tem meta de comentários ou marcações. O check-in diário aqui no site continua valendo normalmente, e os pontos e moedas que você já ganhou estão preservados.</p><a href="/conta.html#cff-daily-checkin">Fazer check-in →</a></section>
 
   <section class="ig-integrity" id="regras-codiguinhos" aria-labelledby="regras-codiguinhos-title" style="margin:0 0 20px;border-color:#b77a30">
     <h2 id="regras-codiguinhos-title">Codiguinhos: uso pessoal. É proibido vender.</h2>
@@ -243,13 +245,13 @@
     <aside class="ig-card">
       <div class="ig-card-head"><h2>Como pontua</h2></div>
       <div class="ig-rules">
-        <div class="ig-rule"><div class="ig-rule-icon">📣</div><div><strong>Menção em Story</strong><small>Compartilhe um post da Central e marque a página. A menção recebida pontua automaticamente. Compartilhamentos inválidos podem perder os pontos após revisão.</small></div><div class="ig-rule-points" id="ig-rule-story">+5 pts</div></div>
-        <div class="ig-rule"><div class="ig-rule-icon">💬</div><div><strong>Comentário</strong><small id="ig-rule-comment-copy">Interagiu de forma natural em publicação ou Reel recente. Conta uma vez por post da semana atual: +2 no dia da publicação, +1 em outro dia da semana.</small></div><div class="ig-rule-points" id="ig-rule-comment">+2 pts</div></div><div class="ig-rule"><div class="ig-rule-icon">🔗</div><div><strong>Conta Google conectada</strong><small>Vincule sua conta Google a um Instagram confirmado. Bônus único por conta.</small></div><div class="ig-rule-points">+20 pts</div></div>
-        <div class="ig-note" id="ig-rule-note">Stories precisam de confirmação do post original: +5 no mesmo dia, +2 de ontem, +1 mais antigo na mesma semana e 0 para semana anterior. Até 3 por dia.</div>
+        <div class="ig-rule"><div class="ig-rule-icon">📣</div><div><strong>Menção em Story</strong><small>Contagem automática pausada.</small></div><div class="ig-rule-points" id="ig-rule-story">Pausada</div></div>
+        <div class="ig-rule"><div class="ig-rule-icon">💬</div><div><strong>Comentário</strong><small id="ig-rule-comment-copy">Contagem automática pausada.</small></div><div class="ig-rule-points" id="ig-rule-comment">Pausada</div></div><div class="ig-rule"><div class="ig-rule-icon">🔗</div><div><strong>Conta Google conectada</strong><small>Vincule sua conta Google a um Instagram confirmado. Bônus único por conta.</small></div><div class="ig-rule-points">+20 pts</div></div>
+        <div class="ig-note" id="ig-rule-note">O check-in diário continua disponível no perfil.</div>
       </div>
       <div class="ig-integrity">
         <strong>⚠️ Integridade do ranking</strong>
-        Comentários e Stories só pontuam publicações da semana atual (segunda a domingo, horário de Brasília). Comentar em massa conteúdos antigos, fazer spam ou repetir ações com o objetivo de aumentar artificialmente a pontuação é considerado manipulação do ranking. Interações desse tipo podem ser desconsideradas, ter os pontos removidos e resultar em exclusão de premiações ou do ranking.
+        Comentar em massa conteúdos antigos, fazer spam ou repetir ações com o objetivo de aumentar artificialmente a pontuação é considerado manipulação do ranking. Interações desse tipo podem ser desconsideradas, ter os pontos removidos e resultar em exclusão de premiações ou do ranking.
         <a href="diretrizes-comunidade.html">Ver diretrizes completas →</a>
       </div>
     </aside>
@@ -360,10 +362,6 @@
     els.stories.textContent=formatNumber(stories);
     els.comments.textContent=formatNumber(comments);
     els.actions.textContent=formatNumber(stories+comments);
-    els.ruleStory.textContent='+'+formatNumber(state.rules.storyMentionPoints);
-    els.ruleComment.textContent='+'+formatNumber(state.rules.commentPoints)+' / +'+formatNumber(state.rules.commentPointsOlderThisWeek||1);
-    if(els.ruleCommentCopy)els.ruleCommentCopy.textContent='Um comentário por publicação da semana atual: +2 no dia da postagem e +1 em outro dia da mesma semana. Posts anteriores à segunda-feira valem 0.';
-    els.ruleNote.textContent=`Cada menção recebida em um Story vale +5 pontos automaticamente. Compartilhe publicações da Central desta semana. Máximo de ${formatNumber(state.rules.storyMentionDailyLimit)} Stories e ${formatNumber(state.rules.dailyInteractionPointsLimit||25)} pontos por dia somando comentários e reposts.`;
     els.updated.textContent=timestampLabel(state.updatedAt);
     updatePeriodText();
     renderPodium(state.query?[]:all);

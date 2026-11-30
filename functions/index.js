@@ -474,9 +474,13 @@ async function processStoryMention(db, messagingEvent, accessToken) {
   });
 }
 
+const INSTAGRAM_REWARDS_PAUSED = true;
+
 async function processWebhookBody(body, accessToken) {
   if (!body || body.object !== 'instagram' || !Array.isArray(body.entry)) return;
 
+  // This legacy endpoint handles only Instagram rewards. Acknowledge signed deliveries during the pause.
+  if (INSTAGRAM_REWARDS_PAUSED) return;
   const db = getDatabase();
   const jobs = [];
 

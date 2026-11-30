@@ -1,4 +1,4 @@
-import {createSeasonPassUI} from './season-pass.mjs?v=20261101-account-restrictions-v1';
+import {createSeasonPassUI} from './season-pass.mjs?v=20261130-instagram-pause';
 import './daily-tasks.mjs?v=20261104-account-menu-alerts-v2';
 import {QUIZ_METRICS,quizGoalLabel,quizGoalsHtml} from './quiz-goals.mjs?v=20261022-quiz-goals-v1';
 import {mountUserInbox} from './user-inbox.mjs?v=20261019-inbox-v1';
@@ -8,7 +8,7 @@ import {createEmblemDisplay} from './profile-emblems.mjs?v=20261016-emblems-v1';
 import {INVENTORY_TABS,inventoryAssets} from './profile-inventory.mjs?v=20261015-inventory-v1';
 import {createInstagramConnect} from './account-instagram-connect.mjs?v=20261015-inventory-v1';
 import {instagramLinkHtml} from './profile-instagram-link.mjs?v=20261015-inventory-v1';
-import {mountEconomy} from './economy-ui.js?v=20261101-account-restrictions-v1';
+import {mountEconomy} from './economy-ui.js?v=20261130-instagram-pause';
 import {rememberInvite,attachPendingReferral,economyRequest} from './economy-client.mjs?v=20261019-inbox-v1';
 import {createHeaderWallet} from './header-wallet.mjs?v=20261023-inbox-alerts-v1';
 import {createProfileCheckin} from './profile-checkin.mjs?v=20261030-pass-v1';

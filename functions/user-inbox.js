@@ -108,6 +108,16 @@ function create({sql,transaction,db,assertReward=()=>{},now=()=>Date.now()}){
   if(!title||title.length>100||!body||body.length>1600||button.length>40||!['normal','important'].includes(priority)||!Number.isSafeInteger(expiresAt)||expiresAt&&expiresAt<=now()&&!allowExpired||!!url!==!!button)throw fail(400,'Confira título, mensagem, botão e validade futura.');
   return {title,body,url,button,priority,expiresAt};
  }
+ function writeDispatch(nonce,request,fields,audience,recipients,sender){
+  const data={...fields,audience,recipients};sql.exec('INSERT INTO user_inbox_dispatches(nonce,request,data,at,byuid) VALUES(?,?,?,?,?)',nonce,request,JSON.stringify(data),now(),sender);
+  for(const uid of audience==='all'?['*']:recipients.map(r=>r.uid))add({...fields,id:'notice:'+nonce+':'+uid,uid,category:'notice',dispatch:nonce});
+ }
+ function publishInstagramPause(){
+  const nonce='c6dfc443-5eee-4171-9ac7-202611300001';
+  if(rows('SELECT seq FROM user_inbox_dispatches WHERE nonce=?',nonce).length)return;
+  const fields=form({title:"Pausa nas recompensas automáticas do Instagram",body:"Pessoal, a Meta restringiu os anúncios da Central e citou atividade automatizada. Como o aviso não diz qual ação gerou a restrição, pausamos por precaução a contagem automática de comentários e Stories. Vamos continuar premiando manualmente quem participa das conversas no nosso Instagram de forma espontânea. Não tem meta de comentários ou marcações. O check-in diário aqui no site continua valendo normalmente, e os pontos e moedas que você já ganhou estão preservados.",url:'/conta.html#cff-daily-checkin',button:'Abrir check-in',priority:'important'});
+  transaction(()=>writeDispatch(nonce,JSON.stringify({...fields,audience:'all',names:[]}),fields,'all',[],'central-site'));
+ }
  async function manage(user,b){admin(user);
   if(b.operation==='inboxGrantReward')return grantProfile(user,b);
   if(b.operation==='inboxNotifyReward')return notifyProfile(user,b);
@@ -125,8 +135,7 @@ function create({sql,transaction,db,assertReward=()=>{},now=()=>Date.now()}){
    return transaction(()=>{
     const old=rows('SELECT * FROM user_inbox_dispatches WHERE nonce=?',b.nonce)[0];if(old)return duplicate(old);
     if(fields.expiresAt&&fields.expiresAt<=now())throw fail(400,'A validade terminou.');
-    const data={...fields,audience:b.audience,recipients};sql.exec('INSERT INTO user_inbox_dispatches(nonce,request,data,at,byuid) VALUES(?,?,?,?,?)',b.nonce,request,JSON.stringify(data),now(),user.uid);
-    for(const uid of b.audience==='all'?['*']:recipients.map(r=>r.uid))add({...fields,id:'notice:'+b.nonce+':'+uid,uid,category:'notice',dispatch:b.nonce});
+    writeDispatch(b.nonce, request, fields, b.audience, recipients, user.uid);
     return {ok:true,id:b.nonce,recipients:b.audience==='all'?'all':recipients.length};
    });
   }
@@ -140,7 +149,7 @@ function create({sql,transaction,db,assertReward=()=>{},now=()=>Date.now()}){
   }
   throw fail(400,'Operação administrativa inválida.');
  }
- return {handle,manage,summary,reward};
+ return {handle,manage,summary,reward,publishInstagramPause};
 }
 function safeUrl(value){const raw=String(value||'').trim();if(!raw)return '';if(raw.length>1000||/[\u0000-\u0020\\]/.test(raw))throw fail(400,'Link inválido.');let u;try{u=new URL(raw,'https://centralfreefire.com.br');}catch{throw fail(400,'Link inválido.');}if(u.protocol!=='https:'||u.username||u.password)throw fail(400,'Use um link HTTPS válido.');return u.origin==='https://centralfreefire.com.br'?u.pathname+u.search+u.hash:u.href;}
 module.exports={init,create,safeUrl};

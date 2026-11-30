@@ -62,3 +62,21 @@ test('preview omits archived, revoked and expired entries without scanning to fi
  const s=setup();for(let i=0;i<8;i++)s.core.reward({id:'bounded-'+i,uid:'alice',title:'Recado '+i,expiresAt:i===7?at+1:0});const page=await s.core.handle(user,{operation:'inboxPreview'});await s.core.handle(user,{operation:'inboxArchive',id:page.entries[1].id,archived:true});s.setTime(at+2);s.queries.length=0;
  const next=await s.core.handle(user,{operation:'inboxPreview'});assert.equal(next.entries.length,4);assert(next.hasMore);assert(!next.entries.some(m=>m.id===8||m.id===7));assert.equal(s.queries.filter(x=>x.q.includes('WHERE audience=? AND seq<?')).length,1,'shared broadcast candidates use the bounded cache');
 });
+
+test('the pause announcement is shared, delivered once and can be withdrawn',async()=>{
+ const {core}=setup();
+ core.publishInstagramPause();
+ core.publishInstagramPause();
+ for(const member of [user,other]){
+  assert(core.summary(member.uid).hasNew);
+  const {entries}=await core.handle(member,{operation:'inboxList'});
+  assert.equal(entries.length,1);
+  assert.equal(entries[0].scope,'all');
+  assert.match(entries[0].body,/check-in diário/);
+ }
+ const {entries}=await core.manage(admin,{operation:'inboxHistory'});
+ assert.equal(entries.length,1);
+ await core.manage(admin,{operation:'inboxRevoke',id:entries[0].id});
+ core.publishInstagramPause();
+ assert.equal((await core.handle(user,{operation:'inboxList'})).entries.length,0);
+});

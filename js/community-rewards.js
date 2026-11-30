@@ -58,9 +58,7 @@
     const streakPts=(b.streak3?s3:0)+(b.streak5?s5:0)+(b.streak7?s7:0);
     root.innerHTML=`<div class="cff-rewards-head"><h2>🔥 Bônus da semana</h2><span>@${esc(data.username)} • ${esc(data.weekStart||'')} a ${esc(data.weekEnd||'')}</span></div><div class="cff-rewards-grid">
       ${card('📅','Frequência',`${p.activeDays}/7 dias ativos • bônus já ganhos: ${streakPts} pts`,streakMax,p.activeDays,7,streakDone,`<span class="cff-reward-chip ${b.streak3?'ok':''}">3d +${s3}</span><span class="cff-reward-chip ${b.streak5?'ok':''}">5d +${s5}</span><span class="cff-reward-chip ${b.streak7?'ok':''}">7d +${s7}</span>`)}
-      ${card('💬','Posts diferentes',`${p.distinctPosts} publicações comentadas`,10,p.distinctPosts,10,postDone,`<span class="cff-reward-chip ${b.posts5?'ok':''}">5 posts +5</span><span class="cff-reward-chip ${b.posts10?'ok':''}">10 posts +5</span>`)}
-      ${card('🧩','Participação completa','Comente, mencione nos Stories e faça check-in na mesma semana',5,(p.comments>0?1:0)+(p.stories>0?1:0)+(p.checkins>0?1:0),3,mixDone,mixChips)}
-      ${card('🎯',mission.label||'Missão semanal',mission.active===false?'Missão pausada':`Complete os 3 objetivos da semana`,mission.points||10,(p.distinctPosts>=(mission.commentsTarget||3)?1:0)+(p.checkins>=(mission.checkinsTarget||2)?1:0)+(p.stories>=(mission.storiesTarget||1)?1:0),3,missionDone,missionChips)}
+      <p>Missões de comentários e Stories pausadas. Os check-ins continuam somando para a frequência.</p>
     </div>${data.storyReview?.approvalRequired?`<p class="cff-rewards-locked">Stories pendentes de aprovação nesta semana: <strong>${num(data.storyReview.pending)}</strong>. Eles entram nos pontos e nas missões após a revisão.</p>`:''}${data.surpriseCode?.active?`<form class="cff-code" id="cff-code-form"><label>Código surpresa • +${num(data.surpriseCode.points)} pts<input id="cff-code-input" maxlength="40" autocomplete="off" placeholder="Digite o código"></label><button type="submit">Resgatar</button><div class="cff-code-msg" id="cff-code-msg">${esc(data.surpriseCode.label||'Código escondido em algum conteúdo da Central FF 👀')}</div></form>`:''}`;
     $('#cff-code-form')?.addEventListener('submit',claimCode);
   }
@@ -72,7 +70,7 @@
 
   function injectRules(){
     const rules=$('.ig-rules');if(!rules||$('#ig-rule-weekly-bonuses'))return;
-    const row=document.createElement('div');row.className='ig-rule';row.id='ig-rule-weekly-bonuses';row.innerHTML='<div class="ig-rule-icon">🔥</div><div><strong>Bônus semanais</strong><small>Frequência, posts diferentes, participação completa, missão semanal, comentário rápido e códigos surpresa.</small></div><div class="ig-rule-points">ATÉ +</div>';const note=rules.querySelector('.ig-note');if(note)rules.insertBefore(row,note);else rules.appendChild(row);
+    const row=document.createElement('div');row.className='ig-rule';row.id='ig-rule-weekly-bonuses';row.innerHTML='<div class="ig-rule-icon">🔥</div><div><strong>Bônus semanais</strong><small>Frequência pelos check-ins e códigos surpresa.</small></div><div class="ig-rule-points">ATÉ +</div>';const note=rules.querySelector('.ig-note');if(note)rules.insertBefore(row,note);else rules.appendChild(row);
   }
 
   async function load(){

@@ -151,3 +151,18 @@ test('the private owner check-in credits its existing ranking identity only once
  const publicRequest=new Request('https://test/api/owner-checkin',{method:'POST'});
  assert.equal((await w.default.fetch(publicRequest,{DB:db},{})).status,404);
 });
+
+test('pause acknowledges signed Instagram activity without awarding points or recovering pending stories',async()=>{
+ const db=fixture(), env={DB:db,META_APP_SECRET:'pause-test',PAUSE_INSTAGRAM_REWARDS:'true'};
+ const story=mention('pending');
+ await queueStory(db,story);
+ const comment={id:'c',from:{id:'alice',username:'alice'},media:{id:'p',timestamp:new Date().toISOString()}};
+ const body=JSON.stringify({object:'instagram',entry:[{time:Date.now(),field:'comments',value:comment,changes:[{field:'comments',value:comment}],messaging:[{sender:{id:'alice'},timestamp:Date.now(),message:{attachments:[{type:'story_mention',payload:{id:'new'}}]}}]}]});
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.META_APP_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const sig=Buffer.from(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(body))).toString('hex');
+ const req=new Request('https://test/webhook',{method:'POST',headers:{'x-hub-signature-256':'sha256='+sig},body});
+ assert.equal((await w.receiveWebhook(req,env)).status,200);
+ await w.recoverCurrentWeekStories(env,story.timestamp);
+ assert.equal(count(db,'awards'),0);assert.equal(count(db,'story_reviews'),1);
+ assert.equal(db.sqlite.prepare('SELECT status FROM story_reviews').get().status,'pending');
+});

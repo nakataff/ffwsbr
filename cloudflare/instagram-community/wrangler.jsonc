@@ -2,6 +2,7 @@
   "name": "cff-instagram-community",
   "main": "entrypoint.js",
   "keep_vars": true,
+  "vars": { "PAUSE_INSTAGRAM_REWARDS": "true" },
   "images": { "binding": "IMAGES" },
   "compatibility_date": "2026-09-14",
   "d1_databases": [

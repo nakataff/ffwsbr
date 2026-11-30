@@ -12,7 +12,7 @@ async function setup({modal=true,home=false}={}){
 }
 test('About and Interactions mount the same accessible 3-step guide and native FAQ without data requests',async()=>{
  const f=await setup();try{
-  for(const path of ['index.html','interacoes.html']){const html=read(path);assert(html.includes('data-interaction-guide'));assert(html.includes('js/interaction-guide.js?v=20261101-code-policy-v1'));assert(html.includes('css/interaction-guide.css?v=20261029-interaction-guide-v1'));}
+  for(const path of ['index.html','interacoes.html']){const html=read(path);assert(html.includes('data-interaction-guide'));assert(html.includes('js/interaction-guide.js?v=20261130-instagram-pause'));assert(html.includes('css/interaction-guide.css?v=20261029-interaction-guide-v1'));}
   const root=f.d.querySelector('[data-interaction-guide]');assert.equal(root.querySelectorAll('.cff-ig-guide-steps>li').length,3);assert.equal(root.querySelectorAll('details').length,7);
   assert(root.textContent.includes('Já enviei · Confirmar Instagram'));assert(root.querySelector('a[href="/conta.html?tab=overview#cff-instagram-connect"]'));assert(root.querySelector('a[href="/conta.html?tab=points&shopSection=shop"]'));assert(root.querySelector('a[href="/conta.html?tab=quiz"]'));assert.equal(f.calls(),0);
   f.w.CFF_INTERACTION_GUIDE.mount(root);assert.equal(root.querySelectorAll('details').length,7);assert.deepEqual(f.errors,[]);
@@ -35,7 +35,6 @@ test('help distinguishes participation days from check-in/quiz, and uses the dep
  const f=await setup();try{
   const text=f.d.querySelector('[data-interaction-guide]').textContent,worker=read('cloudflare/instagram-community/worker.js'),economy=read('functions/economy-interactions.js');
   for(const [name,value]of [['storyMentionPoints',5],['commentPoints',2],['checkinPoints',1],['storyMentionDailyLimit',3],['commentMediaMaxAgeDays',7],['googleAccountPoints',20]])assert(worker.includes(name+': '+value));
-  assert(text.includes('Comentário válido: +2 pontos'));assert(text.includes('Story com menção recebida: +5 pontos'));assert(text.includes('até 3 por dia'));assert(text.includes('últimos 7 dias'));assert(text.includes('Check-in: +1 ponto'));assert(text.includes('20 pontos'));
-  assert(economy.includes('PARTICIPATION_DAILY=40'));assert(economy.includes('PARTICIPATION_DAYS=25'));assert(text.includes('40 moedas'));assert(text.includes('1.000 CFF COINS'));assert(text.includes('Fazer só check-in ou quiz não conta'));assert(text.includes('uma compra não tira seus pontos'));assert(text.includes('Curtidas não entram'));assert(text.includes('não garante um presente'));assert(text.includes('meia-noite de Brasília'));
+  assert(text.includes('A pontuação automática do Instagram está pausada'));assert(text.includes('Check-in: +1 ponto'));assert(text.includes('meta mensal por comentários e Stories está pausada'));assert(text.includes('premiando manualmente'));assert(!text.includes('40 moedas'));
  }finally{f.close()}
 });
