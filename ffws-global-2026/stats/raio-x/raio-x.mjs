@@ -1,4 +1,4 @@
-import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v1';
+import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v2';
 import {extraCampaign,extraRecords,renderBetween} from './extra.mjs?v=20261201-1';
 import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './advanced.mjs?v=20261201-1';
 const BASE='/ffws-global-2026/';
