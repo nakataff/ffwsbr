@@ -1,5 +1,5 @@
 import {extraCampaign,extraRecords,renderSlots,renderBetween,renderOverview} from './s2-extra.mjs?v=3';
-import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './s2-advanced.mjs?v=1';
+import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './s2-advanced.mjs?v=2';
 const BASE='/ffws-br-s2/';
 const views={media:'Campanha',evolucao:'Evolução',rodada:'Recordes',projecao:'Vagas no Mundial',fases:'Entre fases',panorama:'Panorama',comparador:'Comparador',ranking:'Ranking'};
 const compareLimit=4;
@@ -135,8 +135,8 @@ function boot(data){
   controls.fase.value=state.fase;controls.tipo.value=state.tipo;
   controls.agregar.value=state.agregar;
   controls.agregar.closest('label').hidden=state.visao!=='media';
-  if(state.visao==='comparador'||state.visao==='ranking'){if(writeUrl)updateUrl();if(state.visao==='comparador')renderCompare(story,data,state);else renderRanking(story,data,state);return;}
   document.getElementById('rx-size-control').hidden=true;
+  if(state.visao==='comparador'||state.visao==='ranking'){if(writeUrl)updateUrl();if(state.visao==='comparador')renderCompare(story,data,state);else renderRanking(story,data,state);return;}
   if(isProjection){
    if(writeUrl)updateUrl();
    showProjection();
@@ -306,7 +306,7 @@ function boot(data){
  });
  story.addEventListener('change',event=>{
   const k=event.target.dataset.advanced;
-  if(k){state[k]=event.target.value;if(k==='rankMin')state[k]=String(Math.min(133,Math.max(1,Number(state[k])||1)));render(true);return;}
+  if(k){state[k]=event.target.value;if(k==='rankMin')state[k]=String(Math.min(133,Math.max(1,Math.trunc(Number(state[k])||1))));if(k==='fase'){state.rodada=null;state.quedas=null;state.rankMap='';}if(k==='tipo'){state.id='';state.duel='';state.rankMetric='';state.rankRole='';state.metrica=Object.keys(metrics[state.tipo])[0];state.comparar=[];}render(true);return;}
   if(event.target.id!=='rx-metric')return;
   state.metrica=event.target.value;
   render(true);
