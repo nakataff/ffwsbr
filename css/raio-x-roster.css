@@ -55,3 +55,37 @@
 .rx-roster-table .rx-roster-person{min-width:90px}
 @media(max-width:760px){.rx-roster-table tr>:first-child{max-width:140px}.rx-roster-heat tr>:first-child{max-width:125px}.cff-analysis-route .rx-s2-table :is(th,td):first-child{position:sticky;left:0;z-index:1;background:#17253b;max-width:128px;white-space:normal;overflow-wrap:anywhere}.cff-analysis-route .rx-s2-table th:first-child{z-index:2}.rx-roster-title>div{min-width:0}.rx-roster-title h2{overflow-wrap:anywhere}}
 @media(max-width:360px){.rx-roster-controls{grid-template-columns:1fr}.rx-roster-distribution>div{grid-template-columns:minmax(75px,1fr) minmax(36px,1fr) 50px}.rx-roster-distribution .rx-roster-person{min-width:0}}
+
+/* Compact match reports: 10 summary cards per page, only one detailed lineup at a time. */
+.rx-report-count{font-size:.78rem;color:#b6c5dc;margin:12px 0}
+.rx-report-list{display:grid;gap:7px;min-width:0}
+.rx-report-card{border:1px solid #30435f;border-radius:8px;background:#152137;min-width:0;overflow:hidden}
+.rx-report-open{border-color:#5784a5}
+.rx-report-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,1.05fr);gap:12px;align-items:center;width:100%;min-width:0;padding:12px;text-align:left;background:none;color:#eaf3ff;border:0;font:inherit;cursor:pointer}
+.rx-report-summary:hover,.rx-report-summary:focus-visible{background:#1b2d47;outline-offset:-3px}
+.rx-report-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.rx-report-heading>span{display:grid;gap:4px;min-width:0}
+.rx-report-heading small{font-size:.7rem;color:#b6c5dc;overflow-wrap:anywhere}
+.rx-report-heading strong{font-size:.95rem;overflow-wrap:anywhere}
+.rx-report-heading i{font-style:normal;font-size:1.25rem;color:#8ddfff;flex:none}
+.rx-report-place{font-size:.75rem;color:#b6c5dc}
+.rx-report-win{color:#edcb7c;font-weight:800}
+.rx-report-stats,.rx-report-breakdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}
+.rx-report-stats>span,.rx-report-breakdown>span{display:grid;gap:4px;min-width:0}
+.rx-report-stats small,.rx-report-breakdown small{font-size:.69rem;color:#b6c5dc;line-height:1.3}
+.rx-report-stats b,.rx-report-breakdown b{font-size:.9rem;color:#eaf3ff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rx-report-stats>span:first-child b{color:#8ddfff}
+.rx-report-detail{border-top:1px solid #30435f;padding:12px;background:#101c30;min-width:0}
+.rx-report-breakdown{padding:10px;background:#1a2a42;border-radius:6px;margin-bottom:12px}
+.rx-report-player-row,.rx-report-player-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(40px,.6fr) minmax(65px,1fr) minmax(45px,.7fr);gap:6px;align-items:center;padding:8px 4px;border-bottom:1px solid #263850;font-size:.82rem;min-width:0}
+.rx-report-player-head{font-size:.72rem;color:#b6c5dc}
+.rx-report-player-row>:not(:first-child),.rx-report-player-head>:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.rx-report-player-row .rx-roster-person{min-width:0}
+.rx-report-player-row .rx-roster-person span{min-width:0}
+.rx-report-total{background:#1a2a42;border-radius:5px;margin-top:5px}
+.rx-report-note{font-size:.73rem!important;color:#b6c5dc}
+.rx-report-pagination{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rx-report-pagination button,.rx-report-pagination select{min-height:42px;background:#15243b;border:1px solid #3b5273;border-radius:7px;color:#eef5ff;font:inherit;font-size:.8rem;padding:8px}
+.rx-report-pagination button{cursor:pointer}.rx-report-pagination button:disabled{opacity:.45;cursor:default}.rx-report-pagination label{font-size:.78rem;color:#b6c5dc;display:flex;align-items:center;gap:6px}
+@media(max-width:760px){.rx-report-summary{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}.rx-report-stats{border-top:1px solid #30435f;padding-top:8px}.rx-report-detail{padding:8px}.rx-report-player-row,.rx-report-player-head{font-size:.75rem}.rx-report-player-row .rx-roster-person img{width:28px;height:28px}.rx-report-breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.rx-report-player-row,.rx-report-player-head{grid-template-columns:minmax(0,1fr) 36px 55px 40px;gap:4px;padding-inline:2px;font-size:.72rem}.rx-report-player-row .rx-roster-person img{display:none}.rx-report-player-row .rx-roster-person small{font-size:.62rem}.rx-report-stats b{font-size:.8rem}.rx-report-stats small{font-size:.65rem}.rx-report-pagination{gap:4px}.rx-report-pagination button,.rx-report-pagination select{padding:7px 5px}}

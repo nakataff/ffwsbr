@@ -1,4 +1,4 @@
-import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v2';
+import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v3';
 import {extraCampaign,extraRecords,renderSlots,renderBetween,renderOverview} from './s2-extra.mjs?v=3';
 import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './s2-advanced.mjs?v=2';
 const BASE='/ffws-br-s2/';
