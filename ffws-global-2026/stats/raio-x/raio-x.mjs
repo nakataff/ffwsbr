@@ -1,5 +1,7 @@
+import {extraCampaign,extraRecords,renderBetween} from './extra.mjs?v=20261201-1';
+import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './advanced.mjs?v=20261201-1';
 const BASE='/ffws-global-2026/';
-const views={media:'Campanha',evolucao:'Evolução',rodada:'Recordes',projecao:'Projeções',fases:'Entre fases',panorama:'Panorama'};
+const views={media:'Campanha',evolucao:'Evolução',rodada:'Recordes',projecao:'Projeções',fases:'Entre fases',panorama:'Panorama',comparador:'Comparador',ranking:'Ranking'};
 const compareLimit=4;
 const phaseLabels={classificatoria:'Fase 1',segundaFase:'Fase 2',lastChance:'Repescagem',final:'Grande Final'};
 const metrics={
@@ -17,7 +19,7 @@ const isFullRound=(round,series)=>round.expected>0&&series.length===round.expect
 const normalizeSearch=value=>value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
 
 
-export function comparison(phase,type,metric,mode,size){
+export function comparison(phase,type,metric,mode,size,aggregateMode='media'){
  const column=metrics[type][metric].column;
  const records=[],campaign=new Map();
  for(const round of phase.rounds){
@@ -31,7 +33,7 @@ export function comparison(phase,type,metric,mode,size){
    const player=campaign.get(id);
    player.total+=total;
    player.count+=series.length;
-   player.series.push({number:round.number,label:'Dia '+round.day,value:total/series.length,count:series.length});
+   player.series.push({number:round.number,label:(round.phaseName?round.phaseName+' · ':'')+'Dia '+round.day+' · R'+(round.sourceNumber||round.number),value:total/series.length,count:series.length});
   }
  }
  const sizes=[...new Set(records.map(item=>item.round.expected))].sort((a,b)=>b-a);
@@ -42,9 +44,9 @@ export function comparison(phase,type,metric,mode,size){
   observations=rows.length;
   mean=observations?sum(rows.map(row=>row.value))/observations:null;
  }else{
-  rows=[...campaign.values()].map(row=>({...row,value:row.total/row.count}));
+  rows=[...campaign.values()].map(row=>({...row,value:aggregateMode==='total'?row.total:row.total/row.count}));
   observations=sum(rows.map(row=>row.count));
-  mean=observations?sum(rows.map(row=>row.total))/observations:null;
+  mean=observations?sum(rows.map(row=>row.total))/(aggregateMode==='total'?rows.length:observations):null;
  }
  rows.sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id)||(a.round?.number||0)-(b.round?.number||0));
  rows.forEach((row,i)=>{row.rank=i&&row.value===rows[i-1].value?rows[i-1].rank:i+1;});
@@ -57,6 +59,7 @@ const options=items=>items.map(([value,label])=>`<option value="${esc(value)}">$
 const bar=(value,max)=>max>0?Math.max(0,Math.min(100,value/max*100)):0;
 
 function boot(data){
+ const originalData={...data,phases:data.phases};addGeneral(data);
  const explorer=document.getElementById('rx-controls');
  const story=document.getElementById('rx-story');
  const announce=document.getElementById('rx-announcement');
@@ -72,16 +75,18 @@ function boot(data){
  const meta=id=>data[state.tipo][id];
  const team=id=>data.teams[state.tipo==='teams'?id:meta(id).teamId];
  const emblem=(id,className='rx-shield')=>team(id)?.logo?`<span class="${className}"><img src="${esc(path(team(id).logo))}" alt="" loading="lazy"></span>`:'';
- const profile=id=>state.tipo==='teams'?`${BASE}equipe?time=${encodeURIComponent(id)}`:`${BASE}jogador?id=${encodeURIComponent(id)}`;
+ const profile=id=>state.tipo==='teams'?BASE+'equipe?time='+encodeURIComponent(id):BASE+'jogador?id='+encodeURIComponent(id);
  const format=(v,isAverage)=>isAverage?decimal.format(v):number.format(v);
  const read=()=>{
   const params=new URLSearchParams(location.search);
   const phase=params.get('fase'),type=params.get('tipo'),view=params.get('visao'),metric=params.get('metrica');
-  state.fase=Object.hasOwn(data.phases,phase)?phase:'classificatoria';
+  state.fase=Object.hasOwn(data.phases,phase)?phase:'geral';
   state.tipo=type==='teams'?'teams':'players';
   state.visao=Object.hasOwn(views,view)?view:'media';
   state.metrica=Object.hasOwn(metrics[state.tipo],metric)?metric:Object.keys(metrics[state.tipo])[0];
   state.id=params.get('id')||'';
+  for(const key of ['agregar','duel','equal','duelWindow','rankMetric','rankMap','rankRole','rankMin','betweenMode'])state[key]=params.get(key)||'';
+  state.agregar=state.agregar==='total'?'total':'media';
   state.comparar=params.getAll('comparar');
   state.rodada=Number(params.get('rodada'))||null;
   state.quedas=Number(params.get('quedas'))||null;
@@ -92,8 +97,8 @@ function boot(data){
 
  function updateUrl(){
   const next=new URL(location.href);
-  for(const key of ['fase','tipo','visao','metrica','id','rodada','quedas']){
-   if(state[key]&&(state.visao!=='projecao'||key==='visao')&&(state.visao!=='panorama'||key==='visao')&&!(state.visao!=='rodada'&&['rodada','quedas'].includes(key)))next.searchParams.set(key,state[key]);
+  for(const key of ['fase','tipo','visao','metrica','id','rodada','quedas','agregar','duel','equal','duelWindow','rankMetric','rankMap','rankRole','rankMin','betweenMode']){
+   if(state[key]&&(!['projecao','panorama'].includes(state.visao)||key==='visao')&&!(state.visao!=='rodada'&&['rodada','quedas'].includes(key)))next.searchParams.set(key,state[key]);
    else next.searchParams.delete(key);
   }
   next.searchParams.delete('comparar');
@@ -105,7 +110,7 @@ function boot(data){
   if(state.visao==='projecao'&&state.projectionDay)next.searchParams.set('dia',state.projectionDay);
   else if(state.visao==='fases'&&state.betweenDay)next.searchParams.set('dia',state.betweenDay);
   else next.searchParams.delete('dia');
-  history.replaceState(history.state,'',next);
+  if(next.href!==location.href){if(['projecao','panorama'].includes(state.visao))history.replaceState(history.state,'',next);else history.pushState({...history.state,cffPrevious:true},'',next);}
  }
 
  function showProjection(focusDay=false){
@@ -147,10 +152,13 @@ function boot(data){
  }
 
  function showBetween(focusControl=''){
+  const switcher='<div class="rx-adv-actions"><button type="button" data-between-mode="all">Comparar todas as fases</button><button type="button" data-between-mode="original">Análise tática Fase 1 × Fase 2</button></div>';
+  if(state.betweenMode==='all'){renderBetween(story,data,state,metrics);story.insertAdjacentHTML('afterbegin',switcher);return;}
   if(betweenModule){
-   state.tipo='teams';
-   const selected=betweenModule.renderBetweenPhases(story,data,state.id,(id,day,control)=>{state.id=id;state.betweenDay=day;updateUrl();showBetween(control);},state.betweenDay);
+   state.tipo='teams';if(!Object.hasOwn(metrics.teams,state.metrica))state.metrica='points';
+   const selected=betweenModule.renderBetweenPhases(story,originalData,state.id,(id,day,control)=>{state.id=id;state.betweenDay=day;updateUrl();showBetween(control);},state.betweenDay);
    if(selected){state.id=selected.id;state.betweenDay=selected.day;}
+   story.insertAdjacentHTML('afterbegin',switcher);
    updateUrl();announce.textContent='Entre fases · '+(data.teams[state.id]?.name||'Equipes')+' · '+(state.betweenDay?'Dia '+state.betweenDay:'Fase 2 inteira');
    if(focusControl)story.querySelector('#'+focusControl)?.focus({preventScroll:true});
    return;
@@ -166,7 +174,7 @@ function boot(data){
 
  function showPanorama(){
   if(panoramaModule){
-   panoramaModule.renderPanorama(story,data,panoramaOverview,(view,options={})=>{
+   panoramaModule.renderPanorama(story,originalData,panoramaOverview,(view,options={})=>{
     if(!Object.hasOwn(views,view))return;
     state.visao=view;
     Object.assign(state,options);
@@ -209,15 +217,21 @@ function boot(data){
   const isBetween=state.visao==='fases';
   const isPanorama=state.visao==='panorama';
   document.querySelector('.rx-page')?.setAttribute('data-rx-panorama-active',String(isPanorama));
-  primarySearch.closest('.rx-search').hidden=isProjection||isBetween||isPanorama;
-  filterToggle.hidden=isProjection||isBetween||isPanorama;
-  filterFields.hidden=isProjection||isBetween||isPanorama||filterToggle.getAttribute('aria-expanded')!=='true';
+  primarySearch.closest('.rx-search').hidden=isProjection||(isBetween&&state.betweenMode!=='all')||isPanorama;
+  filterToggle.hidden=isProjection||(isBetween&&state.betweenMode!=='all')||isPanorama;
+  filterFields.hidden=isProjection||(isBetween&&state.betweenMode!=='all')||isPanorama||filterToggle.getAttribute('aria-expanded')!=='true';
   for(const tab of tabs){
    const active=tab.dataset.view===state.visao;
    tab.setAttribute('aria-selected',String(active));
    tab.tabIndex=active?0:-1;
    if(active)panel.setAttribute('aria-labelledby',tab.id);
   }
+  controls.fase.innerHTML=options(Object.entries(data.phases).map(([id,p])=>[id,p.name]));
+  controls.fase.value=state.fase;controls.tipo.value=state.tipo;
+  controls.agregar.value=state.agregar;
+  controls.agregar.closest('label').hidden=state.visao!=='media';
+  document.getElementById('rx-size-control').hidden=true;
+  if(state.visao==='comparador'||state.visao==='ranking'){if(writeUrl)updateUrl();if(state.visao==='comparador')renderCompare(story,data,state);else renderRanking(story,data,state);return;}
   if(isProjection){
    if(writeUrl)updateUrl();
    showProjection();
@@ -227,7 +241,8 @@ function boot(data){
   if(isPanorama){if(writeUrl)updateUrl();showPanorama();return;}
   const phase=data.phases[state.fase],metric=metrics[state.tipo][state.metrica];
   const byRound=state.visao==='rodada',evolution=state.visao==='evolucao';
-  const pool=comparison(phase,state.tipo,state.metrica,state.visao,state.quedas);
+  const totals=state.visao==='media'&&state.agregar==='total';
+  const pool=comparison(phase,state.tipo,state.metrica,state.visao,state.quedas,totals?'total':'media');
   const {rows,observations,mean,falls,entities,sizes}=pool;
   const selected=rows.find(row=>row.id===state.id&&row.round?.number===state.rodada)
    ||rows.find(row=>row.id===state.id)||(!Object.hasOwn(data[state.tipo],state.id)?rows[0]:null);
@@ -265,15 +280,15 @@ function boot(data){
    const best=byRound?rows[0]:null;
    const recordLink=best?`<button type="button" class="rx-empty-record" data-row="${esc(best.id)}" data-round="${best.round.number}">Ver a melhor marca da fase</button>`:'';
    announce.textContent=message;
-   story.innerHTML=`<div class="rx-empty"><h1 id="rx-headline">${esc(subject||phase.name)}</h1><p>${esc(message)}</p>${recordLink}</div>${metricControl}`;
+   story.innerHTML=`<div class="rx-empty"><h1 id="rx-headline">${esc(subject||phase.name)}</h1><p>${esc(message)}</p>${recordLink}</div>${metricControl}${byRound?extraRecords(data,state,metrics)+recordHistory(data,state)+(state.tipo==="teams"?recovery(data,state):""):""}`;
    story.querySelector('#rx-metric').value=state.metrica;
    return;
   }
 
   const person=meta(selected.id),teamInfo=team(selected.id);
-  const pickedScore=format(selected.value,!byRound);
+  const pickedScore=format(selected.value,!byRound&&!totals);
   const ratio=mean>0?selected.value/mean:null;
-  const roundDetails=byRound?`Dia ${selected.round.day} · Rodada ${selected.round.number} · ${dateFormat.format(new Date(selected.round.date+'T12:00:00Z'))}`:`${phase.rounds.reduce((total,round)=>total+(round[state.tipo][selected.id]?.length||0),0)} quedas disputadas`;
+  const roundDetails=byRound?`${selected.round.phaseName||''} · Dia ${selected.round.day} · R${selected.round.sourceNumber||selected.round.number} · ${dateFormat.format(new Date(selected.round.date+'T12:00:00Z'))}`:`${phase.rounds.reduce((total,round)=>total+(round[state.tipo][selected.id]?.length||0),0)} quedas disputadas`;
   const portrait=state.tipo==='players'&&path(person.photo)?`<img class="rx-photo" src="${esc(path(person.photo))}" width="480" height="480" alt="${esc(person.name)}">`:emblem(selected.id,'rx-team-portrait');
   const visible=rows.slice(0,5);
   if(!visible.includes(selected))visible.push(selected);
@@ -296,7 +311,7 @@ function boot(data){
    return `<div><dt>${entry.shortLabel||entry.label}</dt><dd><strong>${total===null?'—':number.format(total)}</strong>${meanByDrop}</dd></div>`;
   }).join('');
   const headline=`<a href="${profile(selected.id)}">${esc(person.name)}</a>${byRound?` fez <strong>${pickedScore} ${metric.unit}</strong> <span class="rx-measure">em ${falls} quedas</span>`:''}`;
-  const rankLabel=byRound?'no recorte':`em ${metric.shortLabel?.toLowerCase()||metric.label.toLowerCase()} por queda`;
+  const rankLabel=byRound?'no recorte':`em ${metric.shortLabel?.toLowerCase()||metric.label.toLowerCase()} ${totals?'totais':'por queda'}`;
 
   story.innerHTML=`
    <header class="rx-hero">
@@ -319,18 +334,18 @@ function boot(data){
    ${evolution?evolutionChart(selected,metric,person.name,mean,compared):`
    <div class="rx-panels${byRound?'':' rx-panels-campaign'}">
     <section class="rx-panel" aria-labelledby="rx-ranking-title">
-     <h2 id="rx-ranking-title">${byRound?'As melhores marcas':'Melhores médias da fase'}</h2>
-     <p>${metric.label} · ${byRound?`Rodadas de ${falls} quedas`:'Média por queda'}</p>
+     <h2 id="rx-ranking-title">${byRound?'As melhores marcas':(totals?'Maiores totais do recorte':'Melhores médias da fase')}</h2>
+     <p>${metric.label} · ${byRound?`Rodadas de ${falls} quedas`:totals?'Total acumulado':'Média por queda'}</p>
      <ol class="rx-ranking">
       ${visible.map(row=>`<li><button type="button" data-row="${esc(row.id)}" data-round="${row.round?.number||''}" aria-pressed="${row===selected}">
-        <span class="rx-bar-label">${emblem(row.id)}<span><strong>${row.rank}º ${esc(meta(row.id).name)}</strong><small>${esc(team(row.id).abbreviation)} · ${row.round?`Dia ${row.round.day} · R${row.round.number}`:`${row.count} quedas`}</small></span><b>${format(row.value,!byRound)}</b></span>
+        <span class="rx-bar-label">${emblem(row.id)}<span><strong>${row.rank}º ${esc(meta(row.id).name)}</strong><small>${esc(team(row.id).abbreviation)} · ${row.round?`${row.round.phaseName||''} · Dia ${row.round.day} · R${row.round.sourceNumber||row.round.number}`:`${row.count} quedas`}</small></span><b>${format(row.value,!byRound&&!totals)}</b></span>
         <span class="rx-bar" aria-hidden="true"><i style="--fill:${bar(row.value,maximum)}%"></i><i class="rx-mean-tick" style="--mark:${bar(mean,maximum)}%"></i></span>
        </button></li>`).join('')}
      </ol>
      <p class="rx-legend"><i aria-hidden="true"></i> Média da fase</p>
     </section>
     <section class="rx-panel" aria-labelledby="rx-context-title">
-     <h2 id="rx-context-title">Em relação à média</h2><p>${metric.label} · ${byRound?'Por rodada':'Por queda'}</p>
+     <h2 id="rx-context-title">Em relação à média</h2><p>${metric.label} · ${byRound?'Por rodada':totals?'Total por participante':'Por queda'}</p>
      <div class="rx-duel">
       <div class="rx-duel-featured"><span>${esc(person.name)}</span><strong>${pickedScore}</strong><span class="rx-bar" aria-hidden="true"><i style="--fill:${bar(selected.value,Math.max(selected.value,mean))}%"></i></span></div>
       <div><span>Média da fase</span><strong>${decimal.format(mean)}</strong><span class="rx-bar" aria-hidden="true"><i style="--fill:${bar(mean,Math.max(selected.value,mean))}%"></i></span></div>
@@ -347,8 +362,9 @@ function boot(data){
      <p class="rx-detail-note"><strong>${number.format(bestDrop.value)} ${metric.unit}</strong> na queda ${bestDrop.number}${bestDrop.label?` · ${esc(bestDrop.label)}`:''}.</p>
     </section>`:''}
    </div>`}
+   ${state.visao==="media"?extraCampaign(data,state,metrics)+advancedCampaign(data,state):""}${byRound?extraRecords(data,state,metrics)+recordHistory(data,state)+(state.tipo==="teams"?recovery(data,state):""):""}
    <footer class="rx-method">
-    <p>${byRound?'A média inclui todos os desempenhos completos com o mesmo número de quedas.':'As médias consideram apenas as quedas com dados da métrica selecionada.'}
+    <p>${byRound?'A média inclui todos os desempenhos completos com o mesmo número de quedas.':'As médias consideram apenas as quedas com dados da métrica selecionada. No modo totais, a referência é o total médio por participante.'}
     ${evolution?'A média da fase inclui todos os participantes da categoria selecionada.':''}
     ${state.tipo==='teams'&&state.metrica==='points'?'Os pontos mostram o placar obtido nas quedas. Penalidades administrativas constam na classificação oficial.':''}</p>
     ${data.updatedAt?`<small>Resultados cadastrados até ${dateFormat.format(new Date(data.updatedAt+'T12:00:00Z'))}.</small>`:''}
@@ -376,6 +392,7 @@ function boot(data){
   state.rodada=null;
   if(key==='fase'||key==='tipo')state.quedas=null;
   if(key==='tipo'){
+   state.duel='';state.rankMetric='';state.rankRole='';
    state.id='';
    state.comparar=[];
    state.metrica=Object.keys(metrics[state.tipo])[0];
@@ -383,12 +400,23 @@ function boot(data){
   render(true);
  });
  story.addEventListener('change',event=>{
+  const k=event.target.dataset.advanced;
+  if(k){state[k]=event.target.value;if(k==='rankMin')state[k]=String(Math.min(116,Math.max(1,Math.trunc(Number(state[k])||1))));if(k==='fase'){state.rodada=null;state.quedas=null;state.rankMap='';}if(k==='tipo'){state.id='';state.duel='';state.rankMetric='';state.rankRole='';state.metrica=Object.keys(metrics[state.tipo])[0];state.comparar=[];}render(true);return;}
   if(event.target.id!=='rx-metric')return;
   state.metrica=event.target.value;
   render(true);
-  story.querySelector('#rx-metric').focus({preventScroll:true});
+  story.querySelector('#rx-metric')?.focus({preventScroll:true});
  });
  story.addEventListener('click',event=>{
+  const between=event.target.closest('[data-between-mode]');if(between){state.betweenMode=between.dataset.betweenMode;render(true);return;}
+  const heat=event.target.closest('[data-heat]');if(heat){story.querySelector('#rx-heat-detail').innerHTML=heatDetail(data,state,Number(heat.dataset.heat));return;}
+  const exportButton=event.target.closest('[data-rank-export]');if(exportButton){exportRanking(data,state,exportButton.dataset.rankExport);return;}
+  const action=event.target.closest('[data-rx-pick],[data-rx-view],[data-rx-slot]');
+  if(action){
+   if(action.hasAttribute('data-rx-slot')){state.id=action.dataset.rxSlot;state.tipo='teams';state.metrica='points';render(true);return;}
+   if(action.dataset.rxPick){state.id=action.dataset.rxPick;state.tipo=action.dataset.rxType||state.tipo;state.fase=action.dataset.rxPhase||state.fase;state.metrica=action.dataset.rxMetric||Object.keys(metrics[state.tipo])[0];state.rodada=null;state.quedas=null;state.comparar=[];}
+   state.visao=action.dataset.rxView||'media';if(state.visao==='fases')state.betweenMode='all';render(true);return;
+  }
   const remove=event.target.closest('[data-remove-compare]');
   if(remove){
    state.comparar=state.comparar.filter(id=>id!==remove.dataset.removeCompare);
@@ -426,6 +454,7 @@ function boot(data){
  render();
  attachSearch(primarySearch,catalog,({type,id,phases})=>{
   const candidates=[...new Set([state.fase,...phases])].filter(phase=>phases.has(phase));
+  if(state.visao==='comparador'||state.visao==='ranking'||(state.visao==='fases'&&state.betweenMode==='all')){if(type!==state.tipo){state.duel='';state.rankMetric='';state.rankRole='';}state.tipo=type;state.id=id;state.fase=candidates[0]||'geral';state.metrica=Object.keys(metrics[type])[0];if(state.visao==='ranking')state.visao='media';render(true);return;}
   const keys=Object.keys(metrics[type]);
   const metric=type===state.tipo?state.metrica:keys[0];
   for(const fase of candidates){

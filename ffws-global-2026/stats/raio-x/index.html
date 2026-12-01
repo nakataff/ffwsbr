@@ -18,7 +18,8 @@
   <script type="module" src="/js/public-account.js?v=20261111-account-on-demand-v1"></script>
   <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/raio-x.css?v=11">
   <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/panorama.css?v=20261129-rxpanorama-v2">
-  <script type="module" src="/ffws-global-2026/stats/raio-x/raio-x.mjs?v=20261129-rxpanorama-v1"></script>
+  <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/advanced.css?v=20261201-1">
+  <script type="module" src="/ffws-global-2026/stats/raio-x/raio-x.mjs?v=20261201-advanced-v1"></script>
 </head>
 <body class="cff-analysis-route">
 <header class="cff-public-topbar">
@@ -62,6 +63,7 @@
     <button type="button" id="rx-filters-toggle" class="rx-filters-toggle" aria-expanded="false" aria-controls="rx-filter-fields">Mais filtros</button>
     <div class="rx-filter-fields" id="rx-filter-fields" hidden>
       <label>Fase<select name="fase"></select></label>
+      <label>Exibir<select name="agregar"><option value="media">Médias por queda</option><option value="total">Totais</option></select></label>
       <label>Categoria<select name="tipo"><option value="players">Jogadores</option><option value="teams">Equipes</option></select></label>
       <label id="rx-size-control" hidden>Quedas na rodada<select name="quedas"></select></label>
     </div>
@@ -71,6 +73,8 @@
       <button type="button" id="rx-tab-rodada" role="tab" data-view="rodada" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Recordes</button>
       <button type="button" id="rx-tab-projecao" role="tab" data-view="projecao" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Projeções</button>
       <button type="button" id="rx-tab-fases" role="tab" data-view="fases" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Entre fases</button>
+      <button type="button" id="rx-tab-comparador" role="tab" data-view="comparador" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Comparador</button>
+      <button type="button" id="rx-tab-ranking" role="tab" data-view="ranking" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Ranking</button>
       <button type="button" id="rx-tab-panorama" role="tab" data-view="panorama" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Panorama</button>
     </div>
   </div>
