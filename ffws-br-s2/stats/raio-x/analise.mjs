@@ -177,7 +177,7 @@ function boot(data){
    const best=byRound?rows[0]:null;
    const recordLink=best?`<button type="button" class="rx-empty-record" data-row="${esc(best.id)}" data-round="${best.round.number}">Ver a melhor marca da fase</button>`:'';
    announce.textContent=message;
-   story.innerHTML=`<div class="rx-empty"><h1 id="rx-headline">${esc(subject||phase.name)}</h1><p>${esc(message)}</p>${recordLink}</div>${metricControl}`;
+   story.innerHTML=`<div class="rx-empty"><h1 id="rx-headline">${esc(subject||phase.name)}</h1><p>${esc(message)}</p>${recordLink}</div>${metricControl}${byRound?extraRecords(data,state,metrics):""}`;
    story.querySelector('#rx-metric').value=state.metrica;
    return;
   }
@@ -185,7 +185,7 @@ function boot(data){
   const person=meta(selected.id),teamInfo=team(selected.id);
   const pickedScore=format(selected.value,!byRound);
   const ratio=mean>0?selected.value/mean:null;
-  const roundDetails=byRound?`Dia ${selected.round.day} · Rodada ${selected.round.number} · ${dateFormat.format(new Date(selected.round.date+'T12:00:00Z'))}`:`${phase.rounds.reduce((total,round)=>total+(round[state.tipo][selected.id]?.length||0),0)} quedas disputadas`;
+  const roundDetails=byRound?`Dia ${selected.round.day} · ${dateFormat.format(new Date(selected.round.date+'T12:00:00Z'))}`:`${phase.rounds.reduce((total,round)=>total+(round[state.tipo][selected.id]?.length||0),0)} quedas disputadas`;
   const portrait=state.tipo==='players'&&path(person.photo)?`<img class="rx-photo" src="${esc(path(person.photo))}" width="480" height="480" alt="${esc(person.name)}">`:emblem(selected.id,'rx-team-portrait');
   const visible=rows.slice(0,5);
   if(!visible.includes(selected))visible.push(selected);
@@ -496,7 +496,7 @@ function attachSearch(input,catalog,select){
 }
 
 if(typeof document!=='undefined'){
- const url=new URL('./resumo.json?v=20261201-s2-v2',import.meta.url);
+ const url=new URL('./resumo.json?v=20261201-s2-v3',import.meta.url);
  fetch(url,{cache:'no-cache'}).then(response=>{
   if(!response.ok)throw Error('Dados indisponíveis');
   return response.json();
