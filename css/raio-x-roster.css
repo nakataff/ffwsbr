@@ -1,0 +1,51 @@
+/* Shared roster section + responsive safeguards for both Raio-X pages */
+.rx-roster{margin:24px 0;min-width:0;scroll-margin-top:85px;color:var(--rx-ink,#eef5ff)}
+.rx-roster-title{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--rx-rule,#263a53);padding-top:18px}
+.rx-roster-title h2{font-size:clamp(1.35rem,3vw,2rem);margin:5px 0}
+.rx-roster-title>img{width:66px;height:66px;object-fit:contain}
+.rx-roster p{font-size:.82rem;line-height:1.55;color:#b6c5dc;margin:8px 0}
+.rx-roster h4{margin:20px 0 7px;font-size:1rem;color:#eef5ff}
+.rx-roster-jump{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.rx-roster-jump button,.rx-roster-controls :is(select,input){min-height:42px;background:#15243b;border:1px solid #3b5273;border-radius:7px;color:#eef5ff;font:inherit;font-size:.8rem;padding:8px 11px}
+.rx-roster-jump button{cursor:pointer}.rx-roster-jump button:hover{border-color:#81ddff}
+.rx-roster-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:9px;margin:12px 0}
+.rx-roster-controls label{min-width:0;display:grid;gap:5px;font-size:.78rem;color:#b6c5dc}
+.rx-roster-controls :is(select,input){width:100%;min-width:0;box-sizing:border-box}
+.rx-roster-leaders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin:15px 0}
+.rx-roster-leaders article{display:grid;gap:8px;min-width:0;padding:14px;border:1px solid #34465e;border-radius:10px;background:#142137}
+.rx-roster-leaders article>small,.rx-roster-leaders article>span{font-size:.74rem;color:#b6c5dc;overflow-wrap:anywhere}
+.rx-roster-leaders article>strong{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:850;color:#8ddfff;line-height:1.1;overflow-wrap:anywhere}
+.rx-roster-person{display:inline-flex;align-items:center;gap:7px;text-align:left;color:#eaf3ff;font:inherit;background:none;border:0;cursor:pointer;padding:3px 0;min-height:40px;max-width:100%;white-space:normal}
+.rx-roster-person img{width:40px;height:40px;object-fit:contain;flex:none;background:#192941;border-radius:7px}
+.rx-roster-person span{display:grid;gap:2px;min-width:0}.rx-roster-person b{overflow-wrap:anywhere}.rx-roster-person small{font-size:.69rem;color:#aabbd3;font-weight:400}
+.rx-roster-section{border:1px solid #2d405b;border-radius:9px;background:#101b2d;margin:10px 0;min-width:0;scroll-margin-top:85px}
+.rx-roster-section>summary{cursor:pointer;padding:13px 15px;min-height:44px;box-sizing:border-box;color:#dce9fc}
+.rx-roster-section>summary h3{display:inline;font-size:1rem;margin:0}
+.rx-roster-content{padding:0 14px 15px;min-width:0}
+.rx-roster-content>details{margin:12px 0}.rx-roster-content>details>summary{cursor:pointer;padding:10px;color:#8ddfff}
+.rx-roster-stack{display:flex;height:22px;overflow:hidden;border-radius:6px;margin:12px 0;background:#26364c}
+.rx-roster-distribution{display:grid;gap:7px;margin:12px 0}
+.rx-roster-distribution>div{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) minmax(55px,auto) minmax(55px,auto);align-items:center;gap:8px;font-size:.82rem}
+.rx-roster-distribution>div>b,.rx-roster-distribution>div>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rx-roster-track{height:10px;border-radius:4px;background:#24354d;overflow:hidden}.rx-roster-track i{display:block;height:100%}
+.rx-roster-table{max-width:100%;min-width:0;overflow:auto;overscroll-behavior-inline:contain;border:1px solid #30415a;border-radius:7px;margin:10px 0}
+.rx-roster-table table{border-collapse:separate;border-spacing:0;width:100%;font-size:.8rem;color:#eaf2ff;font-variant-numeric:tabular-nums}
+.rx-roster-table :is(th,td){padding:8px 11px;text-align:left;border-bottom:1px solid #273951;vertical-align:middle;white-space:nowrap}
+.rx-roster-table thead th{background:#1c2a41;color:#bdcce0;font-size:.75rem}
+.rx-roster-table tbody th{font-weight:600;background:#142137}.rx-roster-table tr>:first-child{position:sticky;left:0;z-index:1;box-shadow:2px 0 5px #0003;background:#16243a}
+.rx-roster-table thead tr>:first-child{z-index:2;background:#1c2a41}
+.rx-roster-table th button:not(.rx-roster-person){background:none;border:0;color:inherit;cursor:pointer;font:inherit;min-height:34px}
+.rx-roster-table td{white-space:normal;min-width:65px}.rx-roster-table td .rx-roster-person{display:inline-flex;margin-right:4px}
+.rx-roster-chart{max-width:100%;overflow:auto;margin:10px 0}.rx-roster-chart svg{display:block;width:100%;height:auto}
+.rx-roster-toggles{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0}
+.rx-roster-toggles label{display:flex;align-items:center;gap:5px;font-size:.8rem;min-height:40px;cursor:pointer}
+.rx-roster-toggles i{width:10px;height:10px;border-radius:3px}
+.rx-roster-heat td{min-width:46px;padding:4px}.rx-roster-heat td button,.rx-roster-absent{display:grid;place-items:center;min-width:43px;min-height:43px;padding:4px;border:1px solid #ffffff20;border-radius:5px;color:#fff;font:inherit;font-weight:750;white-space:nowrap}
+.rx-roster-heat td button{cursor:pointer;width:100%}.rx-roster-absent{background:#19273b;color:#8190a8}
+.rx-roster-heat-0{background:#733b49}.rx-roster-heat-1{background:#35465f}.rx-roster-heat-2{background:#1d625e}.rx-roster-heat-3{background:#247e66}.rx-roster-heat-4{background:#287d9b}
+.rx-roster-detail{padding:12px;background:#17263d;border-radius:7px;font-size:.85rem}
+.cff-analysis-route .rx-sheet,.cff-analysis-route #rx-story,.cff-analysis-route .rx-panels>*,.cff-analysis-route .rx-s2-grid>*{min-width:0}
+.cff-analysis-route .rx-s2-table{max-width:100%;overscroll-behavior-inline:contain}
+.cff-analysis-route .rx-controls .rx-tabs button{min-height:44px;overflow-wrap:anywhere}
+@media(max-width:760px){.cff-analysis-route .rx-page{width:calc(100% - 24px);max-width:100%}.cff-analysis-route .rx-sheet{padding:13px}.cff-analysis-route .rx-controls .rx-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.cff-analysis-route .rx-heat-cells button{min-height:44px}.cff-analysis-route .rx-heat-cells button,.cff-analysis-route .rx-heat-empty{font-size:.72rem}.rx-roster-content{padding:0 9px 12px}.rx-roster-table :is(th,td){padding:7px 8px}.rx-roster-person img{width:32px;height:32px}.rx-roster-jump button{flex:1 1 125px}.rx-roster-leaders{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-roster-leaders article{padding:10px}}
+@media(max-width:400px){.cff-analysis-route .rx-controls .rx-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-roster-leaders{grid-template-columns:1fr}.rx-roster-distribution>div{grid-template-columns:minmax(85px,1fr) minmax(45px,1fr) 55px;gap:5px}.rx-roster-distribution>div>span:last-child{grid-column:3;text-align:right;font-size:.72rem}.rx-roster-distribution .rx-roster-person{grid-row:span 2}.rx-roster-controls{grid-template-columns:1fr 1fr}.rx-roster-title>img{width:48px;height:48px}}

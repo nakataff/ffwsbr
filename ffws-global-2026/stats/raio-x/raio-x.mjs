@@ -1,3 +1,4 @@
+import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v1';
 import {extraCampaign,extraRecords,renderBetween} from './extra.mjs?v=20261201-1';
 import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './advanced.mjs?v=20261201-1';
 const BASE='/ffws-global-2026/';
@@ -362,6 +363,7 @@ function boot(data){
      <p class="rx-detail-note"><strong>${number.format(bestDrop.value)} ${metric.unit}</strong> na queda ${bestDrop.number}${bestDrop.label?` · ${esc(bestDrop.label)}`:''}.</p>
     </section>`:''}
    </div>`}
+   ${state.visao==="media"&&state.tipo==="teams"?'<section id="rx-roster" class="rx-roster" aria-label="Desempenho do elenco"></section>':""}
    ${state.visao==="media"?extraCampaign(data,state,metrics)+advancedCampaign(data,state):""}${byRound?extraRecords(data,state,metrics)+recordHistory(data,state)+(state.tipo==="teams"?recovery(data,state):""):""}
    <footer class="rx-method">
     <p>${byRound?'A média inclui todos os desempenhos completos com o mesmo número de quedas.':'As médias consideram apenas as quedas com dados da métrica selecionada. No modo totais, a referência é o total médio por participante.'}
@@ -370,6 +372,7 @@ function boot(data){
     ${data.updatedAt?`<small>Resultados cadastrados até ${dateFormat.format(new Date(data.updatedAt+'T12:00:00Z'))}.</small>`:''}
   </footer>`;
   story.querySelector('#rx-metric').value=state.metrica;
+  if(state.visao==='media'&&state.tipo==='teams')mountRoster(story.querySelector('#rx-roster'),data,state.id,state.fase,state.agregar);
   const compareInput=story.querySelector('#rx-compare');
   if(compareInput&&!atLimit){
    attachSearch(compareInput,candidates.filter(entry=>!state.comparar.includes(entry.id)),entry=>{

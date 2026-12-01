@@ -1,0 +1,124 @@
+// Shared roster analytics for FFWS Brazil and Global Finals. No tournament-specific IDs.
+const keys=['kills','damage','assists'], names={kills:'Abates',damage:'Dano',assists:'Assistências'},cols={kills:1,damage:2,assists:3};
+const nf=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}), e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), f=x=>Number.isFinite(x)?nf.format(x):'—', pct=x=>Number.isFinite(x)?f(x)+'%':'—';
+const sum=xs=>xs.reduce((a,b)=>a+b,0),div=(a,b)=>b?a/b:null,per=(a,b)=>b?100*a/b:null,avg=xs=>div(sum(xs),xs.length);
+const colors=['#00c8ff','#bca2ff','#e7b86a','#64d4a1','#f18baf','#8aa9e6','#c9d678','#f29a6b'];
+const phases=d=>Object.keys(d.phases).filter(k=>k!=='geral');
+const actualRounds=(d,stage)=>stage==='geral'?phases(d).flatMap(k=>d.phases[k].rounds.map(r=>({r,stage:k}))):(d.phases[stage]?.rounds||[]).map(r=>({r,stage}));
+const phaseLabel=(d,stage)=>d.phases[stage]?.name||stage;
+const totals=rows=>Object.fromEntries(keys.map(k=>[k,sum(rows.map(r=>r[k]))]));
+const mean=(rows,k)=>div(sum(rows.map(r=>r[k])),rows.length);
+const std=(rows,k)=>{if(rows.length<2)return null;const m=mean(rows,k);return Math.sqrt(sum(rows.map(r=>(r[k]-m)**2))/rows.length);};
+const img=(src,alt='')=>src?'<img loading="lazy" decoding="async" src="/'+e(src.replace(/^\//,''))+'" alt="'+e(alt)+'">':'';
+const table=(heads,rows)=>'<div class="rx-roster-table" tabindex="0" role="region" aria-label="Tabela de estatísticas"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>i===0?'<th scope="row">'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const opt=(v,l,selected)=>'<option value="'+e(v)+'" '+(String(v)===String(selected)?'selected':'')+'>'+e(l)+'</option>';
+const select=(key,label,opts,value)=>'<label>'+e(label)+'<select data-roster="'+key+'">'+opts.map(([v,l])=>opt(v,l,value)).join('')+'</select></label>';
+const pick=(p,stage,metric='kills')=>'<button type="button" class="rx-roster-person" data-rx-pick="'+e(p.id)+'" data-rx-type="players" data-rx-phase="'+e(stage)+'" data-rx-metric="'+metric+'">'+img(p.photo)+'<span><b>'+e(p.name)+'</b><small>'+e(p.role||'Jogador')+'</small></span></button>';
+const gameLabel=g=>g.phaseName+' · D'+g.day+' · R'+g.round+' · Q'+g.q;
+export function rosterModel(d,team,stage){
+ const roster=Object.entries(d.players).filter(([,p])=>p.teamId===team).map(([id,p],i)=>({...p,id,color:colors[i%colors.length],rows:[]}));
+ const byId=new Map(roster.map(p=>[p.id,p])),games=[];
+ for(const {r,stage:ph} of actualRounds(d,stage)){
+  for(const t of r.teams[team]||[]){
+   const q=t[0],g={key:ph+'/'+(r.sourceNumber||r.number)+'/'+q,stage:ph,phaseName:phaseLabel(d,ph),round:r.sourceNumber||r.number,day:r.day,date:r.date,q,map:r.drops[q],points:t[1],teamKills:t[2],win:t[3],top3:Number.isFinite(t[4])?t[4]<=3:t[1]-t[2]>=8,players:[],values:{}};
+   for(const p of roster){const x=(r.players[p.id]||[]).find(row=>row[0]===q);if(!x)continue;const item={id:p.id,kills:x[1],damage:x[2],assists:x[3],game:g};g.players.push(p.id);g.values[p.id]=item;p.rows.push(item);}
+   g.totals=totals(Object.values(g.values));games.push(g);
+  }
+ }
+ const active=roster.filter(p=>p.rows.length),teamTotals=Object.fromEntries(keys.map(k=>[k,sum(games.map(g=>g.totals[k]))]));
+ for(const p of roster){p.totals=totals(p.rows);p.means=Object.fromEntries(keys.map(k=>[k,mean(p.rows,k)]));p.shares=Object.fromEntries(keys.map(k=>[k,per(p.totals[k],teamTotals[k])]));p.onShares=Object.fromEntries(keys.map(k=>[k,per(p.totals[k],sum(p.rows.map(r=>r.game.totals[k])))]));p.presence=per(p.rows.length,games.length);}
+ return {team,stage,meta:d.teams[team],roster,active,games,teamTotals,byId};
+}
+function rankPlayers(m,s,k=s.metric){
+ return m.active.filter(p=>p.rows.length>=s.min).sort((a,b)=>((s.mode==='mean'?b.means[k]-a.means[k]:b.totals[k]-a.totals[k])||b.rows.length-a.rows.length||a.name.localeCompare(b.name,'pt-BR')));
+}
+const groups=(rows,key)=>{const map=new Map();for(const row of rows){const k=key(row);if(!map.has(k))map.set(k,[]);map.get(k).push(row);}return [...map.values()];};
+const dayKey=g=>g.stage+'/'+g.day;
+const period=(g,level)=>level==='phase'?g.stage:level==='day'?dayKey(g):g.key;
+const periodLabel=(g,level)=>level==='phase'?g.phaseName:level==='day'?g.phaseName+' · D'+g.day:gameLabel(g);
+function collectStats(games){return {q:games.length,points:avg(games.map(g=>g.points)),kills:avg(games.map(g=>g.teamKills)),wins:per(sum(games.map(g=>g.win)),games.length),top3:per(games.filter(g=>g.top3).length,games.length)};}
+const statsCells=v=>[v.q,f(v.points),f(v.kills),pct(v.wins),pct(v.top3)];
+const rosterNames=(m,ids)=>ids.map(id=>e(m.byId.get(id)?.name||id)).join(' · ');
+const section=(id,title,body,open=false)=>'<details class="rx-roster-section" id="'+id+'" '+(open?'open':'')+'><summary><h3>'+title+'</h3></summary><div class="rx-roster-content">'+body+'</div></details>';
+function leaderCards(m,s){
+ return '<div class="rx-roster-leaders">'+keys.map(k=>{const rows=rankPlayers(m,s,k),p=rows[0];if(!p)return '<article><small>'+names[k]+'</small><p>Sem amostra suficiente</p></article>';const value=s.mode==='mean'?p.means[k]:p.totals[k],ties=rows.filter(x=>(s.mode==='mean'?x.means[k]:x.totals[k])===value);return '<article><small>'+names[k]+(s.mode==='mean'?' / queda':' totais')+'</small>'+pick(p,m.stage,k)+'<strong>'+f(value)+'</strong><span>'+pct(p.shares[k])+' do total da equipe · '+p.rows.length+' Q</span>'+(ties.length>1?'<span>Empate: '+ties.slice(1).map(x=>e(x.name)).join(', ')+'</span>':'')+'</article>';}).join('')+'</div>';
+}
+function distribution(m,s){
+ const k=s.metric,scope=s.share,rows=[...m.active].sort((a,b)=>b.totals[k]-a.totals[k]);return '<p>Equipe: <strong>'+f(m.teamTotals[k])+' '+names[k].toLowerCase()+'</strong>. '+(scope==='on'?'Cada percentual usa apenas as partidas do próprio jogador; as porcentagens não precisam somar 100%.':'A soma dos percentuais do elenco corresponde a 100% do total da equipe (salvo arredondamento).')+'</p>'+
+ (scope==='all'?'<div class="rx-roster-stack" aria-hidden="true">'+rows.map(p=>'<i style="width:'+(p.shares[k]||0)+'%;background:'+p.color+'"></i>').join('')+'</div>':'')+
+ '<div class="rx-roster-distribution">'+rows.map(p=>{const v=scope==='on'?p.onShares[k]:p.shares[k];return '<div>'+pick(p,m.stage,k)+'<span class="rx-roster-track"><i style="width:'+(v||0)+'%;background:'+p.color+'"></i></span><b>'+pct(v)+'</b><span>'+f(p.totals[k])+'</span></div>';}).join('')+'</div>';
+}
+function sortTable(m,s){
+ const val=p=>s.sort==='name'?p.name:s.sort==='q'?p.rows.length:s.sort==='presence'?p.presence:s.sort.startsWith('share-')?p.shares[s.sort.slice(6)]:s.mode==='mean'?p.means[s.sort]:p.totals[s.sort];
+ const rows=m.active.filter(p=>p.rows.length>=s.min).sort((a,b)=>s.sort==='name'?a.name.localeCompare(b.name,'pt-BR')*s.direction:((val(a)??-1)-(val(b)??-1))*s.direction||a.name.localeCompare(b.name,'pt-BR'));
+ const head=(key,label)=>'<button type="button" data-roster-sort="'+key+'">'+label+(s.sort===key?(s.direction===-1?' ↓':' ↑'):'')+'</button>';
+ return table([head('name','Jogador'),head('q','Quedas'),...keys.map(k=>head(k,names[k]+(s.mode==='mean'?'/Q':''))),head('share-'+s.metric,'% '+names[s.metric].toLowerCase()),head('presence','Presença')],rows.map(p=>[pick(p,m.stage,s.metric),p.rows.length,...keys.map(k=>f(s.mode==='mean'?p.means[k]:p.totals[k])),pct(p.shares[s.metric]),pct(p.presence)]))+(rows.length?'':'<p>Nenhum jogador atingiu o mínimo de quedas.</p>')+(m.roster.length>m.active.length?'<p>Sem partidas neste recorte: '+m.roster.filter(p=>!p.rows.length).map(p=>e(p.name)).join(', ')+'</p>':'');
+}
+export function trendData(m,s){
+ const level=s.trend,metric=s.metric,periods=groups(m.games,g=>period(g,level)),shown=m.active.filter(p=>!s.hidden.has(p.id)),series=shown.map(p=>{
+ const rolling=new Map();let history=[];for(const r of p.rows){history.push(r);if(history.length>6)history.shift();rolling.set(r.game.key,history.length===6?mean(history,metric):null);}
+ return {p,values:periods.map(gs=>{const rs=gs.flatMap(g=>g.values[p.id]?[g.values[p.id]]:[]);if(!rs.length)return null;if(s.trendValue==='share')return per(sum(rs.map(r=>r[metric])),sum(gs.map(g=>g.totals[metric])));if(s.trendValue==='moving')return rolling.get(rs.at(-1).game.key);return s.trendValue==='total'?sum(rs.map(r=>r[metric])):mean(rs,metric);})};
+ });return {periods,series};
+}
+function trend(m,s){
+ const {periods,series}=trendData(m,s),w=Math.max(640,periods.length*35+80),h=240,max=Math.max(1,...series.flatMap(z=>z.values.filter(Number.isFinite))),x=i=>46+i*(w-66)/Math.max(1,periods.length-1),y=v=>h-35-v/max*(h-56);
+ const svg='<svg viewBox="0 0 '+w+' '+h+'" style="min-width:'+Math.min(w,periods.length>12?w:640)+'px" role="img" aria-label="Gráfico de evolução do elenco">'+[0,.25,.5,.75,1].map(v=>'<line x1="46" y1="'+y(v*max)+'" x2="'+(w-20)+'" y2="'+y(v*max)+'" stroke="#34445b"/><text x="4" y="'+(y(v*max)+4)+'" fill="#b6c5dc" font-size="10">'+e(f(v*max))+'</text>').join('')+series.map(({p,values})=>{let paths=[],curr=[];values.forEach((v,i)=>{if(Number.isFinite(v))curr.push(x(i)+','+y(v));else if(curr.length){paths.push(curr);curr=[];}});if(curr.length)paths.push(curr);return paths.map(a=>'<polyline points="'+a.join(' ')+'" stroke="'+p.color+'" stroke-width="2.5" fill="none"/>').join('')+values.map((v,i)=>Number.isFinite(v)?'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="'+p.color+'"><title>'+e(p.name+' · '+periodLabel(periods[i][0],s.trend)+' · '+f(v))+'</title></circle>':'').join('');}).join('')+periods.map((gs,i)=>i%Math.max(1,Math.ceil(periods.length/18))===0||i===periods.length-1?'<text x="'+x(i)+'" y="'+(h-12)+'" text-anchor="middle" font-size="10" fill="#b6c5dc">'+(i+1)+'</text>':'').join('')+'</svg>';
+ return '<div class="rx-roster-controls">'+select('trend','Agrupar por',[['phase','Fase'],['day','Dia'],['drop','Queda']],s.trend)+select('trendValue','Exibir',[['mean','Média por queda'],['total','Total'],['share','Participação % no período'],['moving','Média móvel de 6 quedas']],s.trendValue)+'</div><div class="rx-roster-toggles">'+m.active.map(p=>'<label><input type="checkbox" data-roster-player="'+e(p.id)+'" '+(!s.hidden.has(p.id)?'checked':'')+'><i style="background:'+p.color+'"></i>'+e(p.name)+'</label>').join('')+'</div><p>Sem partida = lacuna. Média móvel usa as últimas seis partidas efetivamente disputadas; participação usa o total da equipe no período.</p><div class="rx-roster-chart">'+svg+'</div><details><summary>Ver números e identificar períodos</summary>'+table(['Período',...series.map(z=>e(z.p.name))],periods.map((gs,i)=>[e((i+1)+' · '+periodLabel(gs[0],s.trend)),...series.map(z=>s.trendValue==='share'?pct(z.values[i]):f(z.values[i]))]))+'</details>';
+}
+function lineups(m,s){
+ const formations=groups(m.games,g=>[...g.players].sort().join('|')).map(gs=>({ids:[...gs[0].players].sort(),...collectStats(gs)}));
+ const valid=formations.filter(x=>x.q>=s.lineupMin).sort((a,b)=>b.points-a.points||b.q-a.q);
+ const most=[...formations].sort((a,b)=>b.q-a.q)[0],best=valid[0],pairs=[];
+ for(let i=0;i<m.active.length;i++)for(let j=i+1;j<m.active.length;j++){const ids=[m.active[i].id,m.active[j].id],gs=m.games.filter(g=>ids.every(id=>g.players.includes(id)));if(gs.length>=s.lineupMin)pairs.push({ids,...collectStats(gs)});}
+ pairs.sort((a,b)=>b.points-a.points||b.q-a.q);
+ const onoff=m.active.map(p=>{const on=collectStats(m.games.filter(g=>g.players.includes(p.id))),off=collectStats(m.games.filter(g=>!g.players.includes(p.id)));return [pick(p,m.stage),on.q,f(on.points),off.q,f(off.points),off.points==null?'—':f(on.points-off.points)];});
+ const heads=['Formação','Q','Pontos/Q','Abates/Q','Booyah %','Top 3 %'];
+ return '<div class="rx-roster-controls"><label>Mínimo de quedas da formação<input data-roster="lineupMin" type="number" min="1" max="'+m.games.length+'" value="'+s.lineupMin+'"></label></div><div class="rx-roster-leaders"><article><small>Formação mais usada</small><b>'+rosterNames(m,most.ids)+'</b><strong>'+most.q+' Q</strong></article><article><small>Melhor média de pontos · mínimo '+s.lineupMin+' Q</small><b>'+(best?rosterNames(m,best.ids):'Sem amostra')+'</b><strong>'+(best?f(best.points):'—')+'</strong></article></div><h4>Quartetos</h4>'+table(heads,valid.map(v=>[rosterNames(m,v.ids),...statsCells(v)]))+'<h4>Duplas</h4>'+table(heads,pairs.map(v=>[rosterNames(m,v.ids),...statsCells(v)]))+'<h4>Com e sem cada jogador</h4>'+table(['Jogador','Com · Q','Com · P/Q','Sem · Q','Sem · P/Q','Diferença'],onoff)+'<p>Diferença descritiva, não causal: mapa, adversários, fase e tamanho da amostra podem influenciar os resultados.</p><details><summary>Histórico completo de escalações</summary>'+table(['Partida','Mapa','Quarteto','Pontos','Abates'],m.games.map(g=>[e(gameLabel(g)),e(g.map),rosterNames(m,g.players),f(g.points),f(g.teamKills)]))+'</details>';
+}
+function heat(m,s){
+ const rounds=groups(m.games,g=>g.stage+'/'+g.round),index=Math.min(Math.max(0,s.heatRound),rounds.length-1),gs=rounds[index]||[],max=Math.max(1,...gs.flatMap(g=>Object.values(g.values).map(r=>r[s.metric])));
+ const cells=gs.map(g=>'<th scope="col">Q'+g.q+'</th>').join('');
+ return '<div class="rx-roster-controls">'+select('heatRound','Rodada',rounds.map((v,i)=>[i,periodLabel(v[0],'day')+' · R'+v[0].round]),index)+'</div><div class="rx-roster-table rx-roster-heat" tabindex="0"><table><thead><tr><th>Jogador</th>'+cells+'</tr></thead><tbody>'+m.active.map(p=>'<tr><th>'+pick(p,m.stage,s.metric)+'</th>'+gs.map(g=>{const r=g.values[p.id];if(!r)return '<td><span class="rx-roster-absent">—</span></td>';const v=r[s.metric],level=v===0?0:s.metric==='kills'?v<=2?1:v<=4?2:v<=6?3:4:Math.min(4,Math.ceil(v/max*4));return '<td><button type="button" data-roster-game="'+e(g.key)+'" data-roster-id="'+e(p.id)+'" class="rx-roster-heat-'+level+'" title="'+e(p.name+' · '+gameLabel(g))+'">'+f(v)+'</button></td>';}).join('')+'</tr>').join('')+'</tbody></table></div><p>— não disputou; zero = disputou sem registrar a métrica. Clique em uma célula.</p><div class="rx-roster-detail" data-roster-detail aria-live="polite">Selecione uma queda.</div>';
+}
+function highlights(m,s){
+ const eligible=m.active.filter(p=>p.rows.length>=s.min),dayGroups=groups(m.games,dayKey),k=s.metric;
+ const best=(players,metric,level)=>{const a=players.flatMap(p=>level==='drop'?p.rows.map(r=>({p,v:r[metric],g:r.game,q:1})):groups(p.rows,r=>dayKey(r.game)).map(rs=>({p,v:sum(rs.map(r=>r[metric])),g:rs[0].game,q:rs.length})));if(!a.length)return [];const max=Math.max(...a.map(r=>r.v));return a.filter(r=>r.v===max);};
+ const leader=(gs,metric)=>{const scores=m.active.map(p=>({p,rs:gs.flatMap(g=>g.values[p.id]?[g.values[p.id]]:[])})).filter(x=>x.rs.length).map(x=>({...x,v:sum(x.rs.map(r=>r[metric]))}));const max=Math.max(...scores.map(x=>x.v));return scores.filter(x=>x.v===max).map(x=>e(x.p.name)+' · '+f(x.v)).join(' / ');};
+ const internal=keys.flatMap(metric=>['drop','day'].map(level=>[names[metric]+' · '+(level==='drop'?'queda':'dia'),best(eligible,metric,level).map(x=>pick(x.p,m.stage,metric)+' '+f(x.v)+' · '+e(periodLabel(x.g,level))+' ('+x.q+' Q)').join(' / ')||'—']));
+ const regular=eligible.filter(p=>p.rows.length>=2).sort((a,b)=>std(a.rows,k)-std(b.rows,k)),wins=m.active.map(p=>{const a=p.rows.filter(r=>r.game.win),b=p.rows.filter(r=>!r.game.win);return [pick(p,m.stage,k),a.length,f(mean(a,k)),b.length,f(mean(b,k)),pct(per(sum(a.map(r=>r[k])),sum(m.games.filter(g=>g.win).map(g=>g.totals[k]))))];});
+ const offensive=[...m.active].sort((a,b)=>b.totals.kills-a.totals.kills),top2=per(sum(offensive.slice(0,2).map(p=>p.totals.kills)),m.teamTotals.kills);
+ const roleRows=groups(eligible,p=>p.role||'Jogador').map(ps=>[e(ps[0].role||'Jogador'),ps.map(p=>e(p.name)).join(' · '),sum(ps.map(p=>p.rows.length)),...keys.map(metric=>f(div(sum(ps.map(p=>p.totals[metric])),sum(ps.map(p=>p.rows.length)))))]);
+ const maps=groups(m.games,g=>g.map);
+ return '<h4>Recordes internos</h4>'+table(['Marca','Recordista'],internal)+'<h4>Líderes por dia · totais</h4>'+table(['Dia','Abates','Dano','Assistências'],dayGroups.map(gs=>[e(periodLabel(gs[0],'day')),...keys.map(metric=>leader(gs,metric))]))+'<h4>Regularidade · '+names[k]+'</h4><p>Desvio-padrão menor significa menos oscilação absoluta, não melhor desempenho.</p>'+table(['Jogador','Q','Média','Desvio-padrão'],regular.map(p=>[pick(p,m.stage,k),p.rows.length,f(p.means[k]),f(std(p.rows,k))]))+'<h4>Contribuição nos Booyahs</h4>'+table(['Jogador','Booyah · Q',names[k]+'/Q','Sem · Q',names[k]+'/Q','% nas vitórias'],wins)+'<h4>Dependência ofensiva</h4><p>Os dois maiores eliminadores ('+offensive.slice(0,2).map(p=>e(p.name)).join(' e ')+') respondem por <strong>'+pct(top2)+'</strong> dos abates do elenco.</p><h4>Desempenho por função</h4>'+table(['Função','Jogadores','Participações','Abates/Q','Dano/Q','Assist./Q'],roleRows)+'<h4>Destaques por mapa</h4>'+table(['Mapa','Q','Abates','Dano','Assistências'],maps.map(gs=>[e(gs[0].map),gs.length,...keys.map(metric=>leader(gs,metric))]));
+}
+function compareRosters(d,m,s){
+ const opponents=Object.keys(d.teams).filter(id=>id!==m.team&&actualRounds(d,m.stage).some(({r})=>r.teams[id]?.length));const other=opponents.includes(s.other)?s.other:opponents[0];if(!other)return '<p>Nenhuma outra equipe neste recorte.</p>';
+ const b=rosterModel(d,other,m.stage),roles=[...new Set([...m.active,...b.active].map(p=>p.role||'Jogador'))],k=s.metric;
+ const side=(model,role)=>{const ps=model.active.filter(p=>(p.role||'Jogador')===role&&p.rows.length>=s.min),q=sum(ps.map(p=>p.rows.length));return ps.length?ps.map(p=>e(p.name)+' ('+f(s.mode==='mean'?p.means[k]:p.totals[k])+')').join(' · ')+'<br><strong>'+f(s.mode==='mean'?div(sum(ps.map(p=>p.totals[k])),q):sum(ps.map(p=>p.totals[k])))+'</strong> · '+q+' participações':'—';};
+ return '<div class="rx-roster-controls">'+select('other','Outra equipe',opponents.map(id=>[id,d.teams[id].name]),other)+'</div><p>'+names[k]+' · '+(s.mode==='mean'?'média ponderada por participações':'totais')+' · mínimo '+s.min+' Q por jogador. Funções seguem o cadastro de cada competição.</p>'+table(['Função',e(m.meta.name),e(b.meta.name)],roles.map(role=>[e(role),side(m,role),side(b,role)]));
+}
+function exportRoster(m,s,format){
+ const rows=rankPlayers(m,s),headers=['Jogador','Função','Quedas','Abates','Dano','Assistências','Abates/Q','Dano/Q','Assist./Q','% abates','% dano','% assistências','% presença'];
+ const save=(url,name)=>{const a=document.createElement('a');a.href=url;a.download=name;a.click();};
+ if(format==='csv'){const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[headers,...rows.map(p=>[p.name,p.role,p.rows.length,...keys.map(k=>p.totals[k]),...keys.map(k=>f(p.means[k])),...keys.map(k=>f(p.shares[k])),f(p.presence)])].map(r=>r.map(cell).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));save(url,'elenco-'+m.team+'.csv');setTimeout(()=>URL.revokeObjectURL(url),1000);return;}
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const ctx=c.getContext('2d');if(!ctx)return;ctx.fillStyle='#0b1425';ctx.fillRect(0,0,1080,1350);ctx.fillStyle='#dfb66d';ctx.font='bold 28px sans-serif';ctx.fillText('CENTRAL FREE FIRE  /  RAIO-X',54,78);ctx.fillStyle='#fff';ctx.font='bold 59px sans-serif';ctx.fillText(m.meta.name,54,151,972);ctx.font='32px sans-serif';ctx.fillStyle='#b9cce5';ctx.fillText('DESEMPENHO DO ELENCO · '+(m.stage==='geral'?'GERAL':m.games[0].phaseName),54,205,972);ctx.font='25px sans-serif';ctx.fillText((s.mode==='mean'?'Médias por queda':'Totais')+' · '+m.games.length+' quedas da equipe · mínimo '+s.min+' Q',54,252,972);
+ const height=Math.min(136,Math.floor(870/Math.max(rows.length,1)));ctx.font='bold 23px sans-serif';ctx.fillText('JOGADOR',70,322);['Q','ABATES','DANO','ASSIST.'].forEach((v,i)=>{ctx.textAlign='right';ctx.fillText(v,[490,650,838,1010][i],322);});ctx.textAlign='left';
+ rows.forEach((p,i)=>{const y=346+i*height;ctx.fillStyle='#15243b';ctx.fillRect(54,y,972,height-7);ctx.fillStyle=p.color;ctx.fillRect(54,y,6,height-7);ctx.font='bold 31px sans-serif';ctx.fillStyle='#fff';ctx.fillText(p.name,74,y+Math.min(48,height/2),350);ctx.font='22px sans-serif';ctx.fillStyle='#a9bbd6';ctx.fillText(p.role||'Jogador',74,y+Math.min(81,height*.78),350);ctx.font='bold 30px sans-serif';ctx.textAlign='right';[p.rows.length,...keys.map(k=>s.mode==='mean'?p.means[k]:p.totals[k])].forEach((v,j)=>{ctx.fillStyle='#8ddfff';ctx.fillText(f(v),[490,650,838,1010][j],y+Math.min(48,height/2),j===2?180:145);});ctx.textAlign='left';});ctx.fillStyle='#b9cce5';ctx.font='23px sans-serif';ctx.fillText('centralfreefire.com.br  ·  Estatísticas das partidas registradas',54,1295,972);save(c.toDataURL('image/png'),'elenco-'+m.team+'.png');
+}
+export function renderRoster(d,m,s){
+ if(!m.games.length)return '<h2>Desempenho do elenco</h2><p>A equipe não disputou partidas neste recorte.</p>';
+ return '<header class="rx-roster-title"><div><p class="rx-kicker">Raio-X coletivo · '+e(phaseLabel(d,m.stage))+'</p><h2>Desempenho do elenco</h2><p>'+m.active.length+' jogadores utilizados · '+m.games.length+' quedas da equipe</p></div>'+img(m.meta.logo)+'</header><div class="rx-roster-jump">'+[['roster-numbers','Estatísticas'],['roster-trend','Evolução'],['roster-lineups','Escalações'],['roster-heat','Queda a queda'],['roster-highlights','Destaques'],['roster-compare','Comparar elencos']].map(([id,l])=>'<button type="button" data-roster-jump="'+id+'">'+l+'</button>').join('')+'</div><div class="rx-roster-controls">'+select('metric','Estatística',keys.map(k=>[k,names[k]]),s.metric)+select('mode','Exibir',[['total','Totais'],['mean','Médias por queda']],s.mode)+select('share','Participação',[['all','Campanha inteira'],['on','Somente quando jogou']],s.share)+'<label>Mínimo de quedas<input data-roster="min" type="number" min="1" max="'+m.games.length+'" value="'+s.min+'"></label></div>'+leaderCards(m,s)+section('roster-numbers','Estatísticas e participação',distribution(m,s)+'<h4>Tabela do elenco</h4><p>Clique no nome para abrir o Raio-X individual. Ordene pelas colunas. A participação da tabela usa o total do time.</p>'+sortTable(m,s)+'<div class="rx-roster-jump"><button type="button" data-roster-export="csv">Exportar CSV (Excel)</button><button type="button" data-roster-export="png">Gerar arte 4:5</button></div>',true)+section('roster-trend','Evolução dos jogadores',trend(m,s))+section('roster-lineups','Escalações, quartetos e duplas',lineups(m,s))+section('roster-heat','Mapa de desempenho do elenco',heat(m,s))+section('roster-highlights','Recordes, regularidade e destaques',highlights(m,s))+section('roster-compare','Comparar elencos por função',compareRosters(d,m,s));
+}
+export function defaultState(m,mode='mean'){return {metric:'kills',mode:mode==='total'?'total':'mean',share:'all',min:1,lineupMin:Math.min(6,Math.max(1,m.games.length)),sort:'kills',direction:-1,trend:'day',trendValue:'mean',heatRound:0,other:'',hidden:new Set()};}
+export function mountRoster(root,d,team,stage,mode){
+ if(!root)return;const m=rosterModel(d,team,stage),s=defaultState(m,mode);
+ function paint(keep=false){const open=keep?new Set([...root.querySelectorAll('details.rx-roster-section[open]')].map(x=>x.id)):null;root.innerHTML=renderRoster(d,m,s);if(open)for(const x of root.querySelectorAll('details.rx-roster-section'))x.open=open.has(x.id);}
+ paint();
+ root.addEventListener('change',event=>{const el=event.target,k=el.dataset.roster;if(el.dataset.rosterPlayer){if(el.checked)s.hidden.delete(el.dataset.rosterPlayer);else s.hidden.add(el.dataset.rosterPlayer);paint(true);return;}if(!k)return;const n=el.value;s[k]=['min','lineupMin'].includes(k)?Math.max(1,Math.min(m.games.length,Math.trunc(Number(n)||1))):k==='heatRound'?Number(n):n;paint(true);root.querySelector('[data-roster="'+k+'"]')?.focus({preventScroll:true});});
+ root.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;const b=button.dataset;
+ if(b.rosterSort){s.direction=s.sort===b.rosterSort?-s.direction:b.rosterSort==='name'?1:-1;s.sort=b.rosterSort;paint(true);return;}
+ if(b.rosterJump){const target=root.querySelector('#'+b.rosterJump);if(target){target.open=true;target.scrollIntoView({block:'start',behavior:'smooth'});}return;}
+ if(b.rosterExport){exportRoster(m,s,b.rosterExport);return;}
+ if(b.rosterGame){const g=m.games.find(x=>x.key===b.rosterGame),p=m.byId.get(b.rosterId),v=g?.values[p?.id];if(!v)return;root.querySelector('[data-roster-detail]').innerHTML='<strong>'+e(p.name+' · '+gameLabel(g)+' · '+g.map)+'</strong><p>'+keys.map(k=>names[k]+': '+f(v[k])+' ('+pct(per(v[k],g.totals[k]))+' da equipe)').join(' · ')+' · '+f(g.points)+' pontos do time'+(g.win?' · Booyah':'')+'</p>';}
+ });
+}
