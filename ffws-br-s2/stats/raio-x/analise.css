@@ -1,24 +1,23 @@
-.s2-analysis{--panel:#101b2d;--line:#283953;--ink:#f2f6ff;--soft:#b3c2d8;--aqua:#71dfff;max-width:1180px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 80px;color:var(--ink);font:16px/1.45 "Segoe UI",sans-serif}
-.s2-analysis .cff-section-trail{padding:0;margin:0 0 24px}
-.analysis-header{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:16px 0 22px;border-bottom:2px solid var(--aqua)}
-.analysis-header p{margin:0;color:var(--aqua);font-weight:750;font-size:.76rem;letter-spacing:.12em}
-.analysis-header h1{font-size:clamp(2.7rem,7vw,5.8rem);line-height:1;margin:7px 0 0;letter-spacing:-.055em;color:var(--ink)}
-.s2-analysis #coverage,.s2-analysis small{color:var(--soft)}
-.s2-analysis form:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(120px,1fr)) minmax(190px,1.4fr);gap:12px;margin:22px 0}
-.s2-analysis label{display:grid;gap:5px;color:var(--soft);font-size:.85rem;font-weight:600}
-.s2-analysis input,.s2-analysis select,.s2-analysis button{font:inherit;color:var(--ink)}
-.s2-analysis input,.s2-analysis select{width:100%;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px}
-.s2-analysis button{background:transparent;border:0;color:var(--aqua);text-align:left;cursor:pointer;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
-.s2-analysis h2{margin:20px 0 10px;color:var(--ink);font-size:1.45rem}
-.s2-analysis h3{font-size:1.05rem;margin:0 0 10px;color:var(--soft)}
-.s2-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.s2-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2.4vw,24px)}
-.s2-box p{margin:8px 0 0}.s2-value{display:block;font:800 clamp(1.8rem,5vw,3.3rem)/1.1 "Segoe UI",sans-serif;color:var(--aqua)}
-.s2-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
-.s2-analysis table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
-.s2-analysis th,.s2-analysis td{border-bottom:1px solid var(--line);padding:9px;text-align:left;white-space:nowrap}
-.s2-analysis th{background:var(--panel);color:var(--soft)}.s2-analysis tr:last-child td{border-bottom:0}
-.s2-analysis details{margin-top:10px}.s2-analysis summary{cursor:pointer;color:var(--aqua)}
-.s2-analysis .result-list{display:flex;flex-wrap:wrap;gap:2px 18px}
-.s2-analysis svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:6px}
-@media(max-width:700px){.s2-analysis form:not([hidden]){grid-template-columns:1fr 1fr}.analysis-header{display:block}.analysis-header #coverage{display:block;margin-top:12px}.s2-cards{grid-template-columns:1fr}.s2-analysis th,.s2-analysis td{padding:7px}}
+/* S2 additions to the original Mundial stylesheet. */
+.rx-s2-extra{border-top:1px solid var(--rx-rule,#2b3b53);padding:20px 0;margin-top:8px}
+.rx-s2-extra h2,.rx-s2-card h2{font-size:1.25rem;margin:0 0 5px;color:#edf3ff}
+.rx-s2-extra>p,.rx-s2-card p{color:#b8c8df;font-size:.82rem;line-height:1.5}
+.rx-s2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:14px 0}
+.rx-s2-grid.rx-s2-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rx-s2-card{padding:18px;background:#141f32;border:1px solid #2d405c;border-radius:10px;min-width:0}
+.rx-s2-card h3,.rx-s2-two h3{margin:0 0 8px;color:#b8c8df;font-size:.88rem}
+.rx-s2-number{display:block;font-size:clamp(1.7rem,3vw,2.65rem);font-weight:900;letter-spacing:-.035em;color:#8ddfff;line-height:1.1;margin-bottom:7px}
+.rx-s2-card .rx-bar{display:block;margin:12px 0 0}
+.rx-s2-table{overflow:auto;border:1px solid #2b3b53;border-radius:8px;margin-top:12px}
+.rx-s2-table table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums;color:#edf3ff}
+.rx-s2-table th,.rx-s2-table td{text-align:left;padding:9px 12px;border-bottom:1px solid #25374f;white-space:nowrap}
+.rx-s2-table th{color:#b6c5dc;background:#162238}.rx-s2-table tr:last-child td{border:0}
+.rx-s2-pick,.rx-s2-chips button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:750;color:#8ddfff;background:none;border:0;cursor:pointer;text-align:left;padding:3px}
+.rx-s2-pick:hover{text-decoration:underline}
+.rx-s2-chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.rx-s2-chips button{border:1px solid #334760;border-radius:8px;background:#142137;padding:7px 10px}
+.rx-s2-chips button[aria-pressed=true]{border-color:#00c9f4;color:#fff;background:#18394c}
+.rx-s2-plot{width:100%;height:auto;display:block;margin:12px 0}
+.rx-s2-card details{margin-top:10px;font-size:.8rem;color:#b8c8df}.rx-s2-card summary{cursor:pointer;color:#8ddfff}
+.rx-s2-champion{display:block;width:100px;height:100px;object-fit:contain;margin-bottom:10px}
+@media(max-width:720px){.rx-s2-grid.rx-s2-two{grid-template-columns:1fr}.rx-s2-card{padding:13px}.rx-s2-table th,.rx-s2-table td{padding:7px 9px}}

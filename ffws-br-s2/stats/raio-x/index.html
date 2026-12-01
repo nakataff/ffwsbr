@@ -4,8 +4,8 @@
   <base href="/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Raio-X da S2 · FFWS Brasil 2026 | Central Free Fire</title>
-  <meta name="description" content="Explore as melhores quedas, os melhores dias e os recordes de jogadores e equipes da FFWS Brasil 2026 S2.">
+  <title>Raio-X da S2 · FFWS Brasil 2026 S2 | Central Free Fire</title>
+  <meta name="description" content="Explore jogadores, equipes, recordes e a disputa pelas vagas no Mundial da FFWS Brasil 2026 S2.">
   <link rel="canonical" href="https://centralfreefire.com.br/ffws-br-s2/stats/raio-x/">
   <link rel="icon" href="/central%20free%20fire.webp">
   <link rel="stylesheet" href="/css/bundle.min.css?v=20260904-sidebar-nested-v22">
@@ -16,8 +16,10 @@
   <script defer src="/js/shared-navigation.js?v=20261201-historico"></script>
   <script defer src="/js/public-shell.min.js?v=20261011-header-actions-v2"></script>
   <script type="module" src="/js/public-account.js?v=20261111-account-on-demand-v1"></script>
-  <link rel="stylesheet" href="/ffws-br-s2/stats/raio-x/analise.css">
-  <script type="module" src="/ffws-br-s2/stats/raio-x/analise.mjs"></script>
+  <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/raio-x.css?v=11">
+  <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/panorama.css?v=20261129-rxpanorama-v2">
+  <script type="module" src="/ffws-br-s2/stats/raio-x/analise.mjs?v=20261201-layout-mundial-v2"></script>
+  <link rel="stylesheet" href="/ffws-br-s2/stats/raio-x/analise.css?v=20261201-layout-mundial-v2">
 </head>
 <body class="cff-analysis-route">
 <header class="cff-public-topbar">
@@ -34,14 +36,50 @@
   <div class="cff-public-search"><div class="cff-public-search-row"><input id="cff-public-search-input" type="search" placeholder="BUSCAR JOGADOR, EQUIPE OU PÁGINA..." autocomplete="off" aria-label="Buscar no site"><button id="cff-public-search-submit" type="button" aria-label="Buscar">⌕</button></div><div id="cff-public-search-results" class="cff-public-search-results"></div></div>
 </header>
 <div class="cff-public-overlay" id="cff-public-overlay"></div><aside class="cff-public-sidebar" id="cff-public-sidebar" aria-label="Menu lateral"><div class="cff-public-sidebar-head"><span>MENU</span><button class="cff-public-sidebar-close" id="cff-public-menu-close" type="button" aria-label="Fechar menu">✕</button></div><nav class="cff-public-sidebar-nav" id="cff-public-sidebar-nav"></nav></aside>
-<main class="s2-analysis">
-<nav class="cff-section-trail" aria-label="Localização"><a href="/ffws-br-s2/inicio">FFWS BR S2</a><span aria-hidden="true">/</span><a href="/ffws-br-s2/stats">Estatísticas</a><span aria-hidden="true">/</span><strong aria-current="page">Raio-X</strong></nav>
-<header class="analysis-header"><div><p>FFWS BRASIL 2026 · SPLIT 2</p><h1>Raio-X da S2</h1></div><span id="coverage"></span></header>
-<form id="filters" hidden>
-<label>Categoria<select aria-label="Categoria" name="type"><option value="player">Jogadores</option><option value="team">Equipes</option></select></label>
-<label>Fase<select aria-label="Fase" name="stage"><option value="">Todas as fases</option><option value="classificatoria">Classificatória</option><option value="segundaFase">Segunda Fase</option><option value="final">Grande Final</option></select></label>
-<label>Estatística<select aria-label="Estatística" name="metric"></select></label>
-<label>Buscar<input type="search" name="search" placeholder="Nome do jogador ou equipe" autocomplete="off"></label>
-</form>
-<div id="analysis" aria-live="polite"><p>Carregando as quedas…</p></div>
-</main></body></html>
+<main class="rx-page">
+  <nav class="rx-breadcrumb" aria-label="Localização"><a href="/ffws-br-s2/inicio/">WB 2026 S2</a><span aria-hidden="true">/</span><a href="/ffws-br-s2/stats/">Estatísticas</a><span aria-hidden="true">/</span><span aria-current="page">Raio-X</span></nav>
+  <section class="rx-edition-banner" aria-label="WB 2026 S2 encerrado · Fluxo campeão">
+    <div class="rx-edition-banner-main">
+      <img class="rx-edition-banner-logo" src="/Fluxo%202.webp" alt="Escudo do Fluxo W7M" width="68" height="68">
+      <div>
+        <p>FFWS BRASIL 2026 S2 · CAMPEONATO ENCERRADO</p>
+        <h2>O Brasil tem dono: <span>Fluxo W7M</span></h2>
+        <small>198 pontos e 4 Booyahs na final · tetracampeão brasileiro</small>
+      </div>
+    </div>
+    <div class="rx-edition-banner-side">
+      <div class="rx-edition-banner-mvp"><span>LÍDER DE ABATES DA FINAL</span><strong>MT7</strong><small>42 abates · 30.596 de dano</small></div>
+      <button type="button" id="rx-open-panorama" class="rx-edition-banner-action">Ver o panorama</button>
+    </div>
+  </section>
+  <div class="rx-controls" id="rx-controls" role="group" aria-label="Explorar os resultados" hidden>
+    <div class="rx-search">
+      <input id="rx-search" type="search" role="combobox" aria-label="Buscar jogador ou equipe no Raio-X" placeholder="Buscar jogador ou equipe" aria-autocomplete="list" aria-expanded="false" aria-controls="rx-search-results" autocomplete="off">
+      <div class="rx-suggestions" id="rx-suggestions" hidden>
+        <ul id="rx-search-results" role="listbox" aria-label="Jogadores e equipes"></ul>
+        <p id="rx-search-empty" role="status" hidden>Nenhum jogador ou equipe encontrado.</p>
+      </div>
+    </div>
+    <button type="button" id="rx-filters-toggle" class="rx-filters-toggle" aria-expanded="false" aria-controls="rx-filter-fields">Mais filtros</button>
+    <div class="rx-filter-fields" id="rx-filter-fields" hidden>
+      <label>Fase<select name="fase"></select></label>
+      <label>Categoria<select name="tipo"><option value="players">Jogadores</option><option value="teams">Equipes</option></select></label>
+      <label id="rx-size-control" hidden>Quedas na rodada<select name="quedas"></select></label>
+    </div>
+    <div class="rx-tabs" role="tablist" aria-label="Visões do Raio-X">
+      <button type="button" id="rx-tab-media" role="tab" data-view="media" aria-controls="rx-panel" aria-selected="true">Campanha</button>
+      <button type="button" id="rx-tab-evolucao" role="tab" data-view="evolucao" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Evolução</button>
+      <button type="button" id="rx-tab-rodada" role="tab" data-view="rodada" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Recordes</button>
+      <button type="button" id="rx-tab-projecao" role="tab" data-view="projecao" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Vagas no Mundial</button>
+      <button type="button" id="rx-tab-fases" role="tab" data-view="fases" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Entre fases</button>
+      <button type="button" id="rx-tab-panorama" role="tab" data-view="panorama" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Panorama</button>
+    </div>
+  </div>
+  <section class="rx-sheet" id="rx-panel" role="tabpanel" aria-labelledby="rx-tab-media">
+    <div class="rx-masthead"><span>Raio-X da S2</span><span>FFWS Brasil 2026 S2</span></div>
+    <p id="rx-announcement" class="rx-sr-only" role="status"></p>
+    <div id="rx-story"><h1 id="rx-headline">Raio-X da S2</h1><p role="status">Carregando os resultados…</p></div>
+  </section>
+</main>
+</body>
+</html>
