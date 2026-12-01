@@ -1,9 +1,12 @@
+import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament} from '/js/raio-x-tournament.mjs?v=20261201-tour-v1';
 import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v3';
 import {extraCampaign,extraRecords,renderSlots,renderBetween,renderOverview} from './s2-extra.mjs?v=3';
 import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './s2-advanced.mjs?v=2';
 const BASE='/ffws-br-s2/';
 const views={media:'Campanha',evolucao:'Evolução',rodada:'Recordes',projecao:'Vagas no Mundial',fases:'Entre fases',panorama:'Panorama',comparador:'Comparador',ranking:'Ranking'};
 const compareLimit=4;
+Object.assign(views,{'tour-overview':'Visão geral','tour-maps':'Mapas','tour-records':'Recordes','tour-games':'Quedas','tour-trend':'Evolução','tour-analysis':'Análises',elenco:'Elenco'});
+const tournamentViews=new Set([...tourViews,'panorama','projecao']);
 const phaseLabels={classificatoria:'Classificatória',segundaFase:'Segunda Fase',final:'Grande Final'};
 const metrics={
  players:{kills:{column:1,label:'Abates',unit:'abates'},damage:{column:2,label:'Dano',unit:'de dano'},assists:{column:3,label:'Assistências',unit:'assistências'}},
@@ -60,6 +63,7 @@ const options=items=>items.map(([value,label])=>`<option value="${esc(value)}">$
 const bar=(value,max)=>max>0?Math.max(0,Math.min(100,value/max*100)):0;
 
 function boot(data){
+ normalizeMaps(data);const tournament=tournamentModel(data);
  addGeneral(data);
  const explorer=document.getElementById('rx-controls');
  const story=document.getElementById('rx-story');
@@ -83,7 +87,8 @@ function boot(data){
   const phase=params.get('fase'),type=params.get('tipo'),view=params.get('visao'),metric=params.get('metrica');
   state.fase=Object.hasOwn(data.phases,phase)?phase:'geral';
   state.tipo=type==='teams'?'teams':'players';
-  state.visao=Object.hasOwn(views,view)?view:'media';
+  state.visao=Object.hasOwn(views,view)?view:(type||params.get('id')?'media':'tour-overview');
+  const tourDefaults={"tourMetric":"kills","tourMode":"mean","tourType":"match","tourLevel":"drop","tourWindow":"6","tourOrder":"high","tourMap":"","tourMin":"6","tourDay":"","tourGameOrder":"recent","tourPage":"0","tourGame":"","tourPlayerMetric":"kills"};for(const k of Object.keys(tourDefaults))state[k]=params.get(k)??tourDefaults[k];
   state.metrica=Object.hasOwn(metrics[state.tipo],metric)?metric:Object.keys(metrics[state.tipo])[0];
   state.id=params.get('id')||'';
   for(const key of ['agregar','duel','equal','duelWindow','rankMetric','rankMap','rankRole','rankMin'])state[key]=params.get(key)||'';
@@ -102,6 +107,7 @@ function boot(data){
    if(state[key]&&!(state.visao!=='rodada'&&['rodada','quedas'].includes(key)))next.searchParams.set(key,state[key]);
    else next.searchParams.delete(key);
   }
+  for(const k of ["tourMetric","tourMode","tourType","tourLevel","tourWindow","tourOrder","tourMap","tourMin","tourDay","tourGameOrder","tourPage","tourGame","tourPlayerMetric"]){if(tourViews.includes(state.visao)&&state[k]!==undefined&&state[k]!=='')next.searchParams.set(k,state[k]);else next.searchParams.delete(k);}
   next.searchParams.delete('comparar');
   if(state.visao==='evolucao'){
    for(const id of state.comparar)next.searchParams.append('comparar',id);
@@ -119,6 +125,11 @@ function boot(data){
  function showPanorama(){renderOverview(story,data);announce.textContent='Panorama da FFWS Brasil S2';}
 
  function render(writeUrl=false){
+  if(state.visao==='elenco')state.tipo='teams';
+  const tourArea=tournamentViews.has(state.visao),isTournament=tourViews.includes(state.visao);
+  const area=tourArea?'torneio':state.tipo==='teams'?'equipes':'jogadores';
+  for(const b of explorer.querySelectorAll('[data-area]')){b.setAttribute('aria-selected',String(b.dataset.area===area));}
+  for(const tab of tabs){tab.hidden=tourArea?!tournamentViews.has(tab.dataset.view):tournamentViews.has(tab.dataset.view)||(tab.dataset.view==='elenco'&&state.tipo!=='teams');}
   const isProjection=state.visao==='projecao';
   const isBetween=state.visao==='fases';
   const isPanorama=state.visao==='panorama';
@@ -126,6 +137,9 @@ function boot(data){
   primarySearch.closest('.rx-search').hidden=isProjection||isPanorama;
   filterToggle.hidden=isProjection||isPanorama;
   filterFields.hidden=isProjection||isPanorama||filterToggle.getAttribute('aria-expanded')!=='true';
+  if(isTournament){primarySearch.closest('.rx-search').hidden=true;filterToggle.hidden=true;filterFields.hidden=true;}
+  controls.tipo.closest('label').hidden=true;
+  primarySearch.placeholder=state.tipo==='teams'?'Buscar equipe':'Buscar jogador';primarySearch.dataset.searchType=state.tipo;
   for(const tab of tabs){
    const active=tab.dataset.view===state.visao;
    tab.setAttribute('aria-selected',String(active));
@@ -137,6 +151,8 @@ function boot(data){
   controls.agregar.value=state.agregar;
   controls.agregar.closest('label').hidden=state.visao!=='media';
   document.getElementById('rx-size-control').hidden=true;
+  if(isTournament){if(writeUrl)updateUrl();renderTournament(story,tournament,state);announce.textContent=views[state.visao];return;}
+  if(state.visao==='elenco'){state.tipo='teams';const ids=Object.keys(data.teams).filter(id=>data.phases[state.fase].rounds.some(r=>r.teams[id]?.length));if(!ids.includes(state.id))state.id=ids[0]||'';if(writeUrl)updateUrl();story.innerHTML='<p class="rx-kicker">Elenco · '+esc(data.phases[state.fase].name)+'</p><h1 id="rx-headline">'+esc(data.teams[state.id]?.name||'Elenco')+'</h1><div class="rx-adv-controls"><label>Equipe<select data-advanced="id">'+options(ids.map(id=>[id,data.teams[id].name]))+'</select></label></div><section id="rx-roster" class="rx-roster"></section>';if(state.id)mountRoster(story.querySelector('#rx-roster'),data,state.id,state.fase,state.agregar);return;}
   if(state.visao==='comparador'||state.visao==='ranking'){if(writeUrl)updateUrl();if(state.visao==='comparador')renderCompare(story,data,state);else renderRanking(story,data,state);return;}
   if(isProjection){
    if(writeUrl)updateUrl();
@@ -308,6 +324,7 @@ function boot(data){
   render(true);
  });
  story.addEventListener('change',event=>{
+  const tf=event.target.dataset.tourFilter;if(tf){state[tf]=event.target.value;if(tf==='fase'){state.tourMap='';state.tourDay='';}if(tf==='tourType'){state.tourMetric='kills';}if(['fase','tourMap','tourDay','tourGameOrder'].includes(tf)){state.tourPage='0';state.tourGame='';}render(true);story.querySelector('[data-tour-filter="'+tf+'"]')?.focus({preventScroll:true});return;}
   const k=event.target.dataset.advanced;
   if(k){state[k]=event.target.value;if(k==='rankMin')state[k]=String(Math.min(133,Math.max(1,Math.trunc(Number(state[k])||1))));if(k==='fase'){state.rodada=null;state.quedas=null;state.rankMap='';}if(k==='tipo'){state.id='';state.duel='';state.rankMetric='';state.rankRole='';state.metrica=Object.keys(metrics[state.tipo])[0];state.comparar=[];}render(true);return;}
   if(event.target.id!=='rx-metric')return;
@@ -316,6 +333,7 @@ function boot(data){
   story.querySelector('#rx-metric')?.focus({preventScroll:true});
  });
  story.addEventListener('click',event=>{
+  const tb=event.target.closest('[data-tour-view],[data-tour-map],[data-tour-map-games],[data-tour-match],[data-tour-close],[data-tour-page],[data-tour-export]');if(tb){const b=tb.dataset;if(b.tourExport){exportTournament(tournament,state,b.tourExport);return;}if(b.tourView){state.visao=b.tourView;}if(b.tourMap){state.tourMap=b.tourMap;state.visao='tour-maps';}if(b.tourMapGames){state.tourMap=b.tourMapGames;state.tourDay='';state.tourPage='0';state.tourGame='';state.visao='tour-games';}if(b.tourMatch){state.tourGame=b.tourMatch;state.visao='tour-games';}if(b.tourClose)state.tourGame='';if(b.tourPage!==undefined){state.tourPage=b.tourPage;state.tourGame='';}render(true);if(b.tourMatch)story.querySelector('.rx-tour-game-detail')?.scrollIntoView({block:'start'});return;}
   const heat=event.target.closest('[data-heat]');if(heat){story.querySelector('#rx-heat-detail').innerHTML=heatDetail(data,state,Number(heat.dataset.heat));return;}
   const exportButton=event.target.closest('[data-rank-export]');if(exportButton){exportRanking(data,state,exportButton.dataset.rankExport);return;}
   const action=event.target.closest('[data-rx-pick],[data-rx-view],[data-rx-slot]');
@@ -338,24 +356,26 @@ function boot(data){
   render(true);
   story.querySelector('[data-row][aria-pressed="true"]')?.focus({preventScroll:true});
  });
+ const remembered={teams:'',players:''};
+ for(const b of explorer.querySelectorAll('[data-area]'))b.addEventListener('click',()=>{const area=b.dataset.area;if(!tournamentViews.has(state.visao))remembered[state.tipo]=state.id;if(area==='torneio'){state.visao='tour-overview';}else{state.tipo=area==='equipes'?'teams':'players';state.id=remembered[state.tipo]||'';state.visao='media';state.metrica=Object.keys(metrics[state.tipo])[0];state.comparar=[];state.duel='';state.rankMetric='';state.rankRole='';state.rodada=null;state.quedas=null;}render(true);});
  for(const [index,tab] of tabs.entries()){
   tab.addEventListener('click',()=>{
    state.visao=tab.dataset.view;
    render(true);
   });
   tab.addEventListener('keydown',event=>{
-   const next={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1}[event.key];
+   const visible=tabs.filter(t=>!t.hidden),idx=visible.indexOf(tab),next={ArrowLeft:(idx+visible.length-1)%visible.length,ArrowRight:(idx+1)%visible.length,Home:0,End:visible.length-1}[event.key];
    if(next===undefined)return;
    event.preventDefault();
-   tabs[next].click();
-   tabs[next].focus();
+   visible[next].click();
+   visible[next].focus();
   });
  }
  window.addEventListener('popstate',()=>{read();render();});
  document.getElementById('rx-open-panorama')?.addEventListener('click',()=>{
-  state.visao='panorama';
+  state.visao='tour-overview';
   render(true);
-  document.getElementById('rx-tab-panorama')?.focus({preventScroll:true});
+  document.getElementById('rx-tab-tour-overview')?.focus({preventScroll:true});
  });
  read();
  render();
@@ -473,7 +493,7 @@ function attachSearch(input,catalog,select){
  function show(){
   const query=normalizeSearch(input.value);
   if(!query){close();return;}
-  matches=catalog.map(entry=>({entry,score:Math.min(...entry.terms.map(term=>term===query?0:term.startsWith(query)?1:term.includes(query)?2:3))}))
+  matches=catalog.filter(entry=>!input.dataset.searchType||entry.type===input.dataset.searchType).map(entry=>({entry,score:Math.min(...entry.terms.map(term=>term===query?0:term.startsWith(query)?1:term.includes(query)?2:3))}))
    .filter(row=>row.score<3).sort((a,b)=>a.score-b.score||a.entry.name.localeCompare(b.entry.name,'pt-BR'))
    .slice(0,7).map(row=>row.entry);
   list.innerHTML=matches.map((entry,index)=>`<li id="${list.id}-${index}" role="option" aria-selected="false" data-result="${index}"><strong>${esc(entry.name)}</strong><span>${esc(entry.label)}</span></li>`).join('');

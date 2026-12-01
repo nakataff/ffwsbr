@@ -19,8 +19,9 @@
   <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/raio-x.css?v=11">
   <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/panorama.css?v=20261129-rxpanorama-v2">
   <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/advanced.css?v=20261201-1">
-  <script type="module" src="/ffws-global-2026/stats/raio-x/raio-x.mjs?v=20261201-roster-v3"></script>
-  <link rel="stylesheet" href="/css/raio-x-roster.css?v=20261201-roster-v3">
+  <script type="module" src="/ffws-global-2026/stats/raio-x/raio-x.mjs?v=20261201-tour-v1"></script>
+  <link rel="stylesheet" href="/css/raio-x-roster.css?v=20261201-tour-v1">
+  <link rel="stylesheet" href="/css/raio-x-tournament.css?v=20261201-tour-v1">
 </head>
 <body class="cff-analysis-route">
 <header class="cff-public-topbar">
@@ -54,6 +55,7 @@
     </div>
   </section>
   <div class="rx-controls" id="rx-controls" role="group" aria-label="Explorar os resultados" hidden>
+    <div class="rx-area-tabs" role="group" aria-label="Área do Raio-X"><button type="button" data-area="torneio" aria-selected="true">Torneio</button><button type="button" data-area="equipes" aria-selected="false">Equipes</button><button type="button" data-area="jogadores" aria-selected="false">Jogadores</button></div>
     <div class="rx-search">
       <input id="rx-search" type="search" role="combobox" aria-label="Buscar jogador ou equipe no Raio-X" placeholder="Buscar jogador ou equipe" aria-autocomplete="list" aria-expanded="false" aria-controls="rx-search-results" autocomplete="off">
       <div class="rx-suggestions" id="rx-suggestions" hidden>
@@ -69,14 +71,21 @@
       <label id="rx-size-control" hidden>Quedas na rodada<select name="quedas"></select></label>
     </div>
     <div class="rx-tabs" role="tablist" aria-label="Visões do Raio-X">
+      <button type="button" id="rx-tab-tour-overview" role="tab" data-view="tour-overview" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Visão geral</button>
+      <button type="button" id="rx-tab-tour-maps" role="tab" data-view="tour-maps" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Mapas</button>
+      <button type="button" id="rx-tab-tour-records" role="tab" data-view="tour-records" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Recordes</button>
+      <button type="button" id="rx-tab-tour-games" role="tab" data-view="tour-games" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Quedas</button>
+      <button type="button" id="rx-tab-tour-trend" role="tab" data-view="tour-trend" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Evolução</button>
+      <button type="button" id="rx-tab-tour-analysis" role="tab" data-view="tour-analysis" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Análises</button>
       <button type="button" id="rx-tab-media" role="tab" data-view="media" aria-controls="rx-panel" aria-selected="true">Campanha</button>
+      <button type="button" id="rx-tab-elenco" role="tab" data-view="elenco" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Elenco</button>
       <button type="button" id="rx-tab-evolucao" role="tab" data-view="evolucao" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Evolução</button>
       <button type="button" id="rx-tab-rodada" role="tab" data-view="rodada" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Recordes</button>
       <button type="button" id="rx-tab-projecao" role="tab" data-view="projecao" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Projeções</button>
       <button type="button" id="rx-tab-fases" role="tab" data-view="fases" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Entre fases</button>
       <button type="button" id="rx-tab-comparador" role="tab" data-view="comparador" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Comparador</button>
       <button type="button" id="rx-tab-ranking" role="tab" data-view="ranking" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Ranking</button>
-      <button type="button" id="rx-tab-panorama" role="tab" data-view="panorama" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Panorama</button>
+      <button type="button" id="rx-tab-panorama" role="tab" data-view="panorama" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Classificação</button>
     </div>
   </div>
   <section class="rx-sheet" id="rx-panel" role="tabpanel" aria-labelledby="rx-tab-media">
