@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Raio-X da S2 · FFWS Brasil 2026 | Central Free Fire</title>
+  <meta name="description" content="Explore as melhores quedas, os melhores dias e os recordes de jogadores e equipes da FFWS Brasil 2026 S2.">
+  <link rel="canonical" href="https://centralfreefire.com.br/ffws-br-s2/stats/raio-x/">
+  <link rel="icon" href="/central%20free%20fire.webp">
+  <link rel="stylesheet" href="/css/bundle.min.css?v=20260904-sidebar-nested-v22">
+  <link rel="stylesheet" href="/css/public-shell.css?v=20260901-nav-unified-v11">
+  <link rel="stylesheet" href="/css/shared-navigation.css?v=20261201-historico">
+  <script defer src="/js/config.min.js?v=20261020-chat-layout-v1"></script>
+  <script defer src="/js/season-routes.js?v=20261026-world-players-v1"></script>
+  <script defer src="/js/shared-navigation.js?v=20261201-historico"></script>
+  <script defer src="/js/public-shell.min.js?v=20261011-header-actions-v2"></script>
+  <script type="module" src="/js/public-account.js?v=20261111-account-on-demand-v1"></script>
+  <link rel="stylesheet" href="/ffws-br-s2/stats/raio-x/analise.css">
+  <script type="module" src="/ffws-br-s2/stats/raio-x/analise.mjs"></script>
+</head>
+<body class="cff-analysis-route">
+<header class="cff-public-topbar">
+  <div class="cff-public-left">
+    <button class="cff-public-menu-button" id="cff-public-menu-open" type="button" aria-label="Abrir menu">☰</button>
+    <div class="cff-public-teams">
+      <button class="cff-public-teams-button" id="cff-public-teams-toggle" type="button" aria-expanded="false">EQUIPES ▼</button>
+      <div class="cff-public-teams-dropdown" id="cff-public-teams-dropdown">
+        <div class="cff-public-teams-grid" id="cff-public-teams-grid"></div>
+      </div>
+    </div>
+  </div>
+  <a class="cff-public-brand" href="index.html" aria-label="Ir para o início"><img src="central free fire.webp" alt="Central Free Fire"><span>CENTRAL FREE FIRE</span></a>
+  <div class="cff-public-search"><div class="cff-public-search-row"><input id="cff-public-search-input" type="search" placeholder="BUSCAR JOGADOR, EQUIPE OU PÁGINA..." autocomplete="off" aria-label="Buscar no site"><button id="cff-public-search-submit" type="button" aria-label="Buscar">⌕</button></div><div id="cff-public-search-results" class="cff-public-search-results"></div></div>
+</header>
+<div class="cff-public-overlay" id="cff-public-overlay"></div><aside class="cff-public-sidebar" id="cff-public-sidebar" aria-label="Menu lateral"><div class="cff-public-sidebar-head"><span>MENU</span><button class="cff-public-sidebar-close" id="cff-public-menu-close" type="button" aria-label="Fechar menu">✕</button></div><nav class="cff-public-sidebar-nav" id="cff-public-sidebar-nav"></nav></aside>
+<main class="s2-analysis">
+<nav class="cff-section-trail" aria-label="Localização"><a href="/ffws-br-s2/inicio">FFWS BR S2</a><span aria-hidden="true">/</span><a href="/ffws-br-s2/stats">Estatísticas</a><span aria-hidden="true">/</span><strong aria-current="page">Raio-X</strong></nav>
+<header class="analysis-header"><div><p>FFWS BRASIL 2026 · SPLIT 2</p><h1>Raio-X da S2</h1></div><span id="coverage"></span></header>
+<form id="filters" hidden>
+<label>Categoria<select aria-label="Categoria" name="type"><option value="player">Jogadores</option><option value="team">Equipes</option></select></label>
+<label>Fase<select aria-label="Fase" name="stage"><option value="">Todas as fases</option><option value="classificatoria">Classificatória</option><option value="segundaFase">Segunda Fase</option><option value="final">Grande Final</option></select></label>
+<label>Estatística<select aria-label="Estatística" name="metric"></select></label>
+<label>Buscar<input type="search" name="search" placeholder="Nome do jogador ou equipe" autocomplete="off"></label>
+</form>
+<div id="analysis" aria-live="polite"><p>Carregando as quedas…</p></div>
+</main></body></html>

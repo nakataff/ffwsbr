@@ -897,3 +897,8 @@ node scripts/prepare-competition-publication.cjs global --check
 A importação adiciona 480 participações em cada etapa, preserva todas as anteriores e mantém a planilha fora do Git. `home-resumo.json` e `inicio-resumo.json` recebem `conclusion`: campeão, quatro atletas que disputaram a final e o MVP com suas métricas. A home substitui a contagem da final encerrada pelo destaque do campeão; mantém as estatísticas e a tabela final no resumo estático pequeno. `equipes-resumo.json` e os perfis recebem `result` e as conquistas do campeão/MVP. O elenco reserva é registrado sem criar estatísticas de participação na final.
 
 `player-data/titles-local.json` também inclui o título coletivo dos cinco jogadores cadastrados do Fluxo e o prêmio individual de Bops. O bridge dos perfis de carreira reutiliza as estatísticas consolidadas e apresenta o resultado, sem somar duas vezes a mesma edição.
+
+
+### Raio-X da FFWS Brasil 2026 S2
+
+A rota `/ffws-br-s2/stats/raio-x/` consulta `dados.json` no próprio diretório. Para reconstruir o arquivo, rode `node scripts/build-s2-raio-x.cjs caminho/ffwsLive-2026-s2.json` na raiz. O export precisa incluir `segundaFase` e `final`. A geração combina os lançamentos por queda com a classificatória e os aliases do MVP e confere os quatro jogadores e a soma dos abates de cada equipe em cada queda.

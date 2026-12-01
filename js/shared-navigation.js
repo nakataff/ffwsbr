@@ -6,7 +6,7 @@
   const worldPages = routes('ffws-global-2026-',[['Início','inicio'],['Formato','formato'],['Knockout • Fase 1','classificatoria'],['Knockout • Fase 2','segunda-fase'],['Repescagem','last-chance'],['Grande Final','final'],['Jogadores','jogadores'],...season.slice(3)]);
   const groups = [
     ['brasil','Torneios Brasil',[
-      ['s2','WB 2026 S2',[['Início','ffws-br-s2-inicio'],...routes('ffws-br-s2-',season)]],
+      ['s2','WB 2026 S2',[['Início','ffws-br-s2-inicio'],...routes('ffws-br-s2-',season),['Raio-X da S2','/ffws-br-s2/stats/raio-x/']]],
       ['s1','WB 2026 S1',routes('/ffws-br-s1.html#',[['Classificatória','tabela'],['Final','final'],['Ranking MVP','mvp'],['Equipes','equipes'],['Datas','datas'],['Seleções da season','selecao-da-semana'],['Estatísticas gerais','stats'],['Notas CFF','notas-cff'],['Comparar jogadores','comparar-1v1']])],
       ['laff','LAFF 2026 S1',routes('laff-',season.filter(([,key]) => !['segunda-fase','final','notas','comparar'].includes(key)))],
       ['s25','WB 2025 S2',routes('ffws-br-2025-s2-',season.filter(([,key]) => key !== 'segunda-fase').concat([['Contra Squad','contra-squad']]))]
@@ -114,7 +114,64 @@
     }
     updateBottomNav(current());
   }
+  function showTrail(page) {
+    const main=document.getElementById('main-content');
+    if(!main){
+      const content=document.querySelector('main');
+      if(!content || !document.querySelector('.cff-public-topbar') || document.querySelector('nav[aria-label="Localização"],.rx-breadcrumb,[aria-label="Breadcrumb"]'))return;
+      const trail=document.createElement('nav');
+      trail.className='cff-section-trail';trail.setAttribute('aria-label','Localização');
+      const home=document.createElement('a');home.href='/';home.textContent='Início';trail.append(home);
+      function divide(){const d=document.createElement('span');d.textContent='/';d.setAttribute('aria-hidden','true');trail.append(d);}
+      const origin=new URLSearchParams(location.search).get('voltar') || document.referrer;
+      try{
+        const u=new URL(origin||'/',location.origin+'/');
+        const parent=window.CFF_SEASON_ROUTES?.pageFromPath(u.pathname)||u.hash.slice(1);
+        const entries=groups.flatMap(([, ,events])=>events.flatMap(([,title,links])=>links.map(([label,route])=>({title,label,route}))));
+        const item=entries.find(x=>x.route===parent);
+        if(item&&u.origin===location.origin&&u.pathname+u.search+u.hash!==location.pathname+location.search+location.hash){
+          divide();const a=document.createElement('a');a.href=u.pathname+u.search+u.hash;a.textContent=item.title+' · '+item.label;trail.append(a);
+        }
+      }catch{}
+      divide();const current=document.createElement('strong');current.setAttribute('aria-current','page');
+      current.textContent=document.title.split(/\s+[|·]\s+/)[0].trim()||'Página atual';trail.append(current);content.before(trail);
+      return;
+    }
+    if(!document.getElementById(page)?.classList.contains('page'))return;
+    let trail=document.getElementById('cff-section-trail');
+    if(!trail){
+      trail=document.createElement('nav');
+      trail.id='cff-section-trail';
+      trail.className='cff-section-trail';
+      trail.setAttribute('aria-label','Localização');
+      main.prepend(trail);
+    }
+    trail.hidden=page==='home';
+    if(trail.hidden)return;
+    const parts=[['Início','/']];
+    let label;
+    for(const [, , events] of groups) for(const [, title, entries] of events){
+      const i=entries.findIndex(([,route])=>route===page || (document.body.dataset.cffSeason==='s1' && route==='/ffws-br-s1.html#'+page));
+      if(i<0)continue;
+      if(i!==0) parts.push([title,href(entries[0][1])]);
+      label=i===0 ? title : entries[i][0];
+    }
+    label ||= [...historyLinks,...mainLinks,['Sobre','sobre']].find(([,route])=>route===page)?.[0]
+      || document.getElementById(page).querySelector('h1,h2')?.textContent?.trim() || page.replaceAll('-',' ');
+    trail.replaceChildren();
+    for(const [title,url] of parts){
+      const a=document.createElement('a');a.href=url;a.textContent=title;trail.append(a);
+      const divider=document.createElement('span');divider.setAttribute('aria-hidden','true');divider.textContent='/';trail.append(divider);
+    }
+    const current=document.createElement('strong');current.textContent=label;current.setAttribute('aria-current','page');trail.append(current);
+  }
+  function returnFromSection(){
+    if(window.cffGoBack)return window.cffGoBack();
+    if(history.state?.cffPrevious || (document.referrer && new URL(document.referrer).origin===location.origin && history.length>1))return history.back();
+    location.href=document.querySelector('nav[aria-label="Localização"] a:last-of-type')?.href || '/';
+  }
   function setActive(page) {
+    showTrail(page);
     document.querySelectorAll('.cff-unified-menu').forEach(root => {
       root.querySelectorAll('[data-cff-route]').forEach(a => {
         const route=a.dataset.cffRoute,isWorld=route.startsWith('ffws-global-2026-');
@@ -177,7 +234,7 @@
     if(main){
       const row=document.createElement('div');row.className='cff-mobile-return';
       const back=document.createElement('button');back.type='button';back.textContent='← Voltar';
-      back.addEventListener('click',()=>{if(window.cffGoBack)window.cffGoBack();else location.href='/index.html';});
+      back.addEventListener('click',returnFromSection);
       row.append(back);if(homeBar)main.prepend(row);else main.before(row);
     }
   }
