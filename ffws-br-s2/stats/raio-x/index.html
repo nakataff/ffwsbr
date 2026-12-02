@@ -18,10 +18,11 @@
   <script type="module" src="/js/public-account.js?v=20261111-account-on-demand-v1"></script>
   <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/raio-x.css?v=11">
   <link rel="stylesheet" href="/ffws-global-2026/stats/raio-x/panorama.css?v=20261129-rxpanorama-v2">
-  <script type="module" src="/ffws-br-s2/stats/raio-x/analise.mjs?v=20261202-tour-v3"></script>
+  <script type="module" src="/ffws-br-s2/stats/raio-x/analise.mjs?v=20261202-tour-int-v1"></script>
   <link rel="stylesheet" href="/ffws-br-s2/stats/raio-x/analise.css?v=20261201-advanced-v2">
-  <link rel="stylesheet" href="/css/raio-x-roster.css?v=20261202-tour-v3">
-  <link rel="stylesheet" href="/css/raio-x-tournament.css?v=20261202-tour-v3">
+  <link rel="stylesheet" href="/css/raio-x-roster.css?v=20261202-tour-int-v1">
+  <link rel="stylesheet" href="/css/raio-x-tournament.css?v=20261202-tour-int-v1">
+  <link rel="stylesheet" href="/css/raio-x-intelligence.css?v=20261202-int-v1">
 </head>
 <body class="cff-analysis-route">
 <header class="cff-public-topbar">
@@ -71,6 +72,7 @@
       <label id="rx-size-control" hidden>Quedas na rodada<select name="quedas"></select></label>
     </div>
     <div class="rx-tabs" role="tablist" aria-label="Visões do Raio-X">
+      <button type="button" id="rx-tab-tour-assistant" role="tab" data-view="tour-assistant" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Pergunte ao Raio-X</button>
       <button type="button" id="rx-tab-tour-overview" role="tab" data-view="tour-overview" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Visão geral</button>
       <button type="button" id="rx-tab-tour-maps" role="tab" data-view="tour-maps" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Mapas</button>
       <button type="button" id="rx-tab-tour-records" role="tab" data-view="tour-records" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Recordes</button>
@@ -84,6 +86,7 @@
       <button type="button" id="rx-tab-projecao" role="tab" data-view="projecao" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Vagas no Mundial</button>
       <button type="button" id="rx-tab-fases" role="tab" data-view="fases" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Entre fases</button>
       <button type="button" id="rx-tab-comparador" role="tab" data-view="comparador" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Comparador</button>
+      <button type="button" id="rx-tab-overall" role="tab" data-view="overall" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Overall</button>
       <button type="button" id="rx-tab-ranking" role="tab" data-view="ranking" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Ranking</button>
       <button type="button" id="rx-tab-panorama" role="tab" data-view="panorama" aria-controls="rx-panel" aria-selected="false" tabindex="-1">Classificação</button>
     </div>
