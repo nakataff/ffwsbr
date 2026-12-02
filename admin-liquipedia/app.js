@@ -807,18 +807,19 @@ function teamCompletion(t){
   const missing=[];
   if(!clean(t?.name)) missing.push('time');
   if(!players.length || players.some(p=>!clean(p?.name))) missing.push('jogadores');
-  if(staffIncluded(t,'coach')&&!clean(t?.coach?.name)) missing.push('coach');
-  if(staffIncluded(t,'analyst')&&!clean(t?.analyst?.name)) missing.push('analyst');
+  // Staff is optional: only the team name and all configured players determine completion.
   const empty=!clean(t?.name) && !players.some(p=>clean(p?.name)) && !clean(t?.coach?.name) && !clean(t?.analyst?.name);
   if(!missing.length) return {className:'team-complete',label:'COMPLETO',statusClass:'complete',missing:[]};
   if(t?.allowIncomplete) return {className:'team-accepted',label:'OK INCOMPLETO',statusClass:'accepted',missing};
   return {className:empty?'team-empty':'team-incomplete',label:empty?'NÃO PREENCHIDO':'INCOMPLETO',statusClass:empty?'empty':'incomplete',missing};
 }
+function teamCoachMissing(t){return !!clean(t?.name)&&(!staffIncluded(t,'coach')||!clean(t?.coach?.name));}
 function refreshTeamCompletion(i){
   const card=$('participantTeamCard'+i), badge=$('teamStatus'+i); if(!card||!badge) return;
   const status=teamCompletion(state.teams[i]);
   card.classList.remove('team-empty','team-incomplete','team-complete','team-accepted'); card.classList.add(status.className);
   badge.className='team-status '+status.statusClass; badge.textContent=status.label;
+  const coachNote=$('teamCoachNote'+i);if(coachNote)coachNote.classList.toggle('hidden',!teamCoachMissing(state.teams[i]));
 }
 function renderTeams(){
   const bar = $('participantsFocusBar'); if(bar) bar.innerHTML = focusBarHtml('participants', [['teamName','Time'],['playerName','Jogadores'],['playerLink','Links'],['playerTeam','Team opcional'],['playerRole','Roles'],['playerFlag','Flags dos jogadores'],['coachName','Coach'],['coachFlag','Flag coach'],['analystName','Analista'],['analystFlag','Flag analista']]);
@@ -831,7 +832,7 @@ function renderTeams(){
       <div class="team-head">
         <div class="team-number">${orderIndex+1}${rowActions("participants",orderIndex)}</div>
         <div class="focus-cell">${focusLabel('Nome/código do time depois de Opponent','participants','teamName')}<input id="teamName${i}" ${focusAttrs('participants','teamName')} value="${esc(t.name)}" oninput="updateTeamAliasInput(${i},'name',this.value)"><div id="aliasTeamName${i}" class="alias-suggestion hidden"></div><div id="dbMatchTeam${i}" class="db-match-suggestion${participantDbMatchHintHtml(i,t.name)?'':' hidden'}">${participantDbMatchHintHtml(i,t.name)}</div></div>
-        <div class="team-head-actions"><button class="tiny roster-toggle" onclick="toggleRoster('${t.uid}')">Recolher</button><span id="teamStatus${i}" class="team-status ${status.statusClass}">${esc(status.label)}</span><button tabindex="-1" class="tiny gear-btn" title="Opções deste time" onclick="toggleTeamTools(${i})">⚙</button></div>
+        <div class="team-head-actions"><button class="tiny roster-toggle" onclick="toggleRoster('${t.uid}')">Recolher</button><span class="team-status-stack"><span id="teamStatus${i}" class="team-status ${status.statusClass}">${esc(status.label)}</span><span id="teamCoachNote${i}" class="team-coach-note${teamCoachMissing(t)?'':' hidden'}">Sem coach registrado</span></span><button tabindex="-1" class="tiny gear-btn" title="Opções deste time" onclick="toggleTeamTools(${i})">⚙</button></div>
       </div>
       <div class="team-body">
         <div id="teamTools${i}" class="team-tool-panel${toolsOpen}">
@@ -1821,8 +1822,8 @@ function participantTeamWiki(t){
   const players = Array.isArray(t?.players) ? t.players : [];
   players.forEach(p => lines.push(`    |{{Person|${val(p?.name,'')}${flagAttr(hasOwn(p,'flag') ? p.flag : 'br')}${clean(p?.link) ? `|link=${clean(p.link)}` : ''}${playerTeamAttr(p?.team)}${playerRoleAttr(p?.role)}}}`));
   lines.push('    ');
-  if(staffIncluded(t,'coach')) lines.push(`    |{{Person|${val(t?.coach?.name,'')}${flagAttr(hasOwn(t?.coach,'flag') ? t.coach.flag : 'br')}|role=${clean(t?.coach?.role)||'head coach'}|type=staff}}`);
-  if(staffIncluded(t,'analyst')) lines.push(`    |{{Person|${val(t?.analyst?.name,'')}${flagAttr(hasOwn(t?.analyst,'flag') ? t.analyst.flag : 'br')}|role=${clean(t?.analyst?.role)||'analyst'}|type=staff}}`);
+  if(staffIncluded(t,'coach')&&clean(t?.coach?.name)) lines.push(`    |{{Person|${val(t?.coach?.name,'')}${flagAttr(hasOwn(t?.coach,'flag') ? t.coach.flag : 'br')}|role=${clean(t?.coach?.role)||'head coach'}|type=staff}}`);
+  if(staffIncluded(t,'analyst')&&clean(t?.analyst?.name)) lines.push(`    |{{Person|${val(t?.analyst?.name,'')}${flagAttr(hasOwn(t?.analyst,'flag') ? t.analyst.flag : 'br')}|role=${clean(t?.analyst?.role)||'analyst'}|type=staff}}`);
   lines.push('  }}');
   lines.push('}}');
   return lines.join('\n');

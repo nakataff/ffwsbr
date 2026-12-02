@@ -320,3 +320,45 @@ button[aria-pressed=true]{border-color:#38bdf8;color:#bae6fd}
 /* More compact ranking indicators and readable section navigation. */
 #sec-prize .classification-badge{min-height:0;padding:2px 0;border:0;background:none;font-size:9px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;display:block;text-align:center}
 .header-section-nav .jump-btn:not(.top-jump){width:auto;min-width:32px;padding:0 10px;font-size:11px;white-space:nowrap;font-weight:700}
+
+/* Compact two-column editor header. */
+.editor-header-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:12px 20px;padding-top:10px;padding-bottom:10px}
+.editor-header-edit,.editor-header-manage{min-width:0;display:grid;gap:6px}
+.editor-header-manage{border-left:1px solid var(--line);padding-left:17px;gap:5px}
+.editor-header-edit .header-brand-row{width:auto;gap:9px;align-items:center}
+.editor-header-edit .header-brand-row h1{font-size:17px;line-height:1.2;font-weight:750;letter-spacing:-.2px;white-space:normal;overflow:visible;text-overflow:clip}
+.editor-brand-product{font-weight:500;color:#9baec6}
+.editor-header-edit .sidebar-toggle{min-width:68px;padding:5px 9px;min-height:29px;font-size:11px;flex-shrink:0}
+.editor-header-edit .header-section-nav{display:flex;flex-wrap:wrap;gap:4px;padding:0;overflow:visible;align-items:center}
+.editor-header-edit .header-section-nav::before{display:none}
+.editor-header-edit .header-section-nav .jump-btn{height:27px;min-width:27px;border-radius:6px;font-size:11px;padding:0 7px;font-weight:650}
+.editor-header-edit .header-section-nav .top-jump{padding:0;font-size:14px}
+.editor-header-action-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
+.editor-header-action-row .tiny,.editor-header-action-row .pill{padding:5px 8px;min-height:27px;border-radius:6px;font-size:11px;line-height:1.2;white-space:nowrap}
+.editor-header-action-row .history-btn{min-width:0}
+.editor-header-action-row .editor-back{display:inline-flex;align-items:center}
+.editor-header-save-row .primary{font-weight:650}
+.editor-header-save-row button[onclick="clearAll()"]{color:#e3a4ac}
+.editor-header-manage .editor-statusbar{display:flex;justify-content:flex-end;gap:3px 10px;font-size:10px;padding:0;line-height:1.25;color:var(--muted)}
+.editor-header-manage .editor-statusbar span{min-width:0}
+.team-status-stack{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.team-coach-note{font-size:10px;font-weight:500;line-height:1.2;color:#a8b5c7;white-space:nowrap}
+.team-coach-note.hidden{display:none!important}
+@media(max-width:1050px){
+  .editor-header-grid{grid-template-columns:1fr;gap:6px;padding-top:8px;padding-bottom:8px}
+  .editor-header-manage{border-left:0;border-top:1px solid var(--line);padding:6px 0 0;grid-template-columns:1fr 1fr}
+  .editor-header-action-row{justify-content:flex-start}
+  .editor-header-save-row{justify-content:flex-end}
+  .editor-header-manage .editor-statusbar{grid-column:1/-1;justify-content:flex-start}
+}
+@media(max-width:650px){
+  .editor-header-grid{gap:5px}
+  .editor-header-edit .header-brand-row h1{font-size:15px}
+  .editor-header-edit .header-section-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .editor-header-edit .jump-btn{flex-shrink:0}
+  .editor-header-manage{grid-template-columns:1fr;gap:4px}
+  .editor-header-action-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+  .editor-header-action-row>*{flex-shrink:0}
+  .editor-header-manage .editor-statusbar{font-size:9px}
+  .team-status-stack{align-items:flex-start}
+}

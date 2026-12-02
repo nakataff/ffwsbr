@@ -5,31 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Editor de Torneios - Liquipedia</title>
   <meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="stylesheet" href="admin-liquipedia/app.css?v=20261202-editor-clean-v2">
+<link rel="stylesheet" href="admin-liquipedia/app.css?v=20261202-header-staff-v3">
 <script src="js/config.min.js?v=20261020-chat-layout-v1"></script>
 </head>
 <body class="cff-auth-pending">
 <div id="cff-camp-auth" class="editor-auth"><div><strong>Editor de Torneios</strong><p data-cff-auth-status>Validando sua sessão do painel…</p><a href="admin.html">Voltar ao painel</a></div></div>
 <header id="appHeader">
-  <div class="wrap app-header-main">
-    <div class="header-brand-row">
+  <div class="wrap editor-header-grid">
+    <div class="editor-header-edit">
+      <div class="header-brand-row">
       <button id="sidebarToggleBtn" class="tiny sidebar-toggle" onclick="toggleSidebar()" aria-expanded="false" title="Abrir ou esconder o menu lateral">☰ Menu</button>
       <div>
-        <h1>Editor de Torneios para Liquipedia</h1>
-        <div class="sub">Preencha os dados, importe um texto wiki antigo ou gere o código pronto para colar.</div>
+        <h1>Editor de Torneios <span class="editor-brand-product">/ Liquipedia</span></h1>
+        
       </div>
-    </div>
-    <div class="actions">
-      <span class="pill"><span id="teamCountBadge">12</span> times</span>
-      <button class="tiny ghost" onclick="jumpToSection('sec-teamdb')">Banco de times</button><button class="tiny ghost" onclick="openProjects()">Projetos</button><button class="tiny ghost" onclick="openValidation()">Verificar</button><button id="teamRegistryToggleBtn" class="tiny ghost registry-open-button" onclick="toggleTeamRegistry()">Times registrados</button>
-      <button id="undoBtn" class="tiny ghost history-btn" onclick="undoChange()" disabled>↶ Desfazer</button>
-      <button id="redoBtn" class="tiny ghost history-btn" onclick="redoChange()" disabled>↷ Refazer</button>
-      <a class="tiny editor-back" href="admin.html">← Painel</a><button class="tiny ghost" onclick="saveNow()">Salvar navegador</button><button class="tiny primary" onclick="editorCloud.save('manual')">☁ Salvar nuvem</button>
-      <button class="tiny ghost" onclick="jumpToSection('sec-backup',true);editorCloud.list()">Backups</button><button class="tiny ghost" onclick="clearAll()">Zerar</button>
-    </div>
-  </div>
-  <div class="wrap editor-statusbar" aria-live="polite"><span id="editorSaveBadge">Navegador: salvamento automático</span><span id="editorCloudBadge">Nuvem: aguardando sessão</span></div>
-  <nav class="wrap header-section-nav" aria-label="Atalhos das seções">
+      <nav class="header-section-nav" aria-label="Atalhos das seções">
     <button class="jump-btn top-jump" onclick="jumpToTop()" title="Ir para o topo" aria-label="Ir para o topo">↑</button>
     <button class="jump-btn" data-jump-target="sec-config" onclick="jumpToSection('sec-config',true)" title="Configuração rápida" aria-label="Ir para Configuração rápida">Configuração</button>
     <button class="jump-btn" data-jump-target="sec-output" onclick="jumpToSection('sec-output',true)" title="Texto gerado" aria-label="Ir para Texto gerado">Código</button>
@@ -42,6 +32,21 @@
     <button class="jump-btn" data-jump-target="sec-overall" onclick="jumpToSection('sec-overall')" title="Final" aria-label="Ir para Final">Final</button>
     <button class="jump-btn" data-jump-target="sec-broadcast" onclick="jumpToSection('sec-broadcast')" title="Broadcast" aria-label="Ir para Broadcast">Broadcast</button>
   </nav>
+    </div>
+    <div class="editor-header-manage">
+      <div class="editor-header-action-row" role="group" aria-label="Ferramentas do projeto"><span class="pill"><span id="teamCountBadge">12</span> times</span><button class="tiny ghost" onclick="openProjects()">Projetos</button>
+        <button class="tiny ghost" onclick="openValidation()">Verificar</button>
+        <button id="teamRegistryToggleBtn" class="tiny ghost registry-open-button" onclick="toggleTeamRegistry()">Times registrados</button>
+        <button id="undoBtn" class="tiny ghost history-btn" onclick="undoChange()" disabled>↶ Desfazer</button>
+        <button id="redoBtn" class="tiny ghost history-btn" onclick="redoChange()" disabled>↷ Refazer</button></div>
+      <div class="editor-header-action-row editor-header-save-row" role="group" aria-label="Salvamento e opções"><button class="tiny ghost" onclick="saveNow()">Salvar navegador</button>
+        <button class="tiny primary" onclick="editorCloud.save('manual')">☁ Salvar nuvem</button>
+        <button class="tiny ghost" onclick="jumpToSection('sec-backup',true);editorCloud.list()">Backups</button>
+        <a class="tiny editor-back" href="admin.html">← Painel</a>
+        <button class="tiny ghost" onclick="clearAll()">Zerar</button></div>
+      <div class="editor-statusbar" aria-live="polite"><span id="editorSaveBadge">Navegador: salvamento automático</span><span id="editorCloudBadge">Nuvem: aguardando sessão</span></div>
+    </div>
+  </div>
 </header>
 
 <section id="teamRegistryPanel" class="wrap global-team-manager hidden">
@@ -658,8 +663,8 @@
 <datalist id="editorSavedTeamNames"></datalist>
 
 <script defer src="admin-liquipedia/seed.js?v=20261003-v4"></script>
-<script defer src="admin-liquipedia/app.js?v=20261202-editor-clean-v2"></script>
-<script defer src="admin-liquipedia/enhancements.js?v=20261202-editor-clean-v2"></script>
+<script defer src="admin-liquipedia/app.js?v=20261202-header-staff-v3"></script>
+<script defer src="admin-liquipedia/enhancements.js?v=20261202-header-staff-v3"></script>
 <script type="module" src="admin-liquipedia/cloud.js?v=20261003-v4"></script>
 </body>
 </html>
