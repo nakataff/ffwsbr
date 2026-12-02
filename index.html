@@ -1581,7 +1581,8 @@
                 <option value="edition">Equipe da edição</option>
                 <option value="current">Equipe atual</option>
             </select>
-            <input class="hall-search-input" type="search" placeholder="Pesquisar jogador..." oninput="setHallEditionPlayerSearch(this.value)">
+            <input class="hall-search-input" type="search" placeholder="Pesquisar jogador..." aria-label="Pesquisar jogador na edição" oninput="setHallEditionPlayerSearch(this.value)">
+            <input id="hall-edition-team-search" class="hall-search-input" type="search" placeholder="Pesquisar equipe ou sigla..." autocomplete="off" aria-label="Pesquisar equipe na edição" oninput="setHallEditionTeamSearch(this.value)">
         </div>
         
         <div class="table-container">
@@ -1661,7 +1662,7 @@
                     <label><input type="checkbox" data-hall-family="league" checked> LBFF / FFWS Brasil</label>
                     <label><input type="checkbox" data-hall-family="copa"> Copa FF</label>
                     <label><input type="checkbox" data-hall-family="ewc"> EWC</label>
-                    <label><input type="checkbox" data-hall-family="global"> Global Series</label>
+                    <label><input type="checkbox" data-hall-family="global"> FFWS Global Finals</label>
                 </fieldset>
             </details>
             <p id="hall-year-coverage" class="hall-year-coverage" role="status">Somente competições com dados individuais cadastrados entram na soma. A cobertura varia por ano; nem todos os torneios estão disponíveis.</p>
@@ -2045,7 +2046,7 @@
 
 <script defer src="js/player-photo-resolver.min.js?v=20261029-laff-photos-v1"></script>
 <script defer src="/js/shared-navigation.js?v=20261202-laff-s2"></script>
-<script defer src="js/site-shell-fast.min.js?v=20261201-historico"></script>
+<script defer src="js/site-shell-fast.min.js?v=20261202-hall-world-v1"></script>
 <script defer src="js/site-back-navigation.min.js?v=20261201-historico"></script>
 <script defer src="js/search-fast.min.js?v=20261018-search-no-flicker-v2"></script>
 <script defer src="js/home-ffws-s2.min.js?v=20261011-season-closed-v36"></script>

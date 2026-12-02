@@ -2,10 +2,10 @@
 // Data is requested at most once, when the picker is opened or an extra is selected.
 (()=>{
 'use strict';
-const VERSION='20261026-copa-general-full-v4';
+const VERSION='20261202-hall-world-v1';
 let data=null,pending=null,error=false;
 const families=new Set(['league']);
-const labels={league:'LBFF / FFWS Brasil',copa:'Copa FF',ewc:'EWC',global:'Global Series'};
+const labels={league:'LBFF / FFWS Brasil',copa:'Copa FF',ewc:'EWC',global:'FFWS Global Finals'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 function notify(){document.dispatchEvent(new CustomEvent('cff:hall-year-competitions'));}
 async function load(){
