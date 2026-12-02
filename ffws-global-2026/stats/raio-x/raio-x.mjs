@@ -1,4 +1,4 @@
-import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament} from '/js/raio-x-tournament.mjs?v=20261201-tour-v1';
+import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament} from '/js/raio-x-tournament.mjs?v=20261201-tour-v2';
 import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v3';
 import {extraCampaign,extraRecords,renderBetween} from './extra.mjs?v=20261201-1';
 import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './advanced.mjs?v=20261201-1';
@@ -220,10 +220,12 @@ function boot(data){
  }
 
  function render(writeUrl=false){
-  if(state.visao==='elenco')state.tipo='teams';
+  if(state.visao==='elenco'){state.tipo='teams';if(!Object.hasOwn(metrics.teams,state.metrica))state.metrica='points';}
+  if(!Object.hasOwn(metrics[state.tipo],state.metrica))state.metrica=Object.keys(metrics[state.tipo])[0];
+  if(tourViews.includes(state.visao)&&!['tour-records'].includes(state.visao)&&!['kills','damage','assists'].includes(state.tourMetric))state.tourMetric='kills';
   const tourArea=tournamentViews.has(state.visao),isTournament=tourViews.includes(state.visao);
   const area=tourArea?'torneio':state.tipo==='teams'?'equipes':'jogadores';
-  for(const b of explorer.querySelectorAll('[data-area]')){b.setAttribute('aria-selected',String(b.dataset.area===area));}
+  for(const b of explorer.querySelectorAll('[data-area]')){b.setAttribute('aria-pressed',String(b.dataset.area===area));}
   for(const tab of tabs){tab.hidden=tourArea?!tournamentViews.has(tab.dataset.view):tournamentViews.has(tab.dataset.view)||(tab.dataset.view==='elenco'&&state.tipo!=='teams');}
   const isProjection=state.visao==='projecao';
   const isBetween=state.visao==='fases';
@@ -246,8 +248,8 @@ function boot(data){
   controls.agregar.value=state.agregar;
   controls.agregar.closest('label').hidden=state.visao!=='media';
   document.getElementById('rx-size-control').hidden=true;
-  if(isTournament){if(writeUrl)updateUrl();renderTournament(story,tournament,state);announce.textContent=views[state.visao];return;}
-  if(state.visao==='elenco'){state.tipo='teams';const ids=Object.keys(data.teams).filter(id=>data.phases[state.fase].rounds.some(r=>r.teams[id]?.length));if(!ids.includes(state.id))state.id=ids[0]||'';if(writeUrl)updateUrl();story.innerHTML='<p class="rx-kicker">Elenco · '+esc(data.phases[state.fase].name)+'</p><h1 id="rx-headline">'+esc(data.teams[state.id]?.name||'Elenco')+'</h1><div class="rx-adv-controls"><label>Equipe<select data-advanced="id">'+options(ids.map(id=>[id,data.teams[id].name]))+'</select></label></div><section id="rx-roster" class="rx-roster"></section>';if(state.id)mountRoster(story.querySelector('#rx-roster'),data,state.id,state.fase,state.agregar);return;}
+  if(isTournament){renderTournament(story,tournament,state);if(writeUrl)updateUrl();announce.textContent=views[state.visao];return;}
+  if(state.visao==='elenco'){state.tipo='teams';const ids=Object.keys(data.teams).filter(id=>data.phases[state.fase].rounds.some(r=>r.teams[id]?.length));if(!ids.includes(state.id))state.id=ids[0]||'';if(writeUrl)updateUrl();story.innerHTML='<p class="rx-kicker">Elenco · '+esc(data.phases[state.fase].name)+'</p><h1 id="rx-headline">'+esc(data.teams[state.id]?.name||'Elenco')+'</h1><div class="rx-adv-controls"><label>Equipe<select data-advanced="id">'+options(ids.map(id=>[id,data.teams[id].name]))+'</select></label></div><section id="rx-roster" class="rx-roster"></section>';if(state.id){story.querySelector('[data-advanced="id"]').value=state.id;mountRoster(story.querySelector('#rx-roster'),data,state.id,state.fase,state.agregar);}return;}
   if(state.visao==='comparador'||state.visao==='ranking'){if(writeUrl)updateUrl();if(state.visao==='comparador')renderCompare(story,data,state);else renderRanking(story,data,state);return;}
   if(isProjection){
    if(writeUrl)updateUrl();
@@ -419,7 +421,7 @@ function boot(data){
   render(true);
  });
  story.addEventListener('change',event=>{
-  const tf=event.target.dataset.tourFilter;if(tf){state[tf]=event.target.value;if(tf==='fase'){state.tourMap='';state.tourDay='';}if(tf==='tourType'){state.tourMetric='kills';}if(['fase','tourMap','tourDay','tourGameOrder'].includes(tf)){state.tourPage='0';state.tourGame='';}render(true);story.querySelector('[data-tour-filter="'+tf+'"]')?.focus({preventScroll:true});return;}
+  const tf=event.target.dataset.tourFilter;if(tf){state[tf]=event.target.value;if(tf==='tourMin')state[tf]=String(Math.min(249,Math.max(1,Math.trunc(Number(state[tf])||1))));if(tf==='fase'){state.tourMap='';state.tourDay='';}if(tf==='tourType'){state.tourMetric='kills';}if(['fase','tourMap','tourDay','tourGameOrder'].includes(tf)){state.tourPage='0';state.tourGame='';}render(true);story.querySelector('[data-tour-filter="'+tf+'"]')?.focus({preventScroll:true});return;}
   const k=event.target.dataset.advanced;
   if(k){state[k]=event.target.value;if(k==='rankMin')state[k]=String(Math.min(116,Math.max(1,Math.trunc(Number(state[k])||1))));if(k==='fase'){state.rodada=null;state.quedas=null;state.rankMap='';}if(k==='tipo'){state.id='';state.duel='';state.rankMetric='';state.rankRole='';state.metrica=Object.keys(metrics[state.tipo])[0];state.comparar=[];}render(true);return;}
   if(event.target.id!=='rx-metric')return;

@@ -1,7 +1,7 @@
 /* Shared tournament navigation and responsive panorama */
 .rx-area-tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:5px;border:1px solid #34435d;border-radius:10px;background:#0d1425}
 .rx-area-tabs button{min-height:50px;background:#17243a;color:#b9c8dd;border:1px solid transparent;border-radius:7px;font:inherit;font-weight:800;cursor:pointer}
-.rx-area-tabs button[aria-selected="true"]{color:#ffe4ae;border-color:#b88d4b;background:linear-gradient(115deg,#574124,#312b3e)}
+.rx-area-tabs button[aria-pressed="true"]{color:#ffe4ae;border-color:#b88d4b;background:linear-gradient(115deg,#574124,#312b3e)}
 .cff-analysis-route .rx-controls .rx-tabs{display:flex;flex-wrap:wrap;gap:5px;width:100%;box-sizing:border-box}
 .cff-analysis-route .rx-controls .rx-tabs button{flex:1 1 105px;min-width:0;min-height:44px}
 .cff-analysis-route .rx-controls .rx-tabs button[hidden]{display:none}
@@ -29,3 +29,5 @@
 .rx-tour-pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem}.rx-tour-game-detail{min-width:0;background:#101d31;border:1px solid #49718f;padding:14px;border-radius:8px}.rx-tour-detail-head{display:flex;justify-content:space-between;align-items:center;gap:9px}.rx-tour-detail-head h2{margin:5px 0}
 @media(max-width:760px){.rx-area-tabs{gap:4px}.rx-area-tabs button{font-size:.86rem;min-height:48px}.cff-analysis-route .rx-controls .rx-tabs button{flex-basis:calc(33.333% - 5px);font-size:.75rem}.rx-tour-split{grid-template-columns:1fr}.rx-tour-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-tour-card{padding:10px}.rx-tour-table tr>:first-child{max-width:135px}.rx-tour-person img{width:28px;height:28px}.rx-tour-match{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}.rx-tour-match>span:first-child{grid-column:1/-1}.rx-tour-match>strong:last-child{display:none}.rx-tour-game-detail{padding:9px}}
 @media(max-width:360px){.rx-tour-controls{grid-template-columns:1fr}.rx-tour-cards{gap:6px}.rx-tour-card>strong{font-size:1.15rem}.rx-tour-bars button{grid-template-columns:80px minmax(0,1fr) 55px;font-size:.73rem}.rx-tour-person img{display:none}.rx-tour-table :is(th,td){padding:7px}.rx-area-tabs button{font-size:.78rem}}
+
+.rx-tour-game-detail{scroll-margin-top:90px}.rx-tour-table tbody td{max-width:340px;white-space:normal;overflow-wrap:anywhere}
