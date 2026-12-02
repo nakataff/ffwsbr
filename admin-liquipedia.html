@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Editor de Torneios - Liquipedia</title>
   <meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="stylesheet" href="admin-liquipedia/app.css?v=20261025-broadcast-bank-v2">
+<link rel="stylesheet" href="admin-liquipedia/app.css?v=20261202-editor-clean-v1">
 <script src="js/config.min.js?v=20261020-chat-layout-v1"></script>
 </head>
 <body class="cff-auth-pending">
@@ -21,7 +21,7 @@
     </div>
     <div class="actions">
       <span class="pill"><span id="teamCountBadge">12</span> times</span>
-      <button class="tiny ghost" onclick="jumpToSection('sec-teamdb')">Banco de times</button><button id="teamRegistryToggleBtn" class="tiny ghost registry-open-button" onclick="toggleTeamRegistry()">Times registrados</button>
+      <button class="tiny ghost" onclick="jumpToSection('sec-teamdb')">Banco de times</button><button class="tiny ghost" onclick="openProjects()">Projetos</button><button class="tiny ghost" onclick="openValidation()">Verificar</button><button id="teamRegistryToggleBtn" class="tiny ghost registry-open-button" onclick="toggleTeamRegistry()">Times registrados</button>
       <button id="undoBtn" class="tiny ghost history-btn" onclick="undoChange()" disabled>↶ Desfazer</button>
       <button id="redoBtn" class="tiny ghost history-btn" onclick="redoChange()" disabled>↷ Refazer</button>
       <a class="tiny editor-back" href="admin.html">← Painel</a><button class="tiny ghost" onclick="saveNow()">Salvar navegador</button><button class="tiny primary" onclick="editorCloud.save('manual')">☁ Salvar nuvem</button>
@@ -71,6 +71,8 @@
   </div>
 </section>
 
+<section id="projectPanel" class="wrap hidden"><div class="card"><h2>Projetos locais <button class="tiny" onclick="openProjects()">Fechar</button></h2><div class="card-body stack"><div class="actions"><input id="projectName" placeholder="Nome do campeonato ou modelo" style="flex:1;min-width:180px"><button class="green" onclick="saveProject()">Salvar projeto</button><button onclick="newProject()">Novo campeonato</button><button onclick="saveProject(true)">Salvar como modelo</button></div><div id="projectList"></div><div class="hint">Projetos e modelos ficam neste navegador. Banco de times e aliases são compartilhados. Exporte o JSON de cada projeto para backup externo.</div></div></div></section>
+<section id="validationPanel" class="wrap hidden"><div class="card"><h2>Verificação do torneio <button class="tiny" onclick="openValidation()">Fechar</button></h2><div class="card-body" id="validationList"></div></div></section>
 <main id="appLayout" class="wrap grid sidebar-hidden">
   <aside id="appSidebar" class="stack app-sidebar">
     <section class="card" id="sec-config">
@@ -79,11 +81,7 @@
         <div class="row3">
           <div>
             <label>Número de times</label>
-            <select id="teamCount" onchange="setTeamCount(+this.value)">
-              <option value="12">12 times</option>
-              <option value="18">18 times</option>
-              <option value="24">24 times</option>
-            </select>
+            <input id="teamCount" type="number" min="1" max="500" onchange="setTeamCount(+this.value)"><div class="actions" style="margin-top:6px"><button class="tiny" onclick="setTeamCount(12)">12</button><button class="tiny" onclick="setTeamCount(18)">18</button><button class="tiny" onclick="setTeamCount(24)">24</button></div><div class="hint">Ajusta todas as seções.</div>
           </div>
           <div>
             <label>Formato da Final</label>
@@ -151,7 +149,7 @@
         <div class="save-summary" aria-live="polite"><span id="editorLocalStatus">Salvamento automático no navegador</span><span id="editorCloudStatus">Nuvem: aguardando sessão</span></div>
         <label class="compact-check"><input id="editorCloudAuto" type="checkbox" checked onchange="editorCloud.setAuto(this.checked)"> Salvar na nuvem em momentos importantes</label>
         <div class="actions"><button onclick="saveNow()">Salvar tudo agora no navegador</button><button class="primary" onclick="editorCloud.save('manual')">Salvar nuvem</button><button onclick="editorCloud.list()">Ver backups na nuvem</button></div>
-        <div id="editorCloudBackups" class="cloud-backups"></div><div class="hint">Geração, importação, modelos e alterações no banco criam checkpoints. O navegador também salva durante a edição.</div>
+        <label class="compact-check"><input id="autoCopyWiki" type="checkbox" onchange="state.settings.autoCopyWiki=this.checked;autoSave(false)"> Copiar wiki automaticamente</label><div id="autoCopyStatus" class="hint"></div><div id="editorCloudBackups" class="cloud-backups"></div><div class="hint">Geração, importação, modelos e alterações no banco criam checkpoints. O navegador também salva durante a edição.</div>
       </div>
     </section>
 
@@ -311,7 +309,7 @@
     <section class="card" id="sec-prize">
       <h2>
         Prize Pool
-        <span class="section-tools"><button class="tiny green section-primary-action" onclick="syncPrizeFromStandings()">Puxar da Final</button><details class="section-menu"><summary title="Mais opções">⚙</summary><div class="section-menu-popover"><button class="tiny" onclick="syncPrizeFromTeams();closeSectionMenus()">Puxar Participantes</button><button class="tiny primary" onclick="copySection('prize');closeSectionMenus()">Copiar Prize Pool</button><div class="menu-separator"></div><button class="tiny red" onclick="clearSection('prize');closeSectionMenus()">Zerar Prize Pool</button></div></details><button class="tiny collapse-btn" onclick="toggleSection('sec-prize')">▲</button></span>
+        <span class="section-tools"><button class="tiny green section-primary-action" onclick="syncPrizeFromStandings()">Puxar da Final</button><details class="section-menu"><summary title="Mais opções">⚙</summary><div class="section-menu-popover"><button id="prizeDnfToggle" class="tiny" aria-pressed="false" onclick="togglePrizeDnf()">Mostrar DNF</button><button id="rowActionsToggle-prize" class="tiny" aria-pressed="false" onclick="toggleRowActions('prize')">Mostrar + / −</button><div class="menu-separator"></div><button class="tiny" onclick="syncPrizeFromTeams();closeSectionMenus()">Puxar Participantes</button><button class="tiny primary" onclick="copySection('prize');closeSectionMenus()">Copiar Prize Pool</button><div class="menu-separator"></div><button class="tiny red" onclick="clearSection('prize');closeSectionMenus()">Zerar Prize Pool</button></div></details><button class="tiny collapse-btn" onclick="toggleSection('sec-prize')">▲</button></span>
       </h2>
       <div class="card-body stack">
         <div class="essential-settings-grid">
@@ -370,7 +368,7 @@
 
         <div class="hint">Use <span class="kbd">Puxar da Final</span> para preencher o Prize Pool na mesma ordem da classificação da Final. Arraste o botão <span class="kbd">☰</span> para mudar a posição sem apagar os dados.</div>
         <div id="prizeFocusBar" class="focus-bar"></div>
-        <div id="prizeRows"></div>
+        <div id="prizeAudit" class="option-card"></div><div id="sizeTop-prize" class="section-size"></div><div id="prizeRows"></div><div id="sizeBottom-prize" class="section-size"></div>
         <details class="section-import">
           <summary>📥 Colar código wiki desta seção</summary>
           <div class="section-import-body"><textarea id="sectionImportPrize" placeholder="Cole {{TeamPrizePool...}} ou a seção ==Prize Pool=="></textarea><div class="copybar"><button class="primary" onclick="importWikiSection('prize')">Ler e preencher Prize Pool</button><button onclick="clearSectionImport('prize')">Limpar caixa</button></div></div>
@@ -419,7 +417,7 @@
         <span class="section-tools"><button class="tiny green" onclick="pullMatchingDbTeams()" title="Compara os nomes/códigos dos participantes com o banco e puxa os elencos encontrados">Puxar times do banco</button><button class="tiny gear-btn" title="Opções gerais dos participantes" onclick="toggleParticipantsTools()">⚙</button><button class="tiny primary" onclick="copySection('participants')">Copiar seção</button><button class="tiny collapse-btn" onclick="toggleSection('sec-participants')">▲</button></span>
       </h2>
       <div class="card-body">
-        <div id="participantsTools" class="clean-tool-panel">
+        <div id="participantsTools" class="clean-tool-panel"><div class="actions optional-tools"><button id="rowActionsToggle-participants" class="tiny" aria-pressed="false" onclick="toggleRowActions('participants')">Mostrar + / −</button></div>
           <div class="options-grid">
             <div class="option-card">
               <div class="option-card-title">Ordenar participantes</div>
@@ -465,7 +463,7 @@
           </div>
         </div>
         <div id="participantsFocusBar" class="focus-bar"></div>
-        <div id="teamsContainer"></div>
+        <div class="actions"><input id="participantSearch" placeholder="Buscar time, jogador ou staff" oninput="applyParticipantFilter()" style="flex:1;min-width:180px"><select id="participantFilter" onchange="applyParticipantFilter()" style="width:auto"><option value="all">Todos os elencos</option><option value="incomplete">Incompletos</option><option value="complete">Completos / aceitos</option></select><button class="tiny" onclick="collapseRosters(true)">Recolher elencos</button><button class="tiny" onclick="collapseRosters(false)">Expandir</button><select id="participantHeadingChoice" onchange="state.settings.participantHeading=this.value;autoSave(false)" style="width:auto"><option value="auto">Título automático</option><option value="Participants">Participants</option><option value="Final Participants">Final Participants</option></select></div><div id="sizeTop-participants" class="section-size"></div><div id="teamsContainer"></div><div id="sizeBottom-participants" class="section-size"></div>
         <details class="section-import">
           <summary>📥 Colar código wiki desta seção</summary>
           <div class="section-import-body"><textarea id="sectionImportParticipants" placeholder="Cole {{TeamParticipants...}} ou os blocos de Opponent/Persons"></textarea><div class="copybar"><button class="primary" onclick="importWikiSection('participants')">Ler e preencher Participantes</button><button onclick="clearSectionImport('participants')">Limpar caixa</button></div></div>
@@ -554,7 +552,7 @@
           <summary><span class="settings-disclosure-title">Tabela geral no momento<small>soma automática dos pontos e classificação provisória</small></span></summary>
           <div class="settings-disclosure-body"><div id="groupLiveStandings"></div></div>
         </details>
-        <div id="groupStandingsRows" class="group-table-wrap"></div>
+        <div id="sizeTop-group" class="section-size"></div><div id="groupStandingsRows" class="group-table-wrap"></div><div id="sizeBottom-group" class="section-size"></div>
         <details class="section-import">
           <summary>📥 Colar código wiki desta classificação</summary>
           <div class="section-import-body"><textarea id="sectionImportGroupStage" placeholder="Cole {{OverallStandingsTable...}} ou {{FfaStandings...}} da fase"></textarea><div class="copybar"><button class="primary" onclick="importWikiSection('groupStage')">Ler e preencher Group Stage</button><button onclick="clearSectionImport('groupStage')">Limpar caixa</button></div></div>
@@ -565,7 +563,7 @@
     <section class="card" id="sec-overall">
       <h2>
         Final
-        <span class="section-tools"><button class="tiny primary section-primary-action" onclick="copySection('grandFinals')">Copiar Final</button><details class="section-menu"><summary title="Mais opções">⚙</summary><div class="section-menu-popover"><button class="tiny" onclick="toggleOverallTools();closeSectionMenus()">Ferramentas de pontuação</button><div class="menu-separator"></div><button class="tiny" onclick="syncStandingsFromTeams();closeSectionMenus()">Atualizar times</button><button class="tiny green" onclick="syncFinalistsFromGroup();closeSectionMenus()">Puxar classificados do Group Stage</button><button class="tiny" onclick="syncFinalistsFromPrize();closeSectionMenus()">Puxar do Prize Pool</button><button class="tiny" onclick="copySection('results');closeSectionMenus()">Copiar Results</button><div class="menu-separator"></div><button class="tiny red" onclick="clearSection('overall');closeSectionMenus()">Zerar Final</button></div></details><button class="tiny collapse-btn" onclick="toggleSection('sec-overall')">▲</button></span>
+        <span class="section-tools"><button class="tiny primary section-primary-action" onclick="copySection('grandFinals')">Copiar Final</button><details class="section-menu"><summary title="Mais opções">⚙</summary><div class="section-menu-popover"><button id="rowActionsToggle-final" class="tiny" aria-pressed="false" onclick="toggleRowActions('final')">Mostrar + / −</button><div class="menu-separator"></div><button class="tiny" onclick="toggleOverallTools();closeSectionMenus()">Ferramentas de pontuação</button><div class="menu-separator"></div><button class="tiny" onclick="syncStandingsFromTeams();closeSectionMenus()">Atualizar times</button><button class="tiny green" onclick="syncFinalistsFromGroup();closeSectionMenus()">Puxar classificados do Group Stage</button><button class="tiny" onclick="syncFinalistsFromPrize();closeSectionMenus()">Puxar do Prize Pool</button><button class="tiny" onclick="copySection('results');closeSectionMenus()">Copiar Results</button><div class="menu-separator"></div><button class="tiny red" onclick="clearSection('overall');closeSectionMenus()">Zerar Final</button></div></details><button class="tiny collapse-btn" onclick="toggleSection('sec-overall')">▲</button></span>
       </h2>
       <div class="card-body">
         <div class="row3" style="margin-bottom:12px">
@@ -611,7 +609,7 @@
             <div class="option-card">
               <div class="option-card-title">Times na Final</div>
               <div class="actions">
-                <input id="finalTeamCount" type="number" min="1" max="24" placeholder="Ex.: 12 ou 15" oninput="setFinalTeamCount(this.value)" style="max-width:170px">
+                <input id="finalTeamCount" type="number" min="1" max="500" placeholder="Ex.: 12 ou 15" onchange="setFinalTeamCount(this.value)" style="max-width:170px">
                 <button class="tiny green" onclick="syncFinalistsFromGroup()">Puxar do Group Stage</button>
                 <button class="tiny" onclick="syncFinalistsFromPrize()">Puxar do Prize Pool</button>
               </div>
@@ -621,7 +619,7 @@
         </div>
         <div class="focus-note">Selecione uma ou mais colunas para deixá-las editáveis ao mesmo tempo. Ao limpar os focos, o formulário inteiro da Final e a reordenação são liberados novamente. No Champion Point, o campeão permanece na posição definida pela ordem da tabela; o <span class="kbd">up</span> é aplicado exatamente naquela linha.</div>
         <div id="overallFocusBar" class="focus-bar"></div>
-        <div id="standingsRows"></div>
+        <div class="actions"><button class="tiny" onclick="sortFinal('points')">Ordenar por pontos</button><button class="tiny" onclick="sortFinal('kills')">Kills</button><button class="tiny" onclick="sortFinal('booyah')">Booyahs</button><button class="tiny" onclick="sortFinal('name')">A–Z</button><label class="compact-check"><input id="keepChampion" type="checkbox" checked>Preservar campeão</label></div><div id="sizeTop-final" class="section-size"></div><div id="standingsRows"></div><div id="sizeBottom-final" class="section-size"></div>
         <details class="section-import">
           <summary>📥 Colar código wiki desta seção</summary>
           <div class="section-import-body"><textarea id="sectionImportOverall" placeholder="Cole {{FfaStandings...}}, {{OverallStandingsTable...}}, {{Bracket...|{{Match...}}}} ou a seção ===Grand Finals==="></textarea><div class="copybar"><button class="primary" onclick="importWikiSection('overall')">Ler e preencher Final</button><button onclick="clearSectionImport('overall')">Limpar caixa</button></div></div>
@@ -660,8 +658,8 @@
 <datalist id="editorSavedTeamNames"></datalist>
 
 <script defer src="admin-liquipedia/seed.js?v=20261003-v4"></script>
-<script defer src="admin-liquipedia/app.js?v=20261025-broadcast-bank-v2"></script>
-<script defer src="admin-liquipedia/enhancements.js?v=20261003-v4"></script>
+<script defer src="admin-liquipedia/app.js?v=20261202-editor-clean-v1"></script>
+<script defer src="admin-liquipedia/enhancements.js?v=20261202-editor-clean-v1"></script>
 <script type="module" src="admin-liquipedia/cloud.js?v=20261003-v4"></script>
 </body>
 </html>

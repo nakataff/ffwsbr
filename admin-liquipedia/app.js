@@ -1,4 +1,3 @@
-
 let teamUidSequence = 0;
 function newTeamUid(){ teamUidSequence += 1; return `team-${Date.now().toString(36)}-${teamUidSequence.toString(36)}-${Math.random().toString(36).slice(2,7)}`; }
 function staffIncluded(team,role){const value=team?.[role==='coach'?'includeCoach':'includeAnalyst'];return value!==false&&value!=='false';}
@@ -19,7 +18,7 @@ const defaultSettings = () => ({
   prizePresetsText:'0, 500, 1000, 1500, 2000, 3000, 5000', includeMvp:'false', mvpPrize:'', mvpPlayer:'', mvpFlag:'br', mvpTeam:'',
   prizeQualEnabled:'false', prizeQualCount:'0', prizeQualPage:'', prizeQualName:'', prizeCutAfter:'', prizeSummary:'false', prizeEliminatedDate:'', prizeEliminationRanges:[],
   groupStageIncluded:'true', groupStandingsEnabled:'false', groupStageHeading:'Group Stage', groupStandingsType:'overall', groupStandingsTitle:'Group Stage Standings', groupQualifyCount:'12', groupEliminatedCount:'0', groupAdvanceTo:'Finals', groupOverallMode:'complete', groupAutoPlacement:'false', groupFfaRounds:'3', groupFfaImport:'false', groupFfaCumulative:'false', groupFfaGroupsEnabled:'false', groupFfaGroupMode:'manual', groupFfaGroupNames:'A, B, C, D', groupFfaTeamsPerGroup:'6',
-  finalTeamCount:'', finalCodeMode:'simple', finalBracketId:'', finalMatchpoint:'', finalKillPoint:'1', finalPlacementPoints:'12,9,8,7,6,5,4,3,2,1,0,0', finalWinnerMatch:'', finalTwitch:'', finalYoutube:'', finalDetailedHeader:'Champion Rush', finalOverviewTitle:'Champion Rush Standings Overview', includePlayerRoles:'false'
+  finalTeamCount:'', prizeTeamCount:'', groupTeamCount:'', participantHeading:'auto', autoCopyWiki:false, finalCodeMode:'simple', finalBracketId:'', finalMatchpoint:'', finalKillPoint:'1', finalPlacementPoints:'12,9,8,7,6,5,4,3,2,1,0,0', finalWinnerMatch:'', finalTwitch:'', finalYoutube:'', finalDetailedHeader:'Champion Rush', finalOverviewTitle:'Champion Rush Standings Overview', includePlayerRoles:'false'
 });
 const defaultFormatStages = () => ([]);
 const defaultGroupRoundConfigs = () => ([
@@ -31,7 +30,7 @@ const createDefaultState = () => {
   const teams=Array.from({length:12}, blankTeam);
   return {
     settings:defaultSettings(), infobox:defaultInfobox(), formatStages:defaultFormatStages(), groupRoundConfigs:defaultGroupRoundConfigs(), teams, finalDetailedMaps:[],
-    prizeOrder:teams.map(t=>t.uid), groupOrder:teams.map(t=>t.uid), finalOrder:teams.map(t=>t.uid), groupFocusedGroups:[], teamDB:[],
+    participantOrder:teams.map(t=>t.uid), prizeOrder:teams.map(t=>t.uid), groupOrder:teams.map(t=>t.uid), finalOrder:teams.map(t=>t.uid), groupFocusedGroups:[], teamDB:[],
     broadcastLibrary:[], broadcastTalents:defaultBroadcastTalents(), broadcastDefaultsInitialized:true, tournamentPresets:[], projectId:newTeamUid(),
     aliases:{enabled:true, players:{}, teams:{}}
   };
@@ -591,19 +590,16 @@ function setInfoboxSingleDate(checked){
 }
 
 function ensureTeamCount(n){
-  n = [12,18,24].includes(+n) ? +n : 12;
-  state.settings.teamCount = n;
-  while(state.teams.length < n) state.teams.push(blankTeam());
-  if(state.teams.length > n) state.teams = state.teams.slice(0,n);
-  const qualified=Math.max(0,Math.min(n,Number(state.settings.groupQualifyCount)||0));
-  state.settings.groupQualifyCount=String(qualified);
-  state.settings.groupEliminatedCount=String(Math.max(0,n-qualified));
-  if(clean(state.settings.finalTeamCount)) state.settings.finalTeamCount=String(Math.max(1,Math.min(n,Number(state.settings.finalTeamCount)||n)));
-  state.settings.prizeQualCount=String(Math.max(0,Math.min(n,Number(state.settings.prizeQualCount)||0)));
+  const s=state.settings; s.teamCount=countWanted(n);
+  for(const key of ['prizeTeamCount','groupTeamCount','finalTeamCount']) s[key]=String(countWanted(clean(s[key])?s[key]:s.teamCount));
+  const capacity=Math.max(s.teamCount,+s.prizeTeamCount,+s.groupTeamCount,+s.finalTeamCount);
+  while(state.teams.length<capacity)state.teams.push(blankTeam());
+  const qualified=Math.max(0,Math.min(+s.groupTeamCount,Number(s.groupQualifyCount)||0));
+  s.groupQualifyCount=String(qualified);s.groupEliminatedCount=String(+s.groupTeamCount-qualified);
+  s.prizeQualCount=String(Math.max(0,Math.min(+s.prizeTeamCount,Number(s.prizeQualCount)||0)));
   syncOrderArrays();
 }
-function setTeamCount(n){ const old=state.settings.teamCount; ensureTeamCount(n); if(!clean(state.infobox?.team_number)||String(state.infobox.team_number)===String(old)) state.infobox.team_number=String(n); renderAll(); autoSave(); }
-
+function setTeamCount(n){const old=state.settings.teamCount;n=countWanted(n);if(['participants','prize','group','final'].some(k=>scopeCount(k)>n)&&!confirm('Reduzir todas as seções? Linhas excedentes ficam ocultas e podem ser recuperadas aumentando a quantidade.')){fillSettingsInputs();return;} Object.assign(state.settings,{teamCount:n,prizeTeamCount:String(n),groupTeamCount:String(n),finalTeamCount:String(n)});if(!clean(state.infobox.team_number)||String(state.infobox.team_number)===String(old))state.infobox.team_number=String(n);ensureTeamCount(n);clearInvisibleWinner();renderAll();autoSave(false);}
 function getPrizePresets(){
   const raw = state.settings.prizePresetsText || '0';
   const list = raw.split(',').map(x=>clean(x)).filter(Boolean);
@@ -613,12 +609,9 @@ function getPrizePresets(){
 function effectiveStandingTeam(t){ return val(t.standingTeam, t.name); }
 function effectivePrizeTeam(t){ return val(t.prizeTeam, effectiveStandingTeam(t)); }
 function effectiveGroupTeam(t){ return val(t.groupTeam, val(t.prizeTeam,t.name)); }
-function finalStandingCount(){
-  const requested=Number(state.settings.finalTeamCount);
-  return Number.isInteger(requested)&&requested>0 ? Math.min(requested,state.teams.length) : state.teams.length;
-}
+function finalStandingCount(){return scopeCount("final");}
 function classificationCounts(){
-  const total=state.teams.length;
+  const total=scopeCount("group");
   let qualified=Math.max(0,Math.min(total,Number(state.settings.groupQualifyCount)||0));
   let eliminated=Math.max(0,Math.min(total-qualified,Number(state.settings.groupEliminatedCount)||0));
   if(qualified+eliminated<total) eliminated=total-qualified;
@@ -635,11 +628,13 @@ function syncOrderArrays(){
   if(!Array.isArray(state.teams)) state.teams=[];
   const seen=new Set();
   state.teams.forEach(t=>{let uid=clean(t.uid);if(!uid||seen.has(uid))uid=newTeamUid();t.uid=uid;seen.add(uid);});
+  state.participantOrder=normalizedOrderList(state.participantOrder);
   state.prizeOrder=normalizedOrderList(state.prizeOrder);
   state.groupOrder=normalizedOrderList(state.groupOrder);
   state.finalOrder=normalizedOrderList(state.finalOrder);
 }
 function orderForScope(scope){
+  if(scope==='participants')return state.participantOrder;
   if(scope==='group')return state.groupOrder;
   if(scope==='final')return state.finalOrder;
   return state.prizeOrder;
@@ -648,7 +643,7 @@ function orderedEntries(scope){
   syncOrderArrays();
   const order=orderForScope(scope);
   const byUid=new Map(state.teams.map((t,index)=>[t.uid,{team:t,teamIndex:index}]));
-  return order.map((uid,orderIndex)=>({...byUid.get(uid),uid,orderIndex})).filter(x=>x.team);
+  return order.slice(0,scopeCount(scope)).map((uid,orderIndex)=>({...byUid.get(uid),uid,orderIndex})).filter(x=>x.team);
 }
 function orderedPrizeEntries(){return orderedEntries('prize');}
 function orderedGroupEntries(){return orderedEntries('group');}
@@ -673,7 +668,7 @@ function renderOrderedScope(scope){
   else if(scope==='final')renderStandings();
   else renderPrize();
 }
-function visibleOrderLength(scope){ return scope==='final' ? finalStandingCount() : orderForScope(scope).length; }
+function visibleOrderLength(scope){return scopeCount(scope);}
 function moveOrderedRow(scope,from,to){
   syncOrderArrays();
   if(isReorderLocked(scope)){flash('copyStatus','Limpe o foco por coluna antes de reordenar os times.');renderOrderedScope(scope);return;}
@@ -785,26 +780,26 @@ function fillSettingsInputs(){
   const aliasesEnabled=$('aliasesEnabled'); if(aliasesEnabled) aliasesEnabled.checked=state.aliases?.enabled !== false;
   const includePlayerRolesCheck=$('includePlayerRolesCheck'); if(includePlayerRolesCheck) includePlayerRolesCheck.checked=s.includePlayerRoles === 'true';
   updateInfoboxDateMode();
-  $('teamCountBadge').textContent = s.teamCount;
+  $('teamCountBadge').textContent = s.teamCount; if($('participantHeadingChoice'))$('participantHeadingChoice').value=s.participantHeading||'auto';if($('autoCopyWiki'))$('autoCopyWiki').checked=!!s.autoCopyWiki;
 }
 
 function renderPrize(){
   const bar = $('prizeFocusBar'); if(bar) bar.innerHTML = focusBarHtml('prize', [['team','Time'],['preset','Valor rápido'],['value','Valor editável'],['date','Data']]);
   const rows = $('prizeRows'); const presets = getPrizePresets();
-  const {qualified}=classificationCounts();
+  const qualified=state.settings.groupStageIncluded!=='false'&&state.settings.groupStandingsEnabled==='true'?classificationCounts().qualified:finalStandingCount();
   rows.innerHTML = orderedPrizeEntries().map(({team:t,teamIndex:i,orderIndex})=>{
     const hasPreset = presets.includes(String(t.prize ?? ''));
     const options = presets.map(p=>`<option value="${esc(p)}" ${String(t.prize)==String(p)?'selected':''}>R$ ${esc(p)}</option>`).join('') + `<option value="custom" ${hasPreset?'':'selected'}>Personalizado</option>`;
     const status=t.prizeDnf?'<span class="classification-badge down">DNF</span>':orderIndex<qualified?'<span class="classification-badge up">FINAL</span>':'<span class="classification-badge down">ELIMINADO</span>';
     return `<div class="prize-line sortable-row" data-sort-row data-sort-scope="prize" data-sort-index="${orderIndex}">
-      <div><div class="team-number">${orderIndex+1}</div>${status}<label class="prize-dnf-toggle" title="Não terminou o torneio"><input type="checkbox" ${t.prizeDnf?'checked':''} onchange="updateTeam(${i},'prizeDnf',this.checked);renderPrize()"> DNF</label></div>
+      <div><div class="team-number">${orderIndex+1}${rowActions("prize",orderIndex)}</div>${status}${t.prizeDnf?'<span class="dnf-mark">DNF</span>':''}<label class="prize-dnf-toggle" title="Não terminou o torneio"><input type="checkbox" ${t.prizeDnf?'checked':''} onchange="updateTeam(${i},'prizeDnf',this.checked);renderPrize()"> DNF</label></div>
       <div class="sortable-team-cell">${reorderHandleHtml('prize',orderIndex,effectivePrizeTeam(t)||`time ${orderIndex+1}`)}<div class="focus-cell">${focusLabel('Time no Prize Pool','prize','team')}<input id="prizeTeam${i}" ${focusAttrs('prize','team')} value="${esc(effectivePrizeTeam(t))}" oninput="updatePrizeTeamAliasInput(${i},this.value)"><div id="aliasPrizeTeam${i}" class="alias-suggestion hidden"></div></div></div>
       <div class="focus-cell">${focusLabel('Valor rápido','prize','preset')}<select ${focusAttrs('prize','preset')} onchange="choosePrize(${i},this.value)">${options}</select></div>
       <div class="focus-cell">${focusLabel('Valor editável','prize','value')}<input ${focusAttrs('prize','value')} value="${esc(t.prize)}" oninput="updateTeam(${i},'prize',this.value)"></div>
       <div class="focus-cell">${focusLabel('Data / eliminação','prize','date')}<input ${focusAttrs('prize','date')} type="date" value="${esc(t.prizeDate||'')}" oninput="updateTeam(${i},'prizeDate',this.value)"></div>
     </div>`;
   }).join('');
-  applyFocusMode('prize');
+  applyFocusMode('prize');renderSizeControls('prize');renderPrizeAudit();
 }
 
 function teamCompletion(t){
@@ -828,15 +823,15 @@ function refreshTeamCompletion(i){
 function renderTeams(){
   const bar = $('participantsFocusBar'); if(bar) bar.innerHTML = focusBarHtml('participants', [['teamName','Time'],['playerName','Jogadores'],['playerLink','Links'],['playerTeam','Team opcional'],['playerRole','Roles'],['playerFlag','Flags dos jogadores'],['coachName','Coach'],['coachFlag','Flag coach'],['analystName','Analista'],['analystFlag','Flag analista']]);
   const root = $('teamsContainer');
-  root.innerHTML = state.teams.map((t,i)=>{
+  root.innerHTML = orderedEntries("participants").map(({team:t,teamIndex:i,orderIndex})=>{
     const players = Array.isArray(t.players) ? t.players : [];
     const toolsOpen = openTeamTools.has(i) ? ' open' : '';
     const status=teamCompletion(t);
     return `<div class="team-card ${status.className}" id="participantTeamCard${i}">
       <div class="team-head">
-        <div class="team-number">${i+1}</div>
+        <div class="team-number">${orderIndex+1}${rowActions("participants",orderIndex)}</div>
         <div class="focus-cell">${focusLabel('Nome/código do time depois de Opponent','participants','teamName')}<input id="teamName${i}" ${focusAttrs('participants','teamName')} value="${esc(t.name)}" oninput="updateTeamAliasInput(${i},'name',this.value)"><div id="aliasTeamName${i}" class="alias-suggestion hidden"></div><div id="dbMatchTeam${i}" class="db-match-suggestion${participantDbMatchHintHtml(i,t.name)?'':' hidden'}">${participantDbMatchHintHtml(i,t.name)}</div></div>
-        <div class="team-head-actions"><span id="teamStatus${i}" class="team-status ${status.statusClass}">${esc(status.label)}</span><button tabindex="-1" class="tiny gear-btn" title="Opções deste time" onclick="toggleTeamTools(${i})">⚙</button></div>
+        <div class="team-head-actions"><button class="tiny roster-toggle" onclick="toggleRoster('${t.uid}')">Recolher</button><span id="teamStatus${i}" class="team-status ${status.statusClass}">${esc(status.label)}</span><button tabindex="-1" class="tiny gear-btn" title="Opções deste time" onclick="toggleTeamTools(${i})">⚙</button></div>
       </div>
       <div class="team-body">
         <div id="teamTools${i}" class="team-tool-panel${toolsOpen}">
@@ -902,7 +897,7 @@ function renderTeams(){
     </div>`;
   }).join('');
   if([...focusState.participants].some(key=>['coachName','coachFlag','analystName','analystFlag'].includes(key))) root.querySelectorAll('.staff-details').forEach(el=>{el.open=true;});
-  applyFocusMode('participants');
+  applyFocusMode('participants');applyParticipantFilter();renderSizeControls('participants');
 }
 
 function normalizeRoundBoolean(value){ return value==='true'?'true':value==='false'?'false':''; }
@@ -962,7 +957,7 @@ function syncGroupOrderFromFfaAssignments(movedUid=''){
       if(buckets.has(group)) buckets.get(group).push(moved.uid); else unassigned.push(moved.uid);
     }
   }
-  state.groupOrder=names.flatMap(name=>buckets.get(name)).concat(unassigned);
+  state.groupOrder=names.flatMap(name=>buckets.get(name)).concat(unassigned,state.groupOrder.slice(scopeCount("group")));
 }
 function syncMovedFfaGroupFromRowPosition(uid,from,to){
   if(!ffaGroupsActive()) return;
@@ -1161,14 +1156,14 @@ function toggleGroupStandingsTools(){
 function fillAllGroupMP(){
   const input=$('fillAllGroupMpValue');
   const value=input?input.value:'';
-  state.teams.forEach(t=>{t.groupMp=value;});
+  orderedGroupTeams().forEach(t=>{t.groupMp=value;});
   renderGroupStandings();
   autoSave(false);
   flash('copyStatus',`MP da Fase de Grupos preenchido com ${value || 'vazio'} em todos os times.`);
 }
 function setGroupRoundCount(value){ ensureGroupRoundCapacity(value); renderGroupStandings(); autoSave(false); }
 function setGroupCounts(which,value){
-  const total=state.teams.length, n=Math.max(0,Math.min(total,Number(value)||0));
+  const total=scopeCount("group"), n=Math.max(0,Math.min(total,Number(value)||0));
   if(which==='qualified'){ state.settings.groupQualifyCount=String(n); state.settings.groupEliminatedCount=String(total-n); }
   else { state.settings.groupEliminatedCount=String(n); state.settings.groupQualifyCount=String(total-n); }
   const finalInput=$('finalTeamCount'); if(finalInput&&!clean(state.settings.finalTeamCount)) finalInput.placeholder=`Padrão: ${state.settings.groupQualifyCount}`;
@@ -1183,10 +1178,10 @@ function updateGroupRoundConfig(i,key,value){
 function updateGroupTeam(i,value){ state.teams[i].groupTeam=value; renderGroupLiveStandings(); autoSave(false); }
 function updateGroupField(i,key,value){ state.teams[i][key]=value; renderGroupLiveStandings(); autoSave(false); }
 function updateGroupRound(i,r,value){ ensureGroupRoundCapacity(state.settings.groupFfaRounds); state.teams[i].groupRounds[r]=value; refreshGroupDailyPreview(i,r); renderGroupLiveStandings(); autoSave(false); }
-function syncGroupFromTeams(){ const rows=orderedGroupTeams(); rows.forEach((t,i)=>{t.groupTeam=state.teams[i]?.name||'';}); renderGroupStandings(); autoSave(false); flash('copyStatus','Group Stage preenchido com os participantes.'); }
-function syncGroupFromPrize(){ const groups=orderedGroupTeams(),prizes=orderedPrizeTeams(); groups.forEach((t,i)=>{t.groupTeam=prizes[i]?effectivePrizeTeam(prizes[i]):'';}); renderGroupStandings(); autoSave(false); flash('copyStatus','Group Stage preenchido pela ordem atual do Prize Pool.'); }
-function syncPrizeFromGroup(){ const prizes=orderedPrizeTeams(),groups=orderedGroupTeams(); prizes.forEach((t,i)=>{t.prizeTeam=groups[i]?effectiveGroupTeam(groups[i]):'';}); renderPrize(); autoSave(false); flash('copyStatus','Prize Pool preenchido pela ordem atual do Group Stage.'); }
-function setPrizeQualificationCount(value){ state.settings.prizeQualCount=String(Math.max(0,Math.min(state.teams.length,Number(value)||0))); renderPrize(); autoSave(false); }
+function syncGroupFromTeams(){syncScopeNames('group','participants');}
+function syncGroupFromPrize(){syncScopeNames('group','prize');}
+function syncPrizeFromGroup(){syncScopeNames('prize','group');}
+function setPrizeQualificationCount(value){ state.settings.prizeQualCount=String(Math.max(0,Math.min(scopeCount("prize"),Number(value)||0))); renderPrize(); autoSave(false); }
 function applyEliminatedDate(){
   const {qualified}=classificationCounts(), date=clean(state.settings.prizeEliminatedDate);
   orderedPrizeTeams().forEach((t,i)=>{ if(i>=qualified)t.prizeDate=date; });
@@ -1195,7 +1190,7 @@ function applyEliminatedDate(){
 function renderEliminatedDateRanges(){
   const root=$('prizeEliminationRanges');if(!root)return;
   const ranges=state.settings.prizeEliminationRanges;
-  root.innerHTML=ranges.length?ranges.map((range,i)=>`<div class="prize-date-range" data-prize-date-range="${i}"><div><label for="prizeRangeFrom${i}">Da colocação</label><input id="prizeRangeFrom${i}" type="number" min="1" max="${state.teams.length}" step="1" value="${esc(range.from)}" placeholder="13" oninput="updateEliminatedDateRange(${i},'from',this.value)"></div><div><label for="prizeRangeTo${i}">Até a colocação</label><input id="prizeRangeTo${i}" type="number" min="1" max="${state.teams.length}" step="1" value="${esc(range.to)}" placeholder="18" oninput="updateEliminatedDateRange(${i},'to',this.value)"></div><div class="prize-date-range-date"><label for="prizeRangeDate${i}">Data de eliminação</label><input id="prizeRangeDate${i}" type="date" value="${esc(range.date)}" oninput="updateEliminatedDateRange(${i},'date',this.value)"></div><button class="tiny red" onclick="removeEliminatedDateRange(${i})" aria-label="Remover faixa ${i+1}">Remover</button></div>`).join(''):'<div class="compact-help">Nenhuma faixa cadastrada.</div>';
+  root.innerHTML=ranges.length?ranges.map((range,i)=>`<div class="prize-date-range" data-prize-date-range="${i}"><div><label for="prizeRangeFrom${i}">Da colocação</label><input id="prizeRangeFrom${i}" type="number" min="1" max="${scopeCount("prize")}" step="1" value="${esc(range.from)}" placeholder="13" oninput="updateEliminatedDateRange(${i},'from',this.value)"></div><div><label for="prizeRangeTo${i}">Até a colocação</label><input id="prizeRangeTo${i}" type="number" min="1" max="${scopeCount("prize")}" step="1" value="${esc(range.to)}" placeholder="18" oninput="updateEliminatedDateRange(${i},'to',this.value)"></div><div class="prize-date-range-date"><label for="prizeRangeDate${i}">Data de eliminação</label><input id="prizeRangeDate${i}" type="date" value="${esc(range.date)}" oninput="updateEliminatedDateRange(${i},'date',this.value)"></div><button class="tiny red" onclick="removeEliminatedDateRange(${i})" aria-label="Remover faixa ${i+1}">Remover</button></div>`).join(''):'<div class="compact-help">Nenhuma faixa cadastrada.</div>';
 }
 function addEliminatedDateRange(){state.settings.prizeEliminationRanges.push({from:'',to:'',date:''});renderEliminatedDateRanges();autoSave(false);}
 function updateEliminatedDateRange(i,key,value){
@@ -1209,7 +1204,7 @@ function applyEliminatedDateRanges(){
   const checked=[];
   for(let i=0;i<ranges.length;i++){
     const {from,to,date}=ranges[i],start=Number(from),end=Number(to),parsed=new Date(`${date}T00:00:00Z`);
-    if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>state.teams.length){status.textContent=`Faixa ${i+1}: informe colocações de 1 a ${state.teams.length}, com início menor ou igual ao fim.`;return;}
+    if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>scopeCount('prize')){status.textContent=`Faixa ${i+1}: informe colocações de 1 a ${scopeCount('prize')}, com início menor ou igual ao fim.`;return;}
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date){status.textContent=`Faixa ${i+1}: escolha uma data válida.`;return;}
     if(checked.some(range=>start<=range.end&&end>=range.start)){status.textContent=`Faixa ${i+1}: uma colocação já está em outra faixa. Ajuste os intervalos.`;return;}
     checked.push({start,end,date});
@@ -1218,41 +1213,9 @@ function applyEliminatedDateRanges(){
   checked.forEach(({start,end,date})=>{for(let position=start;position<=end;position++){teams[position-1].prizeDate=date;count++;}});
   renderPrize();autoSave(false);status.textContent=`Datas aplicadas a ${count} times. As demais colocações foram preservadas.`;
 }
-function setFinalTeamCount(value){
-  const raw=clean(value); state.settings.finalTeamCount=raw?String(Math.max(1,Math.min(state.teams.length,Number(raw)||1))):'';
-  const winnerUid=championWinnerUid();
-  if(winnerUid && !orderedFinalTeams().slice(0,finalStandingCount()).some(t=>t.uid===winnerUid)){
-    state.settings.winnerUid=''; state.settings.winnerIndex='';
-  } else syncLegacyWinnerIndex();
-  renderStandings(); autoSave(false);
-}
-function syncFinalistsFromGroup(){
-  const fallback=Number(state.settings.groupQualifyCount)||state.teams.length;
-  const count=clean(state.settings.finalTeamCount)?finalStandingCount():Math.min(fallback,state.teams.length);
-  const ranked=rankedGroupEntries();
-  const rankedUids=ranked.map(entry=>entry.uid), rankedSet=new Set(rankedUids);
-  state.settings.finalTeamCount=String(count);
-  state.finalOrder=[...rankedUids,...state.finalOrder.filter(uid=>!rankedSet.has(uid))];
-  ranked.slice(0,count).forEach(({team})=>{team.standingTeam=effectiveGroupTeam(team);});
-  state.teams.forEach(t=>{t.championActivated=false;});
-  state.settings.winnerUid='';
-  state.settings.winnerIndex='';
-  renderStandings(); fillSettingsInputs(); autoSave(false);
-  flash('copyStatus',`${count} classificados puxados do Group Stage pela soma de pontos da tabela geral.`);
-}
-function syncFinalistsFromPrize(){
-  const fallback=Number(state.settings.groupQualifyCount)||state.teams.length;
-  const count=clean(state.settings.finalTeamCount)?finalStandingCount():Math.min(fallback,state.teams.length);
-  const prizes=orderedPrizeTeams();
-  state.settings.finalTeamCount=String(count);
-  state.finalOrder=[...state.prizeOrder];
-  const finals=orderedFinalTeams();
-  for(let i=0;i<count;i++) finals[i].standingTeam=prizes[i]?effectivePrizeTeam(prizes[i]):'';
-  state.teams.forEach(t=>{t.championActivated=false;});
-  state.settings.winnerUid='';
-  state.settings.winnerIndex='';
-  renderStandings(); fillSettingsInputs(); autoSave(false); flash('copyStatus',`${count} classificados puxados da ordem atual do Prize Pool para a Grand Finals.`);
-}
+function setFinalTeamCount(value){resizeScope('final',value||state.settings.teamCount);}
+function syncFinalistsFromGroup(){const count=classificationCounts().qualified;if(count>0&&scopeCount('final')!==count&&confirm('Ajustar Final para '+count+' classificados?')){setScopeCount('final',count);ensureTeamCount(state.settings.teamCount);}syncScopeNames('final','group',true);}
+function syncFinalistsFromPrize(){syncScopeNames('final','prize');}
 function renderGroupRoundConfigs(){
   ensureGroupRoundCapacity(state.settings.groupFfaRounds);
   const root=$('groupRoundConfigs'); if(!root)return;
@@ -1330,7 +1293,7 @@ function renderStandings(){
   const bar = $('overallFocusBar'); if(bar) bar.innerHTML = focusBarHtml('overall', columns);
   root.innerHTML = orderedFinalEntries().slice(0,finalStandingCount()).map(({team:t,teamIndex:i,orderIndex})=>{
     const cells = [];
-    cells.push(`<div class="team-number">${orderIndex+1}</div>`);
+    cells.push(`<div class="team-number">${orderIndex+1}${rowActions("final",orderIndex)}</div>`);
     cells.push(`<div class="sortable-team-cell">${reorderHandleHtml('final',orderIndex,effectiveStandingTeam(t)||`time ${orderIndex+1}`)}<div class="focus-cell">${focusLabel('Time')}<input id="standingTeam${i}" ${focusAttrs('overall','team')} value="${esc(effectiveStandingTeam(t))}" oninput="updateStandingTeamAliasInput(${i},this.value)"><div id="aliasStandingTeam${i}" class="alias-suggestion hidden"></div></div></div>`);
     if(champion){
       const teamLabel=esc(effectiveStandingTeam(t) || `time ${orderIndex+1}`);
@@ -1358,7 +1321,7 @@ function renderStandings(){
     const championVars=champion?`;--metric-count-rest:${Math.max(0,metricCount-2)}`:'';
     return `<div class="standings-line sortable-row${autoPlacement?' auto-pp':''}${totalMode?' total':''}${championClass}" data-sort-row data-sort-scope="final" data-sort-index="${orderIndex}" style="--metric-count:${metricCount}${championVars}">${cells.join('')}</div>`;
   }).join('');
-  applyFocusMode('overall');
+  applyFocusMode('overall');renderSizeControls('final');
 }
 
 
@@ -1459,7 +1422,7 @@ function pullMatchingDbTeamIntoSlot(i){
 }
 function pullMatchingDbTeams(){
   let pulled=0,notFound=0,empty=0;
-  state.teams.forEach((current,i)=>{
+  orderedEntries("participants").forEach(({team:current,teamIndex:i})=>{
     const typed=clean(current?.name); if(!typed){empty++;return;}
     const match=findTeamDbMatch(typed); if(!match){notFound++;return;}
     state.teams[i]=rosterToTeam(match.team,current); pulled++;
@@ -1486,7 +1449,7 @@ function registeredTeamNames(){
   return names.sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true,sensitivity:'base'}));
 }
 function registryOrderPosition(scope,uid){
-  const order=scope==='prize'?state.prizeOrder:scope==='group'?state.groupOrder:state.finalOrder;
+  const order=orderForScope(scope).slice(0,scopeCount(scope));
   const index=(Array.isArray(order)?order:[]).indexOf(uid);
   return index>=0?index+1:'—';
 }
@@ -1511,7 +1474,7 @@ function renderTeamRegistryManager(){
     const groupOrderIndex=groupIndexByUid.get(t.uid);
     const groupName=groupNameForEntry(t,Number.isInteger(groupOrderIndex)?groupOrderIndex:i);
     const field=(label,key,value,position,placeholder='')=>`<div><label class="registry-field-label"><span>${label}</span><span class="registry-position">#${position}</span></label><input value="${esc(value)}" placeholder="${esc(placeholder)}" onchange="updateRegisteredTeamField('${t.uid}','${key}',this.value)"></div>`;
-    return `<div class="registry-row"><div class="registry-slot">${i+1}</div>${field('Participantes','name',t.name,i+1,'nome do time')}${field('Prize','prizeTeam',t.prizeTeam,registryOrderPosition('prize',t.uid),t.name||'herda Participantes')}${field('Grupo','groupTeam',t.groupTeam,registryOrderPosition('group',t.uid),t.name||'herda Participantes')}${field('Final','standingTeam',t.standingTeam,registryOrderPosition('final',t.uid),t.name||'herda Participantes')}<div><label>Grupo atual</label><div class="registry-group-cell${groupName?'':' registry-empty'}">${groupName?`Group ${esc(groupName)}`:'—'}</div></div><button class="tiny" onclick="syncRegisteredTeamRow('${t.uid}')">Sincronizar linha</button></div>`;
+    return `<div class="registry-row"><div class="registry-slot">${i+1}</div>${field('Participantes','name',t.name,registryOrderPosition('participants',t.uid),'nome do time')}${field('Prize','prizeTeam',t.prizeTeam,registryOrderPosition('prize',t.uid),t.name||'herda Participantes')}${field('Grupo','groupTeam',t.groupTeam,registryOrderPosition('group',t.uid),t.name||'herda Participantes')}${field('Final','standingTeam',t.standingTeam,registryOrderPosition('final',t.uid),t.name||'herda Participantes')}<div><label>Grupo atual</label><div class="registry-group-cell${groupName?'':' registry-empty'}">${groupName?`Group ${esc(groupName)}`:'—'}</div></div><button class="tiny" onclick="syncRegisteredTeamRow('${t.uid}')">Sincronizar linha</button></div>`;
   }).join('');
   root.innerHTML=head+rows;
 }
@@ -1534,7 +1497,7 @@ function syncRegisteredTeamRow(uid){
 }
 function syncAllRegisteredTeamsFromParticipants(){
   if(!confirm('Usar o nome de Participantes em todas as outras seções para todos os times?'))return;
-  state.teams.forEach(t=>{const name=clean(t.name);t.prizeTeam=name;t.groupTeam=name;t.standingTeam=name;});
+  for(const scope of ["prize","group","final"]){orderedEntries(scope).forEach(({team:t},i)=>{const name=orderedEntries("participants")[i]?.team.name;if(clean(name))t[scopeFields[scope]]=name;});}
   renderAll();autoSave(false);flash('copyStatus','Todos os nomes foram sincronizados a partir de Participantes.');
 }
 function replaceRegisteredTeamEverywhere(){
@@ -1553,7 +1516,7 @@ function replaceRegisteredTeamEverywhere(){
 }
 function resetParticipantTransientState(){openTeamTools.clear();openPlayerLinks.clear();openPlayerTeams.clear();}
 function sortParticipants(mode){
-  const decorated=state.teams.map((team,index)=>({team,index}));
+  const decorated=orderedEntries("participants").map(({team,orderIndex:index})=>({team,index}));
   const alpha=(a,b)=>{const an=clean(a.team.name),bn=clean(b.team.name);if(!an&&bn)return 1;if(an&&!bn)return-1;return an.localeCompare(bn,'pt-BR',{numeric:true,sensitivity:'base'})||a.index-b.index;};
   if(mode==='qualification')decorated.sort((a,b)=>(a.team.qual==='qualifier'?1:0)-(b.team.qual==='qualifier'?1:0)||a.index-b.index);
   else if(mode==='alphabetical')decorated.sort(alpha);
@@ -1569,7 +1532,7 @@ function sortParticipants(mode){
       return ai-bi||alpha(a,b);
     });
   }else return;
-  state.teams=decorated.map(item=>item.team);
+  state.participantOrder=decorated.map(item=>item.team.uid).concat(state.participantOrder.slice(scopeCount("participants")));
   resetParticipantTransientState();
   renderTeams();renderTeamRegistryManager();autoSave(false);
   const labels={qualification:'Invited antes de Qualifier',alphabetical:'ordem alfabética',groups:'ordem dos grupos'};
@@ -1587,7 +1550,7 @@ function renderAll(){
   renderGroupStandings();
   renderStandings();
   renderBroadcast();
-  renderAliasPanel();
+  renderSizeControls("group"); renderAliasPanel();
   renderTeamRegistryManager();
   const participantsPanel = $('participantsTools');
   if(participantsPanel) participantsPanel.classList.toggle('open', participantsToolsOpen);
@@ -1681,7 +1644,7 @@ function importParticipantTeamIntoSlot(i){
   flash('copyStatus',`Time "${state.teams[i].name}" preenchido no slot ${i+1}${hasPlayerRoles?(importPlayerRoles?' com roles dos jogadores.':' sem roles dos jogadores.') : '.'}`);
 }
 function setAllQual(q){
-  state.teams.forEach(t=>t.qual=q);
+  orderedEntries("participants").forEach(({team:t})=>t.qual=q);
   renderTeams();
   autoSave(false);
   flash('copyStatus', q === 'qualifier' ? 'Todos os times definidos como Qualifier.' : 'Todos os times definidos como Invited.');
@@ -1705,7 +1668,7 @@ function applyTeamParticipantFlag(i){
 function applyAllParticipantFlags(){
   const input = $('allParticipantFlagInput');
   const value = input ? input.value : '';
-  state.teams.forEach(t => setTeamParticipantFlagValue(t, value));
+  orderedEntries("participants").forEach(({team:t}) => setTeamParticipantFlagValue(t, value));
   renderTeams();
   autoSave(false);
   flash('copyStatus', `Flag "${clean(value)}" aplicada aos participantes de todos os times.`);
@@ -1717,7 +1680,7 @@ function clearTeamParticipantFlags(i){
   flash('copyStatus', `Flags dos participantes do time ${i+1} apagadas. O código continuará com |flag=.`);
 }
 function clearAllParticipantFlags(){
-  state.teams.forEach(t => setTeamParticipantFlagValue(t, ''));
+  orderedEntries('participants').forEach(({team:t}) => setTeamParticipantFlagValue(t, ''));
   renderTeams();
   autoSave(false);
   flash('copyStatus','Todas as flags foram apagadas. O código continuará com |flag=.');
@@ -1738,33 +1701,10 @@ function removePlayer(i,j){
   openPlayerTeams.clear(); rebuiltTeams.forEach(key=>openPlayerTeams.add(key));
   renderTeams(); autoSave(false);
 }
-function syncPrizeFromTeams(){
-  orderedPrizeTeams().forEach((t,i) => { t.prizeTeam = state.teams[i]?.name || ''; });
-  renderPrize(); autoSave(false);
-  flash('copyStatus','Prize Pool preenchido com os times dos participantes.');
-}
-function syncPrizeFromStandings(){
-  const finals=orderedFinalTeams();
-  orderedPrizeTeams().forEach((t,i) => { t.prizeTeam = finals[i] ? effectiveStandingTeam(finals[i]) : ''; });
-  renderPrize(); autoSave(false);
-  flash('copyStatus','Prize Pool preenchido pela ordem da Final.');
-}
-function syncStandingsFromTeams(){
-  state.teams.forEach(t => { t.standingTeam = t.name; });
-  renderStandings(); renderPrize(); autoSave(false);
-  flash('copyStatus','Final preenchida com os times dos participantes.');
-}
-function syncTeamsFromPrize(){
-  const prizes=orderedPrizeTeams();
-  state.teams.forEach((t,i) => {
-    const source=prizes[i]||t;
-    const prizeName = clean(source.prizeTeam) || clean(source.standingTeam) || clean(source.name);
-    if(prizeName) t.name = prizeName;
-  });
-  renderAll(); autoSave(false);
-  flash('copyStatus','Participantes preenchidos com a ordem atual do Prize Pool.');
-}
-
+function syncPrizeFromTeams(){syncScopeNames('prize','participants');}
+function syncPrizeFromStandings(){syncScopeNames('prize','final');}
+function syncStandingsFromTeams(){syncScopeNames('final','participants');}
+function syncTeamsFromPrize(){syncScopeNames('participants','prize');}
 function setFinalCodeMode(value){ state.settings.finalCodeMode=value==='dual'?'dual':'simple'; fillSettingsInputs(); generateWiki(false); autoSave(false); }
 function setStandingFormat(format){
   const next = format === 'champion' ? 'champion' : 'traditional';
@@ -1780,8 +1720,8 @@ function setHeadstartEnabled(checked){
 }
 function championWinnerUid(){
   const saved=clean(state.settings.winnerUid);
-  if(saved && state.teams.some(t=>t.uid===saved)) return saved;
-  const legacy=Number(state.settings.winnerIndex);
+  if(saved && orderedFinalEntries().some(t=>t.uid===saved)) return saved;
+  const legacy=clean(state.settings.winnerIndex)?Number(state.settings.winnerIndex):-1;
   if(Number.isInteger(legacy) && legacy>=0){
     const team=orderedFinalTeams()[legacy];
     if(team){ state.settings.winnerUid=team.uid; return team.uid; }
@@ -1831,14 +1771,14 @@ function setGroupAutoPlacementFromTools(checked){
 function fillAllMP(){
   const input = $('fillAllMpValue');
   const value = input ? input.value : '';
-  state.teams.forEach(t => { t.mp = value; });
+  orderedFinalTeams().forEach(t => { t.mp = value; });
   renderStandings();
   autoSave(false);
   flash('copyStatus', `MP preenchido com ${value || 'vazio'} em todos os times.`);
 }
 
 function qualTemplate(q){ return q === 'qualifier' ? {method:'qual.', text:'Qualifier'} : {method:'invite', text:'Invited'}; }
-function participantsHeading(){ return Number(state.settings.teamCount) > 12 ? '==Participants==' : '==Final Participants=='; }
+function participantsHeading(){const h=state.settings.participantHeading;return h==='Participants'||h==='Final Participants'?`==${h}==`:scopeCount('participants')>12?'==Participants==':'==Final Participants==';}
 function hasPrizeValue(v){ const x = clean(v); return x !== '' && x !== '0'; }
 function paddedOpponentName(name){
   const teamNames = orderedPrizeTeams().map(t => clean(effectivePrizeTeam(t))).filter(Boolean);
@@ -1867,7 +1807,7 @@ function prizeSlotLine(t,index){
   const parts=['{{Slot'];
   if(!provisional&&t.prizeDnf===true)parts.push('dnf=true');
   if(hasPrizeValue(t.prize)) parts.push(`localprize=${clean(t.prize)}`);
-  const qualCount=Math.max(0,Math.min(state.teams.length,Number(state.settings.prizeQualCount)||0));
+  const qualCount=Math.max(0,Math.min(Number(state.settings.prizeTeamCount||state.settings.teamCount)||state.teams.length,Number(state.settings.prizeQualCount)||0));
   if(!provisional && !t.prizeDnf && state.settings.prizeQualEnabled==='true' && index<qualCount) parts.push('qualified1=y');
   parts.push(`{{Opponent|${team}${team?' ':''}}}`);
   if(!provisional && clean(t.prizeDate)) parts.push(`date=${clean(t.prizeDate)}`);
@@ -2153,7 +2093,7 @@ function generateWiki(showStatus=false){
   lines.push('');
   lines.push(participantsHeading());
   lines.push('{{TeamParticipants');
-  state.teams.forEach(t => lines.push(participantTeamWiki(t)));
+  orderedEntries("participants").forEach(({team:t}) => lines.push(participantTeamWiki(t)));
   lines.push('}}');
   lines.push('');
   lines.push('==Results==');
@@ -2185,9 +2125,9 @@ async function copyText(text, okMessage){
     out.value = text;
     out.focus();
     out.select();
-    document.execCommand('copy');
+    const copied=document.execCommand('copy');
     out.value = old;
-    flash('copyStatus', okMessage || 'Copiado usando seleção automática.');
+    flash('copyStatus', copied?(okMessage || 'Copiado usando seleção automática.'):'O navegador bloqueou a cópia. Selecione o código e use Ctrl+C.');
   }
 }
 
@@ -2258,7 +2198,7 @@ function redoChange(){
   historyUndoStack.push(historyCurrentSerialized);
   const target=historyRedoStack.pop();restoreHistorySnapshot(target);flash('copyStatus','Alteração refeita.');
 }
-function autoSave(render=true){recordHistoryChange();localStorage.setItem('liquipediaTournamentEditor', JSON.stringify(state));if(render)fillSettingsInputs();if(teamRegistryOpen)renderTeamRegistryManager();}
+function autoSave(render=true){recordHistoryChange();try{localStorage.setItem('liquipediaTournamentEditor', JSON.stringify(state));}catch(e){flash('copyStatus','Não foi possível salvar localmente. Exporte o JSON para não perder os dados.');}if(render)fillSettingsInputs();if(teamRegistryOpen)renderTeamRegistryManager();renderPrizeAudit();if(!$('validationPanel').classList.contains('hidden'))renderValidation();if(state.settings.autoCopyWiki)queueAutoCopy();}
 function saveNow(){ saveCurrentInformation(true); autoSave(false); flash('copyStatus','Projeto, banco de dados e aliases salvos no navegador.'); }
 function loadSaved(){
   try{ const raw=localStorage.getItem('liquipediaTournamentEditor'); if(raw){ state = normalizeState(JSON.parse(raw)); } }catch(e){}
@@ -2281,15 +2221,16 @@ function normalizeState(obj){
     const f=normalizeFormatStage({...blankFormatStage('final'),...parseWikiDateText(out.settings.finalDate),teams:String(out.settings.teamCount||12),matches:out.settings.finalMatches});
     out.formatStages=[q,f];
   }
-  out.settings.teamCount=[12,18,24].includes(+out.settings.teamCount)?+out.settings.teamCount:12;
+  out.settings.teamCount=countWanted(out.settings.teamCount);
+  for(const key of ["prizeTeamCount","groupTeamCount","finalTeamCount"])out.settings[key]=String(countWanted(clean(out.settings[key])?out.settings[key]:out.settings.teamCount));
   out.settings.standingFormat=out.settings.standingFormat==='champion'?'champion':'traditional'; out.settings.standingMode=out.settings.standingMode==='total'?'total':'complete';
   out.settings.finalStandingsEnabled=out.settings.finalStandingsEnabled==='false'?'false':'true'; out.settings.finalStageText=clean(out.settings.finalStageText)||'To be Determined'; out.settings.finalCodeMode=out.settings.finalCodeMode==='dual'?'dual':'simple'; out.settings.finalMatchpoint=clean(out.settings.finalMatchpoint); out.settings.finalBracketId=clean(out.settings.finalBracketId); out.settings.finalKillPoint=clean(out.settings.finalKillPoint)||'1'; out.settings.finalPlacementPoints=clean(out.settings.finalPlacementPoints)||'12,9,8,7,6,5,4,3,2,1,0,0'; out.settings.finalWinnerMatch=clean(out.settings.finalWinnerMatch); out.settings.finalTwitch=clean(out.settings.finalTwitch); out.settings.finalYoutube=clean(out.settings.finalYoutube); out.settings.finalDetailedHeader=clean(out.settings.finalDetailedHeader)||'Champion Rush'; out.settings.finalOverviewTitle=clean(out.settings.finalOverviewTitle)||'Champion Rush Standings Overview';
   out.settings.prizePoolMode=out.settings.prizePoolMode==='values_only'?'values_only':'complete';
   out.settings.headstartEnabled=out.settings.headstartEnabled==='true'?'true':'false'; out.settings.winnerIndex=/^\d+$/.test(String(out.settings.winnerIndex??''))?String(out.settings.winnerIndex):''; out.settings.winnerUid=clean(out.settings.winnerUid);
   out.settings.groupStageIncluded=out.settings.groupStageIncluded==='false'?'false':'true'; out.settings.groupStandingsEnabled=out.settings.groupStandingsEnabled==='true'?'true':'false'; out.settings.groupStandingsType=out.settings.groupStandingsType==='ffa'?'ffa':'overall'; out.settings.groupOverallMode=out.settings.groupOverallMode==='total'?'total':'complete'; out.settings.groupAutoPlacement=out.settings.groupAutoPlacement==='true'?'true':'false'; out.settings.groupFfaImport=out.settings.groupFfaImport==='true'?'true':'false'; out.settings.groupFfaCumulative=out.settings.groupFfaCumulative==='true'?'true':'false'; out.settings.groupFfaGroupsEnabled=out.settings.groupFfaGroupsEnabled==='true'?'true':'false'; out.settings.groupFfaGroupMode='manual'; out.settings.groupFfaGroupNames=clean(out.settings.groupFfaGroupNames)||'A, B, C, D'; out.settings.groupFfaTeamsPerGroup=String(Math.max(1,Math.min(24,Number(out.settings.groupFfaTeamsPerGroup)||6))); out.settings.includePlayerRoles=out.settings.includePlayerRoles==='true'?'true':'false';
   out.settings.prizeQualEnabled=out.settings.prizeQualEnabled==='true'?'true':'false'; out.settings.prizeSummary=['true','false',''].includes(String(out.settings.prizeSummary))?String(out.settings.prizeSummary):'false';
-  out.settings.groupFfaRounds=String(Math.max(1,Math.min(24,Number(out.settings.groupFfaRounds)||3))); out.settings.groupQualifyCount=String(Math.max(0,Math.min(out.settings.teamCount,Number(out.settings.groupQualifyCount)||0))); out.settings.groupEliminatedCount=String(Math.max(0,out.settings.teamCount-Number(out.settings.groupQualifyCount)));
-  out.settings.finalTeamCount=clean(out.settings.finalTeamCount)?String(Math.max(1,Math.min(out.settings.teamCount,Number(out.settings.finalTeamCount)||out.settings.teamCount))):''; out.settings.prizeQualCount=String(Math.max(0,Math.min(out.settings.teamCount,Number(out.settings.prizeQualCount)||0)));
+  out.settings.groupFfaRounds=String(Math.max(1,Math.min(24,Number(out.settings.groupFfaRounds)||3))); out.settings.groupQualifyCount=String(Math.max(0,Math.min(+out.settings.groupTeamCount,Number(out.settings.groupQualifyCount)||0))); out.settings.groupEliminatedCount=String(Math.max(0,+out.settings.groupTeamCount-Number(out.settings.groupQualifyCount)));
+  out.settings.prizeQualCount=String(Math.max(0,Math.min(+out.settings.prizeTeamCount,Number(out.settings.prizeQualCount)||0)));
   const validFocusedGroups=new Set((clean(out.settings.groupFfaGroupNames)||'A, B, C, D').split(',').map(clean).filter(Boolean)); out.groupFocusedGroups=(Array.isArray(obj?.groupFocusedGroups)?obj.groupFocusedGroups:[]).map(clean).filter((name,index,list)=>validFocusedGroups.has(name)&&list.indexOf(name)===index).slice(0,2);
   out.settings.formatShowSources=out.settings.formatShowSources==='true'?'true':'false';
   const legacySources=out.settings.formatShowSources==='true';
@@ -2311,18 +2252,18 @@ function normalizeState(obj){
   out.broadcastDefaultsInitialized=true;
   out.settings.prizeEliminationRanges=Array.isArray(obj?.settings?.prizeEliminationRanges)?obj.settings.prizeEliminationRanges.filter(range=>range&&typeof range==='object').map(range=>({from:clean(range.from),to:clean(range.to),date:clean(range.date)})):[];
   out.aliases={enabled:obj?.aliases?.enabled!==false,players:{...(obj?.aliases?.players||{})},teams:{...(obj?.aliases?.teams||{})}};
-  while(out.teams.length<out.settings.teamCount) out.teams.push(blankTeam());
-  out.teams=out.teams.slice(0,out.settings.teamCount);
+  while(out.teams.length<Math.max(out.settings.teamCount,+out.settings.prizeTeamCount,+out.settings.groupTeamCount,+out.settings.finalTeamCount)) out.teams.push(blankTeam());
   const usedUids=new Set();
   out.teams.forEach(t=>{let uid=clean(t.uid);if(!uid||usedUids.has(uid))uid=newTeamUid();t.uid=uid;usedUids.add(uid);});
   const normalizeSavedOrder=raw=>{const valid=new Set(out.teams.map(t=>t.uid)),seen=new Set(),result=[];(Array.isArray(raw)?raw:[]).forEach(uid=>{uid=clean(uid);if(valid.has(uid)&&!seen.has(uid)){seen.add(uid);result.push(uid);}});out.teams.forEach(t=>{if(!seen.has(t.uid)){seen.add(t.uid);result.push(t.uid);}});return result;};
+  out.participantOrder=normalizeSavedOrder(obj?.participantOrder);
   out.prizeOrder=normalizeSavedOrder(obj?.prizeOrder);
   out.groupOrder=normalizeSavedOrder(obj?.groupOrder);
   out.finalOrder=normalizeSavedOrder(obj?.finalOrder);
-  const validWinnerUid=out.settings.winnerUid && out.teams.some(t=>t.uid===out.settings.winnerUid);
+  const validWinnerUid=out.settings.winnerUid && out.finalOrder.slice(0,+out.settings.finalTeamCount).includes(out.settings.winnerUid);
   if(!validWinnerUid){
-    const legacyIndex=Number(out.settings.winnerIndex);
-    out.settings.winnerUid=Number.isInteger(legacyIndex)&&legacyIndex>=0&&legacyIndex<out.finalOrder.length?out.finalOrder[legacyIndex]:'';
+    const legacyIndex=clean(out.settings.winnerIndex)?Number(out.settings.winnerIndex):-1;
+    out.settings.winnerUid=Number.isInteger(legacyIndex)&&legacyIndex>=0&&legacyIndex<+out.settings.finalTeamCount?out.finalOrder[legacyIndex]:'';
   }
   const normalizedWinnerIndex=out.settings.winnerUid?out.finalOrder.indexOf(out.settings.winnerUid):-1;
   out.settings.winnerIndex=normalizedWinnerIndex>=0?String(normalizedWinnerIndex):'';
@@ -2347,7 +2288,7 @@ function importJSON(ev){
 
 function lineAfterLabel(wiki, label){ const line=wiki.split(/\r?\n/).find(l=>l.toLowerCase().includes(label.toLowerCase()+':')); if(!line) return ''; return line.replace(/^\*+\s*/,'').replace(/'/g,'').replace(new RegExp(label+':','i'),'').trim(); }
 function parseNumber(pattern,wiki){ const m=wiki.match(pattern); return m?clean(m[1]):''; }
-function countWanted(n){ return n<=12?12:n<=18?18:24; }
+function countWanted(n){return Math.max(1,Math.min(500,Math.floor(Number(n)||12)));}
 function parseInfoboxInto(target,wiki){
   target.infobox={...(target.infobox||defaultInfobox())}; const display=wiki.match(/\{\{DISPLAYTITLE:([^}\n]+)\}\}/i); if(display) target.infobox.displayTitle=clean(display[1]);
   const infoboxSource=(wiki.match(/\{\{Infobox league([\s\S]*?)(?:\n\}\}|$)/i)||[])[1]||wiki;
@@ -2444,9 +2385,9 @@ function parseGroupStandingsInto(target,wiki){
       const vals=[];for(let i=1;i<=rounds;i++)vals.push(clean((m[2].match(new RegExp('\\|r'+i+'=([^|}]*)','i'))||[])[1]));rows.push({name:clean(m[1]),rounds:vals,group:currentGroup});
     });
     if(importedGroups.length){s.groupFfaGroupsEnabled='true';s.groupFfaGroupMode='manual';s.groupFfaGroupNames=importedGroups.join(', ');const counts=importedGroups.map(name=>rows.filter(r=>r.group===name).length);s.groupFfaTeamsPerGroup=String(Math.max(1,...counts));}
-    ensureImportCapacity(target,rows.length); rows.forEach((r,i)=>{const t=target.teams[i];t.groupTeam=r.name;t.groupRounds=r.rounds;t.groupFfaGroup=r.group||'';if(!t.name&&r.name)t.name=r.name;}); target.groupOrder=target.teams.map(t=>t.uid);
+    if(rows.length)s.groupTeamCount=String(countWanted(rows.length)); ensureImportCapacity(target,rows.length); const slots=importSlots(target,"group",rows.length); rows.slice(0,500).forEach((r,i)=>{const t=target.teams[slots[i]];t.groupTeam=r.name;t.groupRounds=r.rounds;t.groupFfaGroup=r.group||'';});
   }else{
-    s.groupOverallMode=/total-only\s*=\s*true/i.test(wiki)?'total':'complete'; const rows=parseStandingRows(wiki); ensureImportCapacity(target,rows.length); rows.forEach((r,i)=>{const t=target.teams[i];t.groupTeam=r.name;t.groupMp=r.mp;t.groupBooyah=r.booyah;t.groupPp=r.pp;t.groupKp=r.kp;t.groupTotal=r.total;if(!t.name&&r.name)t.name=r.name;}); target.groupOrder=target.teams.map(t=>t.uid);
+    s.groupOverallMode=/total-only\s*=\s*true/i.test(wiki)?'total':'complete'; const rows=parseStandingRows(wiki); if(rows.length)s.groupTeamCount=String(countWanted(rows.length)); ensureImportCapacity(target,rows.length); const slots=importSlots(target,"group",rows.length); rows.slice(0,500).forEach((r,i)=>{const t=target.teams[slots[i]];t.groupTeam=r.name;t.groupMp=r.mp;t.groupBooyah=r.booyah;t.groupPp=r.pp;t.groupKp=r.kp;t.groupTotal=r.total;});
   }
 }
 function scoreText(value){
@@ -2696,28 +2637,27 @@ function parseFinalFfaStandings(wiki){
   });
   return {rows,totalMode,headstart:rows.some(r=>clean(r.bp)!==''),title:clean((wiki.match(/\{\{FfaStandings\|title=([^|}\n]+)/i)||[])[1])};
 }
-
-function ensureImportCapacity(target, amount){ const wanted=countWanted(Math.max(amount,target.settings.teamCount||12)); target.settings.teamCount=wanted; while(target.teams.length<wanted) target.teams.push(blankTeam()); target.teams=target.teams.slice(0,wanted); }
+function ensureImportCapacity(target,amount){const wanted=countWanted(Math.max(amount,target.settings.teamCount||12));while(target.teams.length<wanted)target.teams.push(blankTeam());}
 function resetImportedSection(target,section){
   if(section==='infobox') target.infobox=Object.fromEntries(Object.keys(defaultInfobox()).map(k=>[k,'']));
   if(section==='about'){ Object.assign(target.settings,{qualifierDates:'',qualifierTeams:'',qualifyTop:'',finalDate:'',finalMatches:'',formatPreset:'custom',formatShowSources:'false',formatIncludeTotal:'false',formatIncludeInvited:'false',formatIncludeQualifier:'false',formatTotalTeams:'',formatInvitedTeams:'',formatQualifierTeams:'',pointsTemplate:'',pointsShowTb:'false',groupStageText:'',standingsTitle:'Finals Standings'}); target.formatStages=[]; }
   if(section==='broadcast'){target.broadcastTalents=defaultBroadcastTalents();target.broadcastDefaultsInitialized=true;}
-  if(section==='prize'){ Object.assign(target.settings,{localCurrency:'brl',prizeImport:'false',prizePoolMode:'complete',includeMvp:'false',mvpPrize:'',mvpPlayer:'',mvpFlag:'br',mvpTeam:'',prizeQualEnabled:'false',prizeQualCount:'0',prizeQualPage:'',prizeQualName:'',prizeCutAfter:'',prizeSummary:'false',prizeEliminatedDate:'',prizeEliminationRanges:[]}); target.teams.forEach(t=>{t.prize='0';t.prizeTeam='';t.prizeDate='';t.prizeDnf=false;}); target.prizeOrder=target.teams.map(t=>t.uid); }
+  if(section==='prize'){ Object.assign(target.settings,{localCurrency:'brl',prizeImport:'false',prizePoolMode:'complete',includeMvp:'false',mvpPrize:'',mvpPlayer:'',mvpFlag:'br',mvpTeam:'',prizeQualEnabled:'false',prizeQualCount:'0',prizeQualPage:'',prizeQualName:'',prizeCutAfter:'',prizeSummary:'false',prizeEliminatedDate:'',prizeEliminationRanges:[]}); target.teams.forEach(t=>{t.prize='0';t.prizeTeam='';t.prizeDate='';t.prizeDnf=false;}); }
   if(section==='participants') target.teams=target.teams.map(t=>({...t,name:'',qual:'invite',qualMethod:'',qualPage:'',qualText:'',qualPlacement:'',players:[blankPlayer(),blankPlayer(),blankPlayer(),blankPlayer()],coach:{name:'',flag:'br',role:'head coach'},analyst:{name:'',flag:'br',role:'analyst'},allowIncomplete:false}));
-  if(section==='groupStage'){ Object.assign(target.settings,{groupStageIncluded:'true',groupStandingsEnabled:'false',groupStageHeading:'Group Stage',groupStandingsType:'overall',groupStandingsTitle:'Group Stage Standings',groupQualifyCount:String(Math.min(12,target.settings.teamCount)),groupEliminatedCount:String(Math.max(0,target.settings.teamCount-12)),groupAdvanceTo:'Finals',groupOverallMode:'complete',groupAutoPlacement:'false',groupFfaRounds:'3',groupFfaImport:'false',groupFfaCumulative:'false',groupFfaGroupsEnabled:'false',groupFfaGroupMode:'manual',groupFfaGroupNames:'A, B, C, D',groupFfaTeamsPerGroup:'6'}); target.groupRoundConfigs=defaultGroupRoundConfigs(); target.groupFocusedGroups=[]; target.teams.forEach(t=>Object.assign(t,{groupTeam:'',groupBooyah:'0',groupMp:'',groupKp:'',groupPp:'',groupTotal:'',groupRounds:['','',''],groupFfaGroup:''})); target.groupOrder=target.teams.map(t=>t.uid); }
-  if(section==='overall'){ Object.assign(target.settings,{finalStandingsEnabled:'true',finalStageText:'To be Determined',winnerIndex:'',winnerUid:'',autoPlacement:'false',headstartEnabled:'false',finalTeamCount:'',finalCodeMode:'simple',finalBracketId:'',finalMatchpoint:'',finalKillPoint:'1',finalPlacementPoints:'12,9,8,7,6,5,4,3,2,1,0,0',finalWinnerMatch:'',finalTwitch:'',finalYoutube:'',finalDetailedHeader:'Champion Rush',finalOverviewTitle:'Champion Rush Standings Overview'}); target.finalDetailedMaps=[]; target.teams.forEach(t=>Object.assign(t,{standingTeam:'',booyah:'0',mp:'',kp:'',pp:'',total:'',bp:'',championActivated:false,finalPlacement:'',finalTiebreaker:'',finalMatches:[]})); target.finalOrder=target.teams.map(t=>t.uid); }
+  if(section==='groupStage'){ Object.assign(target.settings,{groupStageIncluded:'true',groupStandingsEnabled:'false',groupStageHeading:'Group Stage',groupStandingsType:'overall',groupStandingsTitle:'Group Stage Standings',groupQualifyCount:String(Math.min(12,(+target.settings.groupTeamCount||target.settings.teamCount))),groupEliminatedCount:String(Math.max(0,(+target.settings.groupTeamCount||target.settings.teamCount)-12)),groupAdvanceTo:'Finals',groupOverallMode:'complete',groupAutoPlacement:'false',groupFfaRounds:'3',groupFfaImport:'false',groupFfaCumulative:'false',groupFfaGroupsEnabled:'false',groupFfaGroupMode:'manual',groupFfaGroupNames:'A, B, C, D',groupFfaTeamsPerGroup:'6'}); target.groupRoundConfigs=defaultGroupRoundConfigs(); target.groupFocusedGroups=[]; target.teams.forEach(t=>Object.assign(t,{groupTeam:'',groupBooyah:'0',groupMp:'',groupKp:'',groupPp:'',groupTotal:'',groupRounds:['','',''],groupFfaGroup:''})); }
+  if(section==='overall'){ Object.assign(target.settings,{finalStandingsEnabled:'true',finalStageText:'To be Determined',winnerIndex:'',winnerUid:'',autoPlacement:'false',headstartEnabled:'false',finalCodeMode:'simple',finalBracketId:'',finalMatchpoint:'',finalKillPoint:'1',finalPlacementPoints:'12,9,8,7,6,5,4,3,2,1,0,0',finalWinnerMatch:'',finalTwitch:'',finalYoutube:'',finalDetailedHeader:'Champion Rush',finalOverviewTitle:'Champion Rush Standings Overview'}); target.finalDetailedMaps=[]; target.teams.forEach(t=>Object.assign(t,{standingTeam:'',booyah:'0',mp:'',kp:'',pp:'',total:'',bp:'',championActivated:false,finalPlacement:'',finalTiebreaker:'',finalMatches:[]})); }
 }
 function applyWikiImport(wiki,sections,replace=false){
   const target=normalizeState(safeClone(state)); if(replace) sections.forEach(s=>resetImportedSection(target,s));
   if(sections.includes('infobox')) parseInfoboxInto(target,wiki);
   if(sections.includes('about')) parseAboutInto(target,wiki);
-  if(sections.includes('prize')){ const data=parsePrizeRows(wiki); target.settings.prizePoolMode=data.rows.length&&data.rows.every(r=>!clean(r.name))?'values_only':'complete'; if(data.currency) target.settings.localCurrency=data.currency; if(data.importValue) target.settings.prizeImport=data.importValue; if(data.cutAfter)target.settings.prizeCutAfter=data.cutAfter;if(data.prizeSummary!=='')target.settings.prizeSummary=data.prizeSummary;if(data.qualifies){target.settings.prizeQualEnabled='true';target.settings.prizeQualPage=clean(data.qualifies[1]);target.settings.prizeQualName=clean(data.qualifies[2]);target.settings.prizeQualCount=String(data.qualifiedCount);} if(data.mvp){target.settings.includeMvp='true';target.settings.mvpPlayer=clean(data.mvp[1])||'tbd';target.settings.mvpFlag=clean(data.mvp[2])||'br';target.settings.mvpTeam=clean(data.mvp[3]);target.settings.mvpPrize=clean(data.mvpPrize);} else if(/TeamPrizePool/i.test(wiki)) target.settings.includeMvp='false'; ensureImportCapacity(target,data.rows.length); data.rows.forEach((p,i)=>{ if(target.teams[i]){target.teams[i].prizeTeam=p.name;if(!target.teams[i].name&&p.name)target.teams[i].name=p.name;target.teams[i].prize=p.prize;target.teams[i].prizeDate=p.date;target.teams[i].prizeDnf=p.dnf===true;} }); target.prizeOrder=target.teams.map(t=>t.uid); }
-  if(sections.includes('participants')){ const teams=parseParticipantTeams(wiki); ensureImportCapacity(target,teams.length); teams.forEach((r,i)=>{target.teams[i]=rosterToTeam(r,target.teams[i]);}); if(teams.some(t=>(t.players||[]).some(p=>clean(p.role)))) target.settings.includePlayerRoles='true'; else if(replace) target.settings.includePlayerRoles='false'; }
-  if(sections.includes('groupStage')){ const resultSlice=sectionBetween(wiki,'==Results==','===Grand Finals==='); if(resultSlice && !/===\s*[^=\n]+\s*===/i.test(resultSlice)){ target.settings.groupStageIncluded='false'; target.settings.groupStandingsEnabled='false'; } else { target.settings.groupStageIncluded='true'; const groupSource=resultSlice||wiki; parseGroupStandingsInto(target,groupSource); } }
+  if(sections.includes('prize')){ const data=parsePrizeRows(wiki); target.settings.prizePoolMode=data.rows.length&&data.rows.every(r=>!clean(r.name))?'values_only':'complete'; if(data.currency) target.settings.localCurrency=data.currency; if(data.importValue) target.settings.prizeImport=data.importValue; if(data.cutAfter)target.settings.prizeCutAfter=data.cutAfter;if(data.prizeSummary!=='')target.settings.prizeSummary=data.prizeSummary;if(data.qualifies){target.settings.prizeQualEnabled='true';target.settings.prizeQualPage=clean(data.qualifies[1]);target.settings.prizeQualName=clean(data.qualifies[2]);target.settings.prizeQualCount=String(data.qualifiedCount);} if(data.mvp){target.settings.includeMvp='true';target.settings.mvpPlayer=clean(data.mvp[1])||'tbd';target.settings.mvpFlag=clean(data.mvp[2])||'br';target.settings.mvpTeam=clean(data.mvp[3]);target.settings.mvpPrize=clean(data.mvpPrize);} else if(/TeamPrizePool/i.test(wiki)) target.settings.includeMvp='false'; if(data.rows.length)target.settings.prizeTeamCount=String(countWanted(data.rows.length)); ensureImportCapacity(target,data.rows.length); const slots=importSlots(target,"prize",data.rows.length); data.rows.slice(0,500).forEach((p,i)=>{const t=target.teams[slots[i]];if(t){t.prizeTeam=p.name;t.prize=p.prize;t.prizeDate=p.date;t.prizeDnf=p.dnf===true;}}); }
+  if(sections.includes('participants')){ const teams=parseParticipantTeams(wiki); if(teams.length)target.settings.teamCount=countWanted(teams.length); ensureImportCapacity(target,teams.length); const active=importSlots(target,"participants",teams.length); teams.slice(0,500).forEach((r,i)=>{const idx=active[i];target.teams[idx]=rosterToTeam(r,target.teams[idx]);}); const ph=wiki.match(/^==\s*(Final Participants|Participants)\s*==/mi);if(ph)target.settings.participantHeading=ph[1].toLowerCase()==="participants"?"Participants":"Final Participants"; if(teams.some(t=>(t.players||[]).some(p=>clean(p.role)))) target.settings.includePlayerRoles='true'; else if(replace) target.settings.includePlayerRoles='false'; }
+  if(sections.includes('groupStage')){ const groupSource=sections.length>1?sectionBetween(wiki,'==Results==','===Grand Finals==='):wiki; if(sections.length>1&&!/===\s*[^=\n]+\s*===/i.test(groupSource||'')){target.settings.groupStageIncluded='false';target.settings.groupStandingsEnabled='false';}else{target.settings.groupStageIncluded='true';parseGroupStandingsInto(target,groupSource);} }
   if(sections.includes('broadcast')){ const talents=parseBroadcastTalents(wiki); if(talents.length || /==Broadcast==/i.test(wiki)) target.broadcastTalents=talents; }
   if(sections.includes('overall')){
     const s=target.settings;
-    const overallSource=sectionBetween(wiki,'===Grand Finals===','==Broadcast==')||wiki;
+    const overallSource=sections.length>1?sectionBetween(wiki,'===Grand Finals===','==Broadcast=='):wiki;
     const isFinalFfa=/\{\{FfaStandings\|/i.test(overallSource);
     const isFinalOverall=/\{\{OverallStandingsTable\|/i.test(overallSource);
     const parsedMatchBracket=parseMatchBracketStandings(overallSource);
@@ -2725,7 +2665,7 @@ function applyWikiImport(wiki,sections,replace=false){
     const finalHasTable=isFinalFfa||isFinalOverall||isFinalMatchBracket;
     const finalPlaceholder=overallSource.match(/^\s*===\s*Grand Finals\s*===\s*\n?\s*:\s*([^\n]+)/im)||overallSource.match(/^\s*:\s*([^\n]+)/m);
     s.finalStandingsEnabled=finalHasTable?'true':'false';
-    if(!finalHasTable){ if(finalPlaceholder)s.finalStageText=clean(finalPlaceholder[1])||'To be Determined'; return; }
+    if(!finalHasTable){ if(finalPlaceholder)s.finalStageText=clean(finalPlaceholder[1])||'To be Determined'; }else{
     const title=overallSource.match(/\{\{(?:FfaStandings|OverallStandingsTable)\|title=([^|}\n]+)/i);
     if(title)s.standingsTitle=clean(title[1]);
     let rows=[];
@@ -2768,24 +2708,24 @@ function applyWikiImport(wiki,sections,replace=false){
     s.finalTeamCount=String(rows.length||target.settings.teamCount);
     ensureImportCapacity(target,Math.max(rows.length,target.settings.teamCount));
     target.teams.forEach(t=>{t.championActivated=false;});
-    rows.forEach((r,i)=>{if(target.teams[i]){target.teams[i].standingTeam=r.name;if(!target.teams[i].name&&r.name)target.teams[i].name=r.name;Object.assign(target.teams[i],r);}});
+    const slots=importSlots(target,"final",rows.length);rows.slice(0,500).forEach((r,i)=>{const t=target.teams[slots[i]];if(t){const {name,...metrics}=r;t.standingTeam=name;Object.assign(t,metrics);}});
     s.winnerIndex=''; s.winnerUid='';
     if(isFinalMatchBracket){
-      if(parsedMatchBracket.winnerIndex>=0 && target.teams[parsedMatchBracket.winnerIndex]){
+      if(parsedMatchBracket.winnerIndex>=0 && target.teams[slots[parsedMatchBracket.winnerIndex]]){
         s.winnerIndex=String(parsedMatchBracket.winnerIndex);
-        s.winnerUid=target.teams[parsedMatchBracket.winnerIndex].uid;
+        s.winnerUid=target.teams[slots[parsedMatchBracket.winnerIndex]].uid;
       }
       const activatedSet=new Set((parsedMatchBracket.activatedNames||[]).map(normalizeTeamCompare));
-      target.teams.forEach(t=>{ if(activatedSet.has(normalizeTeamCompare(effectiveStandingTeam(t)))) t.championActivated=true; });
+      slots.forEach(index=>{const t=target.teams[index];if(t&&activatedSet.has(normalizeTeamCompare(effectiveStandingTeam(t))))t.championActivated=true;});
     }else if(bg){
       const parsedBg=parseChampionBackground(bg[1],rows.length);
-      if(parsedBg.winnerIndex>=0 && target.teams[parsedBg.winnerIndex]){
+      if(parsedBg.winnerIndex>=0 && target.teams[slots[parsedBg.winnerIndex]]){
         s.winnerIndex=String(parsedBg.winnerIndex);
-        s.winnerUid=target.teams[parsedBg.winnerIndex].uid;
+        s.winnerUid=target.teams[slots[parsedBg.winnerIndex]].uid;
       }
-      parsedBg.activatedIndexes.forEach(index=>{if(target.teams[index])target.teams[index].championActivated=true;});
+      parsedBg.activatedIndexes.forEach(index=>{if(target.teams[slots[index]])target.teams[slots[index]].championActivated=true;});
     }
-    target.finalOrder=target.teams.map(t=>t.uid);
+    }
   }
   state=normalizeState(target); renderAll(); generateWiki(false); autoSave(false); return state.settings.teamCount;
 }
@@ -2794,7 +2734,7 @@ function importWiki(){
   if(!clean(wiki)){flash('importStatus','Cole um texto wiki primeiro.');return;}
   const matchBracket=parseMatchBracketStandings(wiki);
   const count=applyWikiImport(wiki,['infobox','about','prize','participants','groupStage','overall','broadcast'],true);
-  if(matchBracket?.winnerIndex>=0) syncPrizeFromStandings();
+  if(matchBracket?.winnerIndex>=0) syncScopeNames("prize","final",false,"2");
   flash('importStatus',matchBracket?.winnerIndex>=0
     ? `Código importado. Champion Rush reconhecido: ${matchBracket.winnerName} foi colocado em 1º e o Prize Pool acompanhou a ordem da Final.`
     : `Código identificado e importado. Estrutura ajustada para ${count} times.`);
@@ -2805,7 +2745,7 @@ function importWikiSection(section){
   const matchBracket=section==='overall'?parseMatchBracketStandings(wiki):null;
   applyWikiImport(wiki,[section],false);
   if(matchBracket?.winnerIndex>=0){
-    syncPrizeFromStandings();
+    syncScopeNames("prize","final",false,"2");
     flash('copyStatus',`Final lida. Champion Rush reconhecido: ${matchBracket.winnerName} foi colocado em 1º; os demais seguiram a pontuação e o Prize Pool foi atualizado na mesma ordem.`);
   }else{
     flash('copyStatus',`Seção ${section} lida e preenchida sem apagar as outras.`);
@@ -2898,3 +2838,49 @@ function loadCollapsedSections(){
   }catch(e){}
   updateCollapseButtons();
 }
+const scopeKeys={participants:'teamCount',prize:'prizeTeamCount',group:'groupTeamCount',final:'finalTeamCount'};
+const scopeLabels={participants:'Participantes',prize:'Prize Pool',group:'Group Stage',final:'Final'};
+const scopeFields={participants:'name',prize:'prizeTeam',group:'groupTeam',final:'standingTeam'};
+const scopeData={participants:['name','qual','qualMethod','qualPage','qualText','qualPlacement','players','coach','analyst','allowIncomplete','includeCoach','includeAnalyst'],prize:['prizeTeam','prize','prizeDate','prizeDnf'],group:['groupTeam','groupBooyah','groupMp','groupKp','groupPp','groupTotal','groupRounds','groupFfaGroup'],final:['standingTeam','booyah','mp','kp','pp','total','bp','championActivated','finalPlacement','finalTiebreaker','finalMatches']};
+function scopeCount(scope){return countWanted(clean(state.settings[scopeKeys[scope]])||state.settings.teamCount);}
+function setScopeCount(scope,n){const key=scopeKeys[scope],old=scopeCount(scope);state.settings[key]=scope==='participants'?n:String(n);if(scope==='participants'&&(!clean(state.infobox.team_number)||String(state.infobox.team_number)===String(old)))state.infobox.team_number=String(n);}
+function clearInvisibleWinner(){if(!orderedFinalEntries().some(x=>x.uid===state.settings.winnerUid)){state.settings.winnerUid='';state.settings.winnerIndex='';}else syncLegacyWinnerIndex();}
+function finishScopeChange(){ensureTeamCount(state.settings.teamCount);clearInvisibleWinner();resetParticipantTransientState();renderAll();autoSave(false);}
+function resizeScope(scope,n){n=countWanted(n);if(n<scopeCount(scope)&&!confirm('Reduzir esta seção? Os dados excedentes ficam ocultos, sem apagar as outras seções.')){renderAll();return;}setScopeCount(scope,n);finishScopeChange();}
+function addScopeRows(scope,n=1,source=null){n=Math.min(Math.max(1,Math.floor(Number(n)||1)),500-scopeCount(scope));if(n<=0)return;syncOrderArrays();const order=orderForScope(scope),at=scopeCount(scope),ids=[];for(let i=0;i<n;i++){const t=blankTeam();if(scope==='participants')t.players=Array.from({length:state.teams[0]?.players?.length||4},blankPlayer);if(source){scopeData[scope].forEach(k=>t[k]=safeClone(source[k]));if(scope!=='participants')t[scopeFields[scope]]=scopeName(scope,source);if(scope==='final')t.championActivated=false;}state.teams.push(t);ids.push(t.uid);}order.splice(at,0,...ids);setScopeCount(scope,at+n);finishScopeChange();}
+function removeScopeRow(scope,index){const n=scopeCount(scope);if(n<=1){flash('copyStatus','Mantenha pelo menos uma linha.');return;}if(!confirm('Retirar esta linha somente desta seção? Os dados ficam preservados nas demais.'))return;const order=orderForScope(scope);const [uid]=order.splice(index,1);order.splice(n-1,0,uid);setScopeCount(scope,n-1);finishScopeChange();}
+function duplicateScopeRow(scope,index){const entry=orderedEntries(scope)[index];if(entry)addScopeRows(scope,1,entry.team);}
+function rowActions(scope,index){return `<div class="row-mini-actions"><button type="button" title="Duplicar linha nesta seção" onclick="duplicateScopeRow('${scope}',${index})">＋</button><button type="button" title="Retirar linha desta seção" onclick="removeScopeRow('${scope}',${index})">−</button></div>`;}
+function rowActionsVisible(scope){return !!$('sizeTop-'+scope)?.closest('.card')?.classList.contains('show-row-actions');}
+function toggleRowActions(scope){const section=$('sizeTop-'+scope)?.closest('.card');if(!section)return;const visible=section.classList.toggle('show-row-actions');const button=$('rowActionsToggle-'+scope);if(button){button.setAttribute('aria-pressed',String(visible));button.textContent=visible?'Ocultar + / −':'Mostrar + / −';}}
+function renderSizeControls(scope){const n=scopeCount(scope);for(const side of ['Top','Bottom']){const root=$('size'+side+'-'+scope);if(!root)continue;const boxId=`size${side}Input-${scope}`;const listId=`bulk-${scope}`;const existing=root.querySelector('details');const opened=existing?.open;const text=root.querySelector('textarea')?.value||'';const mode=root.querySelector('select')?.value||'append';root.innerHTML=`<strong class="scope-count">${n} times</strong><input id="${boxId}" type="number" min="1" max="500" value="${n}" aria-label="Quantidade de times"><button class="tiny" onclick="resizeScope('${scope}',document.getElementById('${boxId}').value)">Aplicar</button><button class="tiny green" onclick="addScopeRows('${scope}')">+ Adicionar time</button><button class="tiny" onclick="addMany('${scope}')">+ Vários</button>${side==='Top'?`<span class="hint">Quantidade independente</span>`:`<details ${opened?'open':''} class="settings-disclosure"><summary>Importar lista / colar planilha</summary><div class="settings-disclosure-body"><textarea id="${listId}" placeholder="${scope==='final'?'Time (TAB) KP (TAB) PP (TAB) Booyah (TAB) MP (TAB) Total (TAB) BP':'Um time por linha; para Prize Pool: Time (TAB) Valor (TAB) Data'}">${esc(text)}</textarea><div class="actions"><select id="bulkMode-${scope}" style="width:auto"><option value="append" ${mode==='append'?'selected':''}>Acrescentar linhas</option><option value="empty" ${mode==='empty'?'selected':''}>Preencher espaços vazios</option><option value="replace" ${mode==='replace'?'selected':''}>Substituir nomes/dados colados</option></select><button class="tiny primary" onclick="bulkImport('${scope}')">Importar</button></div><div class="hint">${scope==='final'?'Colunas: Time, KP, PP, Booyah, MP, Total, BP (separadas por TAB). Cabeçalho opcional.':'Cole um nome por linha. Cabeçalho Time opcional.'} Campos não informados são preservados.</div></div></details>`}`;}}
+function addMany(scope){const n=prompt('Quantos times deseja adicionar?','6');if(n!==null&&Number(n)>0)addScopeRows(scope,n);}
+function scopeName(scope,t){return scope==='participants'?clean(t.name):scope==='prize'?effectivePrizeTeam(t):scope==='group'?effectiveGroupTeam(t):effectiveStandingTeam(t);}
+function bulkImport(scope){const el=$('bulk-'+scope),mode=$('bulkMode-'+scope).value;let rows=el.value.split(/\r?\n/).filter(x=>clean(x)).map(x=>x.split('\t').map(clean));if(rows.length&&/^(time|team|equipe|nome)$/i.test(rows[0][0]))rows.shift();rows=rows.filter(r=>r[0]);if(!rows.length)return;if(rows.length>500){alert('Limite de 500 linhas por seção.');return;}if(mode==='replace'&&!confirm('Substituir os campos fornecidos pela lista, sem apagar as outras seções?'))return;const field=scopeFields[scope];const entries=orderedEntries(scope);let targets=mode==='append'?[]:mode==='empty'?entries.filter(x=>!scopeName(scope,x.team)):entries;const missing=Math.max(0,rows.length-targets.length);if(scopeCount(scope)+missing>500){alert('Limite de 500 times por seção.');return;}const before=scopeCount(scope);if(missing){syncOrderArrays();const ids=[];for(let i=0;i<missing;i++){const t=blankTeam();state.teams.push(t);ids.push(t.uid);targets.push({team:t});}orderForScope(scope).splice(before,0,...ids);setScopeCount(scope,before+missing);}rows.forEach((r,i)=>{const t=targets[i].team;t[field]=r[0];if(scope==='final'){['kp','pp','booyah','mp','total','bp'].forEach((k,j)=>{if(r[j+1]!==undefined&&r[j+1]!=='')t[k]=r[j+1];});}if(scope==='prize'){if(r[1])t.prize=r[1];if(r[2])t.prizeDate=r[2];}});el.value='';finishScopeChange();flash('copyStatus',`${rows.length} linhas importadas.`);}
+function syncScopeNames(dest,source,ranked=false,forcedMode=null){const mode=forcedMode||prompt('Como preencher?\n1 = somente campos vazios (preserva nomes cadastrados)\n2 = substituir nomes pela ordem da origem','1');if(mode!=='1'&&mode!=='2')return;let src=ranked?rankedGroupEntries():orderedEntries(source);const target=orderedEntries(dest);const field=scopeFields[dest];target.forEach(({team:t},i)=>{const name=src[i]?scopeName(source,src[i].team):'';if(name&&(mode==='2'||!clean(t[field])))t[field]=name;});renderAll();autoSave(false);flash('copyStatus',`${scopeLabels[dest]} sincronizado com ${scopeLabels[source]}.`);}
+function importSlots(target,scope,n){const key=scope==='participants'?'participantOrder':scope==='prize'?'prizeOrder':scope==='group'?'groupOrder':'finalOrder';const byUid=new Map(target.teams.map((t,i)=>[t.uid,i]));const all=[...new Set([...(target[key]||[]),...target.teams.map(t=>t.uid)])].filter(uid=>byUid.has(uid));target[key]=all;return all.slice(0,n).map(uid=>byUid.get(uid));}
+function finalPoints(t){return state.settings.standingMode==='total'||state.settings.autoPlacement==='true'?(toNumber(t.total)||0)+(state.settings.headstartEnabled==='true'?(toNumber(t.bp)||0):0):(toNumber(t.pp)||0)+(toNumber(t.kp)||0)+(state.settings.headstartEnabled==='true'?(toNumber(t.bp)||0):0);}
+function sortFinal(mode){if(isReorderLocked('final')){alert('Limpe o foco por coluna antes de ordenar.');return;}const champion=$('keepChampion')?.checked&&state.settings.standingFormat==='champion'?championWinnerUid():'';const entries=orderedFinalEntries();const numeric={points:finalPoints,kills:t=>toNumber(t.kp)||0,booyah:t=>toNumber(t.booyah)||0};entries.sort((a,b)=>{if(champion&&a.uid===champion)return -1;if(champion&&b.uid===champion)return 1;if(!scopeName('final',a.team)&&scopeName('final',b.team))return 1;if(scopeName('final',a.team)&&!scopeName('final',b.team))return -1;return mode==='name'?scopeName('final',a.team).localeCompare(scopeName('final',b.team),'pt-BR'):numeric[mode](b.team)-numeric[mode](a.team);});state.finalOrder=entries.map(x=>x.uid).concat(state.finalOrder.slice(scopeCount('final')));syncLegacyWinnerIndex();renderStandings();autoSave(false);}
+let collapsedRosterUids=new Set();
+function collapseRosters(collapse){collapsedRosterUids=new Set(collapse?orderedEntries('participants').map(x=>x.uid):[]);applyParticipantFilter();}
+function toggleRoster(uid){if(collapsedRosterUids.has(uid))collapsedRosterUids.delete(uid);else collapsedRosterUids.add(uid);applyParticipantFilter();}
+function applyParticipantFilter(){const q=clean($('participantSearch')?.value).toLowerCase(),mode=$('participantFilter')?.value||'all';for(const {team:t,teamIndex:i} of orderedEntries('participants')){const card=$('participantTeamCard'+i);if(!card)continue;const status=teamCompletion(t),complete=['complete','accepted'].includes(status.statusClass);const names=[t.name,...(t.players||[]).map(p=>p.name),t.coach?.name,t.analyst?.name].join(' ').toLowerCase();card.classList.toggle('hidden',!!(q&&!names.includes(q)||mode==='complete'&&!complete||mode==='incomplete'&&complete));card.classList.toggle('roster-collapsed',collapsedRosterUids.has(t.uid));const b=card.querySelector('.roster-toggle');if(b)b.textContent=collapsedRosterUids.has(t.uid)?'Expandir':'Recolher';}}
+function moneyNumber(value){let raw=clean(value).replace(/(?:R\$|USD|BRL|\$|\s)/gi,'');if(!raw)return 0;if(!/^-?[\d.,]+$/.test(raw))return NaN;const last= Math.max(raw.lastIndexOf(','),raw.lastIndexOf('.'));if(last>=0&&raw.length-last-1<=2)raw=raw.slice(0,last).replace(/[.,]/g,'')+'.'+raw.slice(last+1);else raw=raw.replace(/[.,]/g,'');return Number(raw);}
+function prizeAudit(){const values=orderedPrizeTeams().map(t=>moneyNumber(t.prize));const invalid=values.some(v=>!Number.isFinite(v));const total=moneyNumber(state.infobox.prizepool);const award=state.settings.includeMvp==='true'?moneyNumber(state.settings.mvpPrize):0;const sum=values.reduce((a,v)=>a+(Number.isFinite(v)?v:0),0)+(Number.isFinite(award)?award:0);return {total,sum,diff:total-sum,invalid:invalid||!Number.isFinite(total)||!Number.isFinite(award),currency:(clean(state.infobox.localcurrency)||clean(state.settings.localCurrency)||'brl').toUpperCase(),mismatch:!!clean(state.infobox.localcurrency)&&!!clean(state.settings.localCurrency)&&clean(state.infobox.localcurrency).toLowerCase()!==clean(state.settings.localCurrency).toLowerCase()};}
+function renderPrizeAudit(){const root=$('prizeAudit');if(!root)return;const a=prizeAudit();const f=n=>Number.isFinite(n)?n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+esc(a.currency):'—';root.innerHTML=`<div class="audit-grid"><div><label>Infobox</label><strong>${f(a.total)}</strong></div><div><label>Distribuído</label><strong>${f(a.sum)}</strong></div><div><label>${a.diff<0?'Excedente':'Restante'}</label><strong class="${a.invalid||a.mismatch||Math.abs(a.diff)>.005?'warn':'ok'}">${f(Math.abs(a.diff))}</strong></div></div><div class="hint">${a.invalid?'Verifique valores não numéricos.':a.mismatch?'As moedas da Infobox e do Prize Pool divergem.':!clean(state.infobox.prizepool)?'Informe o valor total na Infobox.':Math.abs(a.diff)<.005?'Premiação confere.':'A soma dos valores locais diverge da Infobox.'}</div>`;}
+function renderValidation(){const root=$('validationList');if(!root)return;const notes=[];const add=(msg,ok=false)=>notes.push(`<div class="validation-item ${ok?'ok':'warn'}">${esc(msg)}</div>`);const a=prizeAudit();add(a.invalid||a.mismatch||Math.abs(a.diff)>.005?'Revise valores / moeda da premiação.':'Premiação confere.',!a.invalid&&!a.mismatch&&Math.abs(a.diff)<=.005);const participants=orderedEntries('participants').map(x=>x.team),names=new Set(participants.map(t=>aliasKey(t.name)).filter(Boolean));const incomplete=participants.filter(t=>!['complete','accepted'].includes(teamCompletion(t).statusClass));add(`${incomplete.length} elencos incompletos ou vazios.`,!incomplete.length);const players=new Map();for(const t of participants){for(const p of t.players||[]){const key=aliasKey(p.name);if(key){const list=players.get(key)||[];list.push(`${p.name} (${t.name||'sem time'})`);players.set(key,list);}}}for(const list of players.values())if(list.length>1)add('Possível jogador duplicado: '+list.join(', '));for(const scope of ['participants','prize','group','final']){if(scope==='group'&&state.settings.groupStandingsEnabled!=='true'||scope==='final'&&state.settings.finalStandingsEnabled==='false')continue;const entries=orderedEntries(scope),seen=new Set();let blanks=0;for(const {team:t} of entries){const name=scopeName(scope,t),key=aliasKey(name);if(!key){blanks++;continue;}if(seen.has(key))add(`${scopeLabels[scope]}: time repetido — ${name}`);seen.add(key);if(scope!=='participants'&&!names.has(key))add(`${scopeLabels[scope]}: ${name} ausente dos Participantes.`);}add(`${scopeLabels[scope]}: ${entries.length} linhas, ${blanks} sem nome.`,!blanks||scope==='prize'&&state.settings.prizePoolMode==='values_only');}root.innerHTML=notes.join('');}
+function openValidation(){const el=$('validationPanel');el.classList.toggle('hidden');if(!el.classList.contains('hidden')){renderValidation();el.scrollIntoView({behavior:'smooth'});}}
+let autoCopyTimer;
+function queueAutoCopy(){clearTimeout(autoCopyTimer);autoCopyTimer=setTimeout(async()=>{if(!state.settings.autoCopyWiki)return;const text=generateWiki(false,'auto');try{await navigator.clipboard.writeText(text);$('autoCopyStatus').textContent='Código atualizado e copiado.';}catch(e){$('autoCopyStatus').textContent='Código atualizado. O navegador bloqueou a cópia automática; use Copiar.';}},500);}
+const PROJECT_KEY='liquipediaTournamentProjectsV1';
+function readProjects(){try{return JSON.parse(localStorage.getItem(PROJECT_KEY)||'[]');}catch(e){return [];}}
+function storeProjects(list){try{localStorage.setItem(PROJECT_KEY,JSON.stringify(list));return true;}catch(e){alert('Sem espaço para salvar este projeto. Exporte o backup JSON.');return false;}}
+function renderProjects(){const list=readProjects();$('projectList').innerHTML=list.length?list.map((p,i)=>`<div class="project-row"><strong>${esc(p.name)}${p.template?' · Modelo':''}</strong><button class="tiny" onclick="loadProject(${i})">${p.template?'Usar modelo':'Abrir'}</button><button class="tiny red" onclick="deleteProject(${i})">Excluir</button></div>`).join(''):'<div class="hint">Nenhum projeto salvo.</div>';}
+function openProjects(){const el=$('projectPanel');el.classList.toggle('hidden');if(!el.classList.contains('hidden')){$('projectName').value=clean(state.infobox.name);renderProjects();el.scrollIntoView({behavior:'smooth'});}}
+function saveProject(template=false){const name=clean($('projectName').value)||clean(state.infobox.name);if(!name){alert('Informe o nome do projeto.');return;}const list=readProjects(),i=list.findIndex(p=>p.name===name&&p.template===template);if(i>=0&&!confirm('Atualizar o projeto salvo com este nome?'))return;const snapshot=safeClone(state);delete snapshot.teamDB;delete snapshot.aliases;delete snapshot.broadcastLibrary;delete snapshot.tournamentPresets;if(template){for(const t of snapshot.teams){const base=blankTeam();for(const fields of Object.values(scopeData))for(const k of fields)t[k]=safeClone(base[k]);}snapshot.finalDetailedMaps=[];snapshot.settings.winnerUid='';snapshot.settings.winnerIndex='';snapshot.settings.mvpPlayer='tbd';snapshot.settings.mvpTeam='';}const item={name,template,snapshot};if(i>=0)list[i]=item;else list.push(item);if(storeProjects(list))renderProjects();}
+function loadProject(i){const p=readProjects()[i];if(!p||!confirm('Abrir este '+(p.template?'modelo':'projeto')+'? Salve o projeto atual antes se quiser mantê-lo.'))return;saveEditorRecovery('Antes de abrir projeto');discardRosterDraft();state=normalizeState({...safeClone(p.snapshot),teamDB:state.teamDB,aliases:state.aliases,broadcastLibrary:state.broadcastLibrary,tournamentPresets:state.tournamentPresets,cffSeedImportedV1:true,cffPresetsInitializedV1:true,projectId:p.template?newTeamUid():p.snapshot.projectId});resetParticipantTransientState();collapsedRosterUids.clear();renderAll();initializeHistory();autoSave(false);$('projectName').value=p.name;generateWiki(false);}
+function newProject(){if(!confirm('Criar novo torneio vazio? Salve o projeto atual antes se quiser mantê-lo.'))return;saveEditorRecovery('Antes de criar projeto');discardRosterDraft();const db=state.teamDB,aliases=state.aliases,broadcastLibrary=state.broadcastLibrary,tournamentPresets=state.tournamentPresets;state=createDefaultState();Object.assign(state,{teamDB:db,aliases,broadcastLibrary,tournamentPresets,cffSeedImportedV1:true,cffPresetsInitializedV1:true});state.infobox=Object.fromEntries(Object.keys(defaultInfobox()).map(k=>[k,k==='singleDate'?false:'']));state.formatStages=[];resetParticipantTransientState();collapsedRosterUids.clear();renderAll();initializeHistory();autoSave(false);$('projectName').value='';generateWiki(false);}
+function deleteProject(i){const list=readProjects();if(!list[i]||!confirm('Excluir este projeto salvo?'))return;list.splice(i,1);if(storeProjects(list))renderProjects();}
+
+
+function togglePrizeDnf(){const el=$('sec-prize');const visible=el.classList.toggle('show-prize-dnf');const btn=$('prizeDnfToggle');if(btn){btn.textContent=visible?'Ocultar DNF':'Mostrar DNF';btn.setAttribute('aria-pressed',String(visible));}}

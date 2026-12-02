@@ -11,6 +11,7 @@ autoSave=function(render=true){
   localStatus('Navegador: salvando…');clearTimeout(editorSaveTimer);
   editorSaveTimer=setTimeout(flushEditorLocal,250);
   if(render)fillSettingsInputs();
+  renderPrizeAudit();if(!$('validationPanel')?.classList.contains('hidden'))renderValidation();if(state.settings.autoCopyWiki)queueAutoCopy();
   if(teamRegistryOpen){clearTimeout(editorRegistryTimer);editorRegistryTimer=setTimeout(renderTeamRegistryManager,220);}
 };
 let editorRegistryTimer=0;
@@ -40,6 +41,7 @@ function editorImportant(reason){flushEditorLocal();window.editorCloud?.checkpoi
 const originalNormalizeState=normalizeState;
 normalizeState=function(obj){
   const next=originalNormalizeState(obj);
+  next.settings.autoCopyWiki=obj?.settings?.autoCopyWiki===true;
   const legacyAnalyst=obj?.settings?.includeAnalyst!=='false';
   next.teams.forEach((team,index)=>{const saved=obj?.teams?.[index];team.includeCoach=staffIncluded(saved,'coach');team.includeAnalyst=hasOwn(saved,'includeAnalyst')?staffIncluded(saved,'analyst'):legacyAnalyst;});
   delete next.settings.includeAnalyst;
@@ -193,7 +195,7 @@ window.addEventListener('scroll',()=>{if(suggestionInput)positionEditorSuggestio
 // Preserve undo boundaries and flush any pending autosave before leaving.
 for(const name of ['undoChange','redoChange']){const old=window[name];window[name]=function(...args){flushEditorLocal();return old(...args);};}
 for(const name of ['generateWiki','exportJSON','saveParticipantToDb','saveTeamDbFromText','updateSelectedTeamDbFromText','deleteSelectedTeamDb','clearTeamDatabase']){
-  const old=window[name];window[name]=function(...args){flushDependentTeamRender();const result=old(...args);editorImportant(name);if(['deleteSelectedTeamDb','clearTeamDatabase'].includes(name))discardRosterDraft();return result;};
+  const old=window[name];window[name]=function(...args){if(name==='generateWiki'&&args[1]==='auto')return old(...args);flushDependentTeamRender();const result=old(...args);editorImportant(name);if(['deleteSelectedTeamDb','clearTeamDatabase'].includes(name))discardRosterDraft();return result;};
 }
 const originalImportJSON=importJSON;
 importJSON=function(ev){
