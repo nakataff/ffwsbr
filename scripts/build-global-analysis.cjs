@@ -26,8 +26,10 @@ function build({players,stages,dates,teams},profileSummary){
    round.drops[number]=drop.map||'';
    for(const result of drop.results){
     const id=teamIds.get(norm(result.team));
+    const position=Number(result.position??result.posicao);
+    if(!Number.isInteger(position)||position<1||position>12)throw Error('Colocação inválida no Raio-X: '+stage+' / '+drop.round+' / '+number+' / '+result.team);
     if(!id)throw Error('Equipe sem cadastro no Raio-X: '+result.team);
-    (round.teams[id]??=[]).push([number,metric(result.points),metric(result.kills),metric(result.booyah??result.booyahs??(result.position!=null?Number(Number(result.position)===1):null))]);
+    (round.teams[id]??=[]).push([number,metric(result.points),metric(result.kills),metric(result.booyah??result.booyahs??(result.position!=null?Number(Number(result.position)===1):null)),position]);
    }
   }
  }
