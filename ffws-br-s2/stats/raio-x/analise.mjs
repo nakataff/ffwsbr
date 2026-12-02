@@ -1,5 +1,5 @@
-import {overallBadge,renderOverall,renderAssistant,ask} from '/js/raio-x-intelligence.mjs?v=20261202-int-v2';
-import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament} from '/js/raio-x-tournament.mjs?v=20261202-tour-int-v2';
+import {overallBadge,renderOverall,renderAssistant,ask} from '/js/raio-x-intelligence.mjs?v=20261202-int-v3';
+import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament} from '/js/raio-x-tournament.mjs?v=20261202-tour-int-v3';
 import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v3';
 import {extraCampaign,extraRecords,renderSlots,renderBetween,renderOverview} from './s2-extra.mjs?v=3';
 import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './s2-advanced.mjs?v=2';
@@ -76,6 +76,7 @@ function boot(data){
  const tabs=[...explorer.querySelectorAll('[data-view]')];
  const panel=document.getElementById('rx-panel');
  const state={};
+ const scopeBar=document.getElementById('rx-scope-bar'),quickPhase=document.getElementById('rx-quick-phase'),scopeLabel=document.getElementById('rx-quick-phase-label'),scopeContext=document.getElementById('rx-scope-context');
  const catalog=searchCatalog(data);
  const primarySearch=document.getElementById('rx-search');
  let projection,projectionLoad,betweenModule,betweenLoad,panoramaModule,panoramaLoad,panoramaOverview;
@@ -127,6 +128,32 @@ function boot(data){
  function showBetween(){renderBetween(story,data,state,metrics);announce.textContent='Entre fases';}
  function showPanorama(){renderOverview(story,data);announce.textContent='Panorama da FFWS Brasil S2';}
 
+ function syncScope(){
+  if(!quickPhase)return;
+  const cross=state.visao==='fases'||state.visao==='panorama'||state.visao==='projecao';
+  const projection=false;
+  const phaseOpts=Object.entries(data.phases).map(([id,p])=>[id,id==='geral'?'Geral · Todas as fases':phaseLabels[id]||p.name]);
+  quickPhase.innerHTML=options(cross?[['__cross',state.visao==='fases'?'Comparação entre fases':state.visao==='panorama'?'Classificação completa':'Disputa pelas vagas'],...phaseOpts]:projection?[['segundaFase','Fase 2'],['lastChance','Repescagem']]:phaseOpts);
+  quickPhase.value=cross?'__cross':projection?(state.projectionStage==='lastChance'?'lastChance':'segundaFase'):state.fase;
+  scopeLabel.textContent=state.visao==='tour-assistant'?'Fase padrão':'Fase selecionada';
+  const entity=!tournamentViews.has(state.visao)&&state.id?data[state.tipo]?.[state.id]?.name:'';
+  scopeContext.textContent=cross?'Para filtrar uma fase, selecione acima e abra '+(state.visao==='fases'?'a campanha':'o panorama')+'.':projection?'Projeções históricas · escolha a etapa.':[entity,views[state.visao],state.visao==='media'?(state.agregar==='total'?'Totais':'Médias por queda'):'',state.visao==='tour-assistant'?'A fase escrita na pergunta tem prioridade.':''].filter(Boolean).join(' · ');
+  scopeBar.hidden=false;
+ }
+ function changeQuickPhase(value){
+  if(!Object.hasOwn(data.phases,value))return;
+  const question=state.visao==='tour-assistant'?story.querySelector('#rx-int-query')?.value:'';
+  const hadAnswer=state.visao==='tour-assistant'&&!!story.querySelector('#rx-int-result')?.innerHTML;
+  const open=[...story.querySelectorAll('.rx-tour-section[open],.rx-roster-section[open]')].map(x=>({id:x.id,label:x.querySelector('summary')?.textContent}));
+  
+  if(state.visao==='panorama'||state.visao==='projecao')state.visao='tour-overview';else if(state.visao==='fases')state.visao='media';
+  Object.assign(state,{fase:value,rodada:null,quedas:null,rankMap:'',tourMap:'',tourDay:'',trendDay:'',trendGran:'auto',tourPage:'0',tourGame:''});
+  render(true);
+  for(const el of story.querySelectorAll('.rx-tour-section,.rx-roster-section'))if(open.some(x=>x.id&&x.id===el.id||x.label===el.querySelector('summary')?.textContent))el.open=true;
+  if(question&&state.visao==='tour-assistant'){story.querySelector('#rx-int-query').value=question;if(hadAnswer)story.querySelector('#rx-int-result').innerHTML=ask(tournament,question,value);}
+ }
+ quickPhase?.addEventListener('change',()=>changeQuickPhase(quickPhase.value));
+
  function render(writeUrl=false){
   if(state.visao==='elenco'){state.tipo='teams';if(!Object.hasOwn(metrics.teams,state.metrica))state.metrica='points';}
   if(!Object.hasOwn(metrics[state.tipo],state.metrica))state.metrica=Object.keys(metrics[state.tipo])[0];
@@ -151,6 +178,8 @@ function boot(data){
    tab.tabIndex=active?0:-1;
    if(active)panel.setAttribute('aria-labelledby',tab.id);
   }
+  syncScope();
+  controls.fase.closest('label').hidden=true;
   controls.fase.innerHTML=options(Object.entries(data.phases).map(([id,p])=>[id,p.name]));
   controls.fase.value=state.fase;controls.tipo.value=state.tipo;
   controls.agregar.value=state.agregar;
@@ -159,7 +188,7 @@ function boot(data){
   if(state.visao==='tour-assistant'){renderAssistant(story,tournament,state);if(writeUrl)updateUrl();return;}
   if(state.visao==='overall'){renderOverall(story,tournament,state);if(writeUrl)updateUrl();return;}
   if(isTournament){renderTournament(story,tournament,state);if(writeUrl)updateUrl();announce.textContent=views[state.visao];return;}
-  if(state.visao==='elenco'){state.tipo='teams';const ids=Object.keys(data.teams).filter(id=>data.phases[state.fase].rounds.some(r=>r.teams[id]?.length));if(!ids.includes(state.id))state.id=ids[0]||'';if(writeUrl)updateUrl();story.innerHTML='<p class="rx-kicker">Elenco · '+esc(data.phases[state.fase].name)+'</p><h1 id="rx-headline">'+esc(data.teams[state.id]?.name||'Elenco')+'</h1><div class="rx-adv-controls"><label>Equipe<select data-advanced="id">'+options(ids.map(id=>[id,data.teams[id].name]))+'</select></label></div><section id="rx-roster" class="rx-roster"></section>';if(state.id){story.querySelector('[data-advanced="id"]').value=state.id;mountRoster(story.querySelector('#rx-roster'),data,state.id,state.fase,state.agregar);}return;}
+  if(state.visao==='elenco'){state.tipo='teams';const ids=Object.keys(data.teams).filter(id=>data.phases[state.fase].rounds.some(r=>r.teams[id]?.length));if(!ids.includes(state.id))state.id=ids[0]||'';syncScope();if(writeUrl)updateUrl();story.innerHTML='<p class="rx-kicker">Elenco · '+esc(data.phases[state.fase].name)+'</p><h1 id="rx-headline">'+esc(data.teams[state.id]?.name||'Elenco')+'</h1><div class="rx-adv-controls"><label>Equipe<select data-advanced="id">'+options(ids.map(id=>[id,data.teams[id].name]))+'</select></label></div><section id="rx-roster" class="rx-roster"></section>';if(state.id){story.querySelector('[data-advanced="id"]').value=state.id;mountRoster(story.querySelector('#rx-roster'),data,state.id,state.fase,state.agregar);}return;}
   if(state.visao==='comparador'||state.visao==='ranking'){if(writeUrl)updateUrl();if(state.visao==='comparador')renderCompare(story,data,state);else renderRanking(story,data,state);return;}
   if(isProjection){
    if(writeUrl)updateUrl();
@@ -175,7 +204,7 @@ function boot(data){
   const {rows,observations,mean,falls,entities,sizes}=pool;
   const selected=rows.find(row=>row.id===state.id&&row.round?.number===state.rodada)
    ||rows.find(row=>row.id===state.id)||(!Object.hasOwn(data[state.tipo],state.id)?rows[0]:null);
-  state.id=selected?.id||state.id;
+  state.id=selected?.id||state.id;syncScope();
   if(byRound){
    state.rodada=selected?.round?.number||null;
    state.quedas=falls||null;
@@ -333,7 +362,7 @@ function boot(data){
  });
  story.addEventListener('submit',event=>{if(!event.target.matches('[data-int-form]'))return;event.preventDefault();const q=story.querySelector('#rx-int-query').value,phase=story.querySelector('[data-int-filter="askPhase"]').value;story.querySelector('#rx-int-result').innerHTML=ask(tournament,q,phase);});
  story.addEventListener('change',event=>{
-  const ik=event.target.dataset.intFilter;if(ik){if(ik==='askPhase')return;state[ik]=event.target.value;render(true);story.querySelector('[data-int-filter="'+ik+'"]')?.focus({preventScroll:true});return;}
+  const ik=event.target.dataset.intFilter;if(ik){if(ik==='askPhase'){changeQuickPhase(event.target.value);return;}state[ik]=event.target.value;render(true);story.querySelector('[data-int-filter="'+ik+'"]')?.focus({preventScroll:true});return;}
   const tf=event.target.dataset.tourFilter;if(tf){state[tf]=event.target.value;if(tf==='tourMin')state[tf]=String(Math.min(249,Math.max(1,Math.trunc(Number(state[tf])||1))));if(tf==='fase'){state.tourMap='';state.tourDay='';state.trendDay='';state.trendGran='auto';}if(tf==='trendDay'&&state.trendDay)state.trendGran='drop';if(tf==='tourType'){state.tourMetric='kills';}if(['fase','tourMap','tourDay','tourGameOrder'].includes(tf)){state.tourPage='0';state.tourGame='';}const open=[...story.querySelectorAll('.rx-tour-section[open]')].map(x=>x.querySelector('summary')?.textContent);render(true);for(const x of story.querySelectorAll('.rx-tour-section'))if(open.includes(x.querySelector('summary')?.textContent))x.open=true;story.querySelector('[data-tour-filter="'+tf+'"]')?.focus({preventScroll:true});return;}
   const k=event.target.dataset.advanced;
   if(k){state[k]=event.target.value;if(k==='rankMin')state[k]=String(Math.min(133,Math.max(1,Math.trunc(Number(state[k])||1))));if(k==='fase'){state.rodada=null;state.quedas=null;state.rankMap='';}if(k==='tipo'){state.id='';state.duel='';state.rankMetric='';state.rankRole='';state.metrica=Object.keys(metrics[state.tipo])[0];state.comparar=[];}render(true);return;}
