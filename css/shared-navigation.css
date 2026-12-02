@@ -359,3 +359,6 @@ body:has(.cff-public-overlay.is-open) .cff-bottom-navigation-toggle { display:no
 .cff-section-trail a{color:#dceaf4;text-underline-offset:3px}
 .cff-section-trail span{color:#8597a8}
 .cff-s2-analysis-link{display:inline-block;margin:8px 0 16px;padding:10px 18px;background:#88e7ff;color:#07131a;border-radius:6px;font-weight:800;text-decoration:none}
+
+/* Upcoming LAFF edition: intentionally no link or expandable content. */
+.cff-unified-menu .cff-menu-locked{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;min-height:48px;padding:8px 12px;color:#8ea2ba;background:#0a121d;border-color:#26364a;cursor:default;user-select:none}.cff-menu-locked-copy{display:grid;gap:3px;font-size:12px;font-weight:900;letter-spacing:.4px;line-height:1.2}.cff-menu-locked-copy small{font-size:9px;font-weight:750;color:#8295ac;letter-spacing:.65px}.cff-menu-locked svg{flex:none;color:#8498b2}
