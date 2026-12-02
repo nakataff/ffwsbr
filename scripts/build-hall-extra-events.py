@@ -27,8 +27,32 @@ def build():
         if canonical:assert key in known,('Unmapped league identity',canonical)
         rows.append([key,known.get(key,p['name']),p['team'],p['kills'],p['matches']])
     events.append(dict(id='ewc-2026',family='ewc',name='EWC 2026',year=2026,coverage='available',note='Dados individuais de grupos, repescagem e final consolidados na base local.',url='index.html#ewc-mvp',rows=rows))
-    events.append(dict(id='ffws-global-2026',family='global',name='Global Series 2026',year=2026,coverage='unavailable',note='Sem resultados individuais publicados nesta base.',rows=[]))
-    data=dict(schema=1,updatedAt='2026-10-26',cols=['key','name','team','kills','matches'],note='Somente competições com estatísticas individuais cadastradas. Elencos e prêmios de MVP, sozinhos, não entram na soma.',events=events)
+    world=read('ffws-global-2026/stats/raio-x/resumo.json')
+    brazil={"loud-nickz7":"NICKZ","loud-bzp10":"BZP","loud-trap":"TRAP","loud-guaxa7":"GUAXA","loud-hak":"HAK","los-general":"GENERAL","los-raone7":"RAONE7","los-yago":"YAGO","los-rigby":"RIGBY245","los-mtsexy":"MTSEXY","fx-bops":"BOPS","fx-butzin":"BUTZIN","fx-mt7":"MT7","fx-giuh":"GIUH","fx-proxx7":"PROXX7"}
+    totals={}
+    games=0
+    for phase in world['phases'].values():
+        for rnd in phase['rounds']:
+            games+=len(rnd['drops'])
+            for pid,entries in rnd['players'].items():
+                a=totals.setdefault(pid,[0,0])
+                for entry in entries:
+                    assert isinstance(entry[1],int) and entry[1]>=0
+                    a[0]+=entry[1]
+                    a[1]+=1
+    world_rows=[];seen=set()
+    for pid,(kills,matches) in sorted(totals.items()):
+        if not matches:continue
+        p=world['players'][pid];team=world['teams'][p['teamId']]['name']
+        # Exact nickname and same organization only; ambiguous international identities stay separate.
+        candidates=[r for r in rows if r[0].startswith('ewc:') and norm(r[1])==norm(p['name']) and norm(r[2])==norm(team)]
+        key=brazil.get(pid,candidates[0][0] if len(candidates)==1 else 'global:'+pid)
+        assert key not in seen,('Ambiguous world identity',pid,key)
+        seen.add(key)
+        world_rows.append([key,p['name'],team,kills,matches])
+    assert sum(r[4] for r in world_rows)==games*48
+    events.append(dict(id='ffws-global-2026',family='global',name='FFWS Global Finals 2026',year=2026,coverage='complete',note=f'Dados individuais de todas as {games} quedas: Fase 1, Fase 2, Repescagem e Grande Final.',url='/ffws-global-2026/stats/raio-x/',rows=world_rows))
+    data=dict(schema=1,updatedAt='2026-12-02',cols=['key','name','team','kills','matches'],note='Somente competições com estatísticas individuais cadastradas. Elencos e prêmios de MVP, sozinhos, não entram na soma.',events=events)
     return json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args();content=build();dest=ROOT/'ranking-data/hall-extra-events.json'
