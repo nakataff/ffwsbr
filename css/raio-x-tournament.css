@@ -33,3 +33,24 @@
 .rx-tour-game-detail{scroll-margin-top:90px}.rx-tour-table tbody td{max-width:340px;white-space:normal;overflow-wrap:anywhere}
 
 .rx-trend-up{color:#64d4a1;font-weight:750}.rx-trend-down{color:#f18baf;font-weight:750}.rx-trend-flat{color:#b6c5dc}.rx-specialist-sample{display:block;font-size:.67rem;color:#aabbd2;margin-top:4px}
+
+/* Raio-X tables must not inherit the site's fixed-width global table rule. */
+.cff-analysis-route :is(.rx-tour-table,.rx-roster-table,.rx-s2-table){width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+.cff-analysis-route :is(.rx-tour-table,.rx-roster-table,.rx-s2-table) table{table-layout:auto!important;width:max-content!important;min-width:100%!important;max-width:none!important}
+.cff-analysis-route :is(.rx-tour-table,.rx-roster-table,.rx-s2-table) :is(th,td){width:auto;word-break:normal!important;overflow-wrap:normal!important;white-space:nowrap;padding:9px 11px}
+.cff-analysis-route :is(.rx-tour-table,.rx-roster-table,.rx-s2-table) :is(th,td):has(:is(.rx-tour-person,.rx-roster-person,.rx-int-person)){min-width:150px;max-width:220px;white-space:normal}
+.cff-analysis-route :is(.rx-tour-person,.rx-roster-person,.rx-int-person){width:100%;min-width:0;max-width:210px;white-space:normal;word-break:normal!important;overflow-wrap:normal!important}
+.cff-analysis-route :is(.rx-tour-person,.rx-roster-person,.rx-int-person) span{min-width:0;word-break:normal!important;overflow-wrap:break-word!important;white-space:normal;line-height:1.35}
+.cff-analysis-route .rx-tour-game-detail .rx-tour-table:first-of-type tr>:first-child{min-width:180px;max-width:210px}
+.cff-analysis-route :is(.rx-tour-table,.rx-roster-table,.rx-s2-table) tr>:first-child{background:#16243a}
+.cff-analysis-route :is(.rx-tour-table,.rx-roster-table,.rx-s2-table) thead tr>:first-child{background:#1b2b44}
+.rx-table-scroll-note{display:none}
+@media(max-width:760px){
+ .cff-analysis-route :is(.rx-tour-table,.rx-roster-table,.rx-s2-table) :is(th,td){padding:8px 10px;font-size:.76rem}
+ .cff-analysis-route :is(.rx-tour-table,.rx-roster-table,.rx-s2-table) :is(th,td):has(:is(.rx-tour-person,.rx-roster-person,.rx-int-person)){min-width:132px;max-width:175px}
+ .cff-analysis-route .rx-tour-game-detail .rx-tour-table:first-of-type tr>:first-child{min-width:155px;max-width:175px}
+ .cff-analysis-route :is(.rx-tour-person,.rx-roster-person,.rx-int-person){max-width:175px}
+ .cff-analysis-route .rx-tour-person img{width:26px;height:26px}
+ .rx-table-scroll-note{display:block;color:#aabbd2;font-size:.72rem!important;margin:3px 0 7px!important}
+ .rx-tour-game-detail{scroll-margin-top:185px}
+}
