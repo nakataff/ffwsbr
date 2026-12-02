@@ -54,3 +54,23 @@
  .rx-table-scroll-note{display:block;color:#aabbd2;font-size:.72rem!important;margin:3px 0 7px!important}
  .rx-tour-game-detail{scroll-margin-top:185px}
 }
+
+/* Compact match standings, separate from the full-width general tables. */
+.cff-analysis-route .rx-tour-table.rx-tour-compact-teams table{width:100%!important;min-width:270px!important;table-layout:auto!important}
+.cff-analysis-route .rx-tour-table.rx-tour-compact-teams :is(th,td){padding:6px 6px;text-align:center;white-space:nowrap;min-width:0;max-width:none;font-size:.8rem;line-height:1.2}
+.cff-analysis-route .rx-tour-table.rx-tour-compact-teams tr>:first-child{width:48px;min-width:44px;max-width:56px;padding:4px;text-align:center}
+.cff-analysis-route .rx-tour-table.rx-tour-compact-teams thead th{font-size:.72rem}
+.cff-analysis-route .rx-tour-team-logo{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:inherit;cursor:pointer;padding:4px;min-width:40px;min-height:40px;font:inherit}
+.cff-analysis-route .rx-tour-team-logo img{width:32px;height:32px;object-fit:contain;display:block}
+.cff-analysis-route .rx-tour-damage{display:inline-block;border:0;background:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;line-height:inherit;padding:4px 1px;cursor:pointer;text-decoration:none;box-shadow:none}
+.cff-analysis-route .rx-tour-damage-popup{position:fixed;z-index:2000;background:#21334d;border:1px solid #56738e;border-radius:7px;padding:9px 12px;box-shadow:0 6px 20px #0008;color:#eef5ff;font-size:.85rem;font-weight:700;white-space:nowrap;max-width:calc(100vw - 12px);box-sizing:border-box;pointer-events:none}
+.cff-analysis-route .rx-tour-compact-note{display:none}
+@media(max-width:760px){
+ .cff-analysis-route .rx-tour-table.rx-tour-compact-teams :is(th,td){padding:5px 3px;font-size:.72rem}
+ .cff-analysis-route .rx-tour-table.rx-tour-compact-teams thead th{font-size:.65rem}
+ .cff-analysis-route .rx-tour-table.rx-tour-compact-teams tr>:first-child{width:38px;min-width:38px;max-width:44px;padding:2px}
+ .cff-analysis-route .rx-tour-team-logo{min-width:34px;min-height:38px;padding:3px}
+ .cff-analysis-route .rx-tour-team-logo img{width:27px;height:27px}
+ .cff-analysis-route .rx-tour-damage{padding:6px 1px}
+}
+@media(max-width:360px){.cff-analysis-route .rx-tour-table.rx-tour-compact-teams :is(th,td){padding-inline:2px;font-size:.68rem}.cff-analysis-route .rx-tour-table.rx-tour-compact-teams thead th{font-size:.61rem}.cff-analysis-route .rx-tour-compact-note{display:block}}

@@ -1,6 +1,6 @@
 import {readCompactParams,compactQuery} from '/js/raio-x-url.mjs?v=1';
 import {overallBadge,renderOverall,renderAssistant,ask} from '/js/raio-x-intelligence.mjs?v=20261202-int-v3';
-import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament} from '/js/raio-x-tournament.mjs?v=20261202-responsive-v1';
+import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament,toggleDamagePopover,closeDamagePopover} from '/js/raio-x-tournament.mjs?v=20261202-compact-v1';
 import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v3';
 import {extraCampaign,extraRecords,renderBetween} from './extra.mjs?v=20261201-1';
 import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './advanced.mjs?v=20261201-1';
@@ -236,6 +236,7 @@ function boot(data){
  quickPhase?.addEventListener('change',()=>changeQuickPhase(quickPhase.value));
 
  function render(writeUrl=false){
+  closeDamagePopover();
   if(state.visao==='elenco'){state.tipo='teams';if(!Object.hasOwn(metrics.teams,state.metrica))state.metrica='points';}
   if(!Object.hasOwn(metrics[state.tipo],state.metrica))state.metrica=Object.keys(metrics[state.tipo])[0];
   if(tourViews.includes(state.visao)&&!['tour-records'].includes(state.visao)&&!['kills','damage','assists'].includes(state.tourMetric))state.tourMetric='kills';
@@ -453,6 +454,7 @@ function boot(data){
   story.querySelector('#rx-metric')?.focus({preventScroll:true});
  });
  story.addEventListener('click',event=>{
+  const damage=event.target.closest('[data-tour-damage]');if(damage){toggleDamagePopover(damage);return;}
   const example=event.target.closest('[data-int-example]');if(example){const q=example.dataset.intExample;story.querySelector('#rx-int-query').value=q;story.querySelector('#rx-int-result').innerHTML=ask(tournament,q,story.querySelector('[data-int-filter="askPhase"]').value);return;}
   const tb=event.target.closest('[data-tour-view],[data-tour-map],[data-tour-map-games],[data-tour-match],[data-tour-close],[data-tour-page],[data-tour-export]');if(tb){const b=tb.dataset;if(b.tourExport){exportTournament(tournament,state,b.tourExport);return;}if(b.tourView){state.visao=b.tourView;}if(b.tourMap){state.tourMap=b.tourMap;state.visao='tour-maps';}if(b.tourMapGames){state.tourMap=b.tourMapGames;state.tourDay='';state.tourPage='0';state.tourGame='';state.visao='tour-games';}if(b.tourMatch){const g=tournament.games.find(g=>g.key===b.tourMatch);if(g&&state.fase!=='geral'&&state.fase!==g.phase)state.fase=g.phase;state.tourGame=b.tourMatch;state.visao='tour-games';}if(b.tourClose)state.tourGame='';if(b.tourPage!==undefined){state.tourPage=b.tourPage;state.tourGame='';}render(true);if(b.tourMatch)story.querySelector('.rx-tour-game-detail')?.scrollIntoView({block:'start'});return;}
   const between=event.target.closest('[data-between-mode]');if(between){state.betweenMode=between.dataset.betweenMode;render(true);return;}

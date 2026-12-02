@@ -10,7 +10,7 @@ const total=(rows,k)=>sum(rows.map(x=>x[k]||0));
 const aggregate=rows=>Object.fromEntries([...keys,'points','wins'].map(k=>[k,total(rows,k)]));
 const img=src=>src?'<img src="/'+e(src.replace(/^\//,''))+'" alt="" loading="lazy" decoding="async">':'';
 const pick=(d,t,id,phase,metric='kills')=>{const p=d[t]?.[id];if(!p)return e(id);return '<button class="rx-tour-person" type="button" data-rx-pick="'+e(id)+'" data-rx-type="'+t+'" data-rx-phase="'+e(phase)+'" data-rx-metric="'+(t==='teams'&&['damage','assists'].includes(metric)?'kills':metric==='wins'?'booyahs':metric)+'">'+img(t==='teams'?p.logo:p.photo)+'<span>'+e(p.name)+(t==='players'?'<small>'+e(d.teams[p.teamId]?.abbreviation||'')+' · '+e(p.role||'')+'</small>':'')+'</span></button>';};
-const table=(heads,rows)=>'<div class="rx-tour-table" tabindex="0" role="region" aria-label="Tabela de estatísticas"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>i===0?'<th scope="row">'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const table=(heads,rows,extra='')=>'<div class="rx-tour-table'+(extra?' '+extra:'')+'" tabindex="0" role="region" aria-label="Tabela de estatísticas"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>i===0?'<th scope="row">'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const card=(l,v,desc='')=>'<article class="rx-tour-card"><small>'+e(l)+'</small><strong>'+e(v)+'</strong><span>'+desc+'</span></article>';
 const cards=xs=>'<div class="rx-tour-cards">'+xs.join('')+'</div>';
 const section=(title,body,open=false)=>'<details class="rx-tour-section" '+(open?'open':'')+'><summary><h2>'+e(title)+'</h2></summary><div>'+body+'</div></details>';
@@ -94,9 +94,34 @@ function records(m,gs,s){
  return '<h1 id="rx-headline">Recordes do torneio</h1><div class="rx-tour-controls">'+select('tourType','Categoria',Object.entries(recordNames),type)+select('tourMetric','Métrica',metrics.map(k=>[k,labels[k]]),metric)+select('tourLevel','Recorte',[['drop','Uma queda'],['day','Um dia'],['sequence','Sequências']],s.tourLevel)+select('tourWindow','Tamanho da sequência',[[3,'3 quedas'],[6,'6 quedas'],[12,'12 quedas']],s.tourWindow)+select('tourMode','Exibir',[['total','Totais'],['mean','Médias']],s.tourMode)+select('tourOrder','Ordenação',[['high','Maiores marcas'],['low','Menores marcas']],s.tourOrder)+'</div><p>'+e(recordTitle(s))+' · Top 10 com empates (a arte exibe até 10 linhas). Dias podem ter números diferentes de partidas; use médias para equiparar. Sequências de partidas disputadas, sem preencher ausências.</p><div class="rx-tour-actions"><button type="button" data-tour-export="csv">Exportar CSV</button><button type="button" data-tour-export="png">Gerar arte 4:5</button></div>'+table(['#','Recordista','Contexto','Q',labels[metric]],list)+(rows.length?'':'<p>Nenhuma marca para este recorte.</p>');
 }
 const place=t=>t.wins?'Booyah':t.pos?t.pos==='11–12'?'11º/12º':t.pos+'º':'—';
+// Compact match table: logos retain their original profile navigation.
+const teamLogo=(d,id,phase)=>{const p=d.teams[id];return '<button type="button" class="rx-tour-team-logo" data-rx-pick="'+e(id)+'" data-rx-type="teams" data-rx-phase="'+e(phase)+'" data-rx-metric="points" aria-label="'+e(p.name)+'" title="'+e(p.name)+'">'+(p.logo?img(p.logo):e(p.abbreviation||p.name))+'</button>';};
+const damageButton=v=>Number.isFinite(v)?'<button type="button" class="rx-tour-damage" data-tour-damage="'+e(v)+'" aria-expanded="false" aria-label="Dano: '+e(v>=1000?Math.floor(v/1000)+'k':f(v))+'. Ver valor completo">'+e(v>=1000?Math.floor(v/1000)+'k':f(v))+'</button>':'—';
+let activeDamage=null;
+export function closeDamagePopover(){
+ if(!activeDamage)return;
+ const {button,popup,dismiss,escape,scroll}=activeDamage;activeDamage=null;
+ button.setAttribute('aria-expanded','false');popup.remove();
+ document.removeEventListener('pointerdown',dismiss,true);document.removeEventListener('keydown',escape,true);window.removeEventListener('scroll',scroll,true);window.removeEventListener('resize',scroll);
+}
+export function toggleDamagePopover(button){
+ if(activeDamage?.button===button){closeDamagePopover();return;}
+ closeDamagePopover();const v=Number(button.dataset.tourDamage);if(!Number.isFinite(v))return;
+ const popup=document.createElement('div');popup.className='rx-tour-damage-popup';popup.setAttribute('role','status');popup.textContent=f(v)+' de dano';document.body.appendChild(popup);
+ const r=button.getBoundingClientRect(),p=popup.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
+ popup.style.left=Math.max(6,Math.min(vw-p.width-6,r.left+(r.width-p.width)/2))+'px';
+ popup.style.top=(r.top>=p.height+12?r.top-p.height-7:Math.max(6,Math.min(vh-p.height-6,r.bottom+7)))+'px';
+ button.setAttribute('aria-expanded','true');
+ const dismiss=event=>{if(!button.contains(event.target)&&!popup.contains(event.target))closeDamagePopover();};
+ const escape=event=>{if(event.key==='Escape')closeDamagePopover();};
+ const scroll=()=>closeDamagePopover();
+ activeDamage={button,popup,dismiss,escape,scroll};
+ document.addEventListener('pointerdown',dismiss,true);document.addEventListener('keydown',escape,true);window.addEventListener('scroll',scroll,true);window.addEventListener('resize',scroll);
+}
+
 function gameDetail(m,g,s){
  const d=m.d,k=keys.includes(s.tourPlayerMetric)?s.tourPlayerMetric:'kills',teamRows=top(g.teams,'points'),players=top(g.players,k),best=players[0],winner=g.teams.find(t=>t.wins);
- return '<article class="rx-tour-game-detail"><div class="rx-tour-detail-head"><div><p class="rx-kicker">'+e(label(g))+'</p><h2>'+e(g.map)+' · Queda '+g.q+'</h2></div><button type="button" data-tour-close="1">Fechar</button></div>'+cards([card('Vencedor',winner?d.teams[winner.id].name:'—'),...keys.map(k=>card(labels[k],f(g[k]))),card('Pontos de abates',f(g.kills)),card('Pontos de colocação',f(g.placePoints))])+'<h3>Classificação da queda · pontos de jogo</h3><p class="rx-table-scroll-note">Deslize a tabela para ver todas as estatísticas →</p>'+table(['Equipe','Colocação','Pontos','Abates','Dano','Assist.','Pts. colocação'],teamRows.map(t=>[pick(d,'teams',t.id,g.phase),e(place(t)),f(t.points),f(t.kills),f(t.damage),f(t.assists),f(t.placePoints)]))+'<h3>Estatísticas dos '+players.length+' jogadores</h3><p class="rx-table-scroll-note">Deslize a tabela para ver todas as estatísticas →</p><div class="rx-tour-controls">'+select('tourPlayerMetric','Ordenar por',keys.map(k=>[k,labels[k]]),k)+'</div>'+table(['#','Jogador','Abates','Dano','Assist.'],ranked(players.map(p=>({...p,value:p[k]}))).map(p=>[p.rank+'º',pick(d,'players',p.id,g.phase,k),f(p.kills),f(p.damage),f(p.assists)]))+'<p>Colocação 11º/12º no Mundial quando o arquivo só informa zero pontos de colocação. Empates de pontos são apresentados sem simular critérios oficiais adicionais.</p></article>';
+ return '<article class="rx-tour-game-detail"><div class="rx-tour-detail-head"><div><p class="rx-kicker">'+e(label(g))+'</p><h2>'+e(g.map)+' · Queda '+g.q+'</h2></div><button type="button" data-tour-close="1">Fechar</button></div>'+cards([card('Vencedor',winner?d.teams[winner.id].name:'—'),...keys.map(k=>card(labels[k],f(g[k]))),card('Pontos de abates',f(g.kills)),card('Pontos de colocação',f(g.placePoints))])+'<h3>Classificação da queda · pontos de jogo</h3><p class="rx-table-scroll-note rx-tour-compact-note">Deslize se necessário para ver todas as colunas.</p>'+table(['Equipe','COL.','PTS.','K','D','A','PTS COL.'],teamRows.map(t=>[teamLogo(d,t.id,g.phase),e(place(t)),f(t.points),f(t.kills),damageButton(t.damage),f(t.assists),f(t.placePoints)]),'rx-tour-compact-teams')+'<h3>Estatísticas dos '+players.length+' jogadores</h3><p class="rx-table-scroll-note">Deslize a tabela para ver todas as estatísticas →</p><div class="rx-tour-controls">'+select('tourPlayerMetric','Ordenar por',keys.map(k=>[k,labels[k]]),k)+'</div>'+table(['#','Jogador','K','D','A'],ranked(players.map(p=>({...p,value:p[k]}))).map(p=>[p.rank+'º',pick(d,'players',p.id,g.phase,k),f(p.kills),damageButton(p.damage),f(p.assists)]))+'<p>Colocação 11º/12º no Mundial quando o arquivo só informa zero pontos de colocação. Empates de pontos são apresentados sem simular critérios oficiais adicionais.</p></article>';
 }
 export function gamePage(m,gs,s){
  const days=[...new Map(gs.map(g=>[dayKey(g),g.phaseName+' · Dia '+g.day])).entries()],maps=[...new Set(gs.map(g=>g.map))],filtered=gs.filter(g=>(!s.tourMap||g.map===s.tourMap)&&(!s.tourDay||dayKey(g)===s.tourDay));
