@@ -31,3 +31,5 @@
 @media(max-width:360px){.rx-tour-controls{grid-template-columns:1fr}.rx-tour-cards{gap:6px}.rx-tour-card>strong{font-size:1.15rem}.rx-tour-bars button{grid-template-columns:80px minmax(0,1fr) 55px;font-size:.73rem}.rx-tour-person img{display:none}.rx-tour-table :is(th,td){padding:7px}.rx-area-tabs button{font-size:.78rem}}
 
 .rx-tour-game-detail{scroll-margin-top:90px}.rx-tour-table tbody td{max-width:340px;white-space:normal;overflow-wrap:anywhere}
+
+.rx-trend-up{color:#64d4a1;font-weight:750}.rx-trend-down{color:#f18baf;font-weight:750}.rx-trend-flat{color:#b6c5dc}.rx-specialist-sample{display:block;font-size:.67rem;color:#aabbd2;margin-top:4px}

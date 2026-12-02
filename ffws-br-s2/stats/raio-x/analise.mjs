@@ -1,4 +1,4 @@
-import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament} from '/js/raio-x-tournament.mjs?v=20261201-tour-v2';
+import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament} from '/js/raio-x-tournament.mjs?v=20261202-tour-v3';
 import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v3';
 import {extraCampaign,extraRecords,renderSlots,renderBetween,renderOverview} from './s2-extra.mjs?v=3';
 import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './s2-advanced.mjs?v=2';
@@ -88,7 +88,7 @@ function boot(data){
   state.fase=Object.hasOwn(data.phases,phase)?phase:'geral';
   state.tipo=type==='teams'?'teams':'players';
   state.visao=Object.hasOwn(views,view)?view:(type||params.get('id')?'media':'tour-overview');
-  const tourDefaults={"tourMetric":"kills","tourMode":"mean","tourType":"match","tourLevel":"drop","tourWindow":"6","tourOrder":"high","tourMap":"","tourMin":"6","tourDay":"","tourGameOrder":"recent","tourPage":"0","tourGame":"","tourPlayerMetric":"kills"};for(const k of Object.keys(tourDefaults))state[k]=params.get(k)??tourDefaults[k];
+  const tourDefaults={"tourMetric":"kills","tourMode":"mean","tourType":"match","tourLevel":"drop","tourWindow":"6","tourOrder":"high","tourMap":"","tourMin":"6","tourDay":"","tourGameOrder":"recent","tourPage":"0","tourGame":"","tourPlayerMetric":"kills","trendDay":"","trendGran":"auto","trendValue":"mean","specialistMin":"auto"};for(const k of Object.keys(tourDefaults))state[k]=params.get(k)??tourDefaults[k];
   state.metrica=Object.hasOwn(metrics[state.tipo],metric)?metric:Object.keys(metrics[state.tipo])[0];
   state.id=params.get('id')||'';
   for(const key of ['agregar','duel','equal','duelWindow','rankMetric','rankMap','rankRole','rankMin'])state[key]=params.get(key)||'';
@@ -107,7 +107,7 @@ function boot(data){
    if(state[key]&&!(state.visao!=='rodada'&&['rodada','quedas'].includes(key)))next.searchParams.set(key,state[key]);
    else next.searchParams.delete(key);
   }
-  for(const k of ["tourMetric","tourMode","tourType","tourLevel","tourWindow","tourOrder","tourMap","tourMin","tourDay","tourGameOrder","tourPage","tourGame","tourPlayerMetric"]){if(tourViews.includes(state.visao)&&state[k]!==undefined&&state[k]!=='')next.searchParams.set(k,state[k]);else next.searchParams.delete(k);}
+  for(const k of ["tourMetric","tourMode","tourType","tourLevel","tourWindow","tourOrder","tourMap","tourMin","tourDay","tourGameOrder","tourPage","tourGame","tourPlayerMetric","trendDay","trendGran","trendValue","specialistMin"]){if(tourViews.includes(state.visao)&&state[k]!==undefined&&state[k]!=='')next.searchParams.set(k,state[k]);else next.searchParams.delete(k);}
   next.searchParams.delete('comparar');
   if(state.visao==='evolucao'){
    for(const id of state.comparar)next.searchParams.append('comparar',id);
@@ -326,7 +326,7 @@ function boot(data){
   render(true);
  });
  story.addEventListener('change',event=>{
-  const tf=event.target.dataset.tourFilter;if(tf){state[tf]=event.target.value;if(tf==='tourMin')state[tf]=String(Math.min(249,Math.max(1,Math.trunc(Number(state[tf])||1))));if(tf==='fase'){state.tourMap='';state.tourDay='';}if(tf==='tourType'){state.tourMetric='kills';}if(['fase','tourMap','tourDay','tourGameOrder'].includes(tf)){state.tourPage='0';state.tourGame='';}render(true);story.querySelector('[data-tour-filter="'+tf+'"]')?.focus({preventScroll:true});return;}
+  const tf=event.target.dataset.tourFilter;if(tf){state[tf]=event.target.value;if(tf==='tourMin')state[tf]=String(Math.min(249,Math.max(1,Math.trunc(Number(state[tf])||1))));if(tf==='fase'){state.tourMap='';state.tourDay='';state.trendDay='';state.trendGran='auto';}if(tf==='trendDay'&&state.trendDay)state.trendGran='drop';if(tf==='tourType'){state.tourMetric='kills';}if(['fase','tourMap','tourDay','tourGameOrder'].includes(tf)){state.tourPage='0';state.tourGame='';}const open=[...story.querySelectorAll('.rx-tour-section[open]')].map(x=>x.querySelector('summary')?.textContent);render(true);for(const x of story.querySelectorAll('.rx-tour-section'))if(open.includes(x.querySelector('summary')?.textContent))x.open=true;story.querySelector('[data-tour-filter="'+tf+'"]')?.focus({preventScroll:true});return;}
   const k=event.target.dataset.advanced;
   if(k){state[k]=event.target.value;if(k==='rankMin')state[k]=String(Math.min(133,Math.max(1,Math.trunc(Number(state[k])||1))));if(k==='fase'){state.rodada=null;state.quedas=null;state.rankMap='';}if(k==='tipo'){state.id='';state.duel='';state.rankMetric='';state.rankRole='';state.metrica=Object.keys(metrics[state.tipo])[0];state.comparar=[];}render(true);return;}
   if(event.target.id!=='rx-metric')return;
