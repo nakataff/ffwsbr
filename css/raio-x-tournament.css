@@ -74,3 +74,5 @@
  .cff-analysis-route .rx-tour-damage{padding:6px 1px}
 }
 @media(max-width:360px){.cff-analysis-route .rx-tour-table.rx-tour-compact-teams :is(th,td){padding-inline:2px;font-size:.68rem}.cff-analysis-route .rx-tour-table.rx-tour-compact-teams thead th{font-size:.61rem}.cff-analysis-route .rx-tour-compact-note{display:block}}
+
+.rx-heat-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:18px 0 8px}.rx-heat-heading h2{margin:0!important}.rx-heat-heading label{display:flex;align-items:center;gap:6px;font-size:.75rem;color:#b6c5dc}.rx-heat-heading select{min-height:40px;max-width:100%;padding:5px 8px;border:1px solid #45627e;border-radius:7px;background:#15243b;color:#eef5ff;font:inherit;cursor:pointer}@media(max-width:400px){.rx-heat-heading select{min-height:44px}.rx-heat-select-label{display:none}}

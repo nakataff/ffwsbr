@@ -1,9 +1,9 @@
 import {readCompactParams,compactQuery} from '/js/raio-x-url.mjs?v=1';
 import {overallBadge,renderOverall,renderAssistant,ask} from '/js/raio-x-intelligence.mjs?v=20261202-int-v3';
-import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament,toggleDamagePopover,closeDamagePopover} from '/js/raio-x-tournament.mjs?v=20261202-compact-v1';
+import {normalizeMaps,tournamentModel,tourViews,renderTournament,exportTournament,toggleDamagePopover,closeDamagePopover} from '/js/raio-x-tournament.mjs?v=20261202-positions-heat-v1';
 import {mountRoster} from '/js/raio-x-roster.mjs?v=20261201-roster-v3';
 import {extraCampaign,extraRecords,renderSlots,renderBetween,renderOverview} from './s2-extra.mjs?v=3';
-import {addGeneral,advancedCampaign,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './s2-advanced.mjs?v=2';
+import {addGeneral,advancedCampaign,renderHeatMap,heatDetail,renderCompare,renderRanking,exportRanking,recordHistory,recovery} from './s2-advanced.mjs?v=20261202-positions-heat-v1';
 const BASE='/ffws-br-s2/';
 const views={media:'Campanha',evolucao:'Evolução',rodada:'Recordes',projecao:'Vagas no Mundial',fases:'Entre fases',panorama:'Panorama',comparador:'Comparador',ranking:'Ranking'};
 const compareLimit=4;
@@ -349,6 +349,7 @@ function boot(data){
  });
  story.addEventListener('submit',event=>{if(!event.target.matches('[data-int-form]'))return;event.preventDefault();const q=story.querySelector('#rx-int-query').value,phase=story.querySelector('[data-int-filter="askPhase"]').value;story.querySelector('#rx-int-result').innerHTML=ask(tournament,q,phase);});
  story.addEventListener('change',event=>{
+  if(event.target.matches('[data-heat-metric]')){state.heatMetric=event.target.value;const section=story.querySelector('#rx-heat-section');if(section){section.innerHTML=renderHeatMap(data,state);section.querySelector('[data-heat-metric]')?.focus({preventScroll:true});}return;}
   const ik=event.target.dataset.intFilter;if(ik){if(ik==='askPhase'){changeQuickPhase(event.target.value);return;}state[ik]=event.target.value;render(true);story.querySelector('[data-int-filter="'+ik+'"]')?.focus({preventScroll:true});return;}
   const tf=event.target.dataset.tourFilter;if(tf){state[tf]=event.target.value;if(tf==='tourMin')state[tf]=String(Math.min(249,Math.max(1,Math.trunc(Number(state[tf])||1))));if(tf==='fase'){state.tourMap='';state.tourDay='';state.trendDay='';state.trendGran='auto';}if(tf==='trendDay'&&state.trendDay)state.trendGran='drop';if(tf==='tourType'){state.tourMetric='kills';}if(['fase','tourMap','tourDay','tourGameOrder'].includes(tf)){state.tourPage='0';state.tourGame='';}const open=[...story.querySelectorAll('.rx-tour-section[open]')].map(x=>x.querySelector('summary')?.textContent);render(true);for(const x of story.querySelectorAll('.rx-tour-section'))if(open.includes(x.querySelector('summary')?.textContent))x.open=true;story.querySelector('[data-tour-filter="'+tf+'"]')?.focus({preventScroll:true});return;}
   const k=event.target.dataset.advanced;
