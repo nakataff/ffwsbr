@@ -1,0 +1,294 @@
+{
+  "edition": "LAFF 2026 S2",
+  "logo": null,
+  "release": {
+    "players": false,
+    "dates": false,
+    "format": false,
+    "groups": false
+  },
+  "teams": [
+    {
+      "id": "vision-stcz",
+      "name": "VISION STCZ",
+      "tag": "VST",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/visionstcz.gg/"
+      ]
+    },
+    {
+      "id": "real-sd6",
+      "name": "REAL SD6",
+      "tag": "REAL",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/realesports_gg/"
+      ]
+    },
+    {
+      "id": "alt-f4",
+      "name": "ALT F4",
+      "tag": "AF4",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/Altf4.ofc/"
+      ]
+    },
+    {
+      "id": "tet",
+      "name": "TEN EGGS TROOPS",
+      "tag": "TET",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/teneggstroops/"
+      ]
+    },
+    {
+      "id": "rs-gaming",
+      "name": "RS GAMING",
+      "tag": "RS",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/rsgamingofc/"
+      ]
+    },
+    {
+      "id": "maze",
+      "name": "MAZE",
+      "tag": "MAZE",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/mazeggbr/"
+      ]
+    },
+    {
+      "id": "tl-rise",
+      "name": "TL RISE",
+      "tag": "TLR",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/tl_risegg/"
+      ]
+    },
+    {
+      "id": "belligol",
+      "name": "BELLIGOL",
+      "tag": "BLG",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": []
+    },
+    {
+      "id": "sana",
+      "name": "SANA E-SPORTS",
+      "tag": "SANA",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/sana.esportes/"
+      ]
+    },
+    {
+      "id": "dux",
+      "name": "DUX INVICTUS",
+      "tag": "DUX",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/duxofc/"
+      ]
+    },
+    {
+      "id": "futury",
+      "name": "FUTURY E-SPORTS",
+      "tag": "FT",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/futury_ofc/"
+      ]
+    },
+    {
+      "id": "k9",
+      "name": "K9 E-SPORTS",
+      "tag": "K9",
+      "origin": "classificada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/k9esports.gg/"
+      ]
+    },
+    {
+      "id": "phoenix-hawk",
+      "name": "PHOENIX HAWK",
+      "tag": "X",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/phoenixhawkoficial/"
+      ]
+    },
+    {
+      "id": "six-eight",
+      "name": "SIX EIGHT",
+      "tag": "SIX",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/six8.gg/"
+      ]
+    },
+    {
+      "id": "fury-united",
+      "name": "FURY UNITED",
+      "tag": "FUR",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/furyunited/"
+      ]
+    },
+    {
+      "id": "antisocial",
+      "name": "TEAM ANTISOCIAL",
+      "tag": "ANTI",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/antisocialff/"
+      ]
+    },
+    {
+      "id": "nova-ordem",
+      "name": "A NOVA ORDEM",
+      "tag": "NVO",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/anovaordemgg/"
+      ]
+    },
+    {
+      "id": "cpt-vox",
+      "name": "CPT VOX ACADEMY",
+      "tag": "CPX",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/cptvox.ofc/"
+      ]
+    },
+    {
+      "id": "rush",
+      "name": "LEOPARDOS RUSH ACADEMY",
+      "tag": "RUSH",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/rushggbr/"
+      ]
+    },
+    {
+      "id": "loops",
+      "name": "LOOPS",
+      "tag": "LPS",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/loopsesports/"
+      ]
+    },
+    {
+      "id": "civis",
+      "name": "CIVIS SPORTS",
+      "tag": "CTZ",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/civis.gg/"
+      ]
+    },
+    {
+      "id": "outplay",
+      "name": "OUTPLAY",
+      "tag": "OUT",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/a.outplaygg/"
+      ]
+    },
+    {
+      "id": "vasco",
+      "name": "VASCO E-SPORTS",
+      "tag": "VG",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/vasco.esports/"
+      ]
+    },
+    {
+      "id": "kabum-fds",
+      "name": "KBM! FDS",
+      "tag": "KBM",
+      "origin": "convidada",
+      "logo": null,
+      "group": null,
+      "social": [
+        "https://www.instagram.com/kabumesports/",
+        "https://www.instagram.com/foradasafe/"
+      ]
+    }
+  ],
+  "players": [],
+  "dates": [],
+  "format": null,
+  "phases": [
+    {
+      "id": "classificatoria",
+      "name": "Classificatória"
+    },
+    {
+      "id": "repescagem",
+      "name": "Repescagem"
+    },
+    {
+      "id": "final",
+      "name": "Final"
+    }
+  ],
+  "matches": [],
+  "selections": []
+}
