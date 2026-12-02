@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Editor de Torneios - Liquipedia</title>
   <meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="stylesheet" href="admin-liquipedia/app.css?v=20261202-editor-clean-v1">
+<link rel="stylesheet" href="admin-liquipedia/app.css?v=20261202-editor-clean-v2">
 <script src="js/config.min.js?v=20261020-chat-layout-v1"></script>
 </head>
 <body class="cff-auth-pending">
@@ -31,16 +31,16 @@
   <div class="wrap editor-statusbar" aria-live="polite"><span id="editorSaveBadge">Navegador: salvamento automático</span><span id="editorCloudBadge">Nuvem: aguardando sessão</span></div>
   <nav class="wrap header-section-nav" aria-label="Atalhos das seções">
     <button class="jump-btn top-jump" onclick="jumpToTop()" title="Ir para o topo" aria-label="Ir para o topo">↑</button>
-    <button class="jump-btn" data-jump-target="sec-config" onclick="jumpToSection('sec-config',true)" title="Configuração rápida" aria-label="Ir para Configuração rápida">⚙</button>
-    <button class="jump-btn" data-jump-target="sec-output" onclick="jumpToSection('sec-output',true)" title="Texto gerado" aria-label="Ir para Texto gerado">C</button>
-    <button class="jump-btn" data-jump-target="sec-infobox" onclick="jumpToSection('sec-infobox')" title="Infobox" aria-label="Ir para Infobox">I</button>
-    <button class="jump-btn" data-jump-target="sec-about" onclick="jumpToSection('sec-about')" title="About e formato" aria-label="Ir para About e formato">F</button>
-    <button class="jump-btn" data-jump-target="sec-prize" onclick="jumpToSection('sec-prize')" title="Prize Pool" aria-label="Ir para Prize Pool">$</button>
-    <button class="jump-btn" data-jump-target="sec-teamdb" onclick="jumpToSection('sec-teamdb')" title="Banco de Times" aria-label="Ir para Banco de Times">DB</button>
-    <button class="jump-btn" data-jump-target="sec-participants" onclick="jumpToSection('sec-participants')" title="Participantes" aria-label="Ir para Participantes">P</button>
-    <button class="jump-btn" data-jump-target="sec-group-standings" onclick="jumpToSection('sec-group-standings')" title="Group Stage" aria-label="Ir para Group Stage">G</button>
-    <button class="jump-btn" data-jump-target="sec-overall" onclick="jumpToSection('sec-overall')" title="Final" aria-label="Ir para Final">F</button>
-    <button class="jump-btn" data-jump-target="sec-broadcast" onclick="jumpToSection('sec-broadcast')" title="Broadcast" aria-label="Ir para Broadcast">B</button>
+    <button class="jump-btn" data-jump-target="sec-config" onclick="jumpToSection('sec-config',true)" title="Configuração rápida" aria-label="Ir para Configuração rápida">Configuração</button>
+    <button class="jump-btn" data-jump-target="sec-output" onclick="jumpToSection('sec-output',true)" title="Texto gerado" aria-label="Ir para Texto gerado">Código</button>
+    <button class="jump-btn" data-jump-target="sec-infobox" onclick="jumpToSection('sec-infobox')" title="Infobox" aria-label="Ir para Infobox">Infobox</button>
+    <button class="jump-btn" data-jump-target="sec-about" onclick="jumpToSection('sec-about')" title="About e formato" aria-label="Ir para About e formato">Formato</button>
+    <button class="jump-btn" data-jump-target="sec-prize" onclick="jumpToSection('sec-prize')" title="Prize Pool" aria-label="Ir para Prize Pool">Prize Pool</button>
+    <button class="jump-btn" data-jump-target="sec-teamdb" onclick="jumpToSection('sec-teamdb')" title="Banco de Times" aria-label="Ir para Banco de Times">Banco de times</button>
+    <button class="jump-btn" data-jump-target="sec-participants" onclick="jumpToSection('sec-participants')" title="Participantes" aria-label="Ir para Participantes">Participantes</button>
+    <button class="jump-btn" data-jump-target="sec-group-standings" onclick="jumpToSection('sec-group-standings')" title="Group Stage" aria-label="Ir para Group Stage">Group Stage</button>
+    <button class="jump-btn" data-jump-target="sec-overall" onclick="jumpToSection('sec-overall')" title="Final" aria-label="Ir para Final">Final</button>
+    <button class="jump-btn" data-jump-target="sec-broadcast" onclick="jumpToSection('sec-broadcast')" title="Broadcast" aria-label="Ir para Broadcast">Broadcast</button>
   </nav>
 </header>
 
@@ -658,8 +658,8 @@
 <datalist id="editorSavedTeamNames"></datalist>
 
 <script defer src="admin-liquipedia/seed.js?v=20261003-v4"></script>
-<script defer src="admin-liquipedia/app.js?v=20261202-editor-clean-v1"></script>
-<script defer src="admin-liquipedia/enhancements.js?v=20261202-editor-clean-v1"></script>
+<script defer src="admin-liquipedia/app.js?v=20261202-editor-clean-v2"></script>
+<script defer src="admin-liquipedia/enhancements.js?v=20261202-editor-clean-v2"></script>
 <script type="module" src="admin-liquipedia/cloud.js?v=20261003-v4"></script>
 </body>
 </html>

@@ -792,7 +792,7 @@ function renderPrize(){
     const options = presets.map(p=>`<option value="${esc(p)}" ${String(t.prize)==String(p)?'selected':''}>R$ ${esc(p)}</option>`).join('') + `<option value="custom" ${hasPreset?'':'selected'}>Personalizado</option>`;
     const status=t.prizeDnf?'<span class="classification-badge down">DNF</span>':orderIndex<qualified?'<span class="classification-badge up">FINAL</span>':'<span class="classification-badge down">ELIMINADO</span>';
     return `<div class="prize-line sortable-row" data-sort-row data-sort-scope="prize" data-sort-index="${orderIndex}">
-      <div><div class="team-number">${orderIndex+1}${rowActions("prize",orderIndex)}</div>${status}${t.prizeDnf?'<span class="dnf-mark">DNF</span>':''}<label class="prize-dnf-toggle" title="Não terminou o torneio"><input type="checkbox" ${t.prizeDnf?'checked':''} onchange="updateTeam(${i},'prizeDnf',this.checked);renderPrize()"> DNF</label></div>
+      <div><div class="team-number">${orderIndex+1}${rowActions("prize",orderIndex)}</div>${status}<label class="prize-dnf-toggle" title="Não terminou o torneio"><input type="checkbox" ${t.prizeDnf?'checked':''} onchange="updateTeam(${i},'prizeDnf',this.checked);renderPrize()"> DNF</label></div>
       <div class="sortable-team-cell">${reorderHandleHtml('prize',orderIndex,effectivePrizeTeam(t)||`time ${orderIndex+1}`)}<div class="focus-cell">${focusLabel('Time no Prize Pool','prize','team')}<input id="prizeTeam${i}" ${focusAttrs('prize','team')} value="${esc(effectivePrizeTeam(t))}" oninput="updatePrizeTeamAliasInput(${i},this.value)"><div id="aliasPrizeTeam${i}" class="alias-suggestion hidden"></div></div></div>
       <div class="focus-cell">${focusLabel('Valor rápido','prize','preset')}<select ${focusAttrs('prize','preset')} onchange="choosePrize(${i},this.value)">${options}</select></div>
       <div class="focus-cell">${focusLabel('Valor editável','prize','value')}<input ${focusAttrs('prize','value')} value="${esc(t.prize)}" oninput="updateTeam(${i},'prize',this.value)"></div>
@@ -1214,7 +1214,7 @@ function applyEliminatedDateRanges(){
   renderPrize();autoSave(false);status.textContent=`Datas aplicadas a ${count} times. As demais colocações foram preservadas.`;
 }
 function setFinalTeamCount(value){resizeScope('final',value||state.settings.teamCount);}
-function syncFinalistsFromGroup(){const count=classificationCounts().qualified;if(count>0&&scopeCount('final')!==count&&confirm('Ajustar Final para '+count+' classificados?')){setScopeCount('final',count);ensureTeamCount(state.settings.teamCount);}syncScopeNames('final','group',true);}
+function syncFinalistsFromGroup(){const mode=prompt('Como preencher?\n1 = somente campos vazios\n2 = substituir nomes pela ordem dos classificados','1');if(mode!=='1'&&mode!=='2')return;const count=classificationCounts().qualified;if(count>0&&scopeCount('final')!==count&&confirm('Ajustar Final para '+count+' classificados?')){setScopeCount('final',count);ensureTeamCount(state.settings.teamCount);}syncScopeNames('final','group',true,mode);}
 function syncFinalistsFromPrize(){syncScopeNames('final','prize');}
 function renderGroupRoundConfigs(){
   ensureGroupRoundCapacity(state.settings.groupFfaRounds);
