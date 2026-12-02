@@ -2,7 +2,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 async function setup(){
  const section=fs.readFileSync('index.html','utf8').match(/<section class="hall-extra-section" id="hall-year-ranking-section">[\s\S]*?<\/section>/)[0],dom=new JSDOM(section,{url:'https://centralfreefire.com.br/index.html#hall-da-fama',runScripts:'outside-only'}),w=dom.window,calls=[];
- const data={'lbffData.json':read('lbffData.json'),'ffws-br-2026-s2/hall-player-stats.json':read(fs.existsSync('ffws-br-2026-s2/hall-player-stats.json')?'ffws-br-2026-s2/hall-player-stats.json':'ffws-br-2026-s2/player-stats.json'),'team-data/player-team-career.json':{teams:{}},'team-data/logo-map.json':read('team-data/logo-map.json'),'player-data/edition-teams.json':read('player-data/edition-teams.json'),'team-aliases.json':read('team-aliases.json')};
+ const data={'ranking-data/hall-year-metrics.json':read('ranking-data/hall-year-metrics.json'),'lbffData.json':read('lbffData.json'),'ffws-br-2026-s2/hall-player-stats.json':read(fs.existsSync('ffws-br-2026-s2/hall-player-stats.json')?'ffws-br-2026-s2/hall-player-stats.json':'ffws-br-2026-s2/player-stats.json'),'team-data/player-team-career.json':{teams:{}},'team-data/logo-map.json':read('team-data/logo-map.json'),'player-data/edition-teams.json':read('player-data/edition-teams.json'),'team-aliases.json':read('team-aliases.json')};
  w.fetch=async url=>{calls.push(String(url));assert(String(url).split('?')[0] in data);return {ok:true,json:async()=>data[String(url).split('?')[0]]};};
  w.eval(fs.readFileSync('js/hall-fame-lite.min.js','utf8'));await w.cffHallLiteBoot();return{w,doc:w.document,calls,close:()=>w.close()};
 }
@@ -30,5 +30,33 @@ test('summary always ranks by kills and remains independent from full ranking fi
  const h=await setup();try{const {w,doc}=h;w.cffHallToggleYearSummary();const before=[...doc.querySelectorAll('#table-hall-year-summary .hall-year-main-row')].map(r=>r.textContent);
   w.setHallYearMetric('avg');w.setHallYearPlayerSearch('Nobody');w.setHallYearTeamSearch('Unknown');w.setHallYearMinDrops(true);w.changeHallYearPage(1);
   assert.deepEqual([...doc.querySelectorAll('#table-hall-year-summary .hall-year-main-row')].map(r=>r.textContent),before);assert.equal(h.calls.length,6);
+ }finally{h.close();}
+});
+
+test('year column settings are opt-in, retain filters, and load compact metrics only once',async()=>{
+ const h=await setup();try{
+  const {w,doc}=h;
+  const table=doc.querySelector('#table-hall-year-ranking'),gear=doc.querySelector('#hall-year-column-settings');
+  assert(gear);assert.equal(gear.open,false);assert.equal(table.querySelector('thead tr').cells.length,5);assert.equal(h.calls.length,6);
+  w.setHallYear(2026);w.setHallYearPlayerSearch('Yago');
+  const toggle=(selector,on=true)=>{const input=gear.querySelector(selector);assert(input,selector);input.checked=on;input.dispatchEvent(new w.Event('change',{bubbles:true}));};
+  toggle('[data-year-edition="WB 2026 S2"]');
+  assert.equal(table.querySelector('thead tr').cells.length,6);
+  assert.equal(table.querySelector('.hall-year-main-row').cells[5].textContent,'359');
+  assert.equal(h.calls.length,6);
+  toggle('[data-year-total="damage"]');toggle('[data-year-total="assists"]');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(h.calls.length,7);
+  const row=table.querySelector('.hall-year-main-row');
+  assert.equal(row.cells.length,8);assert.match(row.cells[5].textContent,/k/);
+  assert.match(row.cells[5].title,/2\/2 competições/);
+  assert.equal(row.cells[7].textContent,'359');
+  w.cffHallToggleYearPlayer('YAGO');assert.equal(table.querySelector('.hall-year-detail-tr td').colSpan,8);
+  w.setHallYear(2020);w.setHallYearPlayerSearch('Cauan7');
+  assert.equal(table.querySelector('.hall-year-main-row').cells[5].textContent,'—');
+  w.setHallYear(2026);w.setHallYearPlayerSearch('Yago');
+  assert.equal(table.querySelector('.hall-year-main-row').cells[7].textContent,'359');
+  toggle('[data-year-total="damage"]',false);toggle('[data-year-total="assists"]',false);toggle('[data-year-edition="WB 2026 S2"]',false);
+  assert.equal(table.querySelector('thead tr').cells.length,5);assert.equal(h.calls.length,7);
  }finally{h.close();}
 });
