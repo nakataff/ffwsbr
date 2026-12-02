@@ -16,7 +16,7 @@ const totals=rs=>Object.fromEntries(metrics.map(k=>[k,sum(rs.map(r=>Number.isFin
 function stats(m,gs,type){
  return [...group(gs.flatMap(g=>g[type]),x=>x.id)].map(([id,rows])=>{const a=m.d[type][id],q=rows.length,t=totals(rows);return {id,rows,q,role:a?.role||'',teamId:a?.teamId||id,...t,means:Object.fromEntries(metrics.map(k=>[k,t[k]/q]))};});
 }
-const percentile=(v,vs)=>vs.length<=1?.5:(vs.filter(x=>x<v).length+.5*(vs.filter(x=>x===v).length-1))/(vs.length-1);
+const percentile=(v,vs)=>{if(vs.length<=1)return .5;const lower=vs.filter(x=>x<v).length,tied=vs.filter(x=>x===v).length;return tied?(lower+.5*(tied-1))/(vs.length-1):lower/vs.length;};
 const playerWeights={kills:.35,damage:.30,assists:.25,consistency:.10};
 const teamWeights={points:.40,kills:.20,placePoints:.15,wins:.10,damage:.10,consistency:.05};
 const cache=new WeakMap();
@@ -68,14 +68,16 @@ export function ask(m,question,defaultPhase='geral'){
  const map=[...new Set(m.games.map(g=>g.map))].find(x=>has(q,x)||norm(x)==='nova terra'&&has(q,'nexterra'));if(map)gs=gs.filter(g=>g.map===map);
  const context=[scope,day?'Dia '+day[1]:'',round?'Rodada '+round[1]:'',drop?'Queda '+drop[1]:'',map||''].filter(Boolean).join(' · ');
  if(!gs.length)return no('Não há partidas nesse recorte.',context);
- if(/\b(mvp|campeao|campea|campeoes|titulo|ganhou o campeonato|venceu o campeonato)\b/.test(q)){
+ if(/\b(mvp|campeao|campea|campeoes|titulo|ganhou o campeonato|venceu o campeonato|ganhou a final|venceu a final)\b/.test(q)){
  if(/\bmvp\b/.test(q)&&phase==='final'&&m.edition==='mundial-2026'&&!day&&!drop&&!map&&!round)return answer('Bops foi o MVP oficial da Grande Final','<p>O prêmio oficial é diferente do ranking de Overall da Central.</p>',context);
- if(/\b(campeao|campea|titulo|ganhou o campeonato|venceu o campeonato)\b/.test(q)&&!day&&!drop&&!map&&!round&&['geral','final'].includes(phase))return answer('Fluxo W7M foi o campeão da edição','<p>Resultado oficial da competição encerrada; o Overall é uma avaliação estatística separada.</p>',context);
+ if(/\b(campeao|campea|titulo|ganhou o campeonato|venceu o campeonato|ganhou a final|venceu a final)\b/.test(q)&&!day&&!drop&&!map&&!round&&['geral','final'].includes(phase))return answer('Fluxo W7M foi o campeão da edição','<p>Resultado oficial da competição encerrada; o Overall é uma avaliação estatística separada.</p>',context);
  return no('O prêmio oficial solicitado não está disponível neste recorte. Posso calcular o melhor Overall.',context);
  }
  const players=findNames(m,q,'players'),teams=findNames(m,q,'teams');
  const teamWord=/\b(equipe|equipes|time|times|elenco|quarteto)\b/.test(q),playerWord=/\b(jogador|jogadores|player|players|rusher|suporte|granadeiro|sniper|rifler)\b/.test(q),compare=/\b(compare|comparar|comparacao|versus|vs|contra)\b/.test(q),best=/\b(melhor|melhores|maior|maiores|lider|liderou|mais|recorde|top|pior|piores|menos|menor|menores)\b/.test(q),low=/\b(pior|piores|menos|menor|menores)\b/.test(q),mean=/\b(media|medias|por queda|por partida)\b/.test(q),metric=metricFrom(q),overall=/\b(overall|ovr|nota|rating)\b/.test(q)||(!metric&&best&&!map&&!/\bmapas?\b/.test(q)&&!/\bqueda(s)?\b/.test(q)),n=clamp(Number(q.match(/\btop\s*(\d+)\b/)?.[1])||1,1,20);
  const type=players.length||playerWord?'players':teams.length||teamWord||metric==='wins'||metric==='points'?'teams':'players';
+ if(players.length&&teams.length&&compare)return no('Compare dois jogadores ou duas equipes, sem misturar categorias.',context);
+ if(/\b(quantos|quantas)\s+(jogadores|equipes|times)\b/.test(q)&&!players.length&&!teams.length&&!best){const cat=/\b(jogadores)\b/.test(q)?'players':'teams';const count=stats(m,gs,cat).length;return answer(f(count)+' '+(cat==='players'?'jogadores utilizados':'equipes participantes'),'<p>'+gs.length+' partidas registradas neste recorte.</p>',context);}
  let named=type==='players'?players:teams;
  if(named.length>1&&!compare)return no('Encontrei mais de um nome. Especifique o jogador/equipe ou use “compare”.',context);
  if(overall&&(map||day||drop||round))return no('O Overall é calculado por fase completa ou no Geral, não por um dia, mapa ou queda isolada.',context);
@@ -99,9 +101,9 @@ export function ask(m,question,defaultPhase='geral'){
   return answer('Recorde de partida · '+f(rs[0].value)+' '+labels[metric].toLowerCase(),table(['Partida',labels[metric]],withTie(rs,n).map(r=>[matchLink(r.g),f(r.value)])),context);
  }
  if(overall&&best){
-  let rs=ratings(m,phase,type);if(teams.length&&type==='players')rs=rs.filter(r=>teams.some(t=>t.id===r.teamId));if(low)rs=[...rs].reverse();if(!rs.length)return no('Não há participantes elegíveis.',context);
+  let rs=ratings(m,phase,type);if(teams.length&&type==='players')rs=rs.filter(r=>teams.some(t=>t.id===r.teamId));const role=['rusher','suporte','granadeiro','sniper','rifler'].find(r=>has(q,r));if(role&&type==='players')rs=rs.filter(r=>norm(r.role)===role);if(low)rs=[...rs].reverse();if(!rs.length)return no('Não há participantes elegíveis.',context);
   const cut=rs[Math.min(n,rs.length)-1].score,chosen=rs.filter((r,i)=>i<n||r.score===cut);
-  return answer(m.d[type][rs[0].id].name+' · Overall '+rs[0].overall,table(['Nome','Overall','Q','Abates/Q','Dano/Q',type==='players'?'Assist./Q':'Pontos/Q'],chosen.map(r=>[pick(m,type,r.id,phase),grade(r),r.q,f(r.means.kills),f(r.means.damage),f(r.means[type==='players'?'assists':'points'])]))+'<p>“Melhor” significa maior Overall estatístico da Central neste recorte, não prêmio oficial. '+(rs[0].provisional?'Nota provisória.':'')+'</p>',context);
+  return answer(m.d[type][rs[0].id].name+' · Overall '+rs[0].overall,table(['Nome','Overall','Q','Abates/Q','Dano/Q',type==='players'?'Assist./Q':'Pontos/Q'],chosen.map(r=>[pick(m,type,r.id,phase),grade(r),r.q,f(r.means.kills),f(r.means.damage),f(r.means[type==='players'?'assists':'points'])]))+'<p>“Melhor” significa maior Overall estatístico da Central neste recorte, não prêmio oficial. '+(rs[0].provisional?'Nota provisória.':'')+(phase==='final'&&type==='players'&&m.edition==='mundial-2026'?' O MVP oficial da final foi Bops.':'')+'</p>',context);
  }
  if(best&&metric){
   if(type==='players'&&['points','wins'].includes(metric))return no('Pontos e Booyahs são métricas coletivas. Pergunte por uma equipe.',context);
@@ -115,6 +117,8 @@ export function ask(m,question,defaultPhase='geral'){
   return answer(m.d[type][rs[0].id].name+' · '+f(rs[0].value)+' '+labels[metric].toLowerCase()+(mean?'/Q':''),table(['Nome','Q',labels[metric]+(mean?'/Q':''),...(one||daily?['Contexto']:[])],withTie(rs,n).map(r=>[pick(m,type,r.id,phase,metric),r.q,f(r.value),...(one?[matchLink(r.g)]:daily?[e(r.g.phaseName+' · Dia '+r.g.day)]:[])])),context);
  }
  if(metric||/\b(quantos|quantas|total|estatisticas)\b/.test(q)){
+  const generic=/\b(total|registrad[oa]s?|somad[oa]s?|torneio|campeonato|competicao|mundial|final|fase|repescagem|disputadas|geral|mapa|dia|queda|partida|jogos)\b/.test(q)||/^(quantos|quantas|qual o total de)\s+(abates|kills|assistencias|dano|pontos|booyahs|quedas|partidas)( por queda)?$/.test(q);
+  if(!generic||/\b(o jogador|a equipe|do jogador|da equipe|o time|do time)\b/.test(q)||/\b(fez|fez no|fez na|matou|causou|conseguiu|teve)\b/.test(q)&&!(/\b(torneio|campeonato|competicao|mundial|final|fase|mapa|partida|queda)\b/.test(q)&&/\b(ao todo|total|somados|registrados|todas|todos)\b/.test(q)))return no('Não identifiquei o participante. Informe o nome cadastrado ou peça o total do torneio.',context);
   const t=totals(gs),v=metric==='drops'?gs.length:metric?mean?t[metric]/gs.length:t[metric]:null;
   if(!metric)return no('Especifique o número que deseja: quedas, abates, dano, assistências, pontos ou Booyahs.',context);
   return answer(f(v)+' '+labels[metric].toLowerCase()+(mean&&metric!=='drops'?'/Q':''),'<p>'+gs.length+' partidas registradas neste recorte.</p>',context);
