@@ -24,7 +24,7 @@
   const kills=numeric(edition.kills),matches=numeric(edition.matches);
   // A genuine 0-kill event has at least one match. A placeholder 0/0 is unknown.
   const known=kills!==null&&(kills>0||(matches!==null&&matches>0));
-  return {name,year:yearFor(edition),kills:known||edition.confirmedZero?kills:null,matches:matches>0||edition.confirmedZero?matches:null,team:edition.team||'',result:edition.result||'',key:compact(name)};
+  return {name,year:yearFor(edition),kills:known||edition.confirmedZero?kills:null,matches:matches>0||edition.confirmedZero?matches:null,damage:known?numeric(edition.damage):null,assists:known?numeric(edition.assists):null,team:edition.team||'',result:edition.result||'',key:compact(name)};
  }
  function collect(p){
   const results=[],seen=new Map();
@@ -33,7 +33,7 @@
    const key=(row.year||'?')+':'+row.key;
    if(seen.has(key)){
     const previous=results[seen.get(key)];
-    for(const metric of ['kills','matches']){
+    for(const metric of ['kills','matches','damage','assists']){
      if(previous[metric]===null&&row[metric]!==null)previous[metric]=row[metric];
     }
     if(row.result)previous.result=row.result;
@@ -46,12 +46,12 @@
    const world=p.global2026;
    const s=window.CFF_GLOBAL_2026_BRIDGE?.recordedStats(world,'geral')||world.stats?.geral;
    add({edition:'FFWS Global Finals 2026',year:2026,team:p.global2026.team?.name,
-     result:world.result?.label,confirmedZero:s?.matches===0,kills:s?.kills,matches:s?.matches,status:'Participação no Mundial 2026'});
+     result:world.result?.label,confirmedZero:s?.matches===0,kills:s?.kills,matches:s?.matches,damage:s?.damage,assists:s?.assists,status:'Participação no Mundial 2026'});
   }
   if(window.CFF_COPA_2026_BRIDGE?.eligible(p)){
    const c=p.copa2026?.stats?.geral||null;
    add({edition:'Copa FF 2026',year:2026,team:p.copa2026?.team||'',
-     kills:c?.kills,matches:c?.matches,status:'Participação na Copa FF 2026'});
+     kills:c?.kills,matches:c?.matches,damage:c?.damage,assists:c?.assists,status:'Participação na Copa FF 2026'});
   }
   return results.sort((a,b)=>(b.year||0)-(a.year||0)||a.name.localeCompare(b.name,'pt-BR'));
  }
@@ -72,7 +72,7 @@
     return '<details class="player-year-group"><summary class="player-year-head"><h3>'+escapeHTML(year)+'</h3><span>'+entries.length+' ediç'+(entries.length===1?'ão':'ões')+' · '+escapeHTML(summary)+'</span></summary><div class="player-year-rows">'+entries.map(row=>
       '<div class="player-year-row"><div class="player-year-edition"><img class="pi-event-logo" alt="" loading="lazy" data-tournament-name="'+escapeHTML(row.name)+'" src="'+escapeHTML(window.cffResolveTournamentLogo?.(row.name)||'/trofeu.webp')+'"><strong>'+escapeHTML(row.name)+'</strong>'+
       ([row.team,row.result].filter(Boolean).map(text=>'<small>'+escapeHTML(text)+'</small>').join(''))+'</div>'+
-      metricCell(row.kills,'ABATES')+metricCell(row.matches,'QUEDAS')+'</div>'
+      metricCell(row.kills,'ABATES')+metricCell(row.matches,'QUEDAS')+metricCell(row.damage,'DANO')+metricCell(row.assists,'ASSIST.')+'</div>'
 
     ).join('')+'</div></details>';
   }).join(''):'<p class="season-empty">Ainda não há competições registradas para este jogador.</p>';
@@ -81,7 +81,7 @@
   const count=collect(p).length;
   if(!count)return '';
   return '<details class="profile-section player-year-history-details" data-player-year-history>'+
-    '<summary class="profile-history-summary"><div><h2>Histórico por ano</h2><p>'+count+' competiç'+(count===1?'ão':'ões')+' · abates e quedas por edição e por ano</p></div><span class="profile-history-action"><span class="when-closed">Expandir</span><span class="when-open">Recolher</span><b aria-hidden="true">⌄</b></span></summary>'+
+    '<summary class="profile-history-summary"><div><h2>Histórico por ano</h2><p>'+count+' competiç'+(count===1?'ão':'ões')+' · abates, quedas, dano e assistências por edição</p></div><span class="profile-history-action"><span class="when-closed">Expandir</span><span class="when-open">Recolher</span><b aria-hidden="true">⌄</b></span></summary>'+
     '<p class="player-year-help">O símbolo <strong>?</strong> indica um dado indisponível. O total do ano soma as edições com registro.</p>'+
     '<div class="player-year-history-content" data-player-year-content>'+content(p)+'</div></details>';
  }
