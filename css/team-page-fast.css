@@ -76,3 +76,30 @@ body.cff-modal-open{overflow:hidden}.cff-team-ranking-modal[hidden]{display:none
 
 /* Cards da comissão técnica, preservando o layout original da página. */
 .cff-team-coaches{margin-top:26px}.cff-team-coaches .cff-history-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+
+
+/* Annual player statistics: responsive, independent from the current roster. */
+.cff-team-annual{margin-top:20px;border:1px solid var(--border,#24364a);border-radius:14px;background:rgba(11,23,37,.65);overflow:hidden}
+.cff-team-annual>summary{cursor:pointer;padding:17px 20px;list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.cff-team-annual>summary::-webkit-details-marker{display:none}
+.cff-team-annual>summary::after{content:'+';font-size:1.5rem;color:var(--accent);grid-column:2;grid-row:1/3}
+.cff-team-annual[open]>summary::after{content:'−'}
+.cff-team-annual>summary strong{font-size:1rem;color:#eef7ff}
+.cff-team-annual>summary small{color:#a0b3c7;grid-column:1;font-size:.78rem}
+#cff-team-annual-body{padding:0 16px 16px;min-width:0}
+.cff-annual-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:8px 0 12px}
+.cff-annual-controls label{display:grid;gap:5px;font-size:.75rem;color:#a9bdd0}
+.cff-annual-controls select,.cff-annual-controls button{color:#e8f5ff;background:#112235;border:1px solid #34495f;border-radius:8px;padding:8px 10px;min-height:36px;max-width:100%;font:inherit}
+.cff-annual-controls button{cursor:pointer;font-size:.75rem}
+.cff-annual-scroll{overflow-x:auto;border:1px solid #25374c;border-radius:10px}
+.cff-annual-table{width:100%;min-width:780px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.8rem}
+.cff-annual-table th,.cff-annual-table td{padding:11px 9px;border-bottom:1px solid #25374c;text-align:right;vertical-align:top;white-space:nowrap}
+.cff-annual-table th:nth-child(2),.cff-annual-table td:nth-child(2){text-align:left;min-width:116px}
+.cff-annual-table th{color:#a9bfd1;background:#112235}
+.cff-annual-table th button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;font-weight:700}
+.cff-annual-table td.is-active{color:var(--accent,#00c8ff);font-weight:800}
+.cff-annual-table details summary{cursor:pointer;font-weight:800;color:#f0f7ff}
+.cff-annual-table details a{display:inline-block;color:#9bdcff;margin:8px 0;font-size:.74rem}
+.cff-annual-split{display:grid;gap:4px;padding:7px 0;border-top:1px solid #26394b;white-space:normal}
+.cff-annual-split small{color:#a4bbcf;font-size:.72rem}
+@media(max-width:600px){.cff-team-annual>summary{padding:13px 12px}#cff-team-annual-body{padding:0 10px 12px}.cff-annual-controls label{min-width:0;flex:1 1 130px}.cff-annual-controls select{width:100%}.cff-annual-table th,.cff-annual-table td{padding:9px 7px}}
