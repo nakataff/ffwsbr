@@ -9,3 +9,42 @@
 .pi-peers,.pi-time{list-style:none;padding:0}.pi-peers li{display:flex;justify-content:space-between;padding:7px 0}.pi-time li{border-left:2px solid #35738b;padding:5px 13px 14px}.pi-time small{color:#93b4c7}.pi-body a{color:#a4e4ff}
 .player-year-head{cursor:pointer}.player-year-head::after{content:'+'}.player-year-group[open]>.player-year-head::after{content:'−'}.pi-event-logo{float:left;margin-right:8px}
 @media(max-width:600px){.pi-body{padding:0 12px 14px}.pi-controls label{min-width:0;max-width:100%}.pi-controls{align-items:stretch}.pi-watermark{width:52%}}
+
+
+/* Player header and card preview: scoped to the existing profile. */
+#player-root .profile-hero:has(.pi-card-shortcut){grid-template-columns:clamp(120px,15vw,200px) minmax(0,1fr);gap:clamp(20px,3vw,42px);padding:clamp(22px,3vw,36px);align-items:center;border-inline-start-width:3px;background:linear-gradient(110deg,color-mix(in srgb,var(--club) 20%,#101a28),#101b2c 48%,#091321)}
+#player-root .profile-hero .profile-photo-wrap{width:100%;height:auto;aspect-ratio:1;align-self:center;display:grid;place-items:center}
+#player-root .profile-hero .profile-photo{width:100%;height:100%;max-width:200px;max-height:200px;border-width:3px;box-shadow:none}
+#player-root .profile-hero .profile-identity{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+#player-root .profile-hero .profile-name{font-size:clamp(2rem,5vw,4rem);line-height:1.04;margin:0;overflow-wrap:anywhere}
+#player-root .profile-hero .profile-meta{margin:0;gap:6px 14px;align-items:center}
+#player-root .profile-hero .profile-badges{align-items:center;margin:3px 0;gap:7px}
+#player-root .profile-hero .profile-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:6px 11px;line-height:1.2;text-decoration:none;font-size:.68rem;letter-spacing:.035em}
+#player-root .profile-hero .profile-badge img{width:18px;height:18px;flex:none;object-fit:contain}
+#player-root .profile-hero .pi-watermark{width:33%;height:115%;top:-7%;right:0;opacity:.065;object-position:right center}
+#player-root .profile-hero .career-inline-current{padding:0;font-weight:700}
+#player-root .profile-hero .profile-teammates{width:min(100%,760px);max-width:760px;margin:4px 0 0}
+#player-root .profile-hero .profile-teammates summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:0;padding:10px 12px}
+#player-root .profile-hero .profile-teammates-toggle{margin-left:auto}
+#player-root .profile-hero .profile-teammates summary small{font-size:.7rem}
+.pi-card-shortcut{cursor:pointer;border:1px solid #39536b;background:#142337;color:#d5f1ff;padding:8px 12px;font-size:.78rem;font-weight:800;border-radius:8px;min-height:34px}
+.pi-card-shortcut:hover,.pi-card-shortcut:focus-visible{border-color:var(--accent);color:#fff}
+.pi-card-preview:not([hidden]){display:grid;place-items:center;margin:18px 0 6px;padding:14px;background:#0b1421;border:1px solid #263950;border-radius:12px}
+.pi-card-preview img{display:block;width:auto;max-width:100%;max-height:600px;object-fit:contain;border-radius:5px}
+.pi-card-status{font-size:.8rem;color:#a4b9cc;margin:10px 0 0}
+.pi-controls button:disabled{opacity:.45;cursor:not-allowed}
+.pi-time li{padding:10px 14px 14px;border-left-color:#31546b}
+.pi-time li small{font-size:.75rem;margin-bottom:4px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ #player-root .profile-hero:has(.pi-card-shortcut){grid-template-columns:80px minmax(0,1fr);gap:12px;padding:16px;align-items:start}
+ #player-root .profile-hero .profile-photo-wrap{align-self:start}
+ #player-root .profile-hero .profile-name{font-size:clamp(1.6rem,7vw,2.3rem)}
+ #player-root .profile-hero .profile-meta{gap:4px 8px;font-size:.73rem}
+ #player-root .profile-hero .profile-badge{font-size:.62rem;min-height:26px;padding:4px 7px}
+ #player-root .profile-hero .profile-badge img{width:14px;height:14px}
+ #player-root .profile-hero .profile-teammates{margin:4px 0;max-width:100%}
+ #player-root .profile-hero .profile-teammates summary{padding:8px;gap:4px 6px}
+ #player-root .profile-hero .profile-teammates-title,#player-root .profile-hero .profile-teammates-toggle{font-size:.62rem}
+ #player-root .profile-hero .pi-watermark{width:48%;opacity:.045}
+ .pi-card-preview img{max-height:480px}
+}
