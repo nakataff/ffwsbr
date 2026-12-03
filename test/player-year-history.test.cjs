@@ -82,3 +82,34 @@ test('real Rigby profile uses exactly the WB S2 stat grid for Global, Copa and W
   assert(calls.filter(x=>x==='copa-ff-2026/player-data/rigby245.json').length<=1);
  }finally{w.close();}
 });
+
+test('annual totals include Mundial once, including a champion with no appearances',()=>{
+ const w=yearAPI();
+ try{
+  w.eval(fs.readFileSync('js/global-player-profile.js','utf8'));
+  for(const [id,matches,kills] of [['proxx7',0,0],['bops',58,142]]){
+   const world=read('ffws-global-2026/player-data/fx-'+id+'.json');
+   const profile={id,editions:[{edition:'WB 2026 S1',matches:3,kills:1}]};
+   w.CFF_GLOBAL_2026_BRIDGE.merge(profile,world);
+   w.document.body.innerHTML=w.CFF_PLAYER_YEAR_HISTORY.content(profile);
+   const rows=w.document.querySelectorAll('.player-year-row');
+   assert.equal(rows.length,2);
+   assert.match(rows[0].textContent,/FFWS Global Finals 2026.*Campeão mundial/);
+   assert.deepEqual([...rows[0].querySelectorAll('b')].map(node=>node.textContent),[String(kills),String(matches)]);
+   assert.match(w.document.querySelector('.player-year-head').textContent,new RegExp((kills+1)+' abate.*'+(matches+3)+' quedas'));
+  }
+ }finally{w.close();}
+});
+
+test('squad, kill distribution and map samples reflect individual entries in both editions',()=>{
+ const w=yearAPI();try{
+  w.eval(fs.readFileSync('js/player-profile-insights.js','utf8'));
+  const world=read('ffws-global-2026/stats/raio-x/resumo.json'),br=read('ffws-br-s2/stats/raio-x/resumo.json');
+  const analyze=w.CFF_PROFILE_INSIGHTS.analyze,bench=analyze(world,'fx-proxx7'),starter=analyze(world,'fx-bops'),sub=analyze(br,'proxx7');
+  assert.deepEqual([bench.matches,bench.teamMatches,bench.peers.size],[0,58,0]);
+  assert.deepEqual([...starter.bins],[11,10,15,22]);
+  assert.equal(starter.peers.get('fx-mt7'),58);
+  assert.equal([...starter.maps.values()].reduce((total,m)=>total+m.matches,0),58);
+  assert.deepEqual([sub.matches,sub.teamMatches,sub.peers.get('giuh')],[13,121,1]);
+ }finally{w.close();}
+});

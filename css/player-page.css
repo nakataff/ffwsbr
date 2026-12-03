@@ -111,7 +111,7 @@
 .player-year-edition{flex:1;min-width:0}
 .player-year-edition strong{display:block;font-size:.85rem;font-weight:850;color:#eef6ff;overflow-wrap:anywhere}
 .player-year-edition small{display:block;color:#8da9c5;margin-top:4px;font-size:.7rem}
-.player-year-kills{flex:0 0 auto;min-width:62px;text-align:right}
+.player-year-kills{flex:0 0 auto;min-width:4ch;text-align:right}
 .player-year-kills b{display:block;color:var(--accent);font-size:1.16rem}
 .player-year-kills small{display:block;color:#7f9dbc;letter-spacing:.05em;font-size:.57rem}
 .player-year-kills.is-unknown b{color:#ffd166}
