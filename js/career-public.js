@@ -82,7 +82,36 @@ function attachCoachResults(root,p,standalone){
   catch{delete panel.dataset.loading;panel.querySelector('[data-career-results-body]').textContent='Resultados indisponíveis. Feche e abra esta seção para tentar novamente.';}
  });
 }
+// Verified historical corrections; never write back to the career API or replace current roster status.
+// Proxx7: https://liquipedia.net/freefire/Proxx7 ; https://liquipedia.net/freefire/Fluxo_W7M
+function correctedPublicCareer(p){
+ const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ if(key(p.name)!=='proxx7')return p;
+ const known=[
+  ['stars-horizon','Stars Horizon','2022-02-08','2022-06-18',/starshorizon/],
+  ['b4-esports','B4 eSports','2022-06-18','2022-11-10',/^b4/],
+  ['pain-gaming','paiN Gaming','2023-04-05','2023-09-01',/^pain/],
+  ['keyd-stars','Keyd Stars','2024-01-23','2024-02-24',/keyd/],
+  ['miners','Miners.gg','2024-02-24','2025-01-30',/miners/],
+  ['fluxo-w7m','Fluxo W7M','2025-01-31','',/^fluxo/]
+ ];
+ const tenures=(p.tenures||[]).map(t=>({...t})),current=(p.current||[]).map(t=>({...t}));
+ for(const [slug,name,start,end,pattern] of known){
+  const candidates=tenures.filter(t=>!t.deleted&&(!t.role||t.role==='player')&&pattern.test(key(t.teamName)));
+  const row=candidates.find(t=>t.start?.date===start)||candidates.find(t=>!t.start?.date)||candidates[0];
+  if(row){
+   row.start={...row.start,date:start,certainty:'confirmed',source:'https://liquipedia.net/freefire/Proxx7'};
+   if(end)row.end={...row.end,date:end,certainty:'confirmed',source:'https://liquipedia.net/freefire/Proxx7'};
+   if(end)row.status='ended';
+   const active=current.find(t=>t.id===row.id);if(active)active.start=row.start;
+  }else if(end){
+   tenures.push({id:'verified-proxx7-'+slug,teamName:name,teamPageName:name,role:'player',status:'ended',start:{date:start,certainty:'confirmed'},end:{date:end,certainty:'confirmed'},competitions:[]});
+  }
+ }
+ return {...p,tenures,current};
+}
 function applyPerson(root,p,{standalone=false}={}){
+ p=correctedPublicCareer(p);
  if(standalone){document.title=p.name+' · Carreira | Central Free Fire';setHtml(root,standalonePerson(p));bindProfileTabs(root,p);return;}
  window.CFF_PROFILE_INSIGHTS?.setCareer(p);
  // Preserve the existing section and its position, replacing only the old list.
