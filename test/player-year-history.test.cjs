@@ -100,3 +100,16 @@ test('annual totals include Mundial once, including a champion with no appearanc
   }
  }finally{w.close();}
 });
+
+test('squad, kill distribution and map samples reflect individual entries in both editions',()=>{
+ const w=yearAPI();try{
+  w.eval(fs.readFileSync('js/player-profile-insights.js','utf8'));
+  const world=read('ffws-global-2026/stats/raio-x/resumo.json'),br=read('ffws-br-s2/stats/raio-x/resumo.json');
+  const analyze=w.CFF_PROFILE_INSIGHTS.analyze,bench=analyze(world,'fx-proxx7'),starter=analyze(world,'fx-bops'),sub=analyze(br,'proxx7');
+  assert.deepEqual([bench.matches,bench.teamMatches,bench.peers.size],[0,58,0]);
+  assert.deepEqual([...starter.bins],[11,10,15,22]);
+  assert.equal(starter.peers.get('fx-mt7'),58);
+  assert.equal([...starter.maps.values()].reduce((total,m)=>total+m.matches,0),58);
+  assert.deepEqual([sub.matches,sub.teamMatches,sub.peers.get('giuh')],[13,121,1]);
+ }finally{w.close();}
+});

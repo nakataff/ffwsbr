@@ -69,12 +69,12 @@
   rows.forEach(r=>{const key=r.year==null?'Ano não informado':String(r.year);if(!years.has(key))years.set(key,[]);years.get(key).push(r)});
   return years.size?[...years].map(([year,entries])=>{
     const summary=annualTotal(entries,'kills','abates')+' · '+annualTotal(entries,'matches','quedas');
-    return '<section class="player-year-group"><div class="player-year-head"><h3>'+escapeHTML(year)+'</h3><span>'+escapeHTML(summary)+'</span></div><div class="player-year-rows">'+entries.map(row=>
-      '<div class="player-year-row"><div class="player-year-edition"><strong>'+escapeHTML(row.name)+'</strong>'+
+    return '<details class="player-year-group"><summary class="player-year-head"><h3>'+escapeHTML(year)+'</h3><span>'+entries.length+' ediç'+(entries.length===1?'ão':'ões')+' · '+escapeHTML(summary)+'</span></summary><div class="player-year-rows">'+entries.map(row=>
+      '<div class="player-year-row"><div class="player-year-edition"><img class="pi-event-logo" alt="" loading="lazy" data-tournament-name="'+escapeHTML(row.name)+'" src="'+escapeHTML(window.cffResolveTournamentLogo?.(row.name)||'/trofeu.webp')+'"><strong>'+escapeHTML(row.name)+'</strong>'+
       ([row.team,row.result].filter(Boolean).map(text=>'<small>'+escapeHTML(text)+'</small>').join(''))+'</div>'+
       metricCell(row.kills,'ABATES')+metricCell(row.matches,'QUEDAS')+'</div>'
 
-    ).join('')+'</div></section>';
+    ).join('')+'</div></details>';
   }).join(''):'<p class="season-empty">Ainda não há competições registradas para este jogador.</p>';
  }
  function markup(p){
@@ -96,7 +96,11 @@
    try{
     const response=await window.CFF_COPA_2026_BRIDGE.load(p);
     if(response?.generalId===p.id&&response?.eventId==='copa-ff-2026')p.copa2026=response;
-    if(output?.isConnected)output.innerHTML=content(p);
+    if(output?.isConnected){
+     const opened=new Set([...output.querySelectorAll('details[open] h3')].map(h=>h.textContent));
+     output.innerHTML=content(p);
+     output.querySelectorAll('.player-year-group').forEach(group=>{group.open=opened.has(group.querySelector('h3').textContent)});
+    }
    }catch{requested=false;}
   });
  }

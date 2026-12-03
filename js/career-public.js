@@ -84,6 +84,7 @@ function attachCoachResults(root,p,standalone){
 }
 function applyPerson(root,p,{standalone=false}={}){
  if(standalone){document.title=p.name+' · Carreira | Central Free Fire';setHtml(root,standalonePerson(p));bindProfileTabs(root,p);return;}
+ window.CFF_PROFILE_INSIGHTS?.setCareer(p);
  // Preserve the existing section and its position, replacing only the old list.
  root.querySelectorAll('[data-career-person-history]').forEach(node=>node.remove());
  let list=root.querySelector('#profile-team-history,#pp-team-history-container,[data-career-history-list]');
