@@ -54,3 +54,25 @@ test('team trophies use the shared global logo and preserve the Brazilian tourna
  assert(e.qa.titleCard({event:'Free Fire World Series - Global Finals 2024',logo:'trofeu.webp'}).includes('/ffws-global-2026/Free_Fire_World_Series_2021_icon_allmode.png'));
  assert(e.qa.titleCard({event:'FFWS BR 2026 S2',logo:'wb.webp'}).includes('src="wb.webp"'));
 });
+
+test('2026 annual snapshot and Global Finals history agree for Fluxo, LOUD and LOS',async()=>{
+ const snapshot=read('team-data/annual-player-stats-2026.json');
+ assert.equal(Object.keys(snapshot.teams).length,14);
+ const fx=snapshot.teams['fluxo-w7m'];
+ assert.equal(Object.keys(fx.events).length,5);
+ const bops=Object.values(fx.events).flat().filter(row=>row[0]==='bops');
+ assert.deepEqual([2,3,4,5].map(i=>bops.reduce((sum,row)=>sum+row[i],0)),[336,579,444183,1045]);
+ for(const [slug,position] of [['fluxo-w7m',1],['loud-snickers',3],['los',5]]){
+  const world=snapshot.teams[slug].world;
+  assert.equal(world.result.position,position);
+  const totals=model.rowTotals(world.stages);
+  assert.equal(world.players.reduce((sum,p)=>sum+(p.kills||0),0),totals.kills);
+  assert.equal(world.players.reduce((sum,p)=>sum+(p.matches||0),0),totals.matches*4);
+  const e=environment(slug);await e.qa.init();await tick();
+  assert(e.page.innerHTML.includes('Desempenho individual no ano'));
+  assert(e.nodes.get('cff-team-results-mount').innerHTML.includes('FFWS Global Finals 2026'));
+  await e.qa.selectSeason('global2026');
+  assert(e.nodes.get('cff-season-panel').innerHTML.includes(world.result.label));
+  if(slug==='fluxo-w7m')assert(e.nodes.get('cff-team-titles-mount').innerHTML.includes('Campeão mundial'));
+ }
+});
