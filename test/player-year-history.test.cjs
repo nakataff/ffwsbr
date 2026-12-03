@@ -95,7 +95,7 @@ test('annual totals include Mundial once, including a champion with no appearanc
    const rows=w.document.querySelectorAll('.player-year-row');
    assert.equal(rows.length,2);
    assert.match(rows[0].textContent,/FFWS Global Finals 2026.*Campeão mundial/);
-   assert.deepEqual([...rows[0].querySelectorAll('b')].map(node=>node.textContent),[String(kills),String(matches)]);
+   const stats=w.CFF_GLOBAL_2026_BRIDGE.recordedStats(world,'geral');const expected=[String(kills),String(matches),stats?.damage==null?'?':Number(stats.damage).toLocaleString('pt-BR'),stats?.assists==null?'?':Number(stats.assists).toLocaleString('pt-BR')];assert.deepEqual([...rows[0].querySelectorAll('b')].map(node=>node.textContent),expected);
    assert.match(w.document.querySelector('.player-year-head').textContent,new RegExp((kills+1)+' abate.*'+(matches+3)+' quedas'));
   }
  }finally{w.close();}
