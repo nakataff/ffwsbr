@@ -1,4 +1,4 @@
-/* Annual player kill history uses only already-associated editions.
+/* Annual player history uses only already-associated editions.
  * Copa's small existing player snapshot is loaded only when the section is opened.
  * Unknown is NOT zero; no guessing from team lineups or event standings.
  */
@@ -24,7 +24,7 @@
   const kills=numeric(edition.kills),matches=numeric(edition.matches);
   // A genuine 0-kill event has at least one match. A placeholder 0/0 is unknown.
   const known=kills!==null&&(kills>0||(matches!==null&&matches>0));
-  return {name,year:yearFor(edition),kills:known?kills:null,matches,team:edition.team||'',key:compact(name)};
+  return {name,year:yearFor(edition),kills:known||edition.confirmedZero?kills:null,matches:matches>0||edition.confirmedZero?matches:null,team:edition.team||'',result:edition.result||'',key:compact(name)};
  }
  function collect(p){
   const results=[],seen=new Map();
@@ -33,16 +33,20 @@
    const key=(row.year||'?')+':'+row.key;
    if(seen.has(key)){
     const previous=results[seen.get(key)];
-    if(previous.kills===null&&row.kills!==null)results[seen.get(key)]=row;
+    for(const metric of ['kills','matches']){
+     if(previous[metric]===null&&row[metric]!==null)previous[metric]=row[metric];
+    }
+    if(row.result)previous.result=row.result;
     return;
    }
    seen.set(key,results.length);results.push(row);
   }
   (Array.isArray(p?.editions)?p.editions:[]).forEach(add);
   if(p?.global2026){
-   const s=p.global2026.stats?.geral||null;
+   const world=p.global2026;
+   const s=window.CFF_GLOBAL_2026_BRIDGE?.recordedStats(world,'geral')||world.stats?.geral;
    add({edition:'FFWS Global Finals 2026',year:2026,team:p.global2026.team?.name,
-     kills:s?.kills,matches:s?.matches,status:'Participação no Mundial 2026'});
+     result:world.result?.label,confirmedZero:s?.matches===0,kills:s?.kills,matches:s?.matches,status:'Participação no Mundial 2026'});
   }
   if(window.CFF_COPA_2026_BRIDGE?.eligible(p)){
    const c=p.copa2026?.stats?.geral||null;
@@ -51,16 +55,25 @@
   }
   return results.sort((a,b)=>(b.year||0)-(a.year||0)||a.name.localeCompare(b.name,'pt-BR'));
  }
+ function metricCell(value,label){
+  return '<div class="player-year-kills'+(value===null?' is-unknown':'')+'"><b>'+(value===null?'?':formatted(value))+'</b><small>'+label+'</small></div>';
+ }
+ function annualTotal(entries,key,label){
+  const known=entries.filter(row=>row[key]!==null);
+  if(!known.length)return label[0].toUpperCase()+label.slice(1)+' não informad'+(key==='matches'?'as':'os');
+  const total=known.reduce((sum,row)=>sum+row[key],0),missing=entries.length-known.length;
+  return formatted(total)+' '+(total===1?label.slice(0,-1):label)+(missing?' ('+missing+' sem registro)':'');
+ }
  function content(p){
   const rows=collect(p),years=new Map();
   rows.forEach(r=>{const key=r.year==null?'Ano não informado':String(r.year);if(!years.has(key))years.set(key,[]);years.get(key).push(r)});
   return years.size?[...years].map(([year,entries])=>{
-    const confirmed=entries.filter(r=>r.kills!==null),unknown=entries.length-confirmed.length;
-    const total=confirmed.reduce((sum,r)=>sum+r.kills,0);
-    const summary=confirmed.length?formatted(total)+' abates registrados'+(unknown?' · '+unknown+' sem registro':''):'Abates não informados';
+    const summary=annualTotal(entries,'kills','abates')+' · '+annualTotal(entries,'matches','quedas');
     return '<section class="player-year-group"><div class="player-year-head"><h3>'+escapeHTML(year)+'</h3><span>'+escapeHTML(summary)+'</span></div><div class="player-year-rows">'+entries.map(row=>
       '<div class="player-year-row"><div class="player-year-edition"><strong>'+escapeHTML(row.name)+'</strong>'+
-      (row.team?'<small>'+escapeHTML(row.team)+'</small>':'')+'</div><div class="player-year-kills'+(row.kills===null?' is-unknown':'')+'"><b title="'+(row.kills===null?'Abates não disponíveis':'Abates registrados')+'">'+(row.kills===null?'?':formatted(row.kills))+'</b><small>ABATES</small></div></div>'
+      ([row.team,row.result].filter(Boolean).map(text=>'<small>'+escapeHTML(text)+'</small>').join(''))+'</div>'+
+      metricCell(row.kills,'ABATES')+metricCell(row.matches,'QUEDAS')+'</div>'
+
     ).join('')+'</div></section>';
   }).join(''):'<p class="season-empty">Ainda não há competições registradas para este jogador.</p>';
  }
@@ -68,8 +81,8 @@
   const count=collect(p).length;
   if(!count)return '';
   return '<details class="profile-section player-year-history-details" data-player-year-history>'+
-    '<summary class="profile-history-summary"><div><h2>Histórico por ano</h2><p>'+count+' competiç'+(count===1?'ão':'ões')+' · abates por edição e totais registrados por ano</p></div><span class="profile-history-action"><span class="when-closed">Expandir</span><span class="when-open">Recolher</span><b aria-hidden="true">⌄</b></span></summary>'+
-    '<p class="player-year-help">O símbolo <strong>?</strong> indica que a participação está registrada, mas os abates não foram informados. Não significa zero.</p>'+
+    '<summary class="profile-history-summary"><div><h2>Histórico por ano</h2><p>'+count+' competiç'+(count===1?'ão':'ões')+' · abates e quedas por edição e por ano</p></div><span class="profile-history-action"><span class="when-closed">Expandir</span><span class="when-open">Recolher</span><b aria-hidden="true">⌄</b></span></summary>'+
+    '<p class="player-year-help">O símbolo <strong>?</strong> indica um dado indisponível. O total do ano soma as edições com registro.</p>'+
     '<div class="player-year-history-content" data-player-year-content>'+content(p)+'</div></details>';
  }
  function attach(p){
