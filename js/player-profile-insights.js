@@ -178,10 +178,32 @@ function share(parent,p){
  panel.addEventListener('toggle',()=>{if(panel.open&&!result)render()});
  const shortcut=document.createElement('button');shortcut.type='button';shortcut.className='pi-card-shortcut';shortcut.textContent='Ver card do jogador';shortcut.onclick=()=>{panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});preview.focus({preventScroll:true})};parent.querySelector('.profile-identity')?.append(shortcut);
 }
+
+function profileNavigation(parent){
+ const hero=parent.querySelector('.profile-hero');if(!hero)return;
+ const candidates=[
+ ['Desempenho','.player-performance-section','player-performance'],
+ ['Carreira','.historical-grid','player-career'],
+ ['Histórico por ano','[data-player-year-history]','player-annual'],
+ ['Equipes','#profile-team-history','player-teams'],
+ ['Títulos','#profile-trophies-section','profile-trophies-section'],
+ ['Linha do tempo','[data-pi-time]','player-timeline'],
+ ['Card','[data-card-preview]','player-card']
+ ];
+ const nav=document.createElement('nav');nav.className='pi-profile-nav';nav.setAttribute('aria-label','Seções do jogador');
+ for(const [label,selector,id] of candidates){
+  const node=parent.querySelector(selector),section=node?.closest('.profile-section');if(!section)continue;
+  if(!section.id)section.id=id;
+  const a=document.createElement('a');a.href=location.pathname+location.search+'#'+section.id;a.textContent=label;if(section.hidden&&label==='Títulos')a.dataset.piTitlesLink='1';a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(section.hidden)return;if(section.tagName==='DETAILS')section.open=true;section.scrollIntoView({block:'start',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(history.state,'',location.pathname+location.search+'#'+section.id);nav.querySelectorAll('a').forEach(link=>link.removeAttribute('aria-current'));a.setAttribute('aria-current','location')});nav.append(a);
+ }
+ hero.after(nav);
+ const target=Array.from(parent.querySelectorAll('.profile-section[id]')).find(s=>'#'+s.id===location.hash);
+ if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'});}
+}
 function mount(parent,p,teamHref){
  cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};
  parent.insertAdjacentHTML('beforeend',section('Linha do tempo','<ol class="pi-time" data-pi-time></ol>'));
- updateTimeline();analysisPanel(parent,p);comparison(parent,p);share(parent,p);
+ updateTimeline();analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
 window.CFF_PROFILE_INSIGHTS={mount,analyze,setTitles(rows){latestTitles=rows;updateTimeline()},setCareer(person){
  if(!active||career===person)return;
