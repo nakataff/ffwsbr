@@ -69,7 +69,8 @@
   rows.forEach(r=>{const key=r.year==null?'Ano não informado':String(r.year);if(!years.has(key))years.set(key,[]);years.get(key).push(r)});
   return years.size?[...years].map(([year,entries])=>{
     const summary=annualTotal(entries,'kills','abates')+' · '+annualTotal(entries,'matches','quedas');
-    return '<details class="player-year-group"><summary class="player-year-head"><h3>'+escapeHTML(year)+'</h3><span>'+entries.length+' ediç'+(entries.length===1?'ão':'ões')+' · '+escapeHTML(summary)+'</span></summary><div class="player-year-rows">'+entries.map(row=>
+    const metricSummary=key=>{const known=entries.filter(r=>r[key]!==null);return known.length?formatted(known.reduce((sum,r)=>sum+r[key],0))+(known.length<entries.length?' (parcial)':''):'—'};
+    return '<details class="player-year-group"><summary class="player-year-head"><h3>'+escapeHTML(year)+'</h3><span>'+entries.length+' ediç'+(entries.length===1?'ão':'ões')+' · '+escapeHTML(summary)+'</span></summary><div class="pi-year-totals"><span>Dano: <b>'+metricSummary('damage')+'</b></span><span>Assistências: <b>'+metricSummary('assists')+'</b></span></div><div class="player-year-rows">'+entries.map(row=>
       '<div class="player-year-row"><div class="player-year-edition"><img class="pi-event-logo" alt="" loading="lazy" data-tournament-name="'+escapeHTML(row.name)+'" src="'+escapeHTML(window.cffResolveTournamentLogo?.(row.name)||'/trofeu.webp')+'"><strong>'+escapeHTML(row.name)+'</strong>'+
       ([row.team,row.result].filter(Boolean).map(text=>'<small>'+escapeHTML(text)+'</small>').join(''))+'</div>'+
       metricCell(row.kills,'ABATES')+metricCell(row.matches,'QUEDAS')+metricCell(row.damage,'DANO')+metricCell(row.assists,'ASSIST.')+'</div>'
