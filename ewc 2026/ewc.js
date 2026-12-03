@@ -358,7 +358,7 @@
   function hero(title, subtitle) {
     return `<div class="ewc-hero">
       <div class="ewc-hero-main">
-        <div class="ewc-hero-icon" aria-hidden="true">🏆</div>
+        <div class="ewc-hero-icon"><img src="/ewc%202026/Esports_World_Cup_triangle_icon_darkmode.png" alt="Esports World Cup" width="52" height="52" style="width:70%;height:70%;object-fit:contain"></div>
         <div><div class="ewc-kicker">Esports World Cup 2026</div><h1>${escapeHtml(title)}</h1><p>${escapeHtml(subtitle || '')}</p></div>
       </div>
       <div class="ewc-hero-badges"><span>24 equipes</span><span>15 a 18 de julho</span><span>2 grupos</span></div>
