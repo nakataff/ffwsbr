@@ -127,8 +127,8 @@ function updateTimeline(){
   for(const t of career.tenures||[]){
    if(t.deleted)continue;
    const link=teamHref(t.teamPageName||t.teamName);
-   add(t.start?.date,t.start?.edition,'Entrada · '+t.teamName,link);
-   if(t.end?.date||t.end?.edition||t.status==='ended')add(t.end?.date,t.end?.edition,'Saída · '+t.teamName,link);
+   add(t.start?.date,t.start?.edition,(t.start?.date?'Entrada · ':'Primeiro registro · ')+t.teamName,link);
+   if(t.end?.date||t.end?.edition||t.status==='ended')add(t.end?.date,t.end?.edition,(t.end?.date?'Saída · ':'Último registro · ')+t.teamName,link);
   }
  }else for(const t of p.teamHistory||[]){if(t.startDate){add(t.startDate,t.edition,'Entrada · '+t.team,teamHref(t.team));if(t.endDate)add(t.endDate,t.edition,'Saída · '+t.team,teamHref(t.team));}else add(null,t.edition,'Passagem · '+t.team,teamHref(t.team));}
  for(const t of latestTitles){
