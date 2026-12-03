@@ -877,42 +877,42 @@
           "kills": 51,
           "matches": 56,
           "avg": 0.91,
-          "team": ""
+          "team": "B4 eSports"
         },
         {
           "edition": "LBFF 9",
           "kills": 190,
           "matches": 184,
           "avg": 1.03,
-          "team": ""
+          "team": "paiN Gaming"
         },
         {
           "edition": "WB 2024 F1",
           "kills": 158,
           "matches": 96,
           "avg": 1.65,
-          "team": ""
+          "team": "Miners.gg"
         },
         {
           "edition": "WB 2024 F2",
           "kills": 176,
           "matches": 104,
           "avg": 1.69,
-          "team": ""
+          "team": "Miners.gg"
         },
         {
           "edition": "WB 2025 S1",
           "kills": 17,
           "matches": 13,
           "avg": 1.31,
-          "team": ""
+          "team": "Fluxo W7M"
         },
         {
           "edition": "WB 2025 S2",
           "kills": 4,
           "matches": 4,
-          "avg": 1.0,
-          "team": ""
+          "avg": 1,
+          "team": "Fluxo W7M"
         },
         {
           "edition": "WB 2026 S1",
@@ -937,28 +937,51 @@
       ],
       "teamHistory": [
         {
-          "team": "B4 ESPORTS",
+          "team": "Stars Horizon",
           "cargo": "Jogador",
           "logo": "escudo.webp",
-          "edition": ""
+          "startDate": "2022-02-08",
+          "endDate": "2022-06-18",
+          "source": "https://liquipedia.net/freefire/Proxx7"
         },
         {
-          "team": "PAIN GAMING",
+          "team": "B4 eSports",
+          "cargo": "Jogador",
+          "logo": "escudo.webp",
+          "startDate": "2022-06-18",
+          "endDate": "2022-11-10",
+          "source": "https://liquipedia.net/freefire/Proxx7"
+        },
+        {
+          "team": "paiN Gaming",
           "cargo": "Jogador",
           "logo": "pain.webp",
-          "edition": ""
+          "startDate": "2023-04-05",
+          "endDate": "2023-09-01",
+          "source": "https://liquipedia.net/freefire/Proxx7"
         },
         {
-          "team": "NETSHOES MINERS",
+          "team": "Keyd Stars",
           "cargo": "Jogador",
           "logo": "escudo.webp",
-          "edition": ""
+          "startDate": "2024-01-23",
+          "endDate": "2024-02-24",
+          "source": "https://liquipedia.net/freefire/Proxx7"
         },
         {
-          "team": "FLUXO W7M",
+          "team": "Miners.gg",
           "cargo": "Jogador",
           "logo": "escudo.webp",
-          "edition": "WB 2026 S1"
+          "startDate": "2024-02-24",
+          "endDate": "2025-01-30",
+          "source": "https://liquipedia.net/freefire/Proxx7"
+        },
+        {
+          "team": "Fluxo W7M",
+          "cargo": "Jogador",
+          "logo": "escudo.webp",
+          "startDate": "2025-01-31",
+          "source": "https://liquipedia.net/freefire/Proxx7"
         }
       ],
       "allTime": {
