@@ -84,9 +84,11 @@ function attachCoachResults(root,p,standalone){
 }
 // Verified historical corrections; never write back to the career API or replace current roster status.
 // Proxx7: https://liquipedia.net/freefire/Proxx7 ; https://liquipedia.net/freefire/Fluxo_W7M
+const verifiedCareerCache=new WeakMap();
 function correctedPublicCareer(p){
  const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
  if(key(p.name)!=='proxx7')return p;
+ if(verifiedCareerCache.has(p))return verifiedCareerCache.get(p);
  const known=[
   ['stars-horizon','Stars Horizon','2022-02-08','2022-06-18',/starshorizon/],
   ['b4-esports','B4 eSports','2022-06-18','2022-11-10',/^b4/],
@@ -108,7 +110,7 @@ function correctedPublicCareer(p){
    tenures.push({id:'verified-proxx7-'+slug,teamName:name,teamPageName:name,role:'player',status:'ended',start:{date:start,certainty:'confirmed'},end:{date:end,certainty:'confirmed'},competitions:[]});
   }
  }
- return {...p,tenures,current};
+ const corrected={...p,tenures,current};verifiedCareerCache.set(p,corrected);return corrected;
 }
 function applyPerson(root,p,{standalone=false}={}){
  p=correctedPublicCareer(p);
