@@ -117,6 +117,7 @@ let active,latestTitles=[],career;
 function updateTimeline(){
  if(!active)return;
  const {p,parent,teamHref}=active,box=parent.querySelector('[data-pi-time]');
+ if(!box)return;
  const moments=[],rows=yearRows(p);
  const add=(date,edition,label,link)=>{
   const year=rows.find(r=>r.name===edition)?.year||String(edition||'').match(/20\d\d/)?.[0];
@@ -129,7 +130,7 @@ function updateTimeline(){
    add(t.start?.date,t.start?.edition,'Entrada · '+t.teamName,link);
    if(t.end?.date||t.end?.edition||t.status==='ended')add(t.end?.date,t.end?.edition,'Saída · '+t.teamName,link);
   }
- }else for(const t of p.teamHistory||[])add(null,t.edition,'Passagem · '+t.team,teamHref(t.team));
+ }else for(const t of p.teamHistory||[]){if(t.startDate){add(t.startDate,t.edition,'Entrada · '+t.team,teamHref(t.team));if(t.endDate)add(t.endDate,t.edition,'Saída · '+t.team,teamHref(t.team));}else add(null,t.edition,'Passagem · '+t.team,teamHref(t.team));}
  for(const t of latestTitles){
   const source=t.source||'',slug=source.match(/^([\w-]+)\.json$/)?.[1];
   const href=t.event==='FFWS Global Finals 2026'?'/ffws-global-2026/inicio':t.event==='WB 2026 S2'?'/ffws-br-s2/final':slug?'/index.html?torneio='+encodeURIComponent(slug)+'#outros-torneios':'';
@@ -160,15 +161,25 @@ async function createCard(p,period,story,parent){
  for(const [i,key,label] of [[0,'kills','ABATES'],[1,'matches','QUEDAS']]){const x=64+490*i;text(number(period[key]),x,h*.88,88);text(label,x,h*.92,28,'#b7cfde');}
  if(period.partial)text('Totais das edições com registro',64,h-46,26,'#b7cfde');
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error();
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=p.id+'-'+period.label.replace(/[^a-z0-9]+/gi,'-')+'-'+(story?'story':'feed')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ return {blob,filename:p.id+'-'+period.label.replace(/[^a-z0-9]+/gi,'-')+'-'+(story?'story':'feed')+'.png'};
 }
 function share(parent,p){
- parent.insertAdjacentHTML('beforeend',section('Card do jogador','<div class="pi-controls"><label>Período<select>'+options(cardPeriods(p).map(r=>r.label))+'</select></label><label>Formato<select><option>Feed · 4:5</option><option>Story · 9:16</option></select></label><button type="button">Baixar PNG</button></div><span role="status"></span>'));
- const panel=parent.lastElementChild,[period,format]=panel.querySelectorAll('select'),button=panel.querySelector('button');
- button.onclick=async()=>{button.disabled=true;const status=panel.querySelector('[role=status]');try{await enrich(p);await createCard(p,cardPeriods(p)[period.selectedIndex],format.selectedIndex===1,parent);status.textContent='Card gerado.';}catch{status.textContent='Não foi possível gerar o card. Tente novamente.';}finally{button.disabled=false;}};
+ parent.insertAdjacentHTML('beforeend',section('Card do jogador','<div class="pi-controls"><label>Período<select>'+options(cardPeriods(p).map(r=>r.label))+'</select></label><label>Formato<select><option>Feed · 4:5</option><option>Story · 9:16</option></select></label><button type="button" data-card-preview>Ver prévia</button><button type="button" data-card-download disabled>Baixar PNG</button><button type="button" data-card-share hidden>Compartilhar</button></div><div class="pi-card-preview" hidden><img alt="Prévia do card do jogador"></div><p class="pi-card-status" role="status"></p>'));
+ const panel=parent.lastElementChild,[period,format]=panel.querySelectorAll('select'),preview=panel.querySelector('[data-card-preview]'),download=panel.querySelector('[data-card-download]'),shareButton=panel.querySelector('[data-card-share]'),box=panel.querySelector('.pi-card-preview'),image=box.querySelector('img'),status=panel.querySelector('[role=status]');
+ let result=null,url=null,request=0;
+ function clear(){request++;result=null;download.disabled=true;shareButton.hidden=true;box.hidden=true;if(url){URL.revokeObjectURL(url);url=null;}image.removeAttribute('src');}
+ async function render(){
+  clear();const token=request;preview.disabled=true;status.textContent='Gerando prévia…';
+  try{await enrich(p);const selected=cardPeriods(p)[period.selectedIndex];if(!selected)throw Error('Período indisponível');const next=await createCard(p,selected,format.selectedIndex===1,parent);if(token!==request)return;result=next;url=URL.createObjectURL(next.blob);image.src=url;box.hidden=false;download.disabled=false;try{shareButton.hidden=!navigator.canShare?.({files:[new File([next.blob],next.filename,{type:'image/png'})]});}catch{}status.textContent='Prévia pronta.';}catch{if(token===request)status.textContent='Não foi possível gerar a prévia. Tente novamente.';}finally{if(token===request)preview.disabled=false;}
+ }
+ preview.onclick=render;period.onchange=format.onchange=render;
+ download.onclick=()=>{if(!result||!url)return;const a=document.createElement('a');a.href=url;a.download=result.filename;a.click()};
+ shareButton.onclick=async()=>{if(!result)return;try{await navigator.share({files:[new File([result.blob],result.filename,{type:'image/png'})],title:p.name+' · Central Free Fire'});}catch(e){if(e.name!=='AbortError')status.textContent='Não foi possível compartilhar. Use Baixar PNG.';}};
+ panel.addEventListener('toggle',()=>{if(panel.open&&!result)render()});
+ const shortcut=document.createElement('button');shortcut.type='button';shortcut.className='pi-card-shortcut';shortcut.textContent='Ver card do jogador';shortcut.onclick=()=>{panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});preview.focus({preventScroll:true})};parent.querySelector('.profile-identity')?.append(shortcut);
 }
 function mount(parent,p,teamHref){
- cover(parent,p);active={parent,p,teamHref};
+ cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};
  parent.insertAdjacentHTML('beforeend',section('Linha do tempo','<ol class="pi-time" data-pi-time></ol>'));
  updateTimeline();analysisPanel(parent,p);comparison(parent,p);share(parent,p);
 }
