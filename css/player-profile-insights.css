@@ -48,3 +48,14 @@
  #player-root .profile-hero .pi-watermark{width:48%;opacity:.045}
  .pi-card-preview img{max-height:480px}
 }
+
+
+/* Same section-navigation pattern as the team page. */
+.pi-profile-nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:var(--cff-profile-nav-top,72px);z-index:5;padding:8px;background:#0c1724;border:1px solid #273b50;border-radius:10px;margin:12px 0 20px;scrollbar-width:thin}
+.pi-profile-nav a{flex:none;padding:9px 12px;color:#b9cede;text-decoration:none;font-size:.76rem;font-weight:800;border-radius:6px;white-space:nowrap}
+.pi-profile-nav a:hover,.pi-profile-nav a[aria-current]{background:#1a3349;color:#d8f4ff}
+#player-root .profile-section[id]{scroll-margin-top:135px}
+#player-root .player-year-rows{grid-template-columns:minmax(0,1fr)}
+#player-root .player-year-row{display:grid;grid-template-columns:minmax(140px,1fr) repeat(4,minmax(60px,95px));gap:12px}
+#player-root .player-year-kills b{font-size:1rem;white-space:nowrap}
+@media(max-width:600px){.pi-profile-nav{top:62px;padding:5px}.pi-profile-nav a{padding:8px 9px}#player-root .player-year-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#player-root .player-year-edition{grid-column:1/-1}#player-root .player-year-kills{text-align:left;min-width:0}#player-root .player-year-kills b{font-size:.86rem}}
