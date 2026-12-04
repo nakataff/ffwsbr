@@ -31,7 +31,7 @@
     </summary><div class="cff-menu-items">${worldPages.map(link).join('')}</div>
   </details>`;
   const laffLocked = '<div class="cff-menu-tournament cff-menu-locked" aria-disabled="true" aria-label="LAFF 2026 S2, em breve, acesso bloqueado"><span class="cff-menu-locked-copy">LAFF 2026 S2<small>EM BREVE</small></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>';
-  const menu = '<div class="cff-menu-label">Principal</div>' + mainLinks.map(link).join('') + featured + groups.map(([key,title,events]) => details(key,title,events.map(([id,name,entries]) => (key==='brasil'&&id==='laff'&&!events.some(([eventId])=>eventId==='laff-s2')?laffLocked:'')+details(id,name,entries.map(link).join(''),'cff-menu-tournament')).join(''))).join('') + details('historico','Histórico',historyLinks.map(link).join('')) + details('contato','Contato',link(['Sobre','sobre'])) + '<div class="cff-menu-label">Sistema</div><button class="cff-menu-refresh" type="button">Atualizar dados</button>';
+  const menu = '<div class="cff-menu-label">Principal</div>' + mainLinks.map(link).join('') + featured + groups.map(([key,title,events]) => details(key,title,events.map(([id,name,entries]) => (key==='brasil'&&id==='laff'&&!events.some(([eventId])=>eventId==='laff-s2')?laffLocked:'')+details(id,name,entries.map(link).join(''),'cff-menu-tournament')).join(''))).join('') + details('historico','Histórico',historyLinks.map(link).join('')) + details('contato','Contato',link(['Sobre','sobre'])) + '<div class="cff-menu-label">Sistema</div>' + link(['Notas de atualização','/notas-de-atualizacao.html']);
   const close = () => { window.closeSidebar?.(); document.getElementById('cff-public-menu-close')?.click(); };
   function go(event, route) {
     if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || route.startsWith('/') || route==='mercado') return;
@@ -40,7 +40,7 @@
   function mount(root) {
     if(!root || root.dataset.cffUnifiedMenu) return;
     root.dataset.cffUnifiedMenu='1'; root.classList.add('cff-unified-menu'); root.innerHTML=menu;
-    root.addEventListener('click', event => {const a=event.target.closest('a[data-cff-route]'); if(a){go(event,a.dataset.cffRoute);close();} if(event.target.closest('.cff-menu-refresh')){if(typeof window.purgeSiteCache==='function')window.purgeSiteCache();else location.reload();}});
+    root.addEventListener('click', event => {const a=event.target.closest('a[data-cff-route]'); if(a){go(event,a.dataset.cffRoute);close();}});
     root.querySelectorAll('.cff-menu-tournament').forEach(group => group.addEventListener('toggle', () => {if(group.open) group.parentElement.querySelectorAll(':scope > .cff-menu-tournament').forEach(other => {if(other!==group)other.open=false;});}));
     setActive(current());
   }

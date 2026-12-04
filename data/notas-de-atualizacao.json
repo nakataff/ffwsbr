@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-03",
+  "entries": [
+    {
+      "id": "2026-12-03-notas",
+      "date": "2026-12-03",
+      "category": "Sistema",
+      "kind": "new",
+      "title": "Notas de atualização no menu",
+      "summary": "Agora você pode acompanhar as novidades da Central Free Fire em um só lugar.",
+      "items": [
+        "Nova opção em Sistema no menu lateral.",
+        "Histórico por data, com busca e filtros por tipo de atualização."
+      ],
+      "url": "/notas-de-atualizacao.html",
+      "linkLabel": "Ver notas"
+    },
+    {
+      "id": "2026-12-03-rx-navegacao",
+      "date": "2026-12-03",
+      "category": "Raio-X",
+      "kind": "improvement",
+      "title": "Navegação do Raio-X das equipes",
+      "summary": "O menu foi reorganizado em quatro categorias para facilitar o acesso às análises.",
+      "items": [
+        "Equipe, Desempenho, Análises e Ferramentas.",
+        "O menu lembra a última subpágina visitada de cada categoria durante a navegação.",
+        "Layout em grade nas telas menores."
+      ],
+      "url": "/raio-x-equipe/?time=loops",
+      "linkLabel": "Abrir Raio-X"
+    },
+    {
+      "id": "2026-12-03-rx-campanhas",
+      "date": "2026-12-03",
+      "category": "Raio-X",
+      "kind": "improvement",
+      "title": "Campanhas, movimentações e identidade da EWC",
+      "summary": "A última competição disputada passa a ser o destaque das campanhas.",
+      "items": [
+        "Seletor independente de competição em destaque.",
+        "Aba Movimentações com entradas, saídas, renovações e períodos dos splits.",
+        "Logo da EWC atualizada nas áreas integradas.",
+        "Ajustes de responsividade no Raio-X."
+      ],
+      "url": "/raio-x-equipe/?time=loud-snickers&aba=events",
+      "linkLabel": "Ver campanhas"
+    },
+    {
+      "id": "2026-12-03-copa-fotos",
+      "date": "2026-12-03",
+      "category": "Raio-X",
+      "kind": "fix",
+      "title": "Copa FF, busca de equipes e fotos",
+      "summary": "Mais dados coletivos e melhorias na identificação dos jogadores.",
+      "items": [
+        "Classificação das 24 equipes da Copa FF 2026 e totais por fase.",
+        "Pesquisa simplificada de equipes e adversários no comparador.",
+        "Recuperação de fotos disponíveis por identidade do jogador, mesmo em equipes antigas."
+      ],
+      "url": "/raio-x-equipe/?time=fluxo-w7m&comp=copa",
+      "linkLabel": "Ver Copa FF"
+    },
+    {
+      "id": "2026-12-03-team-rx",
+      "date": "2026-12-03",
+      "category": "Raio-X",
+      "kind": "new",
+      "title": "Raio-X das equipes",
+      "summary": "Uma área independente para analisar o desempenho de cada equipe na temporada de 2026.",
+      "items": [
+        "Dados de cinco competições em 61 equipes, conforme cobertura disponível.",
+        "Utilização do elenco, quartetos, duplas, mapas, evolução e recordes.",
+        "Comparador, DNA / Overall, assistente de estatísticas e gerador de cards."
+      ],
+      "url": "/raio-x-equipe/?time=fluxo-w7m",
+      "linkLabel": "Conhecer o Raio-X"
+    }
+  ]
+}

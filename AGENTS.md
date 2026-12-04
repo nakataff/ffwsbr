@@ -14,3 +14,10 @@ resumos, dados ao vivo e arquivos antigos com nomes parecidos.
   `scripts/build-s2-overview.cjs`. Não edite manualmente os Top 10 derivados.
 - Ao alterar uma fonte, confira seus resumos e as versões de cache dos consumidores.
   Atualize o mapa se criar, renomear ou mudar a função de arquivos importantes.
+
+## Notas de atualização públicas
+
+- A página `/notas-de-atualizacao.html` lê `data/notas-de-atualizacao.json`.
+- Em toda mudança que afete a experiência pública do site, atualize esse JSON no mesmo commit (ou no commit final da mesma entrega). Use a data real em ISO YYYY-MM-DD, título curto, categoria, descrição em português e itens de novidade/correção; inclua um link interno quando útil.
+- Mantenha a ordem mais recente primeiro, IDs únicos e preserve as notas anteriores. Não publique tokens, detalhes administrativos privados, dados pessoais ou mudanças internas irrelevantes. Não anuncie funcionalidade que ainda não foi entregue.
+- Quando uma entrega tiver várias mudanças relacionadas, consolide-as numa única nota. Atualize `updatedAt` e verifique a página de notas. Não use a lista de commits como substituto de uma descrição pública clara.
