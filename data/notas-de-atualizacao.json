@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-03",
   "entries": [
     {
+      "id": "2026-12-03-rx-tabelas-mobile",
+      "date": "2026-12-03",
+      "category": "Raio-X",
+      "kind": "fix",
+      "title": "Tabelas do Raio-X no celular",
+      "summary": "Os nomes dos jogadores não são mais quebrados letra por letra em telas estreitas.",
+      "items": [
+        "Coluna do jogador fixa, com largura mínima e foto alinhada.",
+        "Rolagem horizontal apenas dentro da tabela, preservando todas as estatísticas.",
+        "Ajuste de espaçamento e leitura nas tabelas de formações e demais análises."
+      ],
+      "url": "/raio-x-equipe/?time=loud-snickers&aba=roster",
+      "linkLabel": "Ver elenco"
+    },
+    {
       "id": "2026-12-03-notas",
       "date": "2026-12-03",
       "category": "Sistema",

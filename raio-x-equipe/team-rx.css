@@ -18,3 +18,28 @@
 .trx .trx-nav-subtabs button:hover{border-color:#40526a;color:#edf3fb}
 @media(max-width:760px){.trx-navigation{margin-bottom:10px}.trx-nav-groups{gap:3px;padding:4px}.trx .trx-nav-groups button{font-size:.72rem;letter-spacing:0;min-height:44px;padding:8px 4px}.trx .trx-nav-groups button[aria-pressed=true]:after{bottom:-5px}.trx-nav-subtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px}.trx .trx-nav-subtabs button{min-height:40px;font-size:.81rem;padding:7px 6px;text-align:center}}
 @media(max-width:420px){.trx-nav-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.trx .trx-nav-groups button{font-size:.77rem}.trx .trx-nav-groups button[aria-pressed=true]:after{bottom:0;left:14%;right:14%}}
+
+/* Responsive statistical tables: keep player names intact and scroll metrics, not the page. */
+.trx .trx-scroll{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+.trx .trx-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trx .trx-scroll table{table-layout:auto;width:100%;min-width:max-content;max-width:none;border-collapse:separate;border-spacing:0}
+.trx .trx-scroll th,.trx .trx-scroll td{white-space:nowrap;overflow-wrap:normal;word-break:normal;vertical-align:middle}
+.trx .trx-scroll th:first-child,.trx .trx-scroll td:first-child{max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;box-shadow:1px 0 0 #2a3749}
+.trx .trx-scroll .trx-player{display:inline-flex;align-items:center;flex-wrap:nowrap;max-width:none;min-width:max-content;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.trx .trx-scroll .trx-player img{flex:0 0 auto}
+.trx .trx-scroll .trx-player-name{flex:0 0 auto;min-width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;line-height:1.25}
+.trx .trx-scroll-roster th:first-child,.trx .trx-scroll-roster td:first-child{min-width:145px}
+.trx .trx-scroll-lineup th:first-child,.trx .trx-scroll-lineup td:first-child{position:static;box-shadow:none;text-align:left}
+.trx-table-hint{display:none}
+@media(max-width:760px){
+ .trx .trx-scroll table{font-size:.78rem}
+ .trx .trx-scroll th,.trx .trx-scroll td{padding:8px 9px}
+ .trx .trx-scroll th{font-size:.70rem}
+ .trx .trx-scroll-roster th:first-child,.trx .trx-scroll-roster td:first-child{min-width:124px}
+ .trx .trx-scroll-roster .trx-player{gap:6px}
+ .trx .trx-scroll-roster .trx-player img{width:26px;height:26px}
+ .trx .trx-scroll-roster .trx-player-name{font-size:.78rem}
+ .trx .trx-scroll-lineup th:first-child,.trx .trx-scroll-lineup td:first-child{white-space:normal;min-width:210px;max-width:240px;line-height:1.6}
+ .trx .trx-scroll-lineup table{min-width:460px}
+ .trx-table-hint{display:block;font-size:.72rem;color:#aebbd0;margin:8px 0;line-height:1.4}
+}
