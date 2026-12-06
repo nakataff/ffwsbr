@@ -1,0 +1,28 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id),board=$('home-laff-board'),home=$('home');if(!board||!home)return;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base='/laff-2026-s2/',fmt=v=>Number(v||0).toLocaleString('pt-BR'),teamLink=t=>base+'?time='+encodeURIComponent(t.name)+'#laff-team-profile',playerLink=base+'#laff-mvp',logo=t=>t?.logo||'/escudo.webp';
+const rail=home.querySelector('.home-main-layout > .home-left-rail'),center=home.querySelector('.home-center-column'),media=window.matchMedia('(max-width: 900px)');
+function place(){const target=media.matches?rail:center;if(target)target.prepend(board)}place();media.addEventListener?.('change',place);
+const tabs=[...board.querySelectorAll('[role=tab]')];function select(id,focus=false){for(const t of tabs){const active=t.id===id;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;t.classList.toggle('is-active',active);$(t.getAttribute('aria-controls')).hidden=!active;if(active&&focus)t.focus()}}
+tabs.forEach((t,i)=>{t.onclick=()=>select(t.id);t.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();select(tabs[e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+1)%tabs.length].id,true)}});
+const img=(src,cls,size)=>'<img class="'+cls+'" src="'+esc(src)+'" alt="" width="'+size+'" height="'+size+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'/escudo.webp\'">';
+const tile=t=>'<a class="home-global-team home-laff-team" href="'+teamLink(t)+'" data-team-id="'+t.id+'"><span class="home-global-team-image">'+img(logo(t),'home-laff-crest',64)+'</span><strong>'+esc(t.name)+'</strong></a>';
+const section=(title,rows,kind)=>'<section class="home-global-region home-laff-region '+kind+'"><header><h3>'+esc(title)+'</h3><span class="home-global-region-count">'+rows.length+'</span></header><div class="home-global-team-grid">'+rows.map(tile).join('')+'</div></section>';
+const alpha=(a,b)=>a.name.localeCompare(b.name,'pt-BR');
+function rankings(d){const teams=new Map(d.teams.map(t=>[t.id,t]));const standings=[...d.teams].sort((a,b)=>b.points-a.points||b.booyahs-a.booyahs||b.kills-a.kills);
+ $('home-tbody-teams').innerHTML=standings.slice(0,6).map((t,i)=>'<tr><td class="home-rank-pos">'+(i+1)+'</td><td class="home-rank-media"><a href="'+teamLink(t)+'">'+img(logo(t),'home-rank-team-logo',30)+'</a></td><td class="home-rank-main"><a class="home-rank-identity" href="'+teamLink(t)+'"><span><b>'+esc(t.name)+'</b><small>Grupo '+esc(t.group)+' · '+t.matches+' Q</small></span></a></td><td class="home-rank-number home-rank-points">'+fmt(t.points)+'</td><td class="home-rank-number">'+fmt(t.kills)+'</td></tr>').join('');
+ $('home-tbody-players').innerHTML=[...d.players].sort((a,b)=>b.kills-a.kills||b.kills/b.matches-a.kills/a.matches).slice(0,6).map((p,i)=>{const t=teams.get(p.teamId);return '<tr><td class="home-rank-pos">'+(i+1)+'</td><td class="home-rank-media"><a href="'+playerLink+'">'+img(logo(t),'home-rank-team-logo',30)+'</a></td><td class="home-rank-main"><a class="home-rank-identity" href="'+playerLink+'"><span><b>'+esc(p.name)+'</b><small>'+esc(t?.name)+'</small></span></a></td><td class="home-rank-number">'+fmt(p.kills)+'</td><td class="home-rank-number">'+fmt(p.matches)+'</td></tr>'}).join('');
+ for(const id of ['home-ranking-teams','home-ranking-kills'])$(id).dataset.homeRankingStage='Classificatória · '+d.days.length+' dias';
+}
+function render(d){$('home-laff-summary').textContent='Classificatória · '+d.days.length+' dias concluídos · '+d.teams.length+' equipes';const qualified=d.teams.filter(t=>t.qualification==='qualified').sort(alpha),invited=d.teams.filter(t=>t.qualification==='invited').sort(alpha);
+ $('home-laff-panel-teams').innerHTML='<div class="home-laff-origin-grid">'+section('Equipes convidadas',invited,'invited')+section('Equipes classificadas',qualified,'qualified')+'</div>';
+ $('home-laff-panel-groups').innerHTML='<div class="home-laff-groups-grid">'+['A','B','C','D'].map(g=>section('Grupo '+g,d.teams.filter(t=>t.group===g).sort(alpha),'group')).join('')+'</div>';
+ rankings(d);
+ const next=$('home-laff-next');if(next)next.innerHTML='<h3>Próximas rodadas · LAFF S2</h3>'+d.schedule.map(s=>'<div class="home-laff-next-row"><strong>Dia '+s.day+'</strong><span>'+esc(s.date.split('-').reverse().slice(0,2).join('/'))+'</span><b>Grupos '+esc(s.groups.join(' × '))+'</b></div>').join('')+'<a class="home-widget-link-btn" href="'+base+'#laff-datas">Ver calendário completo →</a>';
+}
+let pending=null,loaded=false;
+function load(){if(loaded||!home.classList.contains('active'))return pending;if(pending)return pending;pending=fetch(base+'data.json?v=20261206-home-v1',{cache:'default'}).then(r=>{if(!r.ok)throw Error('Resultados indisponíveis');return r.json()}).then(d=>{if(!Array.isArray(d.teams)||!Array.isArray(d.players))throw Error('Dados inválidos');render(d);loaded=true}).catch(()=>{const panel=$('home-laff-panel-teams');panel.innerHTML='<p class="home-global-error">Não foi possível carregar as equipes. <button class="home-global-tab" type="button" id="home-laff-retry">Tentar novamente</button></p>';$('home-laff-retry').onclick=load;for(const id of ['home-tbody-teams','home-tbody-players'])$(id).innerHTML='<tr><td colspan="5" class="home-weekly-empty">Resultados indisponíveis.</td></tr>'}).finally(()=>pending=null);return pending}
+window.cffHomeRenderFinalStats=()=>{load();return true};
+new MutationObserver(load).observe(home,{attributes:true,attributeFilter:['class']});load();
+})();

@@ -24,16 +24,16 @@ const logoKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g
 const localLogos=new Map(Object.entries(editionLogos).map(([name,url])=>[logoKey(name),url]));
 const knownAliases=new Map(Object.entries(aliases).map(([name,target])=>[logoKey(name),target]));
 const original=window.cffResolveTeamLogo;
-window.cffResolveTeamLogo=(name,...args)=>localLogos.get(logoKey(name))||original?.(knownAliases.get(logoKey(name))||name,...args)||'escudo.webp';
+window.cffResolveTeamLogo=(name,...args)=>localLogos.get(logoKey(name))||snapshot?.teams?.find(t=>logoKey(t.name)===logoKey(name))?.logo||original?.(knownAliases.get(logoKey(name))||name,...args)||'escudo.webp';
 let pending,snapshot;
-const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261206-day3').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
+const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261206-home-v1').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
 const cache=new Map;
 async function read(path){
  const file=String(path).split('?')[0].split('/').pop();
  if(cache.has(file))return cache.get(file);
  const d=await load(),names=new Map(d.teams.map(t=>[t.id,t.name]));
  let result;
- if(file==='times.json')result=d.teams.map(t=>({time:t.name,equipe:t.name,grupo:t.group}));
+ if(file==='times.json')result=d.teams.map(t=>({time:t.name,equipe:t.name,grupo:t.group,origem:t.qualification==='qualified'?'qualificatorio':'convidada'}));
  else if(file==='jogadores.json')result=d.players.map(p=>({jogador:p.name,time:names.get(p.teamId),uid:p.uid}));
  else if(file==='classificacao.json')result={laffStandings:d.teams.map((t,i)=>({rank:i+1,team:t.name,equipe:t.name,grupo:t.group,pontos:t.points,kills:t.kills,booyah:t.booyahs,quedas:t.matches}))};
  else if(file==='abates.json'){const rows=d.players.map((p,i)=>({rank:i+1,jogador:p.name,equipe:names.get(p.teamId),abates:p.kills,quedas:p.matches,media:p.kills/p.matches,fase:'classificatoria',uid:p.uid}));result={fases:{classificatoria:rows,repescagem:[],final:[]},geral:rows,rows};}

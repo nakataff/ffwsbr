@@ -9,6 +9,7 @@ const beforePhaseTwo=structuredClone(summary);beforePhaseTwo.tables.segundaFase.
 const sleep=()=>new Promise(resolve=>setImmediate(resolve));
 async function mount(at,{mobile=false,offline=false,data=beforePhaseTwo}={}){
  const dom=new JSDOM(read('index.html'),{url:'https://centralfreefire.com.br/',runScripts:'outside-only'});
+ dom.window.document.querySelector('.home-center-column').insertAdjacentHTML('afterbegin',read('test/fixtures/home-global-board.html'));
  const w=dom.window,requests=[];let now=Date.parse(at),interval=null,boundary=null;
  Object.defineProperty(w.document,'hidden',{get:()=>false});
  w.Date.now=()=>now;
@@ -293,4 +294,17 @@ test('a newly published compact result advances the old calendar without another
   assert.equal(x.w.document.querySelectorAll('.home-global-finalists a').length,8);
   assert.match(x.w.document.querySelector('.home-global-match-head').textContent,/REPESCAGEM/);assert.equal(x.requests.length,1);
  }finally{x.close();}
+});
+
+test('LAFF replaces the World Finals home card and renders correct participants and rankings',async()=>{
+ const dom=new JSDOM(read('index.html'),{url:'https://centralfreefire.com.br/',runScripts:'outside-only'});const w=dom.window,d=w.document;
+ try{w.matchMedia=()=>({matches:false,addEventListener(){}});let calls=[];w.fetch=async url=>{calls.push(url);return {ok:true,json:async()=>JSON.parse(read('laff-2026-s2/data.json'))}};
+ vm.runInContext(read('js/home-laff-s2.js'),dom.getInternalVMContext());await sleep();await sleep();
+ assert(!d.getElementById('home-global-classified'));assert(!d.getElementById('home-laff-s2-results'));assert.equal(d.querySelectorAll('#home-laff-panel-teams .home-laff-team').length,24);
+ assert.equal(d.querySelectorAll('.home-laff-region.invited .home-laff-team').length,12);assert.equal(d.querySelectorAll('.home-laff-region.qualified .home-laff-team').length,12);
+ assert.equal(d.querySelectorAll('#home-laff-panel-groups .home-laff-region').length,4);for(const group of d.querySelectorAll('#home-laff-panel-groups .home-laff-region'))assert.equal(group.querySelectorAll('.home-laff-team').length,6);
+ d.querySelector('#home-laff-tab-groups').click();assert(!d.querySelector('#home-laff-panel-groups').hidden);assert(d.querySelector('#home-laff-panel-teams').hidden);
+ assert.equal(d.querySelectorAll('#home-tbody-teams tr').length,6);assert.match(d.querySelector('#home-tbody-teams tr').textContent,/LOOPS.*217/);
+ assert.equal(d.querySelectorAll('#home-tbody-players tr').length,6);assert.match(d.querySelector('#home-tbody-players tr').textContent,/WILL7.*42/);assert(d.querySelector('#home-ranking-damage').hidden);assert(d.querySelector('#home-ranking-assists').hidden);assert.equal(calls.length,1);
+ }finally{w.close()}
 });

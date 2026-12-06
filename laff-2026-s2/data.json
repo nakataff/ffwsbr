@@ -10,7 +10,9 @@
       "points": 217,
       "booyahs": 5,
       "kills": 129,
-      "matches": 12
+      "matches": 12,
+      "logo": "/Loops%201.webp",
+      "qualification": "invited"
     },
     {
       "id": 2,
@@ -19,7 +21,9 @@
       "points": 174,
       "booyahs": 1,
       "kills": 107,
-      "matches": 12
+      "matches": 12,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/vision%20stcz.webp",
+      "qualification": "qualified"
     },
     {
       "id": 3,
@@ -28,7 +32,9 @@
       "points": 165,
       "booyahs": 1,
       "kills": 91,
-      "matches": 12
+      "matches": 12,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/dux.webp",
+      "qualification": "qualified"
     },
     {
       "id": 4,
@@ -37,7 +43,9 @@
       "points": 135,
       "booyahs": 0,
       "kills": 78,
-      "matches": 12
+      "matches": 12,
+      "logo": "https://i.postimg.cc/x8rCzzNm/futd.webp",
+      "qualification": "invited"
     },
     {
       "id": 5,
@@ -46,7 +54,9 @@
       "points": 133,
       "booyahs": 2,
       "kills": 73,
-      "matches": 12
+      "matches": 12,
+      "logo": "/Civis.webp",
+      "qualification": "invited"
     },
     {
       "id": 6,
@@ -55,7 +65,9 @@
       "points": 132,
       "booyahs": 1,
       "kills": 95,
-      "matches": 6
+      "matches": 6,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/tl%20rise.webp",
+      "qualification": "qualified"
     },
     {
       "id": 7,
@@ -64,7 +76,9 @@
       "points": 130,
       "booyahs": 0,
       "kills": 88,
-      "matches": 12
+      "matches": 12,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/futury.webp",
+      "qualification": "qualified"
     },
     {
       "id": 8,
@@ -73,7 +87,9 @@
       "points": 129,
       "booyahs": 1,
       "kills": 93,
-      "matches": 12
+      "matches": 12,
+      "logo": "https://i.postimg.cc/QNSc7JY0/SIX8.webp",
+      "qualification": "invited"
     },
     {
       "id": 9,
@@ -82,7 +98,9 @@
       "points": 129,
       "booyahs": 0,
       "kills": 73,
-      "matches": 12
+      "matches": 12,
+      "logo": "/Vasco.webp",
+      "qualification": "invited"
     },
     {
       "id": 10,
@@ -91,7 +109,9 @@
       "points": 124,
       "booyahs": 3,
       "kills": 67,
-      "matches": 6
+      "matches": 6,
+      "logo": "/ast.webp",
+      "qualification": "invited"
     },
     {
       "id": 11,
@@ -100,7 +120,9 @@
       "points": 117,
       "booyahs": 0,
       "kills": 66,
-      "matches": 12
+      "matches": 12,
+      "logo": "https://i.postimg.cc/CKJ79Zyy/maze.webp",
+      "qualification": "qualified"
     },
     {
       "id": 12,
@@ -109,7 +131,9 @@
       "points": 116,
       "booyahs": 0,
       "kills": 72,
-      "matches": 12
+      "matches": 12,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/k9.webp",
+      "qualification": "qualified"
     },
     {
       "id": 13,
@@ -118,7 +142,9 @@
       "points": 112,
       "booyahs": 2,
       "kills": 67,
-      "matches": 6
+      "matches": 6,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/leopardos.webp",
+      "qualification": "invited"
     },
     {
       "id": 14,
@@ -127,7 +153,9 @@
       "points": 105,
       "booyahs": 0,
       "kills": 70,
-      "matches": 6
+      "matches": 6,
+      "logo": "https://i.postimg.cc/qvsYcYfq/kabum-fds.webp",
+      "qualification": "invited"
     },
     {
       "id": 15,
@@ -136,7 +164,9 @@
       "points": 103,
       "booyahs": 0,
       "kills": 61,
-      "matches": 12
+      "matches": 12,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/sana.webp",
+      "qualification": "qualified"
     },
     {
       "id": 16,
@@ -145,7 +175,9 @@
       "points": 98,
       "booyahs": 0,
       "kills": 55,
-      "matches": 12
+      "matches": 12,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/outplay.webp",
+      "qualification": "invited"
     },
     {
       "id": 17,
@@ -154,7 +186,9 @@
       "points": 80,
       "booyahs": 0,
       "kills": 53,
-      "matches": 6
+      "matches": 6,
+      "logo": "https://i.postimg.cc/bN81DFRw/nvo.webp",
+      "qualification": "invited"
     },
     {
       "id": 18,
@@ -163,7 +197,9 @@
       "points": 77,
       "booyahs": 1,
       "kills": 43,
-      "matches": 6
+      "matches": 6,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/cpt%20vox%20academy.webp",
+      "qualification": "invited"
     },
     {
       "id": 19,
@@ -172,7 +208,9 @@
       "points": 72,
       "booyahs": 0,
       "kills": 59,
-      "matches": 6
+      "matches": 6,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/phoenix%20hawk.webp",
+      "qualification": "invited"
     },
     {
       "id": 20,
@@ -181,7 +219,9 @@
       "points": 62,
       "booyahs": 1,
       "kills": 24,
-      "matches": 6
+      "matches": 6,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/belligol.webp",
+      "qualification": "qualified"
     },
     {
       "id": 21,
@@ -190,7 +230,9 @@
       "points": 52,
       "booyahs": 0,
       "kills": 30,
-      "matches": 6
+      "matches": 6,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/tet%20rosa.webp",
+      "qualification": "qualified"
     },
     {
       "id": 22,
@@ -199,7 +241,9 @@
       "points": 50,
       "booyahs": 0,
       "kills": 29,
-      "matches": 6
+      "matches": 6,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/real%20sd6.webp",
+      "qualification": "qualified"
     },
     {
       "id": 23,
@@ -208,7 +252,9 @@
       "points": 43,
       "booyahs": 0,
       "kills": 24,
-      "matches": 6
+      "matches": 6,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/rs%20gaming.webp",
+      "qualification": "qualified"
     },
     {
       "id": 24,
@@ -217,7 +263,9 @@
       "points": 41,
       "booyahs": 0,
       "kills": 23,
-      "matches": 6
+      "matches": 6,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/alt%20f4.webp",
+      "qualification": "qualified"
     }
   ],
   "days": [
