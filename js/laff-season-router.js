@@ -2,6 +2,7 @@
 (()=>{
  'use strict';
  const home='laff-classificatoria',root=document.querySelector('[data-laff-season]');
+ const split=root.dataset.laffSeason==='2'?2:1,base='/laff-2026-s'+split+'/';
  const pages=new Map([...root.querySelectorAll('.page')].map(node=>[node.id,node]));
  function show(id){
   pages.forEach((node,key)=>{node.hidden=key!==id;node.classList.toggle('active',key===id)});
@@ -13,11 +14,14 @@
  function read(){
   const team=new URL(location.href).searchParams.get('time');
   let id=location.hash.slice(1);
+  const alias={classificacao:'laff-classificatoria',abates:'laff-mvp',mvp:'laff-mvp',equipes:'laff-equipes',datas:'laff-datas',stats:'laff-stats',selecoes:'laff-selecoes',diarias:'laff-diarias',repescagem:'laff-classificatoria',final:'laff-classificatoria'};
+  if(split===2)id=alias[id]||id;
   if(id==='laff-team-profile'&&!team||id==='laff-player-profile')id='laff-equipes';
   if(!pages.has(id)||id==='laff-2026-s1')id=home;
   show(id);
   if(id==='laff-team-profile'&&team)window.openLAFFTeamProfile?.(team);
   else window.renderLAFFPageIfVisible?.();
+  if(split===2&&['#repescagem','#final'].includes(location.hash))window.cffSetLAFFTablePhase?.(location.hash.slice(1));
  }
  window.navigate=(id,team)=>{
   if(!pages.has(id)){location.href='/index.html#'+encodeURIComponent(id);return;}
@@ -27,11 +31,11 @@
   if(url.href!==location.href)history.pushState(null,'',url);
   show(id);
  };
- window.openPlayerProfile=(name,team)=>{location.href='/jogador.html?'+new URLSearchParams({jogador:name,time:team||''})};
+ window.openPlayerProfile=(name,team)=>{if(split===2&&window.CFF_LAFF_EDITION?.player)return window.CFF_LAFF_EDITION.player(name,team);location.href='/jogador.html?'+new URLSearchParams({jogador:name,time:team||''})};
  window.cffEnsureRoute=async()=>{await window.loadLAFFData();window.renderLAFFPageIfVisible()};
  root.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#laff-"]');
-  if(a)a.href='/laff-2026-s1/'+a.getAttribute('href');
+  if(a)a.href=base+a.getAttribute('href');
  });
  window.addEventListener('popstate',read);
  window.addEventListener('hashchange',read);
