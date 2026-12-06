@@ -14,7 +14,7 @@
  function read(){
   const team=new URL(location.href).searchParams.get('time');
   let id=location.hash.slice(1);
-  const alias={classificacao:'laff-classificatoria',abates:'laff-mvp',mvp:'laff-mvp',equipes:'laff-equipes',datas:'laff-datas',stats:'laff-stats',selecoes:'laff-selecoes',diarias:'laff-diarias',repescagem:'laff-classificatoria',final:'laff-classificatoria'};
+  const alias={classificacao:'laff-classificatoria',abates:'laff-mvp',mvp:'laff-mvp',equipes:'laff-equipes',datas:'laff-datas',stats:'laff-stats',selecoes:'laff-selecoes',diarias:'laff-classificatoria','laff-diarias':'laff-classificatoria',repescagem:'laff-classificatoria',final:'laff-classificatoria'};
   if(split===2)id=alias[id]||id;
   if(id==='laff-team-profile'&&!team||id==='laff-player-profile')id='laff-equipes';
   if(!pages.has(id)||id==='laff-2026-s1')id=home;
