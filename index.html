@@ -575,6 +575,13 @@
 <script defer src="js/interaction-guide.js?v=20261130-instagram-pause"></script>
 <link rel="stylesheet" href="/css/mvp-ranking.css?v=20261107-mundial-mvp-posicoes-v2">
 <link rel="stylesheet" href="/css/global-selection-lineups.css?v=20261106-cumulative-phase-v4">
+<script>
+(function(){
+ const id=location.hash.slice(1);
+ if(/^laff-(2026-s1|classificatoria|mvp|equipes|datas|selecoes|stats|team-profile|player-profile)$/.test(id))
+  location.replace('/laff-2026-s1/'+location.search+'#'+(id==='laff-2026-s1'?'laff-classificatoria':id));
+})();
+</script>
 </head>
 <body>
 
@@ -1201,47 +1208,6 @@
 </div>
 
 <!-- PAGE: LAFF - Liga Ascensão de Free Fire 2026 Split 1 -->
-<div id="laff-2026-s1" class="page">
-    <div class="laff-loading">Abrindo LAFF...</div>
-</div>
-
-<div id="laff-classificatoria" class="page">
-    <div id="laff-classificatoria-content"></div>
-</div>
-
-<div id="laff-mvp" class="page">
-    <div id="laff-mvp-content"></div>
-</div>
-
-<div id="laff-equipes" class="page">
-    <div id="laff-equipes-content"></div>
-</div>
-
-<div id="laff-datas" class="page">
-    <div id="laff-datas-content"></div>
-</div>
-
-<div id="laff-selecoes" class="page">
-    <div id="laff-selecoes-content"></div>
-</div>
-
-<div id="laff-stats" class="page">
-    <div id="laff-stats-content"></div>
-</div>
-
-<!-- PAGE: PERFIL DE JOGADOR - LAFF -->
-<div id="laff-player-profile" class="page">
-    <button class="btn-back" onclick="navigate('laff-equipes')">← Voltar para LAFF</button>
-    <div id="laff-player-profile-content"></div>
-</div>
-
-<!-- PAGE: PERFIL DE EQUIPE - LAFF -->
-<div id="laff-team-profile" class="page">
-    <button class="btn-back" onclick="navigate('laff-equipes')">← Voltar para LAFF</button>
-    <div id="laff-team-profile-content"></div>
-</div>
-
-
 <!-- PAGES: FFWS BRASIL 2026 SPLIT 2 -->
 <div id="ffws-global-2026-inicio" class="page" data-team-date="2026-11-06"><div id="ffws-global-2026-inicio-content" data-team-date="2026-11-06"></div></div>
 <div id="ffws-global-2026-classificatoria" class="page" data-team-date="2026-11-06"><div id="ffws-global-2026-classificatoria-content" data-team-date="2026-11-06"></div></div>
@@ -2051,8 +2017,8 @@
 
 
 <script defer src="js/player-photo-resolver.min.js?v=20261029-laff-photos-v1"></script>
-<script defer src="/js/shared-navigation.js?v=20261206-laff-s2-results"></script>
-<script defer src="js/site-shell-fast.min.js?v=20261203-ewc-logo-v1"></script>
+<script defer src="/js/shared-navigation.js?v=20261206-laff-editions"></script>
+<script defer src="js/site-shell-fast.min.js?v=20261206-laff-editions"></script>
 <script defer src="js/site-back-navigation.min.js?v=20261201-historico"></script>
 <script defer src="js/search-fast.min.js?v=20261018-search-no-flicker-v2"></script>
 <script defer src="js/home-ffws-s2.min.js?v=20261011-season-closed-v36"></script>
