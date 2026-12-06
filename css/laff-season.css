@@ -22,3 +22,18 @@ main.season-layout{width:min(100%,1240px);box-sizing:border-box;margin:auto;padd
 .season-layout :is(.season-phases,.laff-phase-tabs){display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .season-layout .season-phases a,.season-layout button.laff-phase-tab{flex:0 1 auto;width:auto;border:1px solid #354a60;background:#152638;color:#c3d7e8;font:700 .82rem system-ui;text-transform:none;letter-spacing:normal;padding:8px 13px;border-radius:8px;text-decoration:none}
 .season-layout .season-phases a[aria-current],.season-layout button.laff-phase-tab.is-active{background:#183f49;color:#adf5f5;border-color:#42808b}
+
+.season-layout .qual-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 8px}
+.season-layout .qual-head h2,#l2view .qual-head h2{font:850 clamp(1.2rem,2vw,1.5rem)/1.2 system-ui;color:#f4f7ff;text-transform:uppercase;margin:0}
+.qual-head strong{color:#ffcf38;font:850 1rem system-ui}.qual-note{color:#a0b1c9;margin:0 0 18px;font:1rem/1.5 system-ui}
+.season-layout .qual-scroll{overflow:auto;border:1px solid #233047;border-radius:9px}
+.season-layout table.qual-table{border-collapse:collapse;width:100%;min-width:590px;font:800 .96rem/1.35 system-ui;font-variant-numeric:tabular-nums}
+.season-layout table.qual-table :is(td,th){display:table-cell;text-align:center;padding:13px 9px;white-space:nowrap;border:0;border-bottom:1px solid #293044}
+.season-layout table.qual-table th{background:#1c1d22;color:#ffd33f;text-transform:uppercase;font-size:.83rem;font-weight:900}
+.season-layout table.qual-table td{background:#0e1220;color:#edf2ff}.season-layout table.qual-table tr:nth-child(even) td{background:#121623}
+.season-layout .qual-table .laff-table-team{text-align:left}.season-layout .qual-team{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:inherit;font:inherit;text-transform:uppercase}.qual-team img{display:block;width:26px;height:26px;object-fit:contain;margin:0}.qual-team:is(button){cursor:pointer}
+.qual-table .laff-row-green,.qual-legend .laff-row-green{--zone:#45fa7e;--surface:#14362d}.qual-table .laff-row-yellow,.qual-legend .laff-row-yellow{--zone:#ffdb54;--surface:#3a3220}.qual-table .laff-row-red,.qual-legend .laff-row-red{--zone:#ff7175;--surface:#3d242e}
+.season-layout table.qual-table tbody td:first-child{box-shadow:inset 6px 0 var(--zone);color:var(--zone)}
+.season-layout .qual-table .laff-status-pill{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;min-width:102px;border-radius:999px;padding:6px 10px;color:var(--zone);background:var(--surface);font:900 .72rem system-ui;text-transform:uppercase}
+.qual-legend{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.qual-legend span{border-left:4px solid var(--zone);padding:5px 9px;color:#cad6e6;font:700 .8rem system-ui}.qual-extra summary{cursor:pointer;color:#a9c9da}
+@media(max-width:720px){.season-layout table.qual-table :is(th,td):nth-child(7){display:table-cell}.season-layout table.qual-table :is(th,td){padding:10px 6px}.season-layout .qual-table .laff-status-pill{min-width:78px}.qual-note{font-size:.88rem}}
