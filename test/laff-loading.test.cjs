@@ -127,7 +127,14 @@ test('S2 reuses S1 views with isolated data, logos and all subpages',async()=>{
  await go('#abates');assert.equal(d.querySelectorAll('.laff-kills-table tbody tr').length,104);assert(d.querySelector('.laff-kills-table tbody tr').textContent.includes('WILL7'));assert(d.querySelector('.laff-kills-table tbody tr').textContent.includes('42'));assert(!d.querySelector('.laff-kills-table thead').textContent.includes('ID'));
  await go('#classificacao');assert.equal(d.querySelectorAll('.laff-classificacao-table tbody tr').length,24);assert(d.querySelector('.laff-classificacao-table tbody tr').textContent.includes('217'));
  w.cffSetLAFFTablePhase('final');await wait(80);assert(d.querySelector('#laff-classificatoria-content').textContent.includes('ainda não foram publicados'));
- await go('#diarias');assert.equal(d.querySelectorAll('#laff-diarias-content tbody tr').length,12);
+ await go('#diarias');w.cffSetLAFFTablePhase('classificatoria');await wait(80);
+ assert.equal(d.querySelector('.page.active').id,'laff-classificatoria');assert(!d.querySelector('.season-tabs [data-view=diarias]'));
+ const select=(id,v)=>{const node=d.getElementById(id);node.value=String(v);node.dispatchEvent(new w.Event('change',{bubbles:true}))};
+ assert.equal(d.querySelectorAll('.laff-classificacao-table tbody tr').length,24);assert(d.getElementById('laff-drop-filter').disabled);
+ select('laff-day-filter',1);assert.equal(d.querySelectorAll('.laff-classificacao-table tbody tr').length,12);assert(!d.querySelector('.qual-legend'));
+ assert.equal([...d.querySelectorAll('.laff-classificacao-table tbody tr')].reduce((sum,r)=>sum+Number(r.cells[5].textContent),0),571);
+ select('laff-drop-filter',1);assert.equal(d.querySelectorAll('.laff-classificacao-table tbody tr').length,12);assert([...d.querySelectorAll('.laff-classificacao-table tbody tr')].every(r=>r.cells[6].textContent==='1'));
+ d.querySelector('[data-laff-period-reset]').click();assert.equal(d.querySelectorAll('.laff-classificacao-table tbody tr').length,24);assert(d.querySelector('.qual-legend'));
  await go('#datas');assert(d.querySelector('#laff-datas-content').textContent.includes('11/12/2026'));assert(!d.querySelector('#laff-datas-content').textContent.includes('28 de junho'));
  await go('#stats');assert.equal(d.querySelectorAll('#laff-stats-content [data-laff-ranking-card]').length,3);
  await go('#selecoes');assert(d.querySelector('#laff-selecoes-content').textContent.includes('WILL7'));
