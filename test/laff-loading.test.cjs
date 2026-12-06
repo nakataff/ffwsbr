@@ -116,7 +116,7 @@ test('LAFF selections and rosters reuse existing portraits with one static map a
 test('S2 reuses S1 views with isolated data, logos and all subpages',async()=>{
  const dom=new JSDOM(read('laff-2026-s2/index.html'),{url:'https://centralfreefire.com.br/laff-2026-s2/#equipes',runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window,calls=[];try{
- w.alert=()=>{};w.scrollTo=()=>{};w.fetch=async url=>{const p=decodeURI(new URL(String(url),w.location.href).pathname).slice(1);calls.push(p);assert(!p.startsWith('dados laff/'),'S1 data leaked into S2');const text=read(p);return {ok:true,text:async()=>text,json:async()=>JSON.parse(text)}};
+ w.alert=()=>{};w.scrollTo=()=>{};w.fetch=async url=>{const p=decodeURI(new URL(String(url),w.document.baseURI).pathname).slice(1);calls.push(p);assert(!p.startsWith('dados laff/'),'S1 data leaked into S2');const text=read(p);return {ok:true,text:async()=>text,json:async()=>JSON.parse(text)}};
  await wait(0);
  for(const p of ['js/team-logo-resolver.min.js','js/player-photo-resolver.min.js','js/laff-classificatoria.js','js/laff-s2-data.js','js/laff-season-router.js','js/laff-pages.js','js/laff.min.js'])w.eval(read(p));
  await w.loadLAFFData();await wait(300);
