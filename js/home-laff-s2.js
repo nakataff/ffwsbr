@@ -15,14 +15,44 @@ function rankings(d){const teams=new Map(d.teams.map(t=>[t.id,t]));const standin
  $('home-tbody-players').innerHTML=[...d.players].sort((a,b)=>b.kills-a.kills||b.kills/b.matches-a.kills/a.matches).slice(0,6).map((p,i)=>{const t=teams.get(p.teamId);return '<tr><td class="home-rank-pos">'+(i+1)+'</td><td class="home-rank-media"><a href="'+playerLink+'">'+img(logo(t),'home-rank-team-logo',30)+'</a></td><td class="home-rank-main"><a class="home-rank-identity" href="'+playerLink+'"><span><b>'+esc(p.name)+'</b><small>'+esc(t?.name)+'</small></span></a></td><td class="home-rank-number">'+fmt(p.kills)+'</td><td class="home-rank-number">'+fmt(p.matches)+'</td></tr>'}).join('');
  for(const id of ['home-ranking-teams','home-ranking-kills'])$(id).dataset.homeRankingStage='Classificatória · '+d.days.length+' dias';
 }
+
+function renderSelection(d){
+ const host=$('home-laff-selection');if(!host)return;
+ const teams=new Map(d.teams.map(t=>[t.id,t])),players=[...d.players].sort((a,b)=>b.kills-a.kills||b.kills/b.matches-a.kills/a.matches||a.name.localeCompare(b.name,'pt-BR')).slice(0,5);
+ const dates=d.days.map(x=>x.date).sort(),shortDate=v=>v?.slice(8,10)+'/'+v?.slice(5,7);
+ // This snapshot contains the first week only, not player-by-day splits.
+ const firstWeek=dates.length&&Date.parse(dates.at(-1))-Date.parse(dates[0])<7*86400000;
+ host.innerHTML='<h3>'+(firstWeek?'Seleção da semana':'Seleção da classificatória')+'</h3><p class="home-laff-selection-meta">'+(firstWeek?shortDate(dates[0])+' a '+shortDate(dates.at(-1)):'Acumulado publicado')+' · 5 destaques por abates</p><div class="home-laff-selection-list">'+players.map((p,i)=>{const t=teams.get(p.teamId);return '<a class="home-weekly-player home-laff-selection-player" href="'+playerLink+'">'+img(logo(t),'home-rank-avatar',42)+'<span class="home-weekly-player-name"><b>'+esc(p.name)+'</b><small>'+esc(t?.name)+'</small></span><span class="home-weekly-stat"><small>K</small><b>'+fmt(p.kills)+'</b></span><span class="home-weekly-stat"><small>K/Q</small><b>'+ (p.kills/p.matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></span></a>'}).join('')+'</div><a class="home-widget-link-btn" href="'+base+'#laff-selecoes">Ver seleções completas →</a>';
+}
+let schedule=[],broadcastTimer=null,lastBroadcastKey='';
+const stamp=(date,time)=>Date.parse(date+'T'+time+':00-03:00');
+function broadcastState(now){
+ const round=schedule.find(r=>now<r.end);
+ return round?{round,live:now>=round.start}:null;
+}
+function tickBroadcast(){
+ const host=$('home-laff-broadcast');if(!host)return;
+ if(!home.classList.contains('active')||document.hidden)return;
+ const now=Date.now(),state=broadcastState(now);
+ if(!state){host.hidden=false;host.innerHTML='<div class="home-laff-broadcast-info"><small>CALENDÁRIO</small><strong>Nenhuma próxima rodada cadastrada</strong><a href="'+base+'#laff-datas">Ver datas</a></div>';stopBroadcast();return}
+ const {round:r,live}=state,key=r.date+':'+r.day+':'+live;
+ if(key!==lastBroadcastKey){lastBroadcastKey=key;host.hidden=false;host.classList.toggle('is-live',live);host.innerHTML='<div class="home-laff-broadcast-info"><small>'+(live?'TRANSMISSÃO · HORÁRIO PREVISTO':'PRÓXIMA RODADA · DIA '+r.day)+'</small><strong>GRUPO '+esc(r.groups[0])+' × GRUPO '+esc(r.groups[1])+'</strong><span>'+esc(r.date.slice(8,10)+'/'+r.date.slice(5,7))+' · 13h (Brasília)</span></div>'+(live?'<a class="home-laff-watch" href="https://www.youtube.com/@ffesportsbr/live" target="_blank" rel="noopener noreferrer"><span class="home-laff-live-dot"></span> ASSISTIR AO VIVO</a>':'<div class="home-laff-clock" role="timer" aria-label="Tempo para a transmissão">'+['DIAS','HORAS','MIN','SEG'].map((label,i)=>'<span><b data-laff-clock="'+i+'">00</b><small>'+label+'</small></span>').join('')+'</div>');}
+ if(!live){const sec=Math.max(0,Math.ceil((r.start-now)/1000)),values=[Math.floor(sec/86400),Math.floor(sec%86400/3600),Math.floor(sec%3600/60),sec%60];host.querySelectorAll('[data-laff-clock]').forEach((n,i)=>n.textContent=String(values[i]).padStart(2,'0'))}
+}
+function stopBroadcast(){if(broadcastTimer!==null){clearInterval(broadcastTimer);broadcastTimer=null}}
+function syncBroadcast(){if(!home.classList.contains('active')||document.hidden){stopBroadcast();return}tickBroadcast();if(broadcastState(Date.now())&&broadcastTimer===null)broadcastTimer=setInterval(tickBroadcast,1000)}
+function initBroadcast(d){const completed=new Set(d.days.map(r=>r.day));schedule=(d.schedule||[]).filter(r=>!completed.has(r.day)).map(r=>({...r,start:stamp(r.date,r.liveStart24||'12:50'),end:stamp(r.date,r.liveEnd24||'16:05')})).filter(r=>Number.isFinite(r.start)&&r.end>r.start&&r.groups?.length===2).sort((a,b)=>a.start-b.start);lastBroadcastKey='';syncBroadcast()}
+document.addEventListener('visibilitychange',syncBroadcast);
+new MutationObserver(()=>{if(schedule.length)syncBroadcast()}).observe(home,{attributes:true,attributeFilter:['class']});
+
 function render(d){$('home-laff-summary').textContent='Classificatória · '+d.days.length+' dias concluídos · '+d.teams.length+' equipes';const qualified=d.teams.filter(t=>t.qualification==='qualified').sort(alpha),invited=d.teams.filter(t=>t.qualification==='invited').sort(alpha);
  $('home-laff-panel-teams').innerHTML='<div class="home-laff-origin-grid">'+section('Equipes convidadas',invited,'invited')+section('Equipes classificadas',qualified,'qualified')+'</div>';
  $('home-laff-panel-groups').innerHTML='<div class="home-laff-groups-grid">'+['A','B','C','D'].map(g=>section('Grupo '+g,d.teams.filter(t=>t.group===g).sort(alpha),'group')).join('')+'</div>';
  rankings(d);
- const next=$('home-laff-next');if(next)next.innerHTML='<h3>Próximas rodadas · LAFF S2</h3>'+d.schedule.map(s=>'<div class="home-laff-next-row"><strong>Dia '+s.day+'</strong><span>'+esc(s.date.split('-').reverse().slice(0,2).join('/'))+'</span><b>Grupos '+esc(s.groups.join(' × '))+'</b></div>').join('')+'<a class="home-widget-link-btn" href="'+base+'#laff-datas">Ver calendário completo →</a>';
+ renderSelection(d);initBroadcast(d);
 }
 let pending=null,loaded=false;
-function load(){if(loaded||!home.classList.contains('active'))return pending;if(pending)return pending;pending=fetch(base+'data.json?v=20261206-home-v1',{cache:'default'}).then(r=>{if(!r.ok)throw Error('Resultados indisponíveis');return r.json()}).then(d=>{if(!Array.isArray(d.teams)||!Array.isArray(d.players))throw Error('Dados inválidos');render(d);loaded=true}).catch(()=>{const panel=$('home-laff-panel-teams');panel.innerHTML='<p class="home-global-error">Não foi possível carregar as equipes. <button class="home-global-tab" type="button" id="home-laff-retry">Tentar novamente</button></p>';$('home-laff-retry').onclick=load;for(const id of ['home-tbody-teams','home-tbody-players'])$(id).innerHTML='<tr><td colspan="5" class="home-weekly-empty">Resultados indisponíveis.</td></tr>'}).finally(()=>pending=null);return pending}
+function load(){if(loaded||!home.classList.contains('active'))return pending;if(pending)return pending;pending=fetch(base+'data.json?v=20261206-broadcast-v1',{cache:'default'}).then(r=>{if(!r.ok)throw Error('Resultados indisponíveis');return r.json()}).then(d=>{if(!Array.isArray(d.teams)||!Array.isArray(d.players))throw Error('Dados inválidos');render(d);loaded=true}).catch(()=>{const panel=$('home-laff-panel-teams');panel.innerHTML='<p class="home-global-error">Não foi possível carregar as equipes. <button class="home-global-tab" type="button" id="home-laff-retry">Tentar novamente</button></p>';$('home-laff-retry').onclick=load;for(const id of ['home-tbody-teams','home-tbody-players'])$(id).innerHTML='<tr><td colspan="5" class="home-weekly-empty">Resultados indisponíveis.</td></tr>'}).finally(()=>pending=null);return pending}
 window.cffHomeRenderFinalStats=()=>{load();return true};
 new MutationObserver(load).observe(home,{attributes:true,attributeFilter:['class']});load();
 })();

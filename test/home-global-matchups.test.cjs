@@ -308,3 +308,19 @@ test('LAFF replaces the World Finals home card and renders correct participants 
  assert.equal(d.querySelectorAll('#home-tbody-players tr').length,6);assert.match(d.querySelector('#home-tbody-players tr').textContent,/WILL7.*42/);assert(d.querySelector('#home-ranking-damage').hidden);assert(d.querySelector('#home-ranking-assists').hidden);assert.equal(calls.length,1);
  }finally{w.close()}
 });
+
+test('LAFF weekly highlights and broadcast switch at scheduled boundaries',async()=>{
+ const dom=new JSDOM(read('index.html'),{url:'https://centralfreefire.com.br/',runScripts:'outside-only'}),w=dom.window,d=w.document;
+ try{
+  Object.defineProperty(d,'hidden',{get:()=>false});w.matchMedia=()=>({matches:false,addEventListener(){}});
+  let now=Date.parse('2026-12-11T12:49:59-03:00'),tick;w.Date.now=()=>now;w.setInterval=fn=>{tick=fn;return 1};w.clearInterval=()=>{};
+  w.fetch=async()=>({ok:true,json:async()=>JSON.parse(read('laff-2026-s2/data.json'))});
+  vm.runInContext(read('js/home-laff-s2.js'),dom.getInternalVMContext());await sleep();await sleep();
+  const card=d.getElementById('home-laff-broadcast'),selection=d.getElementById('home-laff-selection');
+  assert.match(selection.textContent,/Seleção da semana/);assert.equal(selection.querySelectorAll('.home-laff-selection-player').length,5);assert.match(selection.textContent,/WILL7/);
+  assert.match(card.textContent,/GRUPO B × GRUPO D/);assert(card.querySelector('.home-laff-clock'));assert(!card.querySelector('.home-laff-watch'));
+  now=Date.parse('2026-12-11T12:50:00-03:00');tick();assert(card.querySelector('.home-laff-watch'));assert(!card.querySelector('.home-laff-clock'));
+  now=Date.parse('2026-12-11T16:05:00-03:00');tick();assert(!card.querySelector('.home-laff-watch'));assert.match(card.textContent,/GRUPO A × GRUPO D/);
+  now=Date.parse('2026-12-13T16:05:00-03:00');tick();assert.match(card.textContent,/Nenhuma próxima rodada/);
+ }finally{w.close()}
+});
