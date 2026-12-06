@@ -1,0 +1,2043 @@
+{
+  "edition": "LAFF 2026 S2",
+  "updatedAt": "2026-12-06",
+  "source": "[EXT] Stats - Free Fire LAFF 2026-2 (3 CSVs)",
+  "teams": [
+    {
+      "id": 1,
+      "group": "A",
+      "name": "LOOPS",
+      "points": 217,
+      "booyahs": 5,
+      "kills": 129,
+      "matches": 12
+    },
+    {
+      "id": 2,
+      "group": "A",
+      "name": "VISION STCZ",
+      "points": 174,
+      "booyahs": 1,
+      "kills": 107,
+      "matches": 12
+    },
+    {
+      "id": 3,
+      "group": "A",
+      "name": "DUX INVICTUS",
+      "points": 165,
+      "booyahs": 1,
+      "kills": 91,
+      "matches": 12
+    },
+    {
+      "id": 4,
+      "group": "C",
+      "name": "FURY UNITED",
+      "points": 135,
+      "booyahs": 0,
+      "kills": 78,
+      "matches": 12
+    },
+    {
+      "id": 5,
+      "group": "A",
+      "name": "CIVIS SPORTS",
+      "points": 133,
+      "booyahs": 2,
+      "kills": 73,
+      "matches": 12
+    },
+    {
+      "id": 6,
+      "group": "B",
+      "name": "TL RISE",
+      "points": 132,
+      "booyahs": 1,
+      "kills": 95,
+      "matches": 6
+    },
+    {
+      "id": 7,
+      "group": "A",
+      "name": "FUTURY E-SPORTS",
+      "points": 130,
+      "booyahs": 0,
+      "kills": 88,
+      "matches": 12
+    },
+    {
+      "id": 8,
+      "group": "C",
+      "name": "SIX EIGHT",
+      "points": 129,
+      "booyahs": 1,
+      "kills": 93,
+      "matches": 12
+    },
+    {
+      "id": 9,
+      "group": "C",
+      "name": "VASCO E-SPORTS",
+      "points": 129,
+      "booyahs": 0,
+      "kills": 73,
+      "matches": 12
+    },
+    {
+      "id": 10,
+      "group": "D",
+      "name": "TEAM ANTISOCIAL",
+      "points": 124,
+      "booyahs": 3,
+      "kills": 67,
+      "matches": 6
+    },
+    {
+      "id": 11,
+      "group": "C",
+      "name": "MAZE GG",
+      "points": 117,
+      "booyahs": 0,
+      "kills": 66,
+      "matches": 12
+    },
+    {
+      "id": 12,
+      "group": "C",
+      "name": "K9 E-SPORTS",
+      "points": 116,
+      "booyahs": 0,
+      "kills": 72,
+      "matches": 12
+    },
+    {
+      "id": 13,
+      "group": "D",
+      "name": "LEOPARDOS RUSH AC",
+      "points": 112,
+      "booyahs": 2,
+      "kills": 67,
+      "matches": 6
+    },
+    {
+      "id": 14,
+      "group": "B",
+      "name": "KBM! FDS",
+      "points": 105,
+      "booyahs": 0,
+      "kills": 70,
+      "matches": 6
+    },
+    {
+      "id": 15,
+      "group": "C",
+      "name": "SANA ESPORTES",
+      "points": 103,
+      "booyahs": 0,
+      "kills": 61,
+      "matches": 12
+    },
+    {
+      "id": 16,
+      "group": "A",
+      "name": "OUTPLAY",
+      "points": 98,
+      "booyahs": 0,
+      "kills": 55,
+      "matches": 12
+    },
+    {
+      "id": 17,
+      "group": "D",
+      "name": "A NOVA ORDEM",
+      "points": 80,
+      "booyahs": 0,
+      "kills": 53,
+      "matches": 6
+    },
+    {
+      "id": 18,
+      "group": "B",
+      "name": "CPT VOX ACADEMY",
+      "points": 77,
+      "booyahs": 1,
+      "kills": 43,
+      "matches": 6
+    },
+    {
+      "id": 19,
+      "group": "B",
+      "name": "PHOENIX HAWK",
+      "points": 72,
+      "booyahs": 0,
+      "kills": 59,
+      "matches": 6
+    },
+    {
+      "id": 20,
+      "group": "B",
+      "name": "BELLIGOL",
+      "points": 62,
+      "booyahs": 1,
+      "kills": 24,
+      "matches": 6
+    },
+    {
+      "id": 21,
+      "group": "D",
+      "name": "TET",
+      "points": 52,
+      "booyahs": 0,
+      "kills": 30,
+      "matches": 6
+    },
+    {
+      "id": 22,
+      "group": "D",
+      "name": "REAL SD6",
+      "points": 50,
+      "booyahs": 0,
+      "kills": 29,
+      "matches": 6
+    },
+    {
+      "id": 23,
+      "group": "D",
+      "name": "RS GAMING",
+      "points": 43,
+      "booyahs": 0,
+      "kills": 24,
+      "matches": 6
+    },
+    {
+      "id": 24,
+      "group": "B",
+      "name": "ALT F4",
+      "points": 41,
+      "booyahs": 0,
+      "kills": 23,
+      "matches": 6
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-04",
+      "rows": [
+        {
+          "teamId": 1,
+          "drops": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              10
+            ]
+          ]
+        },
+        {
+          "teamId": 5,
+          "drops": [
+            [
+              4,
+              3
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "teamId": 16,
+          "drops": [
+            [
+              3,
+              7
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        },
+        {
+          "teamId": 7,
+          "drops": [
+            [
+              5,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              7,
+              10
+            ]
+          ]
+        },
+        {
+          "teamId": 3,
+          "drops": [
+            [
+              12,
+              20
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "teamId": 2,
+          "drops": [
+            [
+              9,
+              6
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "teamId": 19,
+          "drops": [
+            [
+              1,
+              15
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              1,
+              18
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              18
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "teamId": 18,
+          "drops": [
+            [
+              6,
+              6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              12,
+              10
+            ]
+          ]
+        },
+        {
+          "teamId": 14,
+          "drops": [
+            [
+              2,
+              13
+            ],
+            [
+              9,
+              18
+            ],
+            [
+              8,
+              16
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "teamId": 24,
+          "drops": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              9,
+              4
+            ]
+          ]
+        },
+        {
+          "teamId": 6,
+          "drops": [
+            [
+              8,
+              13
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              12,
+              29
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              6,
+              32
+            ]
+          ]
+        },
+        {
+          "teamId": 20,
+          "drops": [
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-05",
+      "rows": [
+        {
+          "teamId": 4,
+          "drops": [
+            [
+              6,
+              12
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              3,
+              8
+            ]
+          ]
+        },
+        {
+          "teamId": 8,
+          "drops": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              4,
+              9
+            ]
+          ]
+        },
+        {
+          "teamId": 9,
+          "drops": [
+            [
+              8,
+              10
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        {
+          "teamId": 12,
+          "drops": [
+            [
+              0,
+              1
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "teamId": 15,
+          "drops": [
+            [
+              5,
+              6
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "teamId": 11,
+          "drops": [
+            [
+              9,
+              11
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              6,
+              5
+            ]
+          ]
+        },
+        {
+          "teamId": 10,
+          "drops": [
+            [
+              12,
+              17
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              7,
+              8
+            ]
+          ]
+        },
+        {
+          "teamId": 17,
+          "drops": [
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              9,
+              21
+            ]
+          ]
+        },
+        {
+          "teamId": 13,
+          "drops": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              9,
+              18
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              12,
+              18
+            ]
+          ]
+        },
+        {
+          "teamId": 21,
+          "drops": [
+            [
+              7,
+              6
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "teamId": 22,
+          "drops": [
+            [
+              1,
+              1
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "teamId": 23,
+          "drops": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              8,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-12-06",
+      "rows": [
+        {
+          "teamId": 1,
+          "drops": [
+            [
+              12,
+              15
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              12,
+              21
+            ],
+            [
+              12,
+              11
+            ]
+          ]
+        },
+        {
+          "teamId": 5,
+          "drops": [
+            [
+              1,
+              0
+            ],
+            [
+              12,
+              21
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        {
+          "teamId": 16,
+          "drops": [
+            [
+              9,
+              10
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "teamId": 7,
+          "drops": [
+            [
+              6,
+              11
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              6,
+              8
+            ]
+          ]
+        },
+        {
+          "teamId": 3,
+          "drops": [
+            [
+              3,
+              5
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "teamId": 2,
+          "drops": [
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              4,
+              15
+            ]
+          ]
+        },
+        {
+          "teamId": 4,
+          "drops": [
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        },
+        {
+          "teamId": 8,
+          "drops": [
+            [
+              5,
+              13
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "teamId": 9,
+          "drops": [
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "teamId": 12,
+          "drops": [
+            [
+              4,
+              6
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              17
+            ],
+            [
+              5,
+              20
+            ],
+            [
+              7,
+              4
+            ]
+          ]
+        },
+        {
+          "teamId": 15,
+          "drops": [
+            [
+              8,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        },
+        {
+          "teamId": 11,
+          "drops": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "players": [
+    {
+      "name": "WILL7",
+      "kills": 42,
+      "teamId": 2,
+      "uid": "201709837",
+      "matches": 12
+    },
+    {
+      "name": "Vtega",
+      "kills": 40,
+      "teamId": 1,
+      "uid": "198288938",
+      "matches": 12
+    },
+    {
+      "name": "Vitin9",
+      "kills": 37,
+      "teamId": 8,
+      "uid": "491083606",
+      "matches": 12
+    },
+    {
+      "name": "LOST21",
+      "kills": 36,
+      "teamId": 1,
+      "uid": "358779569",
+      "matches": 12
+    },
+    {
+      "name": "DREY22",
+      "kills": 33,
+      "teamId": 8,
+      "uid": "1746992759",
+      "matches": 12
+    },
+    {
+      "name": "Lose7:)",
+      "kills": 32,
+      "teamId": 6,
+      "uid": "250807513",
+      "matches": 6
+    },
+    {
+      "name": "brota10",
+      "kills": 31,
+      "teamId": 1,
+      "uid": "753874823",
+      "matches": 12
+    },
+    {
+      "name": "Nextwp7",
+      "kills": 29,
+      "teamId": 7,
+      "uid": "72946406",
+      "matches": 12
+    },
+    {
+      "name": "Kazuma",
+      "kills": 29,
+      "teamId": 11,
+      "uid": "183934755",
+      "matches": 12
+    },
+    {
+      "name": "Lobatozk",
+      "kills": 29,
+      "teamId": 3,
+      "uid": "945596420",
+      "matches": 12
+    },
+    {
+      "name": "roveX",
+      "kills": 28,
+      "teamId": 5,
+      "uid": "8029300681",
+      "matches": 12
+    },
+    {
+      "name": "DVzin7zz",
+      "kills": 27,
+      "teamId": 6,
+      "uid": "1844474112",
+      "matches": 6
+    },
+    {
+      "name": "Master77",
+      "kills": 26,
+      "teamId": 14,
+      "uid": "129718289",
+      "matches": 6
+    },
+    {
+      "name": "GUIFOX7",
+      "kills": 25,
+      "teamId": 3,
+      "uid": "149569059",
+      "matches": 12
+    },
+    {
+      "name": "Brisa7",
+      "kills": 25,
+      "teamId": 9,
+      "uid": "194681949",
+      "matches": 12
+    },
+    {
+      "name": "Aline2K",
+      "kills": 25,
+      "teamId": 4,
+      "uid": "197048237",
+      "matches": 12
+    },
+    {
+      "name": "Mgx88",
+      "kills": 25,
+      "teamId": 4,
+      "uid": "271205339",
+      "matches": 12
+    },
+    {
+      "name": "jv7awp",
+      "kills": 24,
+      "teamId": 12,
+      "uid": "319586765",
+      "matches": 11
+    },
+    {
+      "name": "R7xy",
+      "kills": 24,
+      "teamId": 3,
+      "uid": "364062763",
+      "matches": 12
+    },
+    {
+      "name": "ThK1ng7",
+      "kills": 24,
+      "teamId": 7,
+      "uid": "815191634",
+      "matches": 11
+    },
+    {
+      "name": "KINGZJ",
+      "kills": 24,
+      "teamId": 2,
+      "uid": "894234368",
+      "matches": 12
+    },
+    {
+      "name": "Nice69",
+      "kills": 24,
+      "teamId": 9,
+      "uid": "1870383525",
+      "matches": 12
+    },
+    {
+      "name": "seven7z",
+      "kills": 23,
+      "teamId": 7,
+      "uid": "634680640",
+      "matches": 11
+    },
+    {
+      "name": "Zetsu9",
+      "kills": 23,
+      "teamId": 5,
+      "uid": "9101712234",
+      "matches": 12
+    },
+    {
+      "name": "Carlinwp21",
+      "kills": 22,
+      "teamId": 19,
+      "uid": "146211306",
+      "matches": 6
+    },
+    {
+      "name": "Jvrawp7",
+      "kills": 22,
+      "teamId": 2,
+      "uid": "183439025",
+      "matches": 12
+    },
+    {
+      "name": "Pão7",
+      "kills": 22,
+      "teamId": 1,
+      "uid": "215423373",
+      "matches": 12
+    },
+    {
+      "name": "BALLA7",
+      "kills": 22,
+      "teamId": 13,
+      "uid": "312324773",
+      "matches": 6
+    },
+    {
+      "name": "Nicolas",
+      "kills": 20,
+      "teamId": 15,
+      "uid": "111684122",
+      "matches": 12
+    },
+    {
+      "name": "xGuto7",
+      "kills": 20,
+      "teamId": 10,
+      "uid": "627599785",
+      "matches": 6
+    },
+    {
+      "name": "DENE10",
+      "kills": 19,
+      "teamId": 11,
+      "uid": "254758323",
+      "matches": 12
+    },
+    {
+      "name": "Vtn10",
+      "kills": 19,
+      "teamId": 12,
+      "uid": "582353907",
+      "matches": 12
+    },
+    {
+      "name": "Kaio7",
+      "kills": 19,
+      "teamId": 2,
+      "uid": "653992506",
+      "matches": 12
+    },
+    {
+      "name": "Ronizin",
+      "kills": 19,
+      "teamId": 6,
+      "uid": "7272204774",
+      "matches": 6
+    },
+    {
+      "name": "LucasAWP",
+      "kills": 18,
+      "teamId": 4,
+      "uid": "11533113",
+      "matches": 12
+    },
+    {
+      "name": "fnx04",
+      "kills": 18,
+      "teamId": 10,
+      "uid": "345639846",
+      "matches": 6
+    },
+    {
+      "name": "Juca10xL",
+      "kills": 18,
+      "teamId": 14,
+      "uid": "367306591",
+      "matches": 6
+    },
+    {
+      "name": "BAHIAZ7",
+      "kills": 18,
+      "teamId": 10,
+      "uid": "446801958",
+      "matches": 6
+    },
+    {
+      "name": "Yann7awp",
+      "kills": 17,
+      "teamId": 14,
+      "uid": "78865147",
+      "matches": 6
+    },
+    {
+      "name": "Luan7",
+      "kills": 17,
+      "teamId": 12,
+      "uid": "147670629",
+      "matches": 12
+    },
+    {
+      "name": "JAPA7",
+      "kills": 17,
+      "teamId": 13,
+      "uid": "250744099",
+      "matches": 6
+    },
+    {
+      "name": "SEUPAI",
+      "kills": 17,
+      "teamId": 17,
+      "uid": "259728482",
+      "matches": 6
+    },
+    {
+      "name": "rdzzking",
+      "kills": 17,
+      "teamId": 6,
+      "uid": "2124843432",
+      "matches": 6
+    },
+    {
+      "name": "Fpzete",
+      "kills": 17,
+      "teamId": 17,
+      "uid": "6920591634",
+      "matches": 6
+    },
+    {
+      "name": "SANA.FOX9",
+      "kills": 16,
+      "teamId": 15,
+      "uid": "7362011147",
+      "matches": 12
+    },
+    {
+      "name": "AZY",
+      "kills": 15,
+      "teamId": 16,
+      "uid": "27863146",
+      "matches": 12
+    },
+    {
+      "name": "THEUS7",
+      "kills": 15,
+      "teamId": 16,
+      "uid": "104348100",
+      "matches": 12
+    },
+    {
+      "name": "2eni",
+      "kills": 15,
+      "teamId": 18,
+      "uid": "207170994",
+      "matches": 6
+    },
+    {
+      "name": "BNK",
+      "kills": 15,
+      "teamId": 13,
+      "uid": "492001662",
+      "matches": 6
+    },
+    {
+      "name": "Ousadin",
+      "kills": 14,
+      "teamId": 16,
+      "uid": "463158647",
+      "matches": 12
+    },
+    {
+      "name": "FXZN7",
+      "kills": 14,
+      "teamId": 15,
+      "uid": "13676162764",
+      "matches": 12
+    },
+    {
+      "name": "RZN7",
+      "kills": 13,
+      "teamId": 9,
+      "uid": "10413750",
+      "matches": 12
+    },
+    {
+      "name": "PETERBOT",
+      "kills": 13,
+      "teamId": 13,
+      "uid": "191052692",
+      "matches": 6
+    },
+    {
+      "name": "Joker7",
+      "kills": 13,
+      "teamId": 3,
+      "uid": "210085101",
+      "matches": 12
+    },
+    {
+      "name": "Ruan.x77",
+      "kills": 13,
+      "teamId": 18,
+      "uid": "241605256",
+      "matches": 6
+    },
+    {
+      "name": "itzking1",
+      "kills": 13,
+      "teamId": 19,
+      "uid": "340536571",
+      "matches": 6
+    },
+    {
+      "name": "hog.xl",
+      "kills": 12,
+      "teamId": 8,
+      "uid": "313869100",
+      "matches": 11
+    },
+    {
+      "name": "wlz.r7",
+      "kills": 12,
+      "teamId": 12,
+      "uid": "1798811530",
+      "matches": 12
+    },
+    {
+      "name": "Mk7",
+      "kills": 11,
+      "teamId": 11,
+      "uid": "202466857",
+      "matches": 12
+    },
+    {
+      "name": "Addy7",
+      "kills": 11,
+      "teamId": 8,
+      "uid": "463576681",
+      "matches": 11
+    },
+    {
+      "name": "Pollux23",
+      "kills": 11,
+      "teamId": 10,
+      "uid": "495954970",
+      "matches": 6
+    },
+    {
+      "name": "ASTROWQ",
+      "kills": 11,
+      "teamId": 17,
+      "uid": "671663366",
+      "matches": 6
+    },
+    {
+      "name": "NEYwp",
+      "kills": 11,
+      "teamId": 9,
+      "uid": "881391899",
+      "matches": 12
+    },
+    {
+      "name": "TERROR",
+      "kills": 11,
+      "teamId": 15,
+      "uid": "1184038573",
+      "matches": 12
+    },
+    {
+      "name": "jpx7",
+      "kills": 11,
+      "teamId": 16,
+      "uid": "1987468072",
+      "matches": 12
+    },
+    {
+      "name": "Goabe7",
+      "kills": 10,
+      "teamId": 5,
+      "uid": "50194347",
+      "matches": 12
+    },
+    {
+      "name": "ITALO7",
+      "kills": 10,
+      "teamId": 21,
+      "uid": "431899074",
+      "matches": 5
+    },
+    {
+      "name": "RochaX",
+      "kills": 10,
+      "teamId": 4,
+      "uid": "704767242",
+      "matches": 12
+    },
+    {
+      "name": "roger7x",
+      "kills": 10,
+      "teamId": 22,
+      "uid": "1520286280",
+      "matches": 6
+    },
+    {
+      "name": "MEQTREFF",
+      "kills": 9,
+      "teamId": 23,
+      "uid": "113421854",
+      "matches": 6
+    },
+    {
+      "name": "Bolacha1",
+      "kills": 9,
+      "teamId": 14,
+      "uid": "243059253",
+      "matches": 6
+    },
+    {
+      "name": "Shotzzrx",
+      "kills": 9,
+      "teamId": 19,
+      "uid": "1392576022",
+      "matches": 6
+    },
+    {
+      "name": "Menor7",
+      "kills": 9,
+      "teamId": 5,
+      "uid": "9748686739",
+      "matches": 11
+    },
+    {
+      "name": "Keven7!",
+      "kills": 8,
+      "teamId": 21,
+      "uid": "131727789",
+      "matches": 6
+    },
+    {
+      "name": "YOKO7",
+      "kills": 8,
+      "teamId": 22,
+      "uid": "287320042",
+      "matches": 4
+    },
+    {
+      "name": "Prozin7",
+      "kills": 8,
+      "teamId": 17,
+      "uid": "317741539",
+      "matches": 6
+    },
+    {
+      "name": "Duvolt10",
+      "kills": 8,
+      "teamId": 18,
+      "uid": "869719827",
+      "matches": 6
+    },
+    {
+      "name": "rojao",
+      "kills": 8,
+      "teamId": 19,
+      "uid": "1705877716",
+      "matches": 2
+    },
+    {
+      "name": "Andrade7",
+      "kills": 8,
+      "teamId": 20,
+      "uid": "2196373582",
+      "matches": 6
+    },
+    {
+      "name": "kgx7",
+      "kills": 7,
+      "teamId": 18,
+      "uid": "18993449",
+      "matches": 6
+    },
+    {
+      "name": "Andrey",
+      "kills": 7,
+      "teamId": 20,
+      "uid": "139144397",
+      "matches": 6
+    },
+    {
+      "name": "ISO21",
+      "kills": 7,
+      "teamId": 11,
+      "uid": "170374014",
+      "matches": 12
+    },
+    {
+      "name": "Silva",
+      "kills": 7,
+      "teamId": 24,
+      "uid": "592622044",
+      "matches": 6
+    },
+    {
+      "name": "dx7!",
+      "kills": 7,
+      "teamId": 23,
+      "uid": "1196290174",
+      "matches": 6
+    },
+    {
+      "name": "Cachorin7",
+      "kills": 7,
+      "teamId": 19,
+      "uid": "2085847062",
+      "matches": 4
+    },
+    {
+      "name": "pezeffx",
+      "kills": 7,
+      "teamId": 7,
+      "uid": "2801357255",
+      "matches": 8
+    },
+    {
+      "name": "Chico9",
+      "kills": 6,
+      "teamId": 22,
+      "uid": "163628003",
+      "matches": 6
+    },
+    {
+      "name": "celyxl",
+      "kills": 6,
+      "teamId": 24,
+      "uid": "417491871",
+      "matches": 6
+    },
+    {
+      "name": "Rock7gg",
+      "kills": 6,
+      "teamId": 21,
+      "uid": "817431340",
+      "matches": 6
+    },
+    {
+      "name": "Theus29",
+      "kills": 6,
+      "teamId": 24,
+      "uid": "7859419567",
+      "matches": 6
+    },
+    {
+      "name": "Santsx11",
+      "kills": 5,
+      "teamId": 7,
+      "uid": "92182971",
+      "matches": 6
+    },
+    {
+      "name": "Jnqr",
+      "kills": 5,
+      "teamId": 20,
+      "uid": "189136299",
+      "matches": 4
+    },
+    {
+      "name": "GUXTA",
+      "kills": 5,
+      "teamId": 23,
+      "uid": "299274121",
+      "matches": 6
+    },
+    {
+      "name": "Batata9",
+      "kills": 5,
+      "teamId": 22,
+      "uid": "681405401",
+      "matches": 6
+    },
+    {
+      "name": "Strox7!",
+      "kills": 5,
+      "teamId": 21,
+      "uid": "1730817210",
+      "matches": 6
+    },
+    {
+      "name": "dav1rcX!",
+      "kills": 4,
+      "teamId": 24,
+      "uid": "281900531",
+      "matches": 6
+    },
+    {
+      "name": "Wzk",
+      "kills": 3,
+      "teamId": 20,
+      "uid": "147595277",
+      "matches": 6
+    },
+    {
+      "name": "Henry 10",
+      "kills": 3,
+      "teamId": 5,
+      "uid": "493149478",
+      "matches": 1
+    },
+    {
+      "name": "AgaerriZ",
+      "kills": 3,
+      "teamId": 23,
+      "uid": "2357878391",
+      "matches": 6
+    },
+    {
+      "name": "Guii",
+      "kills": 1,
+      "teamId": 20,
+      "uid": "1669793687",
+      "matches": 2
+    },
+    {
+      "name": "gn7.wp",
+      "kills": 1,
+      "teamId": 21,
+      "uid": "2703340424",
+      "matches": 1
+    },
+    {
+      "name": "Luan22",
+      "kills": 0,
+      "teamId": 22,
+      "uid": "46833389",
+      "matches": 2
+    },
+    {
+      "name": "chshoww$",
+      "kills": 0,
+      "teamId": 12,
+      "uid": "1077676751",
+      "matches": 1
+    },
+    {
+      "name": "Prozin7x",
+      "kills": 0,
+      "teamId": 8,
+      "uid": "6746037047",
+      "matches": 2
+    }
+  ],
+  "schedule": [
+    {
+      "day": 4,
+      "date": "2026-12-11",
+      "groups": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-12-12",
+      "groups": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "day": 6,
+      "date": "2026-12-13",
+      "groups": [
+        "B",
+        "C"
+      ]
+    }
+  ]
+}
