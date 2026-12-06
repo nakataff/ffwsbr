@@ -657,6 +657,12 @@
 <div class="container">
   
  <div id="home" class="page active">
+    <section id="home-laff-s2-results" aria-label="LAFF 2026 S2" style="margin:12px 0 18px;padding:16px;border:1px solid #29445d;border-radius:12px;background:#102034">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="/laff.webp" width="46" height="46" alt="LAFF" style="object-fit:contain"><div style="flex:1"><strong style="color:#eff7ff">LAFF 2026 S2</strong><div id="home-laff-s2-status" style="font-size:.8rem;color:#9dbad0">Classificatória em andamento</div></div><a href="/laff-2026-s2/" style="color:#75dfff;font-weight:800;font-size:.83rem">Ver competição</a></div>
+      <div id="home-laff-s2-leaders" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:.8rem"><a href="/laff-2026-s2/#classificacao">Tabela geral</a><a href="/laff-2026-s2/#diarias">Resultados diários</a><a href="/laff-2026-s2/#abates">Ranking de abates</a></div>
+    </section>
+
 
     <div id="news-hero-container" style="margin-bottom: 25px;"></div>
 
@@ -2045,7 +2051,7 @@
 
 
 <script defer src="js/player-photo-resolver.min.js?v=20261029-laff-photos-v1"></script>
-<script defer src="/js/shared-navigation.js?v=20261203-notas-v1"></script>
+<script defer src="/js/shared-navigation.js?v=20261206-laff-s2-results"></script>
 <script defer src="js/site-shell-fast.min.js?v=20261203-ewc-logo-v1"></script>
 <script defer src="js/site-back-navigation.min.js?v=20261201-historico"></script>
 <script defer src="js/search-fast.min.js?v=20261018-search-no-flicker-v2"></script>
@@ -2075,6 +2081,6 @@
 <script defer src="js/home-support.js?v=20261123-publi-v1"></script>
 <button id="home-chat-launch" type="button" aria-label="Abrir chat global" hidden>Chat global</button>
 <script type="module" src="/js/home-chat-launch.mjs?v=20261111-home-v1"></script><script type="module" src="/js/career-public.js?v=20261021-tournament-assets-v1"></script>
-</body>
+<script>(function(){const mount=document.getElementById('home-laff-s2-results');if(!mount)return;let loaded=false;const run=()=>{if(loaded||!document.getElementById('home')?.classList.contains('active'))return;loaded=true;fetch('/laff-2026-s2/data.json?v=20261206-day3').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{document.getElementById('home-laff-s2-status').textContent=d.days.length+' dias concluídos · '+d.teams.length+' equipes';const out=document.getElementById('home-laff-s2-leaders');d.teams.slice(0,3).forEach((t,i)=>{const item=document.createElement('span');item.style.cssText='padding:7px 10px;border:1px solid #29445d;border-radius:7px;font-size:.78rem;color:#e7f4ff';item.textContent=(i+1)+'º '+t.name+' · '+t.points+' pts';out.append(item)})}).catch(()=>{loaded=false})};run();window.addEventListener('hashchange',()=>setTimeout(run,0));})();</script></body>
 </html>
 
