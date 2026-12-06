@@ -4,8 +4,8 @@
 const aliases={'CIVIS SPORTS':'CIVIS','TEAM ANTISOCIAL':'ANTISOCIAL TEAM','VASCO E-SPORTS':'VASCO ESPORTS','MAZE GG':'MAZE','KBM! FDS':'KABUM! FDS'};
 const original=window.cffResolveTeamLogo;
 window.cffResolveTeamLogo=(name,...args)=>original?.(aliases[name]||name,...args)||'escudo.webp';
-let pending;
-const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261206-day3').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).catch(e=>{pending=null;throw e}));
+let pending,snapshot;
+const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261206-day3').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
 const cache=new Map;
 async function read(path){
  const file=String(path).split('?')[0].split('/').pop();
@@ -23,15 +23,23 @@ async function read(path){
 window.CFF_LAFF_EDITION={split:2,read,load};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=v=>v.split('-').reverse().join('/');
-let chosen=1,drop=0;
-async function daily(){
- const root=document.getElementById('laff-diarias-content');if(!root)return;
- try{const d=await load();const day=d.days.find(x=>x.day===chosen)||d.days[0],names=new Map(d.teams.map(t=>[t.id,t.name]));const rows=day.rows.map(r=>{const drops=drop?[r.drops[drop-1]]:r.drops;return {name:names.get(r.teamId),drops,k:drops.reduce((a,b)=>a+b[1],0),p:drops.reduce((a,b)=>a+b[0],0),b:drops.filter(x=>x[0]===12).length}}).sort((a,b)=>b.k+b.p-a.k-a.p||b.b-a.b||b.k-a.k);
- root.innerHTML='<section class="laff-panel"><div class="laff-section-head"><h2>Tabelas diárias</h2></div><div class="laff-phase-tabs">'+d.days.map(x=>'<button type="button" class="laff-phase-tab '+(x.day===chosen?'is-active':'')+'" data-day="'+x.day+'">Dia '+x.day+' · '+date(x.date)+'</button>').join('')+'</div><div class="laff-rk-field"><label for="laff-day-drop">Queda:</label><select id="laff-day-drop" class="laff-rk-select">'+[0,1,2,3,4,5,6].map(x=>'<option value="'+x+'" '+(x===drop?'selected':'')+'>'+(x?'Queda '+x:'Todas')+'</option>').join('')+'</select></div><div class="table-container"><table class="laff-table qual-table"><thead><tr>'+['#','Equipe',...(drop?[]:[1,2,3,4,5,6].map(x=>'Q'+x+' P/K')),'B!','K','PTS'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td class="laff-table-team"><button class="qual-team" type="button" data-qual-team="'+esc(r.name)+'"><img width="26" height="26" src="'+esc(window.cffResolveTeamLogo(r.name))+'" alt=""><span>'+esc(r.name)+'</span></button></td>'+ (drop?'':r.drops.map(x=>'<td>'+x.join('/')+'</td>').join(''))+'<td>'+r.b+'</td><td>'+r.k+'</td><td>'+(r.k+r.p)+'</td></tr>').join('')+'</tbody></table></div><p class="laff-view-note">P/K = pontos de colocação / abates.</p></section>';
- root.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{chosen=Number(b.dataset.day);drop=0;daily()});root.querySelector('select').onchange=e=>{drop=Number(e.target.value);daily()};
- }catch(e){root.textContent='Não foi possível carregar os resultados diários.'}
+let chosen=0,drop=0;
+function qualifier(teams){
+ const d=snapshot;if(!d)return window.renderLaffQualifier(teams,{openTeam:true});
+ const day=d.days.find(x=>x.day===chosen);
+ if(!day){chosen=0;drop=0}
+ const opts=(values,selected)=>values.map(([v,l])=>'<option value="'+v+'"'+(v===selected?' selected':'')+'>'+esc(l)+'</option>').join('');
+ const max=day?Math.max(0,...day.rows.map(r=>r.drops.length)):0;
+ if(drop>max)drop=0;
+ const names=new Map(d.teams.map(t=>[t.id,t]));
+ const rows=day?day.rows.map(r=>{const t=names.get(r.teamId),drops=drop?r.drops.slice(drop-1,drop):r.drops;return {name:t.name,group:t.group,logo:window.cffResolveTeamLogo(t.name),matches:drops.length,points:drops.reduce((a,b)=>a+b[0]+b[1],0),kills:drops.reduce((a,b)=>a+b[1],0),booyahs:drops.filter(x=>x[0]===12).length}}).filter(r=>r.matches).sort((a,b)=>b.points-a.points||b.booyahs-a.booyahs||b.kills-a.kills):teams;
+ const label=day?'Dia '+day.day+(drop?' · Queda '+drop:' · Todas as quedas'):'';
+ return '<div data-laff-period><div class="laff-period-filters"><label for="laff-day-filter">Dia<select id="laff-day-filter">'+opts([[0,'Todos os dias'],...d.days.map(x=>[x.day,'Dia '+x.day+' · '+date(x.date)])],chosen)+'</select></label><label for="laff-drop-filter">Queda<select id="laff-drop-filter"'+(!day?' disabled':'')+'>'+opts([[0,'Todas as quedas'],...Array.from({length:max},(_,i)=>[i+1,'Queda '+(i+1)])],drop)+'</select></label>'+(day?'<button type="button" class="btn-mini" data-laff-period-reset>Limpar filtros</button>':'')+'</div>'+window.renderLaffQualifier(rows,{openTeam:true,periodLabel:label})+(drop?'<p class="laff-view-note">A ordem considera a pontuação da queda; não representa necessariamente a colocação de sobrevivência.</p>':'')+'</div>';
 }
-window.CFF_LAFF_EDITION.daily=daily;
+window.CFF_LAFF_EDITION.qualifier=qualifier;
+function redraw(){const current=document.querySelector('[data-laff-period]');if(!current||!snapshot)return;const teams=snapshot.teams.map(t=>({...t,logo:window.cffResolveTeamLogo(t.name)}));current.outerHTML=qualifier(teams)}
+document.addEventListener('change',e=>{if(e.target.id==='laff-day-filter'){chosen=Number(e.target.value);drop=0;redraw()}else if(e.target.id==='laff-drop-filter'){drop=Number(e.target.value);redraw()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-laff-period-reset]')){chosen=0;drop=0;redraw()}});
 window.CFF_LAFF_EDITION.player=async(name,team)=>{
  const d=await load(),t=d.teams.find(t=>t.name===team),p=d.players.find(p=>p.name===name&&p.teamId===t?.id);if(!p)return;
  window.navigate('laff-player-profile');
