@@ -112,3 +112,27 @@ test('LAFF selections and rosters reuse existing portraits with one static map a
   assert.deepEqual(f.errors,[]);
  }finally{f.close();}
 });
+
+test('S2 reuses S1 views with isolated data, logos and all subpages',async()=>{
+ const dom=new JSDOM(read('laff-2026-s2/index.html'),{url:'https://centralfreefire.com.br/laff-2026-s2/#equipes',runScripts:'outside-only',pretendToBeVisual:true});
+ const w=dom.window,calls=[];try{
+ w.alert=()=>{};w.scrollTo=()=>{};w.fetch=async url=>{const p=decodeURI(new URL(String(url),w.location.href).pathname).slice(1);calls.push(p);assert(!p.startsWith('dados laff/'),'S1 data leaked into S2');const text=read(p);return {ok:true,text:async()=>text,json:async()=>JSON.parse(text)}};
+ await wait(0);
+ for(const p of ['js/team-logo-resolver.min.js','js/player-photo-resolver.min.js','js/laff-classificatoria.js','js/laff-s2-data.js','js/laff-season-router.js','js/laff-pages.js','js/laff.min.js'])w.eval(read(p));
+ await w.loadLAFFData();await wait(300);
+ const d=w.document,go=async hash=>{w.location.hash=hash;await wait(350)};
+ assert.equal(d.querySelectorAll('.laff-participant-card').length,24);
+ assert.equal(w.getLAFFPlayers().length,104);
+ assert(w.cffResolveTeamLogo('CIVIS SPORTS').includes('Civis.webp'));assert(w.cffResolveTeamLogo('TEAM ANTISOCIAL').includes('ast.webp'));
+ await go('#abates');assert.equal(d.querySelectorAll('.laff-kills-table tbody tr').length,104);assert(d.querySelector('.laff-kills-table tbody tr').textContent.includes('WILL7'));assert(d.querySelector('.laff-kills-table tbody tr').textContent.includes('42'));assert(!d.querySelector('.laff-kills-table thead').textContent.includes('ID'));
+ await go('#classificacao');assert.equal(d.querySelectorAll('.laff-classificacao-table tbody tr').length,24);assert(d.querySelector('.laff-classificacao-table tbody tr').textContent.includes('217'));
+ w.cffSetLAFFTablePhase('final');await wait(80);assert(d.querySelector('#laff-classificatoria-content').textContent.includes('ainda não foram publicados'));
+ await go('#diarias');assert.equal(d.querySelectorAll('#laff-diarias-content tbody tr').length,12);
+ await go('#datas');assert(d.querySelector('#laff-datas-content').textContent.includes('11/12/2026'));assert(!d.querySelector('#laff-datas-content').textContent.includes('28 de junho'));
+ await go('#stats');assert.equal(d.querySelectorAll('#laff-stats-content [data-laff-ranking-card]').length,3);
+ await go('#selecoes');assert(d.querySelector('#laff-selecoes-content').textContent.includes('WILL7'));
+ await w.openLAFFTeamProfile('CIVIS SPORTS');await wait(100);assert(d.querySelector('#laff-team-profile-content').textContent.includes('133'));
+ await w.openLAFFPlayerProfile('roveX','CIVIS SPORTS');await wait(100);assert(d.querySelector('#laff-player-profile-content').textContent.includes('28'));
+ assert.equal(calls.filter(p=>p==='laff-2026-s2/data.json').length,1);
+ }finally{w.close()}
+});
