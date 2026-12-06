@@ -1,7 +1,21 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-06",
   "entries": [
+    {
+      "id": "2026-12-06-laff-edicoes",
+      "date": "2026-12-06",
+      "category": "LAFF",
+      "kind": "new",
+      "title": "Páginas próprias para os dois splits da LAFF",
+      "summary": "As edições de 2026 ganharam uma apresentação em comum e acesso direto à classificatória.",
+      "items": [
+        "Troque de split no cabeçalho e navegue pelas tabelas, equipes e estatísticas de cada edição.",
+        "Os links anteriores da S1 continuam abrindo a seção correspondente."
+      ],
+      "url": "/laff-2026-s2/",
+      "linkLabel": "Abrir LAFF"
+    },
     {
       "id": "2026-12-03-rx-tabelas-mobile",
       "date": "2026-12-03",

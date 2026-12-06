@@ -1,0 +1,24 @@
+/* Shared competition identity. Tournament data and controls belong to each split. */
+body:has(.season-layout){margin:0;background:#080e19;color:#eaf1fb;font-family:system-ui,sans-serif}
+main.season-layout{width:min(100%,1240px);box-sizing:border-box;margin:auto;padding:24px clamp(12px,3vw,34px) 64px}
+.season-layout .season-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(20px,4vw,44px);border:1px solid #35556d;border-radius:18px;background:linear-gradient(115deg,#12364a,#102134 56%,#0d1526)}
+.season-banner:before{content:"";position:absolute;inset:0 0 0 55%;z-index:-1;transform:skew(-24deg);border-left:1px solid #426478;background:repeating-linear-gradient(90deg,#20425155 0 28px,transparent 28px 54px)}
+.season-banner .season-emblem{width:clamp(70px,14vw,165px);height:auto;max-height:155px;object-fit:contain;filter:drop-shadow(0 9px 18px #060d19aa)}
+.season-heading h1{margin:4px 0 8px;font-size:clamp(2.1rem,6vw,4.4rem);line-height:.98;letter-spacing:-.055em;color:#fff}.season-heading h1 span{color:#8ce5ef}
+.season-heading p{margin:15px 0 6px;color:#b8d7e2;font-size:.77rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}.season-status{font-size:.87rem;color:#c4d2e0}
+.season-switch{display:inline-flex;gap:4px}.season-switch a,.season-tabs a{box-sizing:border-box;text-decoration:none;font-weight:700;color:#bad0e0}
+.season-switch a{font-size:.78rem;line-height:1;padding:8px 13px;border:1px solid #426074;border-radius:6px}.season-switch a[aria-current]{background:#d2f4fa;border-color:#d2f4fa;color:#122c40}
+.season-tabs{display:flex;gap:5px;overflow-x:auto;padding:7px;margin:15px 0 18px;background:#101d2b;border:1px solid #273c50;border-radius:12px}
+.season-tabs a{flex:1 0 auto;text-align:center;padding:10px 14px;font-size:.87rem;border-radius:7px}.season-tabs a:is(:hover,:focus-visible){background:#21364b;color:white}.season-tabs a[aria-current]{background:#184354;color:#aef7ff}
+.season-layout .page{margin:0;padding:0;width:auto;max-width:none}.season-layout .page[hidden]{display:none!important}.season-layout .page.active{display:block}
+.season-layout .laff-hero,.season-layout .laff-view-links{display:none}
+.season-layout :is(.laff-panel,#l2view){box-sizing:border-box;background:#101c2c;border:1px solid #293e53;border-radius:14px;padding:clamp(14px,2.4vw,26px);min-width:0}
+.season-layout :is(.table-container,.l2scroll){max-width:100%;overflow:auto}
+.season-layout :is(.laff-classificacao-table,.l2scroll table){font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%}
+.season-layout :is(.laff-classificacao-table,.l2scroll table) tbody tr:nth-child(even){background:#ffffff04}.season-layout :is(.laff-classificacao-table,.l2scroll table) tbody tr:hover{background:#1a3044}
+.season-layout .season-points{color:#91edf4}.season-layout .l2metrics{margin:14px 0 0}.season-layout .l2metrics div{border-top:2px solid #4aa6b6}
+@media(max-width:640px){main.season-layout{padding:12px 10px 38px}.season-layout .season-banner{gap:8px;padding:18px 14px}.season-heading p{font-size:.65rem}.season-status{font-size:.77rem}.season-tabs{margin:10px 0}.season-tabs a{padding:9px 11px}.season-layout .l2metrics div{padding:10px}.season-layout .season-emblem{max-width:20%}}
+
+.season-layout :is(.season-phases,.laff-phase-tabs){display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.season-layout .season-phases a,.season-layout button.laff-phase-tab{flex:0 1 auto;width:auto;border:1px solid #354a60;background:#152638;color:#c3d7e8;font:700 .82rem system-ui;text-transform:none;letter-spacing:normal;padding:8px 13px;border-radius:8px;text-decoration:none}
+.season-layout .season-phases a[aria-current],.season-layout button.laff-phase-tab.is-active{background:#183f49;color:#adf5f5;border-color:#42808b}

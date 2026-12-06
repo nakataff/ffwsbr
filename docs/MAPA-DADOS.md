@@ -284,6 +284,9 @@ aba está em `js/site-shell-fast.min.js` e usa arquivos estáticos.
 | `ewc 2026/` | EWC 2026: tabelas, abates, equipes, calendário e perfis. O diretório tem espaço no nome |
 | `dados laff/` | Dados das competições LAFF; conferir a edição no próprio arquivo |
 
+### Páginas das edições LAFF 2026
+As páginas públicas são `/laff-2026-s1/` e `/laff-2026-s2/`. Elas compartilham a apresentação em `css/laff-season.css`. A S1 usa o acervo de `dados laff/` e preserva os links antigos da home. A S2 lê exclusivamente `laff-2026-s2/data.json`.
+
 ### LAFF 2026 S1: carregamento e equipes no admin
 
 `#laff-classificatoria` carrega `js/laff.min.js` e o resolvedor compartilhado de
