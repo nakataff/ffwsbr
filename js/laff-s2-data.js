@@ -32,4 +32,11 @@ async function daily(){
  }catch(e){root.textContent='Não foi possível carregar os resultados diários.'}
 }
 window.CFF_LAFF_EDITION.daily=daily;
+window.CFF_LAFF_EDITION.player=async(name,team)=>{
+ const d=await load(),t=d.teams.find(t=>t.name===team),p=d.players.find(p=>p.name===name&&p.teamId===t?.id);if(!p)return;
+ window.navigate('laff-player-profile');
+ const root=document.getElementById('laff-player-profile-content');if(!root)return;
+ const photo=window.CFF_LAFF_VIEWS?.photo(name,team)||'silhueta.webp';
+ root.innerHTML='<section class="laff-profile-hero"><img class="laff-profile-logo" src="'+esc(photo)+'" alt=""><div><div class="laff-kicker">LAFF 2026 Split 2</div><h1>'+esc(name)+'</h1><p>'+esc(team)+'</p></div></section><section class="laff-panel laff-profile-section"><h2>Desempenho na LAFF</h2><div class="grid-cards laff-stats-grid">'+[['Abates',p.kills],['Quedas',p.matches],['Média',(p.kills/p.matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})]].map(([label,v])=>'<div class="card laff-stat-card"><h3>'+label+'</h3><div class="value">'+v+'</div></div>').join('')+'</div><p class="laff-view-note">ID: '+esc(p.uid)+' · Função, dano e assistências não informados na fonte.</p><button class="btn-mini" data-qual-team="'+esc(team)+'">Ver equipe</button></section>';
+};
 })();
