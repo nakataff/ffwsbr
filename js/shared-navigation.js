@@ -8,7 +8,7 @@
     ['brasil','Torneios Brasil',[
       ['s2','WB 2026 S2',[['Início','ffws-br-s2-inicio'],...routes('ffws-br-s2-',season),['Raio-X da S2','/ffws-br-s2/stats/raio-x/']]],
       ['s1','WB 2026 S1',routes('/ffws-br-s1.html#',[['Classificatória','tabela'],['Final','final'],['Ranking MVP','mvp'],['Equipes','equipes'],['Datas','datas'],['Seleções da season','selecao-da-semana'],['Estatísticas gerais','stats'],['Notas CFF','notas-cff'],['Comparar jogadores','comparar-1v1']])],
-      ['laff-s2','LAFF 2026 S2',routes('/laff-2026-s2/#',[['Tabela geral','classificacao'],['Tabelas diárias','diarias'],['Ranking de abates','abates'],['Equipes','equipes'],['Datas','datas'],['Estatísticas gerais','stats']])],
+      ['laff-s2','LAFF 2026 S2',routes('/laff-2026-s2/#',[['Classificatória','classificacao'],['Ranking MVP','abates'],['Equipes','equipes'],['Datas','datas'],['Seleções','selecoes'],['Estatísticas gerais','stats']])],
       ['laff','LAFF 2026 S1',routes('/laff-2026-s1/#laff-',season.filter(([,key]) => !['segunda-fase','final','notas','comparar'].includes(key)))],
       ['s25','WB 2025 S2',routes('ffws-br-2025-s2-',season.filter(([,key]) => key !== 'segunda-fase').concat([['Contra Squad','contra-squad']]))]
     ]],
