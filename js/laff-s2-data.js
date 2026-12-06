@@ -2,8 +2,29 @@
 (()=>{
 'use strict';
 const aliases={'CIVIS SPORTS':'CIVIS','TEAM ANTISOCIAL':'ANTISOCIAL TEAM','VASCO E-SPORTS':'VASCO ESPORTS','MAZE GG':'MAZE','KBM! FDS':'KABUM! FDS'};
+// Edition-specific crests supplied by the tournament editor. Never change S1's map.
+const editionLogos=Object.freeze({
+  "ALT F4": "/laff-2026-s2/logos%20laff%20s2/alt%20f4.webp",
+  "BELLIGOL": "/laff-2026-s2/logos%20laff%20s2/belligol.webp",
+  "CPT VOX ACADEMY": "/laff-2026-s2/logos%20laff%20s2/cpt%20vox%20academy.webp",
+  "DUX INVICTUS": "/laff-2026-s2/logos%20laff%20s2/dux.webp",
+  "FUTURY E-SPORTS": "/laff-2026-s2/logos%20laff%20s2/futury.webp",
+  "K9 E-SPORTS": "/laff-2026-s2/logos%20laff%20s2/k9.webp",
+  "LEOPARDOS RUSH AC": "/laff-2026-s2/logos%20laff%20s2/leopardos.webp",
+  "OUTPLAY": "/laff-2026-s2/logos%20laff%20s2/outplay.webp",
+  "PHOENIX HAWK": "/laff-2026-s2/logos%20laff%20s2/phoenix%20hawk.webp",
+  "REAL SD6": "/laff-2026-s2/logos%20laff%20s2/real%20sd6.webp",
+  "RS GAMING": "/laff-2026-s2/logos%20laff%20s2/rs%20gaming.webp",
+  "SANA ESPORTES": "/laff-2026-s2/logos%20laff%20s2/sana.webp",
+  "TET": "/laff-2026-s2/logos%20laff%20s2/tet%20rosa.webp",
+  "TL RISE": "/laff-2026-s2/logos%20laff%20s2/tl%20rise.webp",
+  "VISION STCZ": "/laff-2026-s2/logos%20laff%20s2/vision%20stcz.webp"
+});
+const logoKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const localLogos=new Map(Object.entries(editionLogos).map(([name,url])=>[logoKey(name),url]));
+const knownAliases=new Map(Object.entries(aliases).map(([name,target])=>[logoKey(name),target]));
 const original=window.cffResolveTeamLogo;
-window.cffResolveTeamLogo=(name,...args)=>original?.(aliases[name]||name,...args)||'escudo.webp';
+window.cffResolveTeamLogo=(name,...args)=>localLogos.get(logoKey(name))||original?.(knownAliases.get(logoKey(name))||name,...args)||'escudo.webp';
 let pending,snapshot;
 const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261206-day3').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
 const cache=new Map;
