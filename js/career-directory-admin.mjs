@@ -1,4 +1,4 @@
-import {mountTeamIdentityHistory} from './career-team-history-admin.mjs?v=20261021-team-eras-v1';
+import {mountTeamIdentityHistory} from './career-team-history-admin.mjs?v=20261207-identidades';
 import {createCareerLogoLibrary,genericCareerLogo} from './career-logo-picker.mjs?v=20261021-team-logo-library-v1';
 export function createCareerDirectory({call,valid,esc,roles,statuses,periodLabel,choosePerson,editPassage,releaseTeam,getSelected,isBusy,onViewChange=()=>{},exportDepartures=()=>{},createPeople=()=>{}}){
  const $=s=>document.querySelector(s),labels={players:'Jogadores',staff:'Comissão técnica',teams:'Times',review:'Pendências'},states={active:'Em atividade',paused:'Pausada',historical:'Histórica / encerrada',unknown:'A confirmar'},origins={imported:'Importado',registration:'Inscrição da WB',manual:'Revisado manualmente'};

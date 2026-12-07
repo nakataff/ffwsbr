@@ -111,7 +111,26 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
    sql.exec('INSERT INTO career_meta VALUES(?,?)',marker,'1');
   });
  }
- function ensure(){if(ready)return;init(sql);market.ensure();competitions.ensure();if(rows("SELECT value FROM career_meta WHERE id='seed'").length){syncRegistration();identityRepairs.ensure();syncStaffRoster();historicalStaff.ensure();syncLuuukingPortrait();syncFroisVirtusS1();groupPreviouslySavedBulkArrivals();ready=true;return;}transaction(()=>{if(rows("SELECT value FROM career_meta WHERE id='seed'").length)return;for(const t of seed.teams){sql.exec('INSERT OR IGNORE INTO career_teams VALUES(?,?,?,?)',t.id,t.name,key(t.name),JSON.stringify(t));aliases(t.id,[t.id,t.name,...t.aliases||[]],'career_team_aliases','team');}for(const p of seed.people){const {tenures,...data}=p;sql.exec('INSERT OR IGNORE INTO career_people VALUES(?,?,?,?,?,?,?)',p.id,p.name,key(p.name),p.kind,JSON.stringify(data),1,now());aliases(p.id,[p.id,p.name,...p.aliases||[]]);for(const t of tenures)sql.exec('INSERT OR IGNORE INTO career_tenures VALUES(?,?,?,?,?)',t.id,p.id,t.teamId,t.order,JSON.stringify(t));}sql.exec("INSERT INTO career_meta VALUES('seed',1)");sql.exec("INSERT OR IGNORE INTO career_meta VALUES('version',1)");});syncRegistration();identityRepairs.ensure();syncStaffRoster();historicalStaff.ensure();syncLuuukingPortrait();syncFroisVirtusS1();groupPreviouslySavedBulkArrivals();ready=true;}
+ function registerFluxoIdentity(){
+  if(seed!==DEFAULT_SEED)return;
+  const marker='fluxo-identity-20251209';
+  if(rows('SELECT value FROM career_meta WHERE id=?',marker).length)return;
+  transaction(()=>{
+   if(rows('SELECT value FROM career_meta WHERE id=?',marker).length)return;
+   const team=findTeam('fluxow7m');
+   if(team&&!team.identityHistory?.length){
+    directory.saveTeamProfile({uid:'system:fluxo-identity'},{
+     ...team,teamId:team.id,revision:team.revision||1,state:team.state||'unknown',
+     identityHistory:[
+      {from:'',name:'FLUXO',logo:'/home-assets/teams/fluxo-original.webp',type:'origin'},
+      {from:'2025-12-09',name:team.name,short:team.short,logo:team.logo||'/Fluxo 2.webp',type:'rename'}
+     ]
+    });
+   }
+   sql.exec('INSERT INTO career_meta VALUES(?,1)',marker);
+  });
+ }
+ function ensure(){if(ready)return;init(sql);market.ensure();competitions.ensure();if(rows("SELECT value FROM career_meta WHERE id='seed'").length){syncRegistration();identityRepairs.ensure();syncStaffRoster();historicalStaff.ensure();syncLuuukingPortrait();syncFroisVirtusS1();groupPreviouslySavedBulkArrivals();registerFluxoIdentity();ready=true;return;}transaction(()=>{if(rows("SELECT value FROM career_meta WHERE id='seed'").length)return;for(const t of seed.teams){sql.exec('INSERT OR IGNORE INTO career_teams VALUES(?,?,?,?)',t.id,t.name,key(t.name),JSON.stringify(t));aliases(t.id,[t.id,t.name,...t.aliases||[]],'career_team_aliases','team');}for(const p of seed.people){const {tenures,...data}=p;sql.exec('INSERT OR IGNORE INTO career_people VALUES(?,?,?,?,?,?,?)',p.id,p.name,key(p.name),p.kind,JSON.stringify(data),1,now());aliases(p.id,[p.id,p.name,...p.aliases||[]]);for(const t of tenures)sql.exec('INSERT OR IGNORE INTO career_tenures VALUES(?,?,?,?,?)',t.id,p.id,t.teamId,t.order,JSON.stringify(t));}sql.exec("INSERT INTO career_meta VALUES('seed',1)");sql.exec("INSERT OR IGNORE INTO career_meta VALUES('version',1)");});syncRegistration();identityRepairs.ensure();syncStaffRoster();historicalStaff.ensure();syncLuuukingPortrait();syncFroisVirtusS1();groupPreviouslySavedBulkArrivals();registerFluxoIdentity();ready=true;}
  const revision=()=>rows("SELECT value FROM career_meta WHERE id='version'")[0]?.value||1;
  const records=id=>rows('SELECT data FROM career_tenures WHERE person=? ORDER BY ord,id',id).map(r=>JSON.parse(r.data));
  const active=t=>!t.deleted&&['active','loan','substitute'].includes(t.status)&&(!bounds(t.start)||bounds(t.start)<=day(now()))&&(!bounds(t.end,true)||bounds(t.end,true)>=day(now()));
