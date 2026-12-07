@@ -100,3 +100,21 @@
  #player-root .profile-hero:has(.pi-card-shortcut) .profile-name{font-size:clamp(32px,9vw,54px)}
  #player-card[open] .pi-body{display:flex;flex-direction:column;align-items:stretch}
 }
+
+#player-root .pi-panel{margin-top:10px;border:1px solid #2b3d4c;border-radius:12px;background:#101923;overflow:hidden}
+#player-root .pi-panel>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;list-style:none;font:1.35rem/1.2 ProfileDisplay,Impact,sans-serif;letter-spacing:.025em}
+.pi-panel>summary::-webkit-details-marker{display:none}
+.pi-panel>summary::after{content:'+';display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#203443;color:#bde7f4;font:1.1rem/1 Arial,sans-serif}
+.pi-panel[open]>summary::after{content:'−'}
+.pi-panel[open]>summary{border-bottom:1px solid #293a47;margin-bottom:14px}
+.pi-panel>summary:hover{background:#182632}
+.pi-time{position:relative;margin:0;padding:0 0 0 20px}
+.pi-time::before{content:'';position:absolute;left:4px;top:24px;bottom:24px;width:2px;background:#426379}
+.pi-time>.pi-stop{position:relative;border:1px solid #2c404f;background:#15232f;border-radius:9px;margin:10px 0;padding:12px 16px}
+.pi-stop::before{content:'';position:absolute;left:-21px;top:20px;width:9px;height:9px;background:#9edff2;border-radius:50%}
+.pi-stop-head{display:flex;align-items:center;gap:12px}.pi-stop-head img{width:42px;height:42px;object-fit:contain}
+.pi-stop-head a{font:1.45rem/1.1 ProfileDisplay,Impact,sans-serif;letter-spacing:.025em;text-decoration:none;color:#f2f6fa}
+.pi-stop-head a:hover{text-decoration:underline}.pi-stop-head small{color:#adbdca}
+.pi-edition{display:grid;grid-template-columns:minmax(96px,1fr) 1fr 1.2fr;gap:8px;border-top:1px solid #31424e;padding:9px 0 2px;margin-top:8px;font-size:.84rem;color:#b9ccd8}
+.pi-edition b,.pi-edition strong{color:#eef4f8}.pi-honours{padding-left:16px}.pi-time .pi-honours li{border:0;padding:5px 0}
+@media(max-width:550px){#player-root .pi-panel>summary{padding:13px}.pi-time>.pi-stop{padding:11px}.pi-edition{grid-template-columns:1fr 1.3fr}.pi-edition strong{grid-column:1/-1}.pi-time{padding-left:17px}.pi-stop::before{left:-18px}}

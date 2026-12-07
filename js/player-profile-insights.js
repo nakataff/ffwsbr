@@ -114,31 +114,96 @@ function cover(parent,p){
  if(p.global2026?.result?.champion)hero.querySelector('.profile-badges')?.insertAdjacentHTML('afterbegin','<a class="profile-badge pi-champion" href="/ffws-global-2026/inicio"><img alt="" src="/ffws-global-2026/Free_Fire_World_Series_2021_icon_allmode.png">Campeão mundial 2026</a>');
 }
 let active,latestTitles=[],career;
+const teamKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const aliases=new Map(['MINERS','MINERSGG','NETSHOESMINERS'].map(key=>[key,'MINERS']));
+const clubKey=name=>aliases.get(teamKey(name))||teamKey(name);
+const placements=new Map();
+let seasonPlayers={},timelineLoad;
+async function loadTimeline(){
+ if(timelineLoad)return timelineLoad;
+ async function json(path){const r=await fetch('/'+path);if(!r.ok)throw Error();return r.json();}
+ timelineLoad=Promise.allSettled(['team-aliases.json','ranking-data/hall-edition-placements.json','ffws-br-2026-s2/career-summary.json','ffws-br-2026-s2/hall-player-stats.json'].map(json)).then(results=>{
+  const [teams,hall,s2,stats]=results.map(r=>r.value);
+  for(const [canonical,list] of Object.entries(teams||{})){
+   for(const name of [canonical,...list])aliases.set(teamKey(name),clubKey(canonical));
+  }
+  for(const [edition,table] of Object.entries(hall?.positions||{})){
+   const positions=new Map();
+   for(const [team,rank] of Object.entries(table))positions.set(clubKey(team),rank);
+   placements.set(edition,positions);
+  }
+  if(s2?.finished){
+   const positions=new Map();
+   for(const row of [...s2.classificatoria.rows.filter(r=>r.position>12),...s2.final.rows])positions.set(clubKey(row.team),row.position);
+   placements.set('WB 2026 S2',positions);
+  }
+  seasonPlayers=stats?.players||{};
+  if(results.some(r=>r.status==='rejected'))timelineLoad=null;
+  updateTimeline();
+ });
+ return timelineLoad;
+}
+function leagueOrder(name){
+ const lbff=name?.match(/^LBFF\s*(\d+)/i);
+ if(lbff)return 1990+Number(lbff[1]);
+ const wb=name?.match(/^WB\s*(20\d\d).*?[FS]\s*(\d+)/i);
+ return wb?Number(wb[1])+Number(wb[2])/10:0;
+}
 function updateTimeline(){
  if(!active)return;
  const {p,parent,teamHref}=active,box=parent.querySelector('[data-pi-time]');
  if(!box)return;
- const moments=[],rows=yearRows(p);
- const add=(date,edition,label,link)=>{
-  const year=rows.find(r=>r.name===edition)?.year||String(edition||'').match(/20\d\d/)?.[0];
-  moments.push({sort:date||String(year||''),when:date?date.split('-').reverse().join('/'):edition||'Data não registrada',label,link});
- };
- if(career){
-  for(const t of career.tenures||[]){
-   if(t.deleted)continue;
-   const link=teamHref(t.teamPageName||t.teamName);
-   add(t.start?.date,t.start?.edition,(t.start?.date?'Entrada · ':'Primeiro registro · ')+t.teamName,link);
-   if(t.end?.date||t.end?.edition||t.status==='ended')add(t.end?.date,t.end?.edition,(t.end?.date?'Saída · ':'Último registro · ')+t.teamName,link);
-  }
- }else for(const t of p.teamHistory||[]){if(t.startDate){add(t.startDate,t.edition,'Entrada · '+t.team,teamHref(t.team));if(t.endDate)add(t.endDate,t.edition,'Saída · '+t.team,teamHref(t.team));}else add(null,t.edition,'Passagem · '+t.team,teamHref(t.team));}
- for(const t of latestTitles){
-  const source=t.source||'',slug=source.match(/^([\w-]+)\.json$/)?.[1];
-  const href=t.event==='FFWS Global Finals 2026'?'/ffws-global-2026/inicio':t.event==='WB 2026 S2'?'/ffws-br-s2/final':slug?'/index.html?torneio='+encodeURIComponent(slug)+'#outros-torneios':'';
-  add(t.date,t.event,[t.type,t.event,t.team].filter(Boolean).join(' · '),href);
+ const rows=yearRows(p).filter(r=>leagueOrder(r.name)&&r.team);
+ const current=seasonPlayers[p.id]||seasonPlayers[teamKey(p.name).toLowerCase()];
+ if(current?.matches>0){
+  const row={...current,name:'WB 2026 S2',year:2026};
+  const index=rows.findIndex(r=>r.name===row.name);
+  if(index<0)rows.push(row);else rows[index]=row;
  }
- const html=moments.sort((a,b)=>b.sort.localeCompare(a.sort)).map(m=>'<li><small>'+safe(m.when)+'</small>'+(m.link?'<a href="'+safe(m.link)+'">'+safe(m.label)+'</a>':safe(m.label))+'</li>').join('');
- if(box.dataset.last!==html){box.dataset.last=html;box.innerHTML=html;}
- box.closest('details').hidden=!html;
+ rows.sort((a,b)=>leagueOrder(a.name)-leagueOrder(b.name));
+ const history=career?.tenures?.length?career.tenures.filter(t=>!t.deleted).map(t=>({
+  team:t.teamName,linkName:t.teamPageName,start:t.start?.date,end:t.end?.date,edition:t.start?.edition,last:t.end?.edition,competitions:t.competitions
+ })):(p.teamHistory||[]).map(t=>({team:t.team,start:t.startDate,end:t.endDate,edition:t.edition,logo:t.logo,legacy:true}));
+ const stops=history.filter(t=>t.team).map(t=>({...t,rows:[]}));
+ let previous;
+ for(const row of rows){
+  const key=clubKey(row.team);
+  const candidates=stops.filter(t=>!t.inferred&&clubKey(t.team)===key&&
+   (!t.start||Number(t.start.slice(0,4))<=row.year)&&(!t.end||Number(t.end.slice(0,4))>=row.year)&&
+   (t.legacy||!leagueOrder(t.edition)||leagueOrder(row.name)>=leagueOrder(t.edition))&&(!leagueOrder(t.last)||leagueOrder(row.name)<=leagueOrder(t.last)));
+  let stop=candidates.find(t=>t.competitions?.some(c=>c.name===row.name)||t.edition===row.name||t.last===row.name);
+  if(!stop&&candidates.length===1&&(!candidates[0].rows.length||candidates[0]===previous))stop=candidates[0];
+  if(!stop&&previous?.inferred&&clubKey(previous.team)===key)stop=previous;
+  if(!stop){stop={team:row.team,rows:[],inferred:true};stops.push(stop);}
+  stop.rows.push(row);previous=stop;
+ }
+ const date=v=>v?.split('-').reverse().join('/');
+ const sortKey=t=>{
+  if(t.start)return t.start;
+  const edition=t.rows[0]?.name||t.edition||'';
+  const year=t.rows[0]?.year||edition.match(/20\d\d/)?.[0]||yearRows(p).find(r=>r.name===edition)?.year;
+  return year?String(year)+'-'+String(Number(edition.match(/(?:LBFF\s*|[FS]\s*)(\d+)$/i)?.[1])||0).padStart(2,'0'):t.end||'';
+ };
+ const html=stops.sort((a,b)=>sortKey(b).localeCompare(sortKey(a))).map(t=>{
+  const first=t.rows[0]?.name, last=t.rows.at(-1)?.name;
+  const period=t.start?(t.end?date(t.start)+' — '+date(t.end):'Entrada em '+date(t.start)):
+   [first||t.edition,last&&last!==first?last:null].filter(Boolean).join(' — ')|| (t.end?'Até '+date(t.end):'Período sem registro');
+  const logo=window.cffResolveTeamLogo?.(t.team,t.logo)||'/escudo.webp';
+  const lines=t.rows.map(r=>{
+   const pos=placements.get(r.name)?.get(clubKey(r.team));
+   const stage=r.name==='WB 2024 F1'?' na classificatória':r.name==='WB 2024 F2'?' na final':' lugar';
+   return '<div class="pi-edition"><strong>'+safe(r.name)+'</strong><span><b>'+number(r.kills)+'</b> '+(r.kills===1?'abate':'abates')+'</span><span>'+(pos?'<b>'+pos+'º</b>'+stage:'Colocação indisponível')+'</span></div>';
+  }).join('');
+  return '<li class="pi-stop"><div class="pi-stop-head"><img alt="" loading="lazy" data-team-logo="'+safe(t.team)+'" src="'+safe(logo)+'"><div><small>'+safe(period)+'</small><a href="'+safe(teamHref(t.linkName||t.team))+'">'+safe(t.team)+'</a></div></div>'+lines+'</li>';
+ }).join('');
+ const titles=latestTitles.map(t=>{
+  const slug=(t.source||'').match(/^([\w-]+)\.json$/)?.[1],href=t.event==='FFWS Global Finals 2026'?'/ffws-global-2026/inicio':t.event==='WB 2026 S2'?'/ffws-br-s2/final':slug?'/index.html?torneio='+encodeURIComponent(slug)+'#outros-torneios':'';
+  const label=safe([t.type,t.event,t.team].filter(Boolean).join(' · '));
+  return '<li>'+(href?'<a href="'+safe(href)+'">'+label+'</a>':label)+(t.date?' · '+safe(date(t.date)):'')+'</li>';
+ }).join('');
+ const content=html+(titles?'<li class="pi-stop"><strong>Conquistas</strong><ul class="pi-honours">'+titles+'</ul></li>':'');
+ if(box.dataset.last!==content){box.dataset.last=content;box.innerHTML=content;}
+ box.closest('details').hidden=!content;
 }
 function cardPeriods(p){
  const rows=yearRows(p),years=[...new Set(rows.map(r=>r.year).filter(Boolean))];
@@ -250,7 +315,15 @@ function profileNavigation(parent){
 function mount(parent,p,teamHref){
  cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};
  parent.insertAdjacentHTML('beforeend',section('Linha do tempo','<ol class="pi-time" data-pi-time></ol>'));
- updateTimeline();analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
+ const timeline=parent.lastElementChild;
+ timeline.open=true;
+ updateTimeline();
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();loadTimeline();}},{rootMargin:'320px'});
+  observer.observe(timeline);
+ }else loadTimeline();
+ timeline.addEventListener('toggle',()=>{if(timeline.open&&timeline.matches(':focus-within'))loadTimeline();});
+ analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
 window.CFF_PROFILE_INSIGHTS={mount,analyze,setTitles(rows){latestTitles=rows;updateTimeline()},setCareer(person){
  if(!active||career===person)return;
