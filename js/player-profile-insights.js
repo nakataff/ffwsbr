@@ -151,15 +151,62 @@ function cardPeriods(p){
 async function createCard(p,period,story,parent){
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=story?1920:1350;
  const h=canvas.height,ctx=canvas.getContext('2d'),club=getComputedStyle(parent.querySelector('.profile-hero')).getPropertyValue('--club').trim()||'#208aaa';
- const gradient=ctx.createLinearGradient(0,0,1080,h);gradient.addColorStop(0,club);gradient.addColorStop(.55,'#111e30');gradient.addColorStop(1,'#070e19');
- ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,h);
+ const paper='#f2f0e7',ink='#10161c',panelY=story?1310:900;
+ const top=story?144:66, footer=story?h-144:h-50;
+ await document.fonts.load('80px ProfileDisplay').catch(()=>{});
+ function type(value,x,y,size,color,width,display=false){
+  const label=String(value);
+  const face=display?'ProfileDisplay, Impact, sans-serif':'Arial, sans-serif';
+  ctx.font=(display?'':'bold ')+size+'px '+face;
+  const measured=ctx.measureText(label).width;
+  if(measured>width)ctx.font=(display?'':'bold ')+Math.floor(size*width/measured)+'px '+face;
+  ctx.fillStyle=color;ctx.fillText(label,x,y);
+ }
+ function rect(x,y,w,height,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,height);}
+ const name=String(p.name||p.id).toUpperCase();
+ const team=period.team||parent.querySelector('[data-career-current] a')?.textContent||p.currentTeam||p.lastTeam||'';
+ const accent=period.team?teamColor(period.team):club;
+ rect(0,0,1080,h,ink);
+ ctx.save();ctx.beginPath();ctx.rect(0,0,1080,panelY);ctx.clip();
+ const glow=ctx.createLinearGradient(0,panelY,1080,0);
+ glow.addColorStop(0,ink);glow.addColorStop(1,accent);
+ rect(0,0,1080,panelY,glow);
+ ctx.save();ctx.transform(1,0,-.24,1,0,0);
+ rect(950,0,120,panelY,'rgba(255,255,255,.10)');
+ rect(1082,0,8,panelY,'rgba(255,255,255,.22)');ctx.restore();
+ type(name,52,panelY*.55,380,'rgba(255,255,255,.12)',976,true);
  const photo=parent.querySelector('.profile-photo');
- if(photo){try{await photo.decode();const ratio=Math.min(920/photo.naturalWidth,(h*.49)/photo.naturalHeight);ctx.drawImage(photo,(1080-photo.naturalWidth*ratio)/2,104,photo.naturalWidth*ratio,photo.naturalHeight*ratio);}catch{}}
- const text=(label,x,y,size,color='#ffffff',weight=700,width=945)=>{ctx.fillStyle=color;ctx.font=weight+' '+size+'px Arial, sans-serif';ctx.fillText(String(label),x,y,width);};
- text('CENTRAL FREE FIRE',64,76,32);text(p.name,64,h*.63,116);text(period.team||parent.querySelector('[data-career-current] a')?.textContent||p.currentTeam||p.lastTeam||'',66,h*.68,37,'#d2e7f5');
- text(period.label,64,h*.77,52);
- for(const [i,key,label] of [[0,'kills','ABATES'],[1,'matches','QUEDAS']]){const x=64+490*i;text(number(period[key]),x,h*.88,88);text(label,x,h*.92,28,'#b7cfde');}
- if(period.partial)text('Totais das edições com registro',64,h-46,26,'#b7cfde');
+ if(photo){
+  try{
+   await photo.decode();
+   const height=panelY-top+55;
+   const scale=Math.min(1000/photo.naturalWidth,height/photo.naturalHeight);
+   const w=photo.naturalWidth*scale,ph=photo.naturalHeight*scale;
+   ctx.drawImage(photo,(1080-w)/2,panelY-ph,w,ph);
+  }catch{}
+ }
+ const shade=ctx.createLinearGradient(0,panelY*.52,0,panelY);
+ shade.addColorStop(0,'transparent');shade.addColorStop(1,'#0a1017');
+ rect(0,panelY*.52,1080,panelY*.48,shade);
+ ctx.restore();
+ rect(60,top-25,9,29,paper);
+ type('CENTRAL FREE FIRE',84,top,30,paper,520);
+ type(String(team).toUpperCase(),60,panelY-170,36,paper,960);
+ type(name,54,panelY-28,157,'white',972,true);
+ rect(0,panelY,1080,h-panelY,paper);
+ rect(60,panelY,126,9,accent);
+ const section=panelY+(story?105:80);
+ type(period.label.toUpperCase(),60,section,48,ink,960,true);
+ const mean=period.matches>0&&Number.isFinite(period.kills)&&!period.partial?period.kills/period.matches:null;
+ const metrics=[['ABATES',number(period.kills)],['QUEDAS',number(period.matches)],['ABATES / QUEDA',number(mean,2)]];
+ for(const [i,[label,value]] of metrics.entries()){
+  const x=60+328*i;
+  if(i)rect(x-21,section+48,2,130,'#b4b7b1');
+  type(value,x,section+132,96,ink,282,true);
+  type(label,x,section+178,24,'#37414a',282);
+ }
+ rect(60,footer-45,960,2,'#b4b7b1');
+ type(period.partial?'Totais das edições com registro':'centralfreefire.com.br',60,footer,24,'#37414a',960);
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error();
  return {blob,filename:p.id+'-'+period.label.replace(/[^a-z0-9]+/gi,'-')+'-'+(story?'story':'feed')+'.png'};
 }
