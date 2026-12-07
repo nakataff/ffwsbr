@@ -313,7 +313,7 @@ function profileNavigation(parent){
  if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'});}
 }
 function mount(parent,p,teamHref){
- cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};
+ cover(parent,p);const rxIdentity=parent.querySelector('.profile-identity');if(rxIdentity&&p.id){const a=document.createElement('a');a.href='/raio-x-jogador/?jogador='+encodeURIComponent(p.id);a.className='pi-card-shortcut';a.textContent='Raio-X do jogador';rxIdentity.append(a)}career=null;latestTitles=[];active={parent,p,teamHref};
  parent.insertAdjacentHTML('beforeend',section('Linha do tempo','<ol class="pi-time" data-pi-time></ol>'));
  const timeline=parent.lastElementChild;
  timeline.open=true;
