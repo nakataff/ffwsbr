@@ -1,0 +1,29 @@
+name: Test player Raio-X
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'raio-x-jogador/**'
+      - 'player-rx-data/**'
+      - 'team-rx-data/**'
+      - 'scripts/build-player-rx.mjs'
+      - 'test/player-rx.test.cjs'
+      - '.github/workflows/test-player-rx.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p /tmp/cff-player-rx-test
+          cp test/game-gifts-browser-package.json /tmp/cff-player-rx-test/package.json
+          npm install --prefix /tmp/cff-player-rx-test --no-audit --no-fund
+      - run: node --check raio-x-jogador/player-rx.js && node --test test/player-rx.test.cjs
+        env:
+          NODE_PATH: /tmp/cff-player-rx-test/node_modules

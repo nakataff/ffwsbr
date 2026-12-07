@@ -43,3 +43,5 @@
  .trx .trx-scroll-lineup table{min-width:460px}
  .trx-table-hint{display:block;font-size:.72rem;color:#aebbd0;margin:8px 0;line-height:1.4}
 }
+
+.trx .trx-player-rx{font-size:.65rem;color:var(--accent);border:1px solid #3b4b60;padding:3px 5px;border-radius:5px;flex:none}
