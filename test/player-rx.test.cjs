@@ -22,3 +22,17 @@ test('nationality scope separates verified Brazilians, foreigners and all player
  for(const [region,count] of [['br',128],['foreign',163],['all',291]]){const a=P.aggregate(d,{...scope,region},'player');assert.equal(a.rows.length,count);const eligible=id=>region==='all'||(region==='br'?countries[id]==='br':!!countries[id]&&countries[id]!=='br');assert(a.rows.every(r=>eligible(r.id)));assert(Object.values(a.records).flat().every(r=>eligible(r[1])));}
  assert.equal(P.aggregate({...d,brTeams:new Set(['fluxo-w7m'])},{...scope,region:'br'},'team').rows.length,1);
 });
+
+test('optional LAFF uses both splits without inventing individual damage or merging duplicate nicks',()=>{
+ const ctx={window:{},location:{search:''},URLSearchParams};vm.runInNewContext(read('raio-x-jogador/panorama.js'),ctx);
+ const P=ctx.window.CFF_RX_PANORAMA,s=json('player-rx-data/2026/panorama.json'),countries=json('player-rx-data/2026/nationalities.json').countries,pi=json('player-rx-data/2026/index.json'),ti=json('team-rx-data/2026/index.json');
+ const d=P.integrateLaff({summary:s.scopes,regional:s.regional,teamRegional:s.teamRegional,countries,players:json('player-rx-data/2026/benchmark.json').scopes,playerIndex:new Map(pi.players.map(p=>[p.id,p])),teamIndex:new Map(ti.teams.map(t=>[t.id,t])),brTeams:new Set(ti.teams.filter(t=>t.events.some(e=>['s1','s2','copa'].includes(e))).map(t=>t.id))},json('dados laff/abates.json'),json('dados laff/classificacao.json'),json('dados laff/repescagem.json'),json('dados laff/final.json'),json('laff-2026-s2/data.json'));
+ const all={event:'all',phase:'all',region:'all'};
+ assert.equal(P.aggregate(d,all,'player').rows.length,pi.players.length);
+ for(const [e,source] of [['laff1',json('dados laff/abates.json').geral.map(p=>p.abates)],['laff2',json('laff-2026-s2/data.json').players.map(p=>p.kills)]]){
+  const r=P.aggregate(d,{...all,event:e,laff:true},'player').rows;
+  assert.equal(r.reduce((n,p)=>n+p.k,0),source.reduce((n,k)=>n+k,0));assert(r.every(p=>p.d===null&&p.a===null));
+ }
+ const br=P.aggregate(d,{...all,region:'br'},'team');assert(br.rows.every(r=>d.brTeams.has(r.id)));assert(Object.values(br.records).flat().every(r=>d.brTeams.has(r[1])));
+ const biels=P.aggregate(d,{...all,event:'laff1',laff:true},'player').rows.filter(r=>d.playerIndex.get(r.id)?.name.toLowerCase()==='biel7');assert.equal(biels.length,2);
+});
