@@ -26,7 +26,7 @@ const knownAliases=new Map(Object.entries(aliases).map(([name,target])=>[logoKey
 const original=window.cffResolveTeamLogo;
 window.cffResolveTeamLogo=(name,...args)=>localLogos.get(logoKey(name))||snapshot?.teams?.find(t=>logoKey(t.name)===logoKey(name))?.logo||original?.(knownAliases.get(logoKey(name))||name,...args)||'escudo.webp';
 let pending,snapshot;
-const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261206-home-v1').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
+const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261209-damage-v1').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
 const cache=new Map;
 async function read(path){
  const file=String(path).split('?')[0].split('/').pop();
@@ -35,8 +35,8 @@ async function read(path){
  let result;
  if(file==='times.json')result=d.teams.map(t=>({time:t.name,equipe:t.name,grupo:t.group,origem:t.qualification==='qualified'?'qualificatorio':'convidada'}));
  else if(file==='jogadores.json')result=d.players.map(p=>({jogador:p.name,time:names.get(p.teamId),uid:p.uid}));
- else if(file==='classificacao.json')result={laffStandings:d.teams.map((t,i)=>({rank:i+1,team:t.name,equipe:t.name,grupo:t.group,pontos:t.points,kills:t.kills,booyah:t.booyahs,quedas:t.matches}))};
- else if(file==='abates.json'){const rows=d.players.map((p,i)=>({rank:i+1,jogador:p.name,equipe:names.get(p.teamId),abates:p.kills,quedas:p.matches,media:p.kills/p.matches,fase:'classificatoria',uid:p.uid}));result={fases:{classificatoria:rows,repescagem:[],final:[]},geral:rows,rows};}
+ else if(file==='classificacao.json')result={laffStandings:d.teams.map((t,i)=>({rank:i+1,team:t.name,equipe:t.name,grupo:t.group,pontos:t.points,kills:t.kills,booyah:t.booyahs,quedas:t.matches,dano:t.damage??null,assistencias:t.assists??null}))};
+ else if(file==='abates.json'){const rows=d.players.map((p,i)=>({rank:i+1,jogador:p.name,equipe:names.get(p.teamId),abates:p.kills,quedas:p.matches,media:p.kills/p.matches,dano:p.damage??null,assistencias:p.assists??null,fase:'classificatoria',uid:p.uid}));result={fases:{classificatoria:rows,repescagem:[],final:[]},geral:rows,rows};}
  else if(file==='repescagem.json'||file==='final.json')result={rows:[]};
  else throw Error('Arquivo LAFF não reconhecido: '+file);
  const value=JSON.stringify(result);cache.set(file,value);return value;
@@ -53,7 +53,7 @@ function qualifier(teams){
  const max=day?Math.max(0,...day.rows.map(r=>r.drops.length)):0;
  if(drop>max)drop=0;
  const names=new Map(d.teams.map(t=>[t.id,t]));
- const rows=day?day.rows.map(r=>{const t=names.get(r.teamId),drops=drop?r.drops.slice(drop-1,drop):r.drops;return {name:t.name,group:t.group,logo:window.cffResolveTeamLogo(t.name),matches:drops.length,points:drops.reduce((a,b)=>a+b[0]+b[1],0),kills:drops.reduce((a,b)=>a+b[1],0),booyahs:drops.filter(x=>x[0]===12).length}}).filter(r=>r.matches).sort((a,b)=>b.points-a.points||b.booyahs-a.booyahs||b.kills-a.kills):teams;
+ const rows=day?day.rows.map(r=>{const t=names.get(r.teamId),drops=drop?r.drops.slice(drop-1,drop):r.drops;return {name:t.name,group:t.group,logo:window.cffResolveTeamLogo(t.name),matches:drops.length,points:drops.reduce((a,b)=>a+b[0]+b[1],0),kills:drops.reduce((a,b)=>a+b[1],0),booyahs:drops.filter(x=>x[0]===12).length}}).filter(r=>r.matches).sort((a,b)=>b.points-a.points||b.booyahs-a.booyahs||b.kills-a.kills):teams.map(t=>({...t,damage:names.get(t.id)?.damage??d.teams.find(x=>x.name===t.name)?.damage,assists:names.get(t.id)?.assists??d.teams.find(x=>x.name===t.name)?.assists}));
  const label=day?'Dia '+day.day+(drop?' · Queda '+drop:' · Todas as quedas'):'';
  return '<div data-laff-period><div class="laff-period-filters"><label for="laff-day-filter">Dia<select id="laff-day-filter">'+opts([[0,'Todos os dias'],...d.days.map(x=>[x.day,'Dia '+x.day+' · '+date(x.date)])],chosen)+'</select></label><label for="laff-drop-filter">Queda<select id="laff-drop-filter"'+(!day?' disabled':'')+'>'+opts([[0,'Todas as quedas'],...Array.from({length:max},(_,i)=>[i+1,'Queda '+(i+1)])],drop)+'</select></label>'+(day?'<button type="button" class="btn-mini" data-laff-period-reset>Limpar filtros</button>':'')+'</div>'+window.renderLaffQualifier(rows,{openTeam:true,periodLabel:label})+(drop?'<p class="laff-view-note">A ordem considera a pontuação da queda; não representa necessariamente a colocação de sobrevivência.</p>':'')+'</div>';
 }
@@ -66,6 +66,6 @@ window.CFF_LAFF_EDITION.player=async(name,team)=>{
  window.navigate('laff-player-profile');
  const root=document.getElementById('laff-player-profile-content');if(!root)return;
  const photo=window.CFF_LAFF_VIEWS?.photo(name,team)||'silhueta.webp';
- root.innerHTML='<section class="laff-profile-hero"><img class="laff-profile-logo" src="'+esc(photo)+'" alt=""><div><div class="laff-kicker">LAFF 2026 Split 2</div><h1>'+esc(name)+'</h1><p>'+esc(team)+'</p></div></section><section class="laff-panel laff-profile-section"><h2>Desempenho na LAFF</h2><div class="grid-cards laff-stats-grid">'+[['Abates',p.kills],['Quedas',p.matches],['Média',(p.kills/p.matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})]].map(([label,v])=>'<div class="card laff-stat-card"><h3>'+label+'</h3><div class="value">'+v+'</div></div>').join('')+'</div><p class="laff-view-note">ID: '+esc(p.uid)+' · Função, dano e assistências não informados na fonte.</p><button class="btn-mini" data-qual-team="'+esc(team)+'">Ver equipe</button></section>';
+ root.innerHTML='<section class="laff-profile-hero"><img class="laff-profile-logo" src="'+esc(photo)+'" alt=""><div><div class="laff-kicker">LAFF 2026 Split 2</div><h1>'+esc(name)+'</h1><p>'+esc(team)+'</p></div></section><section class="laff-panel laff-profile-section"><h2>Desempenho na LAFF</h2><div class="grid-cards laff-stats-grid">'+[['Abates',p.kills],['Quedas',p.matches],['Média',(p.kills/p.matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})],['Dano',p.damage?.toLocaleString('pt-BR')??'—'],['Assistências',p.assists?.toLocaleString('pt-BR')??'—'],['Dano/Q',p.damage==null?'—':(p.damage/p.matches).toLocaleString('pt-BR',{maximumFractionDigits:2})],['Assist./Q',p.assists==null?'—':(p.assists/p.matches).toLocaleString('pt-BR',{maximumFractionDigits:2})]].map(([label,v])=>'<div class="card laff-stat-card"><h3>'+label+'</h3><div class="value">'+v+'</div></div>').join('')+'</div><p class="laff-view-note">ID: '+esc(p.uid)+' · Dados acumulados da classificatória; sem dano e assistências por queda ou mapa.</p><button class="btn-mini" data-qual-team="'+esc(team)+'">Ver equipe</button></section>';
 };
 })();

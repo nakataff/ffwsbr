@@ -31,7 +31,7 @@ test('optional LAFF uses both splits without inventing individual damage or merg
  assert.equal(P.aggregate(d,all,'player').rows.length,pi.players.length);
  for(const [e,source] of [['laff1',json('dados laff/abates.json').geral.map(p=>p.abates)],['laff2',json('laff-2026-s2/data.json').players.map(p=>p.kills)]]){
   const r=P.aggregate(d,{...all,event:e,laff:true},'player').rows;
-  assert.equal(r.reduce((n,p)=>n+p.k,0),source.reduce((n,k)=>n+k,0));assert(r.every(p=>p.d===null&&p.a===null));assert(r.every(p=>d.countries[p.id]===(d.playerIndex.get(p.id)?.name.toLowerCase()==="mexico"?"mx":"br")));
+  assert.equal(r.reduce((n,p)=>n+p.k,0),source.reduce((n,k)=>n+k,0));if(e==='laff1'){assert(r.every(p=>p.d===null&&p.a===null))}else{const src=json('laff-2026-s2/data.json');assert.equal(r.reduce((n,p)=>n+p.d,0),src.players.reduce((n,p)=>n+p.damage,0));assert.equal(r.reduce((n,p)=>n+p.a,0),src.players.reduce((n,p)=>n+p.assists,0));assert(r.every(p=>p.dq===p.q&&p.aq===p.q));}assert(r.every(p=>d.countries[p.id]===(d.playerIndex.get(p.id)?.name.toLowerCase()==="mexico"?"mx":"br")));
  }
  const br=P.aggregate(d,{...all,region:'br'},'team');assert(br.rows.every(r=>d.brTeams.has(r.id)));assert(Object.values(br.records).flat().every(r=>d.brTeams.has(r[1])));
  const biels=P.aggregate(d,{...all,event:'laff1',laff:true},'player').rows.filter(r=>d.playerIndex.get(r.id)?.name.toLowerCase()==='biel7');assert.equal(biels.length,2);
