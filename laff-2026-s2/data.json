@@ -12,7 +12,9 @@
       "kills": 129,
       "matches": 12,
       "logo": "/Loops%201.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 71586,
+      "assists": 178
     },
     {
       "id": 2,
@@ -23,7 +25,9 @@
       "kills": 107,
       "matches": 12,
       "logo": "/laff-2026-s2/logos%20laff%20s2/vision%20stcz.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 71543,
+      "assists": 151
     },
     {
       "id": 3,
@@ -34,7 +38,9 @@
       "kills": 91,
       "matches": 12,
       "logo": "/laff-2026-s2/logos%20laff%20s2/dux.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 63479,
+      "assists": 110
     },
     {
       "id": 4,
@@ -45,7 +51,9 @@
       "kills": 78,
       "matches": 12,
       "logo": "https://i.postimg.cc/x8rCzzNm/futd.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 49411,
+      "assists": 82
     },
     {
       "id": 5,
@@ -56,7 +64,9 @@
       "kills": 73,
       "matches": 12,
       "logo": "/Civis.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 58385,
+      "assists": 111
     },
     {
       "id": 6,
@@ -67,7 +77,9 @@
       "kills": 95,
       "matches": 6,
       "logo": "/laff-2026-s2/logos%20laff%20s2/tl%20rise.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 47124,
+      "assists": 110
     },
     {
       "id": 7,
@@ -78,7 +90,9 @@
       "kills": 88,
       "matches": 12,
       "logo": "/laff-2026-s2/logos%20laff%20s2/futury.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 57780,
+      "assists": 115
     },
     {
       "id": 8,
@@ -89,7 +103,9 @@
       "kills": 93,
       "matches": 12,
       "logo": "https://i.postimg.cc/QNSc7JY0/SIX8.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 53587,
+      "assists": 99
     },
     {
       "id": 9,
@@ -100,7 +116,9 @@
       "kills": 73,
       "matches": 12,
       "logo": "/Vasco.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 51502,
+      "assists": 70
     },
     {
       "id": 10,
@@ -111,7 +129,9 @@
       "kills": 67,
       "matches": 6,
       "logo": "/ast.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 43296,
+      "assists": 100
     },
     {
       "id": 11,
@@ -122,7 +142,9 @@
       "kills": 66,
       "matches": 12,
       "logo": "https://i.postimg.cc/CKJ79Zyy/maze.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 49523,
+      "assists": 66
     },
     {
       "id": 12,
@@ -133,7 +155,9 @@
       "kills": 72,
       "matches": 12,
       "logo": "/laff-2026-s2/logos%20laff%20s2/k9.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 51962,
+      "assists": 80
     },
     {
       "id": 13,
@@ -144,7 +168,9 @@
       "kills": 67,
       "matches": 6,
       "logo": "/laff-2026-s2/logos%20laff%20s2/leopardos.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 38535,
+      "assists": 99
     },
     {
       "id": 14,
@@ -155,7 +181,9 @@
       "kills": 70,
       "matches": 6,
       "logo": "https://i.postimg.cc/qvsYcYfq/kabum-fds.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 41468,
+      "assists": 88
     },
     {
       "id": 15,
@@ -166,7 +194,9 @@
       "kills": 61,
       "matches": 12,
       "logo": "/laff-2026-s2/logos%20laff%20s2/sana.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 38571,
+      "assists": 62
     },
     {
       "id": 16,
@@ -177,7 +207,9 @@
       "kills": 55,
       "matches": 12,
       "logo": "/laff-2026-s2/logos%20laff%20s2/outplay.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 44309,
+      "assists": 58
     },
     {
       "id": 17,
@@ -188,7 +220,9 @@
       "kills": 53,
       "matches": 6,
       "logo": "https://i.postimg.cc/bN81DFRw/nvo.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 33959,
+      "assists": 58
     },
     {
       "id": 18,
@@ -199,7 +233,9 @@
       "kills": 43,
       "matches": 6,
       "logo": "/laff-2026-s2/logos%20laff%20s2/cpt%20vox%20academy.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 29931,
+      "assists": 54
     },
     {
       "id": 19,
@@ -210,7 +246,9 @@
       "kills": 59,
       "matches": 6,
       "logo": "/laff-2026-s2/logos%20laff%20s2/phoenix%20hawk.webp",
-      "qualification": "invited"
+      "qualification": "invited",
+      "damage": 34513,
+      "assists": 70
     },
     {
       "id": 20,
@@ -221,7 +259,9 @@
       "kills": 24,
       "matches": 6,
       "logo": "/laff-2026-s2/logos%20laff%20s2/belligol.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 19593,
+      "assists": 23
     },
     {
       "id": 21,
@@ -232,7 +272,9 @@
       "kills": 30,
       "matches": 6,
       "logo": "/laff-2026-s2/logos%20laff%20s2/tet%20rosa.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 23955,
+      "assists": 35
     },
     {
       "id": 22,
@@ -243,7 +285,9 @@
       "kills": 29,
       "matches": 6,
       "logo": "/laff-2026-s2/logos%20laff%20s2/real%20sd6.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 20460,
+      "assists": 21
     },
     {
       "id": 23,
@@ -254,7 +298,9 @@
       "kills": 24,
       "matches": 6,
       "logo": "/laff-2026-s2/logos%20laff%20s2/rs%20gaming.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 18763,
+      "assists": 25
     },
     {
       "id": 24,
@@ -265,7 +311,9 @@
       "kills": 23,
       "matches": 6,
       "logo": "/laff-2026-s2/logos%20laff%20s2/alt%20f4.webp",
-      "qualification": "qualified"
+      "qualification": "qualified",
+      "damage": 18729,
+      "assists": 26
     }
   ],
   "days": [
@@ -1338,728 +1386,936 @@
       "kills": 42,
       "teamId": 2,
       "uid": "201709837",
-      "matches": 12
+      "matches": 12,
+      "damage": 21927,
+      "assists": 31
     },
     {
       "name": "Vtega",
       "kills": 40,
       "teamId": 1,
       "uid": "198288938",
-      "matches": 12
+      "matches": 12,
+      "damage": 15625,
+      "assists": 43
     },
     {
       "name": "Vitin9",
       "kills": 37,
       "teamId": 8,
       "uid": "491083606",
-      "matches": 12
+      "matches": 12,
+      "damage": 17587,
+      "assists": 26
     },
     {
       "name": "LOST21",
       "kills": 36,
       "teamId": 1,
       "uid": "358779569",
-      "matches": 12
+      "matches": 12,
+      "damage": 16726,
+      "assists": 39
     },
     {
       "name": "DREY22",
       "kills": 33,
       "teamId": 8,
       "uid": "1746992759",
-      "matches": 12
+      "matches": 12,
+      "damage": 18226,
+      "assists": 15
     },
     {
       "name": "Lose7:)",
       "kills": 32,
       "teamId": 6,
       "uid": "250807513",
-      "matches": 6
+      "matches": 6,
+      "damage": 14574,
+      "assists": 26
     },
     {
       "name": "brota10",
       "kills": 31,
       "teamId": 1,
       "uid": "753874823",
-      "matches": 12
+      "matches": 12,
+      "damage": 20159,
+      "assists": 54
     },
     {
       "name": "Nextwp7",
       "kills": 29,
       "teamId": 7,
       "uid": "72946406",
-      "matches": 12
+      "matches": 12,
+      "damage": 20459,
+      "assists": 19
     },
     {
       "name": "Kazuma",
       "kills": 29,
       "teamId": 11,
       "uid": "183934755",
-      "matches": 12
+      "matches": 12,
+      "damage": 19001,
+      "assists": 6
     },
     {
       "name": "Lobatozk",
       "kills": 29,
       "teamId": 3,
       "uid": "945596420",
-      "matches": 12
+      "matches": 12,
+      "damage": 10999,
+      "assists": 26
     },
     {
       "name": "roveX",
       "kills": 28,
       "teamId": 5,
       "uid": "8029300681",
-      "matches": 12
+      "matches": 12,
+      "damage": 17640,
+      "assists": 28
     },
     {
       "name": "DVzin7zz",
       "kills": 27,
       "teamId": 6,
       "uid": "1844474112",
-      "matches": 6
+      "matches": 6,
+      "damage": 12977,
+      "assists": 40
     },
     {
       "name": "Master77",
       "kills": 26,
       "teamId": 14,
       "uid": "129718289",
-      "matches": 6
+      "matches": 6,
+      "damage": 10184,
+      "assists": 18
     },
     {
       "name": "GUIFOX7",
       "kills": 25,
       "teamId": 3,
       "uid": "149569059",
-      "matches": 12
+      "matches": 12,
+      "damage": 14910,
+      "assists": 29
     },
     {
       "name": "Brisa7",
       "kills": 25,
       "teamId": 9,
       "uid": "194681949",
-      "matches": 12
+      "matches": 12,
+      "damage": 13348,
+      "assists": 18
     },
     {
       "name": "Aline2K",
       "kills": 25,
       "teamId": 4,
       "uid": "197048237",
-      "matches": 12
+      "matches": 12,
+      "damage": 16100,
+      "assists": 21
     },
     {
       "name": "Mgx88",
       "kills": 25,
       "teamId": 4,
       "uid": "271205339",
-      "matches": 12
+      "matches": 12,
+      "damage": 12265,
+      "assists": 20
     },
     {
       "name": "jv7awp",
       "kills": 24,
       "teamId": 12,
       "uid": "319586765",
-      "matches": 11
+      "matches": 11,
+      "damage": 22228,
+      "assists": 13
     },
     {
       "name": "R7xy",
       "kills": 24,
       "teamId": 3,
       "uid": "364062763",
-      "matches": 12
+      "matches": 12,
+      "damage": 13876,
+      "assists": 29
     },
     {
       "name": "ThK1ng7",
       "kills": 24,
       "teamId": 7,
       "uid": "815191634",
-      "matches": 11
+      "matches": 11,
+      "damage": 12175,
+      "assists": 21
     },
     {
       "name": "KINGZJ",
       "kills": 24,
       "teamId": 2,
       "uid": "894234368",
-      "matches": 12
+      "matches": 12,
+      "damage": 13704,
+      "assists": 30
     },
     {
       "name": "Nice69",
       "kills": 24,
       "teamId": 9,
       "uid": "1870383525",
-      "matches": 12
+      "matches": 12,
+      "damage": 17993,
+      "assists": 19
     },
     {
       "name": "seven7z",
       "kills": 23,
       "teamId": 7,
       "uid": "634680640",
-      "matches": 11
+      "matches": 11,
+      "damage": 14144,
+      "assists": 18
     },
     {
       "name": "Zetsu9",
       "kills": 23,
       "teamId": 5,
       "uid": "9101712234",
-      "matches": 12
+      "matches": 12,
+      "damage": 22523,
+      "assists": 17
     },
     {
       "name": "Carlinwp21",
       "kills": 22,
       "teamId": 19,
       "uid": "146211306",
-      "matches": 6
+      "matches": 6,
+      "damage": 13635,
+      "assists": 14
     },
     {
       "name": "Jvrawp7",
       "kills": 22,
       "teamId": 2,
       "uid": "183439025",
-      "matches": 12
+      "matches": 12,
+      "damage": 20502,
+      "assists": 32
     },
     {
       "name": "Pão7",
       "kills": 22,
       "teamId": 1,
       "uid": "215423373",
-      "matches": 12
+      "matches": 12,
+      "damage": 19076,
+      "assists": 42
     },
     {
       "name": "BALLA7",
       "kills": 22,
       "teamId": 13,
       "uid": "312324773",
-      "matches": 6
+      "matches": 6,
+      "damage": 9660,
+      "assists": 27
     },
     {
       "name": "Nicolas",
       "kills": 20,
       "teamId": 15,
       "uid": "111684122",
-      "matches": 12
+      "matches": 12,
+      "damage": 10740,
+      "assists": 14
     },
     {
       "name": "xGuto7",
       "kills": 20,
       "teamId": 10,
       "uid": "627599785",
-      "matches": 6
+      "matches": 6,
+      "damage": 12110,
+      "assists": 24
     },
     {
       "name": "DENE10",
       "kills": 19,
       "teamId": 11,
       "uid": "254758323",
-      "matches": 12
+      "matches": 12,
+      "damage": 13029,
+      "assists": 21
     },
     {
       "name": "Vtn10",
       "kills": 19,
       "teamId": 12,
       "uid": "582353907",
-      "matches": 12
+      "matches": 12,
+      "damage": 9024,
+      "assists": 18
     },
     {
       "name": "Kaio7",
       "kills": 19,
       "teamId": 2,
       "uid": "653992506",
-      "matches": 12
+      "matches": 12,
+      "damage": 15410,
+      "assists": 58
     },
     {
       "name": "Ronizin",
       "kills": 19,
       "teamId": 6,
       "uid": "7272204774",
-      "matches": 6
+      "matches": 6,
+      "damage": 7547,
+      "assists": 23
     },
     {
       "name": "LucasAWP",
       "kills": 18,
       "teamId": 4,
       "uid": "11533113",
-      "matches": 12
+      "matches": 12,
+      "damage": 14357,
+      "assists": 15
     },
     {
       "name": "fnx04",
       "kills": 18,
       "teamId": 10,
       "uid": "345639846",
-      "matches": 6
+      "matches": 6,
+      "damage": 10290,
+      "assists": 24
     },
     {
       "name": "Juca10xL",
       "kills": 18,
       "teamId": 14,
       "uid": "367306591",
-      "matches": 6
+      "matches": 6,
+      "damage": 10553,
+      "assists": 31
     },
     {
       "name": "BAHIAZ7",
       "kills": 18,
       "teamId": 10,
       "uid": "446801958",
-      "matches": 6
+      "matches": 6,
+      "damage": 11561,
+      "assists": 30
     },
     {
       "name": "Yann7awp",
       "kills": 17,
       "teamId": 14,
       "uid": "78865147",
-      "matches": 6
+      "matches": 6,
+      "damage": 12714,
+      "assists": 15
     },
     {
       "name": "Luan7",
       "kills": 17,
       "teamId": 12,
       "uid": "147670629",
-      "matches": 12
+      "matches": 12,
+      "damage": 11887,
+      "assists": 23
     },
     {
       "name": "JAPA7",
       "kills": 17,
       "teamId": 13,
       "uid": "250744099",
-      "matches": 6
+      "matches": 6,
+      "damage": 9077,
+      "assists": 17
     },
     {
       "name": "SEUPAI",
       "kills": 17,
       "teamId": 17,
       "uid": "259728482",
-      "matches": 6
+      "matches": 6,
+      "damage": 12464,
+      "assists": 15
     },
     {
       "name": "rdzzking",
       "kills": 17,
       "teamId": 6,
       "uid": "2124843432",
-      "matches": 6
+      "matches": 6,
+      "damage": 12026,
+      "assists": 21
     },
     {
       "name": "Fpzete",
       "kills": 17,
       "teamId": 17,
       "uid": "6920591634",
-      "matches": 6
+      "matches": 6,
+      "damage": 8019,
+      "assists": 14
     },
     {
       "name": "SANA.FOX9",
       "kills": 16,
       "teamId": 15,
       "uid": "7362011147",
-      "matches": 12
+      "matches": 12,
+      "damage": 8149,
+      "assists": 12
     },
     {
       "name": "AZY",
       "kills": 15,
       "teamId": 16,
       "uid": "27863146",
-      "matches": 12
+      "matches": 12,
+      "damage": 10872,
+      "assists": 20
     },
     {
       "name": "THEUS7",
       "kills": 15,
       "teamId": 16,
       "uid": "104348100",
-      "matches": 12
+      "matches": 12,
+      "damage": 17007,
+      "assists": 8
     },
     {
       "name": "2eni",
       "kills": 15,
       "teamId": 18,
       "uid": "207170994",
-      "matches": 6
+      "matches": 6,
+      "damage": 8046,
+      "assists": 10
     },
     {
       "name": "BNK",
       "kills": 15,
       "teamId": 13,
       "uid": "492001662",
-      "matches": 6
+      "matches": 6,
+      "damage": 8158,
+      "assists": 26
     },
     {
       "name": "Ousadin",
       "kills": 14,
       "teamId": 16,
       "uid": "463158647",
-      "matches": 12
+      "matches": 12,
+      "damage": 7644,
+      "assists": 11
     },
     {
       "name": "FXZN7",
       "kills": 14,
       "teamId": 15,
       "uid": "13676162764",
-      "matches": 12
+      "matches": 12,
+      "damage": 12604,
+      "assists": 18
     },
     {
       "name": "RZN7",
       "kills": 13,
       "teamId": 9,
       "uid": "10413750",
-      "matches": 12
+      "matches": 12,
+      "damage": 10604,
+      "assists": 18
     },
     {
       "name": "PETERBOT",
       "kills": 13,
       "teamId": 13,
       "uid": "191052692",
-      "matches": 6
+      "matches": 6,
+      "damage": 11640,
+      "assists": 29
     },
     {
       "name": "Joker7",
       "kills": 13,
       "teamId": 3,
       "uid": "210085101",
-      "matches": 12
+      "matches": 12,
+      "damage": 23694,
+      "assists": 26
     },
     {
       "name": "Ruan.x77",
       "kills": 13,
       "teamId": 18,
       "uid": "241605256",
-      "matches": 6
+      "matches": 6,
+      "damage": 8329,
+      "assists": 10
     },
     {
       "name": "itzking1",
       "kills": 13,
       "teamId": 19,
       "uid": "340536571",
-      "matches": 6
+      "matches": 6,
+      "damage": 7848,
+      "assists": 26
     },
     {
       "name": "hog.xl",
       "kills": 12,
       "teamId": 8,
       "uid": "313869100",
-      "matches": 11
+      "matches": 11,
+      "damage": 10488,
+      "assists": 21
     },
     {
       "name": "wlz.r7",
       "kills": 12,
       "teamId": 12,
       "uid": "1798811530",
-      "matches": 12
+      "matches": 12,
+      "damage": 8823,
+      "assists": 26
     },
     {
       "name": "Mk7",
       "kills": 11,
       "teamId": 11,
       "uid": "202466857",
-      "matches": 12
+      "matches": 12,
+      "damage": 8970,
+      "assists": 18
     },
     {
       "name": "Addy7",
       "kills": 11,
       "teamId": 8,
       "uid": "463576681",
-      "matches": 11
+      "matches": 11,
+      "damage": 6089,
+      "assists": 33
     },
     {
       "name": "Pollux23",
       "kills": 11,
       "teamId": 10,
       "uid": "495954970",
-      "matches": 6
+      "matches": 6,
+      "damage": 9335,
+      "assists": 22
     },
     {
       "name": "ASTROWQ",
       "kills": 11,
       "teamId": 17,
       "uid": "671663366",
-      "matches": 6
+      "matches": 6,
+      "damage": 5026,
+      "assists": 17
     },
     {
       "name": "NEYwp",
       "kills": 11,
       "teamId": 9,
       "uid": "881391899",
-      "matches": 12
+      "matches": 12,
+      "damage": 9557,
+      "assists": 15
     },
     {
       "name": "TERROR",
       "kills": 11,
       "teamId": 15,
       "uid": "1184038573",
-      "matches": 12
+      "matches": 12,
+      "damage": 7078,
+      "assists": 18
     },
     {
       "name": "jpx7",
       "kills": 11,
       "teamId": 16,
       "uid": "1987468072",
-      "matches": 12
+      "matches": 12,
+      "damage": 8786,
+      "assists": 19
     },
     {
       "name": "Goabe7",
       "kills": 10,
       "teamId": 5,
       "uid": "50194347",
-      "matches": 12
+      "matches": 12,
+      "damage": 10007,
+      "assists": 33
     },
     {
       "name": "ITALO7",
       "kills": 10,
       "teamId": 21,
       "uid": "431899074",
-      "matches": 5
+      "matches": 5,
+      "damage": 4259,
+      "assists": 4
     },
     {
       "name": "RochaX",
       "kills": 10,
       "teamId": 4,
       "uid": "704767242",
-      "matches": 12
+      "matches": 12,
+      "damage": 6689,
+      "assists": 26
     },
     {
       "name": "roger7x",
       "kills": 10,
       "teamId": 22,
       "uid": "1520286280",
-      "matches": 6
+      "matches": 6,
+      "damage": 5055,
+      "assists": 7
     },
     {
       "name": "MEQTREFF",
       "kills": 9,
       "teamId": 23,
       "uid": "113421854",
-      "matches": 6
+      "matches": 6,
+      "damage": 4719,
+      "assists": 5
     },
     {
       "name": "Bolacha1",
       "kills": 9,
       "teamId": 14,
       "uid": "243059253",
-      "matches": 6
+      "matches": 6,
+      "damage": 8017,
+      "assists": 24
     },
     {
       "name": "Shotzzrx",
       "kills": 9,
       "teamId": 19,
       "uid": "1392576022",
-      "matches": 6
+      "matches": 6,
+      "damage": 5665,
+      "assists": 20
     },
     {
       "name": "Menor7",
       "kills": 9,
       "teamId": 5,
       "uid": "9748686739",
-      "matches": 11
+      "matches": 11,
+      "damage": 6962,
+      "assists": 30
     },
     {
       "name": "Keven7!",
       "kills": 8,
       "teamId": 21,
       "uid": "131727789",
-      "matches": 6
+      "matches": 6,
+      "damage": 5789,
+      "assists": 10
     },
     {
       "name": "YOKO7",
       "kills": 8,
       "teamId": 22,
       "uid": "287320042",
-      "matches": 4
+      "matches": 4,
+      "damage": 6641,
+      "assists": 2
     },
     {
       "name": "Prozin7",
       "kills": 8,
       "teamId": 17,
       "uid": "317741539",
-      "matches": 6
+      "matches": 6,
+      "damage": 8450,
+      "assists": 12
     },
     {
       "name": "Duvolt10",
       "kills": 8,
       "teamId": 18,
       "uid": "869719827",
-      "matches": 6
+      "matches": 6,
+      "damage": 7498,
+      "assists": 19
     },
     {
       "name": "rojao",
       "kills": 8,
       "teamId": 19,
       "uid": "1705877716",
-      "matches": 2
+      "matches": 2,
+      "damage": 2796,
+      "assists": 6
     },
     {
       "name": "Andrade7",
       "kills": 8,
       "teamId": 20,
       "uid": "2196373582",
-      "matches": 6
+      "matches": 6,
+      "damage": 4966,
+      "assists": 6
     },
     {
       "name": "kgx7",
       "kills": 7,
       "teamId": 18,
       "uid": "18993449",
-      "matches": 6
+      "matches": 6,
+      "damage": 6058,
+      "assists": 15
     },
     {
       "name": "Andrey",
       "kills": 7,
       "teamId": 20,
       "uid": "139144397",
-      "matches": 6
+      "matches": 6,
+      "damage": 4325,
+      "assists": 3
     },
     {
       "name": "ISO21",
       "kills": 7,
       "teamId": 11,
       "uid": "170374014",
-      "matches": 12
+      "matches": 12,
+      "damage": 8523,
+      "assists": 21
     },
     {
       "name": "Silva",
       "kills": 7,
       "teamId": 24,
       "uid": "592622044",
-      "matches": 6
+      "matches": 6,
+      "damage": 5874,
+      "assists": 10
     },
     {
       "name": "dx7!",
       "kills": 7,
       "teamId": 23,
       "uid": "1196290174",
-      "matches": 6
+      "matches": 6,
+      "damage": 6748,
+      "assists": 4
     },
     {
       "name": "Cachorin7",
       "kills": 7,
       "teamId": 19,
       "uid": "2087847062",
-      "matches": 4
+      "matches": 4,
+      "damage": 4569,
+      "assists": 4
     },
     {
       "name": "pezeffx",
       "kills": 7,
       "teamId": 7,
       "uid": "2801357255",
-      "matches": 8
+      "matches": 8,
+      "damage": 6537,
+      "assists": 30
     },
     {
       "name": "Chico9",
       "kills": 6,
       "teamId": 22,
       "uid": "163628003",
-      "matches": 6
+      "matches": 6,
+      "damage": 3386,
+      "assists": 3
     },
     {
       "name": "celyxl",
       "kills": 6,
       "teamId": 24,
       "uid": "417491871",
-      "matches": 6
+      "matches": 6,
+      "damage": 3798,
+      "assists": 2
     },
     {
       "name": "Rock7gg",
       "kills": 6,
       "teamId": 21,
       "uid": "817431340",
-      "matches": 6
+      "matches": 6,
+      "damage": 5287,
+      "assists": 11
     },
     {
       "name": "Theus29",
       "kills": 6,
       "teamId": 24,
       "uid": "7859419567",
-      "matches": 6
+      "matches": 6,
+      "damage": 5345,
+      "assists": 10
     },
     {
       "name": "Santsx11",
       "kills": 5,
       "teamId": 7,
       "uid": "92182971",
-      "matches": 6
+      "matches": 6,
+      "damage": 4465,
+      "assists": 27
     },
     {
       "name": "Jnqr",
       "kills": 5,
       "teamId": 20,
       "uid": "189136299",
-      "matches": 4
+      "matches": 4,
+      "damage": 1911,
+      "assists": 8
     },
     {
       "name": "GUXTA",
       "kills": 5,
       "teamId": 23,
       "uid": "299274121",
-      "matches": 6
+      "matches": 6,
+      "damage": 5092,
+      "assists": 7
     },
     {
       "name": "Batata9",
       "kills": 5,
       "teamId": 22,
       "uid": "681405401",
-      "matches": 6
+      "matches": 6,
+      "damage": 5080,
+      "assists": 9
     },
     {
       "name": "Strox7!",
       "kills": 5,
       "teamId": 21,
       "uid": "1730817210",
-      "matches": 6
+      "matches": 6,
+      "damage": 6844,
+      "assists": 7
     },
     {
       "name": "dav1rcX!",
       "kills": 4,
       "teamId": 24,
       "uid": "281900531",
-      "matches": 6
+      "matches": 6,
+      "damage": 3712,
+      "assists": 4
     },
     {
       "name": "Wzk",
       "kills": 3,
       "teamId": 20,
       "uid": "147595277",
-      "matches": 6
+      "matches": 6,
+      "damage": 6005,
+      "assists": 4
     },
     {
       "name": "Henry 10",
       "kills": 3,
       "teamId": 5,
       "uid": "493149478",
-      "matches": 1
+      "matches": 1,
+      "damage": 1253,
+      "assists": 3
     },
     {
       "name": "AgaerriZ",
       "kills": 3,
       "teamId": 23,
       "uid": "2357878391",
-      "matches": 6
+      "matches": 6,
+      "damage": 2204,
+      "assists": 9
     },
     {
       "name": "Guii",
       "kills": 1,
       "teamId": 20,
       "uid": "1669793687",
-      "matches": 2
+      "matches": 2,
+      "damage": 2386,
+      "assists": 2
     },
     {
       "name": "gn7.wp",
       "kills": 1,
       "teamId": 21,
       "uid": "2703340424",
-      "matches": 1
+      "matches": 1,
+      "damage": 1776,
+      "assists": 3
     },
     {
       "name": "Luan22",
       "kills": 0,
       "teamId": 22,
       "uid": "46833389",
-      "matches": 2
+      "matches": 2,
+      "damage": 298,
+      "assists": 0
     },
     {
       "name": "chshoww$",
       "kills": 0,
       "teamId": 12,
       "uid": "1077676751",
-      "matches": 1
+      "matches": 1,
+      "damage": 0,
+      "assists": 0
     },
     {
       "name": "Prozin7x",
       "kills": 0,
       "teamId": 8,
       "uid": "6746037047",
-      "matches": 2
+      "matches": 2,
+      "damage": 1197,
+      "assists": 4
     }
   ],
   "schedule": [
@@ -2087,5 +2343,15 @@
         "C"
       ]
     }
-  ]
+  ],
+  "statsSource": "DADOS COMPARTILHADOS LAFF.xlsx — EQUIPES / PLAYERS, acumulado da classificatória",
+  "statsCoverage": {
+    "phase": "classificatoria",
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "granularity": "phase"
+  }
 }
