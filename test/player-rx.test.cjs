@@ -31,8 +31,15 @@ test('optional LAFF uses both splits without inventing individual damage or merg
  assert.equal(P.aggregate(d,all,'player').rows.length,pi.players.length);
  for(const [e,source] of [['laff1',json('dados laff/abates.json').geral.map(p=>p.abates)],['laff2',json('laff-2026-s2/data.json').players.map(p=>p.kills)]]){
   const r=P.aggregate(d,{...all,event:e,laff:true},'player').rows;
-  assert.equal(r.reduce((n,p)=>n+p.k,0),source.reduce((n,k)=>n+k,0));assert(r.every(p=>p.d===null&&p.a===null));
+  assert.equal(r.reduce((n,p)=>n+p.k,0),source.reduce((n,k)=>n+k,0));assert(r.every(p=>p.d===null&&p.a===null));assert(r.every(p=>d.countries[p.id]===(d.playerIndex.get(p.id)?.name.toLowerCase()==="mexico"?"mx":"br")));
  }
  const br=P.aggregate(d,{...all,region:'br'},'team');assert(br.rows.every(r=>d.brTeams.has(r.id)));assert(Object.values(br.records).flat().every(r=>d.brTeams.has(r[1])));
  const biels=P.aggregate(d,{...all,event:'laff1',laff:true},'player').rows.filter(r=>d.playerIndex.get(r.id)?.name.toLowerCase()==='biel7');assert.equal(biels.length,2);
+});
+
+test('Panorama pagination preserves ranking position and averages exclude tiny samples',()=>{
+ const ctx={window:{},location:{search:''},URLSearchParams};vm.runInNewContext(read('raio-x-jogador/panorama.js'),ctx);const P=ctx.window.CFF_RX_PANORAMA;
+ const rows=Array.from({length:43},(_,i)=>({id:String(i),q:20,k:43-i,kq:20,ka:(43-i)/20}));
+ const a=P.paginate(rows,2),b=P.paginate(rows,99);assert.equal(a.rows.length,20);assert.equal(a.start,20);assert.equal(a.rows[0].id,'20');assert.equal(b.page,3);assert.equal(b.rows.length,3);assert.equal(P.paginate([],1).pages,1);
+ const tiny={id:'tiny',q:1,k:4,kq:1,ka:4};assert.equal(P.leaders([...rows,tiny],'ka',20).some(r=>r.id==='tiny'),false);assert.equal(P.leaders([...rows,tiny],'k',1).some(r=>r.id==='tiny'),true);assert(P.isAverage('ka'));assert(!P.isAverage('k'));
 });
