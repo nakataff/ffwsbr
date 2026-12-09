@@ -19,6 +19,6 @@ test('season panorama totals, records, and coverage-aware leaderboards',()=>{
 test('nationality scope separates verified Brazilians, foreigners and all players including unknowns',()=>{
  const ctx={window:{},location:{search:''},URLSearchParams};vm.runInNewContext(read('raio-x-jogador/panorama.js'),ctx);const P=ctx.window.CFF_RX_PANORAMA,s=json('player-rx-data/2026/panorama.json'),countries=json('player-rx-data/2026/nationalities.json').countries,d={summary:s.scopes,regional:s.regional,countries,players:bench.scopes};
  const scope={event:'all',phase:'all'};
- for(const [region,count] of [['br',71],['foreign',162],['all',291]]){const a=P.aggregate(d,{...scope,region},'player');assert.equal(a.rows.length,count);const eligible=id=>region==='all'||(region==='br'?countries[id]==='br':!!countries[id]&&countries[id]!=='br');assert(a.rows.every(r=>eligible(r.id)));assert(Object.values(a.records).flat().every(r=>eligible(r[1])));}
- assert.equal(P.aggregate(d,{...scope,region:'br'},'team').rows.length,61);
+ for(const [region,count] of [['br',128],['foreign',163],['all',291]]){const a=P.aggregate(d,{...scope,region},'player');assert.equal(a.rows.length,count);const eligible=id=>region==='all'||(region==='br'?countries[id]==='br':!!countries[id]&&countries[id]!=='br');assert(a.rows.every(r=>eligible(r.id)));assert(Object.values(a.records).flat().every(r=>eligible(r[1])));}
+ assert.equal(P.aggregate({...d,brTeams:new Set(['fluxo-w7m'])},{...scope,region:'br'},'team').rows.length,1);
 });
