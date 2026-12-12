@@ -63,3 +63,11 @@ test('verified LAFF identities consolidate both seasons without affecting main c
  const x=b.find(r=>d.playerIndex.get(r.id)?.name==='Kazuma');assert(x);assert.equal(a.find(r=>r.id===x.id).k,37);assert.equal(x.k,29);
  const off=P.aggregate(d,{...scope,laff:false},'player'),orig=P.aggregate(base,{...scope,laff:false},'player');assert.deepEqual(off.rows.map(r=>[r.id,r.k,r.q]),orig.rows.map(r=>[r.id,r.k,r.q]));
 });
+
+test('unified career connects Will7 to elite without leaking LAFF when disabled',()=>{
+ const ctx={window:{},location:{search:''},URLSearchParams};vm.runInNewContext(read('js/laff-career-bridge.js'),ctx);vm.runInNewContext(read('raio-x-jogador/panorama.js'),ctx);const P=ctx.window.CFF_RX_PANORAMA,s=json('player-rx-data/2026/panorama.json'),n=json('player-rx-data/2026/nationalities.json'),pi=json('player-rx-data/2026/index.json'),ti=json('team-rx-data/2026/index.json');
+ const base={summary:s.scopes,regional:s.regional,teamRegional:s.teamRegional,countries:n.countries,players:bench.scopes,playerIndex:new Map(pi.players.map(p=>[p.id,p])),teamIndex:new Map(ti.teams.map(t=>[t.id,t])),brTeams:new Set(ti.teams.filter(t=>t.events.some(e=>['s1','s2','copa'].includes(e))).map(t=>t.id))};
+ const d=P.integrateLaff(P.optionalDataset(base),...['dados laff/abates.json','dados laff/classificacao.json','dados laff/repescagem.json','dados laff/final.json','laff-2026-s2/data.json','laff-2026-s2/player-identities.json','player-data/routes.json','player-data/aliases.json'].map(json));
+ const scope={event:'all',phase:'all',region:'all'},orig=P.aggregate(base,scope,'player').rows.find(r=>r.id==='willprodigy'),off=P.aggregate(d,scope,'player').rows.find(r=>r.id==='willprodigy'),on=P.aggregate(d,{...scope,laff:true},'player').rows.find(r=>r.id==='willprodigy');
+ assert.equal(off.k,orig.k);assert.equal(off.q,orig.q);assert.equal(on.k,off.k+55);assert.equal(on.q,off.q+30);
+});

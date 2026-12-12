@@ -24,6 +24,7 @@ module.exports=function({sql,rows,transaction,data,key,now,day,saveTeam,records,
   sql.exec('CREATE TABLE IF NOT EXISTS career_laff_registrations(person TEXT PRIMARY KEY,team TEXT,observed TEXT,uid TEXT);');
   sql.exec('CREATE TABLE IF NOT EXISTS career_roster_participations(person TEXT,competition TEXT,team TEXT,role TEXT,tenure TEXT,source TEXT,PRIMARY KEY(person,competition,team,role));');
   transaction(()=>{
+   const initialized=rows('SELECT value FROM career_meta WHERE id=?','laff-registration-initialized-v1').length>0;
    sql.exec('INSERT OR IGNORE INTO career_competitions VALUES(?,?,?,?)','laff2026s2','LAFF 2026 S2','laff2026s2','LAFF');
    function teamFor(name,logo){let t;try{t=saveTeam(aliasesTeam[keyTeam(name)]||name)}catch{return null}if(logo&&!t.metadataManaged&&(!t.logo||/escudo\.webp$/.test(t.logo))){const next={...t,logo};sql.exec('UPDATE career_teams SET data=? WHERE id=?',JSON.stringify(next),t.id);t=next}return t}
    function saveTenure(id,t){sql.exec('INSERT OR REPLACE INTO career_tenures VALUES(?,?,?,?,?)',t.id,id,t.teamId,t.order,JSON.stringify(t))}
@@ -36,7 +37,7 @@ module.exports=function({sql,rows,transaction,data,key,now,day,saveTeam,records,
     if(row&&row.kind!=='player')continue;
     const target=teamFor(e.t.name,e.t.logo);if(!target)continue;
     const before=row?snapshot(id):null,all=row?records(id):[],prev=rows('SELECT * FROM career_laff_registrations WHERE person=?',id)[0],same=prev?.team===target.id;
-    const evidenceDate=same?prev.observed:prev?observed:initial;
+    const evidenceDate=same?prev.observed:(prev||initialized)?observed:initial;
     let profile=row?JSON.parse(row.data):{id,name:e.p.name,kind:'player',defaultRole:'player',photo:'silhueta.webp',availability:'unknown',aliases:[]};
     const prior=JSON.stringify(profile);
     const accepted=[id,e.p.name,e.old?.jogador,...(e.confirmed?.aliases||[]),...(e.confirmed?.redirectIds||[])].filter(Boolean);
@@ -64,6 +65,7 @@ module.exports=function({sql,rows,transaction,data,key,now,day,saveTeam,records,
     if(!same)sql.exec('INSERT OR REPLACE INTO career_laff_registrations VALUES(?,?,?,?)',id,target.id,evidenceDate,e.p.uid||'');
     if(changed||prior!==JSON.stringify(profile)){sql.exec('UPDATE career_people SET name=?,norm=?,data=? WHERE id=?',profile.name,key(profile.name),JSON.stringify(profile),id);audit(id,{uid:'laff-registration-sync'},'laffRegistrationSync',before)}
    }
+   sql.exec('INSERT OR IGNORE INTO career_meta VALUES(?,1)','laff-registration-initialized-v1');
   });ready=true;
  }
  return {ensure,canonical};
