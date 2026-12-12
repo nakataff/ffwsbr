@@ -20,7 +20,7 @@ test('only the selected Copa tab fetches one player file, stage changes use memo
  }finally{f.close();}
 });
 test('real profile order places Copa after WB S1 and leaves other competitions usable',async()=>{
- for(const id of ['trap','cauan7','lost21','acemvp']){const f=ui(id);try{const {w,calls}=f;w.eval(fs.readFileSync('js/player-page.min.js','utf8'));await settle();const tabs=[...w.document.querySelectorAll('.player-season-tabs button')],copa=tabs.find(b=>b.textContent==='Copa FF 2026');assert(copa,id);assert.equal(calls.filter(p=>p.startsWith('copa-ff-2026/')).length,['cauan7','lost21','acemvp'].includes(id)?1:0);
+ for(const id of ['trap','cauan7','lost21','acemvp']){const f=ui(id);try{const {w,calls}=f;for(const path of ['js/laff-career-bridge.js','js/player-year-history.js','js/player-career-divisions.js','js/player-page.min.js'])w.eval(fs.readFileSync(path,'utf8'));await settle();const tabs=[...w.document.querySelectorAll('.player-performance-section .player-season-tabs button')],copa=tabs.find(b=>b.textContent==='Copa FF 2026');assert(copa,id);assert.equal(calls.filter(p=>p.startsWith('copa-ff-2026/')).length,1);
    if(id==='trap')assert.deepEqual(tabs.map(b=>b.textContent),['GLOBAL SERIES 2026','WB 2026 S2','EWC 2026','WB 2026 S1','Copa FF 2026']);
    copa.click();await settle();assert(w.document.querySelector('#player-season-panel [data-copa-2026-summary]'));const count=calls.length;const other=tabs.find(b=>b!==copa);if(other){other.click();await settle();assert(!w.document.querySelector('[data-copa-2026-summary]'));copa.click();await settle();assert(w.document.querySelector('[data-copa-2026-summary]'));assert.equal(calls.length,count);}
   }finally{f.close();}}
