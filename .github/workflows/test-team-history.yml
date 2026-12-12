@@ -36,6 +36,8 @@ on:
       - 'novos-torneios/radar-*.json'
       - 'js/team-routes.mjs'
       - 'js/team-page-fast.min.js'
+      - 'js/laff-team-profile-bridge.js'
+      - 'laff-2026-s2/data.json'
       - 'css/careers.css'
       - 'team-data/historical/**'
       - 'team-data/historical-index.json'
