@@ -20,7 +20,7 @@ function build(first,second,registry,routeMap,aliasData){
  const counts=new Map;for(const e of entries)counts.set(e.id,(counts.get(e.id)||0)+1);
  for(const e of entries)if(counts.get(e.id)>1){e.existingId=null;e.id=e.p.uid?'laff2-uid-'+e.p.uid:'laff2-'+e.p.teamId+'-'+norm(e.p.name)}
  const byId=new Map(entries.map(e=>[e.id,e]));
- function lookup(params){const direct=params.get('id'),wanted=params.get('jogador')||params.get('player')||direct||'',team=params.get('time')||params.get('team')||'',uid=params.get('uid');if(direct&&byId.has(direct))return byId.get(direct);if(uid){const m=entries.filter(e=>e.p.uid&&String(e.p.uid)===String(uid));if(m.length===1)return m[0]}if(!wanted)return null;
+ function lookup(params){const direct=params.get('id'),wanted=params.get('jogador')||params.get('player')||direct||'',team=params.get('time')||params.get('team')||'',uid=params.get('uid');if(direct&&byId.has(direct))return byId.get(direct);if(direct?.startsWith('laff2-')){const legacy=entries.find(e=>direct==='laff2-'+e.p.teamId+'-'+norm(e.p.name)||e.p.uid&&direct==='laff2-uid-'+e.p.uid);if(legacy)return legacy}if(uid){const m=entries.filter(e=>e.p.uid&&String(e.p.uid)===String(uid));if(m.length===1)return m[0]}if(!wanted)return null;
   const exact=entries.filter(e=>norm(e.p.name)===norm(wanted)||e.old&&norm(e.old.jogador)===norm(wanted));const scoped=team?exact.filter(e=>key(e.p.name,e.t.name)===key(wanted,team)||e.old&&key(e.old.jogador,e.old.equipe)===key(wanted,team)):exact;return scoped.length===1?scoped[0]:null;
  }
  function oldCompetition(e){if(!e.old)return null;const r=e.old,stages={};for(const [phase,rows] of Object.entries(first.fases||{})){const m=rows.filter(x=>key(x.jogador,x.equipe)===key(r.jogador,r.equipe));if(m.length)stages[phase]={kills:m.reduce((n,x)=>n+x.abates,0),matches:m.reduce((n,x)=>n+x.quedas,0),damage:null,assists:null,team:r.equipe}}return {key:'laff-2026-s1',name:'LAFF 2026 S1',team:r.equipe,nick:r.jogador,kills:r.abates,matches:r.quedas,damage:null,assists:null,stages,note:'Edição encerrada · dano e assistências não informados.'}}
@@ -40,7 +40,7 @@ function build(first,second,registry,routeMap,aliasData){
   if(!e.existingId||type==='basic'&&prior.some(c=>norm(c.key||c.name)==='laff2026s1')&&!(p.competitions||[]).some(c=>!isLaff(c))){p.allTime={...(p.allTime||{}),kills:comps.reduce((n,c)=>n+c.kills,0),matches:comps.reduce((n,c)=>n+c.matches,0)};p.allTime.avg=p.allTime.matches?p.allTime.kills/p.allTime.matches:0}
   return p;
  }
- return {entries,byId,lookup,create,hydrate,oldCompetition,currentCompetition};
+ return {entries,byId,lookup,create,hydrate,oldCompetition,currentCompetition,teammates:e=>entries.filter(x=>x.id!==e.id&&x.p.teamId===e.p.teamId).map(create)};
 }
 function load(routeMap,aliases){return pending||=Promise.all([fetchJSON('/dados%20laff/abates.json'),fetchJSON('/laff-2026-s2/data.json','no-cache'),fetchJSON('/laff-2026-s2/player-identities.json','no-cache')]).then(([a,b,c])=>build(a,b,c,routeMap,aliases)).catch(()=>{pending=null;return null})}
 window.CFF_LAFF_CAREER={load,build};
