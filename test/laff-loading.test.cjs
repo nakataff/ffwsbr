@@ -116,7 +116,7 @@ test('LAFF selections and rosters reuse existing portraits with one static map a
 test('S2 reuses S1 views with isolated data, logos and all subpages',async()=>{
  const dom=new JSDOM(read('laff-2026-s2/index.html'),{url:'https://centralfreefire.com.br/laff-2026-s2/#equipes',runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window,calls=[];try{
- w.alert=()=>{};w.scrollTo=()=>{};w.fetch=async url=>{const p=decodeURI(new URL(String(url),w.document.baseURI).pathname).slice(1);calls.push(p);assert(!p.startsWith('dados laff/'),'S1 data leaked into S2');const text=read(p);return {ok:true,text:async()=>text,json:async()=>JSON.parse(text)}};
+ w.alert=()=>{};w.scrollTo=()=>{};w.fetch=async url=>{const p=decodeURI(new URL(String(url),w.document.baseURI).pathname).slice(1);calls.push(p);assert(!p.startsWith('dados laff/')||(p==='dados laff/abates.json'&&w.document.querySelector('.page.active')?.id==='laff-player-profile'),'S1 data leaked into S2 outside the explicit player history');const text=read(p);return {ok:true,text:async()=>text,json:async()=>JSON.parse(text)}};
  await wait(0);
  for(const p of ['js/team-logo-resolver.min.js','js/player-photo-resolver.min.js','js/laff-classificatoria.js','js/laff-s2-data.js','js/laff-season-router.js','js/laff-pages.js','js/laff.min.js'])w.eval(read(p));
  await w.loadLAFFData();await wait(300);
@@ -143,7 +143,7 @@ test('S2 reuses S1 views with isolated data, logos and all subpages',async()=>{
  await go('#stats');assert.equal(d.querySelectorAll('#laff-stats-content [data-laff-ranking-card]').length,5);assert(d.querySelector('#laff-stats-content').textContent.includes('Dano'));assert(d.querySelector('#laff-stats-content').textContent.includes('Assistências'));const mapSelect=d.getElementById('laff-stats-map');assert(mapSelect);mapSelect.value='Bermuda';mapSelect.dispatchEvent(new w.Event('change',{bubbles:true}));await wait(100);assert.equal(d.querySelectorAll('#laff-stats-content [data-laff-ranking-card]').length,3);assert(d.querySelector('#laff-stats-content').textContent.includes('Bermuda'));assert(d.querySelector('#laff-stats-content').textContent.includes('4 quedas com resultados detalhados'));const mapResult=w.CFF_LAFF_EDITION.mapStats(await w.CFF_LAFF_EDITION.load(),'Bermuda');assert.equal(mapResult.coverage.length,4);assert.equal(mapResult.rows.reduce((s,r)=>s+r.quedas,0),48);assert(mapResult.rows.every(r=>r.dano===null&&r.assistencias===null));
  await go('#selecoes');assert(d.querySelector('#laff-selecoes-content').textContent.includes('DVzin7zz'));
  await w.openLAFFTeamProfile('CIVIS SPORTS');await wait(100);assert(d.querySelector('#laff-team-profile-content').textContent.includes('133'));
- await w.openLAFFPlayerProfile('roveX','CIVIS SPORTS');await wait(100);assert(d.querySelector('#laff-player-profile-content').textContent.includes('28'));
+ await w.openLAFFPlayerProfile('roveX','CIVIS SPORTS');await wait(100);assert(d.querySelector('#laff-player-profile-content').textContent.includes('28'));const history=d.querySelector('[data-laff-career-history]');assert(history.textContent.includes('SIX EIGHT'));assert(history.textContent.includes('Total LAFF 2026'));assert(history.textContent.includes('63'));await w.openLAFFPlayerProfile('Kazuma','MAZE GG');await wait(100);assert(d.querySelector('[data-laff-career-history]').textContent.includes('Kazumawp'));assert(d.querySelector('[data-laff-career-history]').textContent.includes('66'));
  assert.equal(calls.filter(p=>p==='laff-2026-s2/data.json').length,1);
  }finally{w.close()}
 });
