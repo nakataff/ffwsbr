@@ -4,6 +4,9 @@
 const aliases={'CIVIS SPORTS':'CIVIS','TEAM ANTISOCIAL':'ANTISOCIAL TEAM','VASCO E-SPORTS':'VASCO ESPORTS','MAZE GG':'MAZE','KBM! FDS':'KABUM! FDS'};
 // Edition-specific crests supplied by the tournament editor. Never change S1's map.
 const editionLogos=Object.freeze({
+  "KBM! FDS": "/laff-2026-s2/logos%20laff%20s2/kabum.webp",
+  "KABUM! FDS": "/laff-2026-s2/logos%20laff%20s2/kabum.webp",
+  "FURY UNITED": "/laff-2026-s2/logos%20laff%20s2/fury%20united.webp",
   "ALT F4": "/laff-2026-s2/logos%20laff%20s2/alt%20f4.webp",
   "BELLIGOL": "/laff-2026-s2/logos%20laff%20s2/belligol.webp",
   "CPT VOX ACADEMY": "/laff-2026-s2/logos%20laff%20s2/cpt%20vox%20academy.webp",
@@ -26,7 +29,7 @@ const knownAliases=new Map(Object.entries(aliases).map(([name,target])=>[logoKey
 const original=window.cffResolveTeamLogo;
 window.cffResolveTeamLogo=(name,...args)=>localLogos.get(logoKey(name))||snapshot?.teams?.find(t=>logoKey(t.name)===logoKey(name))?.logo||original?.(knownAliases.get(logoKey(name))||name,...args)||'escudo.webp';
 let pending,snapshot;
-const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261212-maps-v1').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
+const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261212-local-logos').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
 const cache=new Map;
 async function read(path){
  const file=String(path).split('?')[0].split('/').pop();
