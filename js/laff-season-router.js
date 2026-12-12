@@ -31,7 +31,7 @@
   if(url.href!==location.href)history.pushState(null,'',url);
   show(id);
  };
- window.openPlayerProfile=(name,team)=>{if(split===2&&window.CFF_LAFF_EDITION?.player)return window.CFF_LAFF_EDITION.player(name,team);location.href='/jogador.html?'+new URLSearchParams({jogador:name,time:team||''})};
+ window.openPlayerProfile=(name,team)=>{location.href='/jogador.html?'+new URLSearchParams({jogador:name,time:team||'',...(split===2?{laff:'2'}:{})})};
  window.cffEnsureRoute=async()=>{await window.loadLAFFData();window.renderLAFFPageIfVisible()};
  root.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#laff-"]');
