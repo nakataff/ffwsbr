@@ -19,7 +19,7 @@
   if(id==='laff-team-profile'&&!team||id==='laff-player-profile')id='laff-equipes';
   if(!pages.has(id)||id==='laff-2026-s1')id=home;
   show(id);
-  if(id==='laff-team-profile'&&team)window.openLAFFTeamProfile?.(team);
+  if(id==='laff-team-profile'&&team){location.replace('/equipe.html?'+new URLSearchParams({time:team}));return;}
   else window.renderLAFFPageIfVisible?.();
   if(split===2&&['#repescagem','#final'].includes(location.hash))window.cffSetLAFFTablePhase?.(location.hash.slice(1));
  }
@@ -31,6 +31,7 @@
   if(url.href!==location.href)history.pushState(null,'',url);
   show(id);
  };
+ window.cffOpenLAFFTeamInTraditionalProfile=async name=>{location.href='/equipe.html?'+new URLSearchParams({time:name});return true};
  window.openPlayerProfile=(name,team)=>{location.href='/jogador.html?'+new URLSearchParams({jogador:name,time:team||'',...(split===2?{laff:'2'}:{})})};
  window.cffEnsureRoute=async()=>{await window.loadLAFFData();window.renderLAFFPageIfVisible()};
  root.addEventListener('click',e=>{

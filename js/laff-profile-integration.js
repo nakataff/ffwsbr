@@ -60,7 +60,7 @@ async function renderTeamLaff(slug,teamName,button){
 }
 function currentTeamName(){return document.querySelector('#team-page-root .cff-team-hero h1')?.textContent?.trim()||''}
 function patchTeamPage(){
- const nav=document.querySelector('#team-page-root .cff-season-tabs'),name=currentTeamName();if(!nav||!name)return false;
+ if(document.querySelector('#team-page-root')?.dataset.laffTeamProfile==='1')return true;const nav=document.querySelector('#team-page-root .cff-season-tabs'),name=currentTeamName();if(!nav||!name)return false;
  const slug=TEAM_SLUGS[norm(name)];if(!slug||nav.querySelector('[data-cff-team-laff]'))return true;
  const b=document.createElement('button');b.type='button';b.className='cff-laff-team-tab';b.dataset.cffTeamLaff='1';b.textContent='LAFF 2026 S1';b.setAttribute('aria-selected','false');nav.appendChild(b);
  b.addEventListener('click',()=>{nav.querySelectorAll('button').forEach(x=>{x.classList.toggle('is-active',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});renderTeamLaff(slug,name,b)});
@@ -68,7 +68,7 @@ function patchTeamPage(){
  return true;
 }
 function patchTeamHistoryLaff(){
- const name=currentTeamName(),key=norm(name),info=TEAM_RESULTS[key];if(!info)return;
+ if(document.querySelector('#team-page-root')?.dataset.laffTeamProfile==='1')return;const name=currentTeamName(),key=norm(name),info=TEAM_RESULTS[key];if(!info)return;
  const titlesMount=document.getElementById('cff-team-titles-mount');
  if(info.champion&&titlesMount){
   const grid=titlesMount.querySelector('.cff-title-grid');

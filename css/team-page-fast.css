@@ -103,3 +103,5 @@ body.cff-modal-open{overflow:hidden}.cff-team-ranking-modal[hidden]{display:none
 .cff-annual-split{display:grid;gap:4px;padding:7px 0;border-top:1px solid #26394b;white-space:normal}
 .cff-annual-split small{color:#a4bbcf;font-size:.72rem}
 @media(max-width:600px){.cff-team-annual>summary{padding:13px 12px}#cff-team-annual-body{padding:0 10px 12px}.cff-annual-controls label{min-width:0;flex:1 1 130px}.cff-annual-controls select{width:100%}.cff-annual-table th,.cff-annual-table td{padding:9px 7px}}
+
+.cff-laff-map-section .cff-annual-table{min-width:480px}.cff-laff-map-section .cff-annual-table td:first-child{text-align:left}.cff-team-page[data-laff-team-profile="1"] .cff-team-stats{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.cff-team-page[data-laff-team-profile="1"] .cff-competition-roster+.cff-competition-roster{margin-top:8px}
