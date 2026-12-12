@@ -95,6 +95,14 @@ on:
       - 'test/account-direct-actions.test.cjs'
       - 'test/code-vouchers-ui.test.cjs'
       - 'functions/careers.js'
+      - 'functions/career-laff-sync.js'
+      - 'js/laff-career-bridge.js'
+      - 'laff-2026-s2/data.json'
+      - 'laff-2026-s2/player-identities.json'
+      - 'dados laff/abates.json'
+      - 'player-data/routes.json'
+      - 'player-data/aliases.json'
+      - 'functions/test/career-laff-sync.test.cjs'
       - 'functions/career-team-catalog.js'
       - 'functions/career-team-catalog.json'
       - 'functions/test/career-team-catalog.test.cjs'
@@ -224,7 +232,7 @@ jobs:
       - name: Test profile results and account invitation
         run: node --test test/daily-challenges-generator.test.cjs test/account-welcome.test.mjs test/camp-results-view.test.mjs test/economy-wheel.test.mjs test/admin-economy-form.test.mjs
       - name: Test automatic profile rewards
-        run: node --test functions/test/account-restrictions.test.cjs functions/test/economy-code-policy.test.cjs functions/test/season-pass.test.cjs functions/test/task-locator.test.cjs functions/test/user-inbox.test.cjs functions/test/admin-tasks-service.test.cjs functions/test/profile-goals.test.cjs functions/test/profile-identity-sync.test.cjs functions/test/global-chat.test.cjs functions/test/economy-shop-notices.test.cjs functions/test/profile-emblems.test.cjs functions/test/code-gifts.test.cjs functions/test/economy.test.cjs functions/test/economy-quiz.test.cjs functions/test/economy-admin-tools.test.cjs functions/test/economy-interactions.test.cjs functions/test/economy-game-orders.test.cjs functions/test/profile-checkin.test.cjs functions/test/career-competitions.test.cjs functions/test/careers.test.cjs functions/test/career-bulk-arrivals.test.cjs functions/test/team-identity-history.test.cjs functions/test/tournament-assets.test.cjs functions/test/community-supporters.test.cjs functions/test/livepix-diagnostic.test.cjs functions/test/career-staff-s2.test.cjs functions/test/career-staff-history.test.cjs functions/test/career-joker-identity.test.cjs
+        run: node --test functions/test/account-restrictions.test.cjs functions/test/economy-code-policy.test.cjs functions/test/season-pass.test.cjs functions/test/task-locator.test.cjs functions/test/user-inbox.test.cjs functions/test/admin-tasks-service.test.cjs functions/test/profile-goals.test.cjs functions/test/profile-identity-sync.test.cjs functions/test/global-chat.test.cjs functions/test/economy-shop-notices.test.cjs functions/test/profile-emblems.test.cjs functions/test/code-gifts.test.cjs functions/test/economy.test.cjs functions/test/economy-quiz.test.cjs functions/test/economy-admin-tools.test.cjs functions/test/economy-interactions.test.cjs functions/test/economy-game-orders.test.cjs functions/test/profile-checkin.test.cjs functions/test/career-competitions.test.cjs functions/test/careers.test.cjs functions/test/career-bulk-arrivals.test.cjs functions/test/team-identity-history.test.cjs functions/test/tournament-assets.test.cjs functions/test/community-supporters.test.cjs functions/test/livepix-diagnostic.test.cjs functions/test/career-staff-s2.test.cjs functions/test/career-staff-history.test.cjs functions/test/career-joker-identity.test.cjs functions/test/career-laff-sync.test.cjs
       - name: Test profile checkin and monthly goal interfaces
         env:
           NODE_PATH: /tmp/cff-coins-test/node_modules

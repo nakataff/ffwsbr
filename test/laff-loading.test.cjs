@@ -156,10 +156,18 @@ test('conventional LAFF profile resolves 108 unique identities and hydrates curr
  const w={},data=p=>JSON.parse(read(p));new Function('window',read('js/laff-career-bridge.js'))(w);
  const [s1,s2,ids,routes,aliases]=['dados laff/abates.json','laff-2026-s2/data.json','laff-2026-s2/player-identities.json','player-data/routes.json','player-data/aliases.json'].map(data),B=w.CFF_LAFF_CAREER.build(s1,s2,ids,routes,aliases);
  assert.equal(B.entries.length,s2.players.length);assert.equal(new Set(B.entries.map(e=>e.id)).size,s2.players.length);assert.equal(B.entries.filter(e=>e.old).length,41);
- const will=B.lookup(new URLSearchParams({jogador:'WILL7',time:'VISION STCZ',laff:'2'}));assert.equal(will.id,'will777');assert.equal(B.lookup(new URLSearchParams({jogador:'WILL777',time:'DR3 PIT'})).id,will.id);
+ const will=B.lookup(new URLSearchParams({jogador:'WILL7',time:'VISION STCZ',laff:'2'}));assert.equal(will.id,'willprodigy');assert.equal(B.byId.get('will777').id,will.id);assert.equal(B.lookup(new URLSearchParams({jogador:'WILL777',time:'DR3 PIT'})).id,will.id);
  const p=B.create(will);B.hydrate(p,will,'basic');assert.equal(p.competitions[0].kills,13);assert.equal(p.competitions[0].damage,null);assert.equal(p.competitions[1].kills,42);assert.equal(p.competitions[1].damage,21927);
  const actual=data('player-data/basic/laff-2026-s1.json').players.will777;B.hydrate(actual,will,'basic');assert.equal(actual.allTime.kills,55);assert.equal(actual.allTime.matches,30);
  const carlin=B.entries.find(e=>e.p.name==='Carlinwp21');assert.equal(B.lookup(new URLSearchParams({id:carlin.id})).id,carlin.id);const newcomer=B.create(carlin);B.hydrate(newcomer,carlin,'basic');assert.equal(newcomer.competitions.length,1);assert.equal(newcomer.allTime.kills,43);assert.equal(B.teammates(carlin).length,4);
  const future=JSON.parse(JSON.stringify(s2));future.players.find(x=>x.name==='WILL7').kills+=9;const updated=w.CFF_LAFF_CAREER.build(s1,future,ids,routes,aliases);const next=updated.byId.get(will.id);assert.equal(updated.oldCompetition(next).kills,13);assert.equal(updated.currentCompetition(next).kills,51);
  assert(B.entries.find(e=>e.p.name==='AZY').old===null);assert(B.entries.find(e=>e.p.name==='Luan7').old===null);
+});
+
+test('unified WILL7 career counts Elite, LAFF and Copa separately without legacy duplicate totals',()=>{
+ const w={},data=p=>JSON.parse(read(p));for(const path of ['js/laff-career-bridge.js','js/player-year-history.js','js/player-career-divisions.js'])new Function('window',read(path))(w);
+ const B=w.CFF_LAFF_CAREER.build(...['dados laff/abates.json','laff-2026-s2/data.json','laff-2026-s2/player-identities.json','player-data/routes.json','player-data/aliases.json'].map(data)),p=data('player-data/historical.json').players.willprodigy;
+ B.hydrate(p,B.byId.get('will777'),'historical');p.copa2026=data('copa-ff-2026/player-data/willprodigy.json');w.CFF_COPA_2026_BRIDGE={eligible:()=>true};const rows=w.CFF_PLAYER_YEAR_HISTORY.collect(p);
+ assert.equal(p.currentTeam,'VISION STCZ');assert.equal(p.name,'WILL7');assert.equal(rows.find(r=>r.name==='LBFF 9').team,'GOD ESPORTS');
+ for(const [scope,k,q] of [['all',175,158],['elite',89,104],['laff',55,30],['copa',31,24],['international',null,null]]){const m=w.CFF_CAREER_TOTALS.summarize(rows,scope);assert.equal(m.kills,k);assert.equal(m.matches,q)}
 });
