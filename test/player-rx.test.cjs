@@ -52,3 +52,14 @@ test('promoted teams and players exclude all LAFF totals until explicitly enable
  for(const kind of ['team','player']){const a=P.aggregate(base,scope,kind),b=P.aggregate(combined,{...scope,laff:false},kind);assert.equal(a.rows.length,b.rows.length);for(const row of a.rows){const r=b.rows.find(x=>x.id===row.id);assert.equal(r.q,row.q);assert.equal(r.k,row.k)}assert(!a.keys.some(k=>k.startsWith('laff')));}
  assert(!Object.keys(base.summary).some(k=>k.startsWith('laff')));assert(!Object.keys(base.players).some(k=>k.startsWith('laff')));assert.equal(P.aggregate(combined,{...scope,event:'laff1',laff:false},'team').rows.length,0);
 });
+
+test('verified LAFF identities consolidate both seasons without affecting main competition totals',()=>{
+ const ctx={window:{},location:{search:''},URLSearchParams};vm.runInNewContext(read('raio-x-jogador/panorama.js'),ctx);const P=ctx.window.CFF_RX_PANORAMA,s=json('player-rx-data/2026/panorama.json'),pi=json('player-rx-data/2026/index.json'),ti=json('team-rx-data/2026/index.json'),n=json('player-rx-data/2026/nationalities.json'),registry=json('laff-2026-s2/player-identities.json'),first=json('dados laff/abates.json'),second=json('laff-2026-s2/data.json');
+ const base={summary:s.scopes,regional:s.regional,teamRegional:s.teamRegional,countries:n.countries,players:bench.scopes,playerIndex:new Map(pi.players.map(p=>[p.id,p])),teamIndex:new Map(ti.teams.map(t=>[t.id,t])),brTeams:new Set(ti.teams.filter(t=>t.events.some(e=>['s1','s2','copa'].includes(e))).map(t=>t.id))};
+ const d=P.integrateLaff(P.optionalDataset(base),first,json('dados laff/classificacao.json'),json('dados laff/repescagem.json'),json('dados laff/final.json'),second,registry),scope={event:'all',phase:'all',region:'all',laff:true};
+ const a=P.aggregate(d,{...scope,event:'laff1'},'player').rows,b=P.aggregate(d,{...scope,event:'laff2'},'player').rows;
+ assert.equal(a.filter(x=>b.some(y=>x.id===y.id)).length,41);
+ for(const [e,rows,source,k,q] of [['laff1',a,first.geral,'abates','quedas'],['laff2',b,second.players,'kills','matches']]){assert.equal(rows.reduce((n,p)=>n+p.k,0),source.reduce((n,p)=>n+p[k],0),e);assert.equal(rows.reduce((n,p)=>n+p.q,0),source.reduce((n,p)=>n+p[q],0),e)}
+ const x=b.find(r=>d.playerIndex.get(r.id)?.name==='Kazuma');assert(x);assert.equal(a.find(r=>r.id===x.id).k,37);assert.equal(x.k,29);
+ const off=P.aggregate(d,{...scope,laff:false},'player'),orig=P.aggregate(base,{...scope,laff:false},'player');assert.deepEqual(off.rows.map(r=>[r.id,r.k,r.q]),orig.rows.map(r=>[r.id,r.k,r.q]));
+});

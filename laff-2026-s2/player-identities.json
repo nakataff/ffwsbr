@@ -1,0 +1,536 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-12",
+  "links": [
+    {
+      "s1": {
+        "name": "HOG.XL",
+        "team": "SIX EIGHT"
+      },
+      "s2": {
+        "name": "hog.xl",
+        "team": "SIX EIGHT",
+        "uid": "313869100"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Pollux23",
+        "team": "ANTISOCIAL TEAM"
+      },
+      "s2": {
+        "name": "Pollux23",
+        "team": "TEAM ANTISOCIAL",
+        "uid": "495954970"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "xGuto7",
+        "team": "ANTISOCIAL TEAM"
+      },
+      "s2": {
+        "name": "xGuto7",
+        "team": "TEAM ANTISOCIAL",
+        "uid": "627599785"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Addy7",
+        "team": "DR3 PIT"
+      },
+      "s2": {
+        "name": "Addy7",
+        "team": "SIX EIGHT",
+        "uid": "463576681"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "BOLACHA1",
+        "team": "DR3 PIT"
+      },
+      "s2": {
+        "name": "Bolacha1",
+        "team": "KBM! FDS",
+        "uid": "243059253"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Prozin7",
+        "team": "SIX EIGHT"
+      },
+      "s2": {
+        "name": "Prozin7",
+        "team": "A NOVA ORDEM",
+        "uid": "317741539"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "SeuPai",
+        "team": "VIKINGS E-SPORTS"
+      },
+      "s2": {
+        "name": "SEUPAI",
+        "team": "A NOVA ORDEM",
+        "uid": "259728482"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Zetsu9",
+        "team": "HAWK GAMING"
+      },
+      "s2": {
+        "name": "Zetsu9",
+        "team": "CIVIS SPORTS",
+        "uid": "9101712234"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Lose7",
+        "team": "SIX EIGHT"
+      },
+      "s2": {
+        "name": "Lose7:)",
+        "team": "TL RISE",
+        "uid": "250807513"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Lobatozk",
+        "team": "SINERGIA GG"
+      },
+      "s2": {
+        "name": "Lobatozk",
+        "team": "DUX INVICTUS",
+        "uid": "945596420"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "JOKER7",
+        "team": "A NOVA ORDEM"
+      },
+      "s2": {
+        "name": "Joker7",
+        "team": "DUX INVICTUS",
+        "uid": "210085101"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Mgx88",
+        "team": "ANTISOCIAL TEAM"
+      },
+      "s2": {
+        "name": "Mgx88",
+        "team": "FURY UNITED",
+        "uid": "271205339"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Aline2K",
+        "team": "CHEST KILLS"
+      },
+      "s2": {
+        "name": "Aline2K",
+        "team": "FURY UNITED",
+        "uid": "197048237"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "DREY22",
+        "team": "KABUM! FDS"
+      },
+      "s2": {
+        "name": "DREY22",
+        "team": "SIX EIGHT",
+        "uid": "1746992759"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Gn7.wp",
+        "team": "SINERGIA GG"
+      },
+      "s2": {
+        "name": "gn7.wp",
+        "team": "TET",
+        "uid": "2703340424"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "brota10",
+        "team": "HAWK GAMING"
+      },
+      "s2": {
+        "name": "brota10",
+        "team": "LOOPS",
+        "uid": "753874823"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "GUIFOX7",
+        "team": "A NOVA ORDEM"
+      },
+      "s2": {
+        "name": "GUIFOX7",
+        "team": "DUX INVICTUS",
+        "uid": "149569059"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "fnx04",
+        "team": "ANTISOCIAL TEAM"
+      },
+      "s2": {
+        "name": "fnx04",
+        "team": "TEAM ANTISOCIAL",
+        "uid": "345639846"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "BALLA7",
+        "team": "KOD ROYALS"
+      },
+      "s2": {
+        "name": "BALLA7",
+        "team": "LEOPARDOS RUSH AC",
+        "uid": "312324773"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Jv7awp",
+        "team": "XLD GAMING"
+      },
+      "s2": {
+        "name": "jv7awp",
+        "team": "K9 E-SPORTS",
+        "uid": "319586765"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "RZN7",
+        "team": "RS TET"
+      },
+      "s2": {
+        "name": "RZN7",
+        "team": "VASCO E-SPORTS",
+        "uid": "10413750"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "GOABE7",
+        "team": "A NOVA ORDEM"
+      },
+      "s2": {
+        "name": "Goabe7",
+        "team": "CIVIS SPORTS",
+        "uid": "50194347"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "dvzin7zz",
+        "team": "HAWK GAMING"
+      },
+      "s2": {
+        "name": "DVzin7zz",
+        "team": "TL RISE",
+        "uid": "1844474112"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "roveX",
+        "team": "SIX EIGHT"
+      },
+      "s2": {
+        "name": "roveX",
+        "team": "CIVIS SPORTS",
+        "uid": "8029300681"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Strox7",
+        "team": "VIKINGS E-SPORTS"
+      },
+      "s2": {
+        "name": "Strox7!",
+        "team": "TET",
+        "uid": "1730817210"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "R7xy",
+        "team": "KABUM! FDS"
+      },
+      "s2": {
+        "name": "R7xy",
+        "team": "DUX INVICTUS",
+        "uid": "364062763"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "RochaX",
+        "team": "XLD GAMING"
+      },
+      "s2": {
+        "name": "RochaX",
+        "team": "FURY UNITED",
+        "uid": "704767242"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "dx7",
+        "team": "RS TET"
+      },
+      "s2": {
+        "name": "dx7!",
+        "team": "RS GAMING",
+        "uid": "1196290174"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "DENE10!",
+        "team": "MAZE"
+      },
+      "s2": {
+        "name": "DENE10",
+        "team": "MAZE GG",
+        "uid": "254758323"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Rojão",
+        "team": "KABUM! FDS"
+      },
+      "s2": {
+        "name": "rojao",
+        "team": "PHOENIX HAWK",
+        "uid": "1705877716"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "KINGZJ",
+        "team": "A NOVA ORDEM"
+      },
+      "s2": {
+        "name": "KINGZJ",
+        "team": "VISION STCZ",
+        "uid": "894234368"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "mk7",
+        "team": "FURY UNITED"
+      },
+      "s2": {
+        "name": "Mk7",
+        "team": "MAZE GG",
+        "uid": "202466857"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Kaio7",
+        "team": "CHEST KILLS"
+      },
+      "s2": {
+        "name": "Kaio7",
+        "team": "VISION STCZ",
+        "uid": "653992506"
+      },
+      "status": "nick"
+    },
+    {
+      "s1": {
+        "name": "Kazumawp",
+        "team": "FURY UNITED"
+      },
+      "s2": {
+        "name": "Kazuma",
+        "team": "MAZE GG",
+        "uid": "183934755"
+      },
+      "status": "confirmado"
+    },
+    {
+      "s1": {
+        "name": "Isopor21",
+        "team": "FURY UNITED"
+      },
+      "s2": {
+        "name": "ISO21",
+        "team": "MAZE GG",
+        "uid": "170374014"
+      },
+      "status": "confirmado"
+    },
+    {
+      "s1": {
+        "name": "santsx",
+        "team": "SIX EIGHT"
+      },
+      "s2": {
+        "name": "Santsx11",
+        "team": "FUTURY E-SPORTS",
+        "uid": "92182971"
+      },
+      "status": "confirmado"
+    },
+    {
+      "s1": {
+        "name": "Vtnn10",
+        "team": "FLQ E-SPORTS"
+      },
+      "s2": {
+        "name": "Vtn10",
+        "team": "K9 E-SPORTS",
+        "uid": "582353907"
+      },
+      "status": "confirmado"
+    },
+    {
+      "s1": {
+        "name": "WILL777",
+        "team": "DR3 PIT"
+      },
+      "s2": {
+        "name": "WILL7",
+        "team": "VISION STCZ",
+        "uid": "201709837"
+      },
+      "status": "confirmado"
+    },
+    {
+      "s1": {
+        "name": "seven7zk",
+        "team": "CPT VOX"
+      },
+      "s2": {
+        "name": "seven7z",
+        "team": "FUTURY E-SPORTS",
+        "uid": "634680640"
+      },
+      "status": "confirmado"
+    },
+    {
+      "s1": {
+        "name": "NICE67",
+        "team": "FUTURY SEVEN"
+      },
+      "s2": {
+        "name": "Nice69",
+        "team": "VASCO E-SPORTS",
+        "uid": "1870383525"
+      },
+      "status": "confirmado"
+    },
+    {
+      "s1": {
+        "name": "Knk1ng7",
+        "team": "RS TET"
+      },
+      "s2": {
+        "name": "Knk!ng$",
+        "team": "RS GAMING",
+        "uid": null
+      },
+      "status": "confirmado"
+    }
+  ],
+  "rejected": [
+    {
+      "s1": {
+        "name": "EASY",
+        "team": "DR3 PIT"
+      },
+      "s2": {
+        "name": "AZY",
+        "team": "OUTPLAY",
+        "uid": "27863146"
+      },
+      "status": "rejeitado"
+    },
+    {
+      "s1": {
+        "name": "Diking",
+        "team": "SINERGIA GG"
+      },
+      "s2": {
+        "name": "rdzzking",
+        "team": "TL RISE",
+        "uid": "2124843432"
+      },
+      "status": "rejeitado"
+    },
+    {
+      "s1": {
+        "name": "kauan7",
+        "team": "GOD E-SPORTS"
+      },
+      "s2": {
+        "name": "Luan7",
+        "team": "K9 E-SPORTS",
+        "uid": "147670629"
+      },
+      "status": "rejeitado"
+    }
+  ]
+}
