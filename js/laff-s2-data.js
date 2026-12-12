@@ -29,7 +29,7 @@ const knownAliases=new Map(Object.entries(aliases).map(([name,target])=>[logoKey
 const original=window.cffResolveTeamLogo;
 window.cffResolveTeamLogo=(name,...args)=>localLogos.get(logoKey(name))||snapshot?.teams?.find(t=>logoKey(t.name)===logoKey(name))?.logo||original?.(knownAliases.get(logoKey(name))||name,...args)||'escudo.webp';
 let pending,snapshot;
-const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261212-day5').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
+const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261212-drops30').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
 const cache=new Map;
 async function read(path){
  const file=String(path).split('?')[0].split('/').pop();

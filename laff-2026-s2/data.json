@@ -1426,6 +1426,834 @@
         "Nova Terra",
         "Bermuda"
       ]
+    },
+    {
+      "day": 4,
+      "date": "2026-12-11",
+      "groups": [
+        "B",
+        "D"
+      ],
+      "maps": [
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda"
+      ],
+      "rows": [
+        {
+          "teamId": 19,
+          "drops": [
+            [
+              4,
+              12
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "dailyStats": {
+            "damage": 41796,
+            "assists": 69
+          }
+        },
+        {
+          "teamId": 18,
+          "drops": [
+            [
+              5,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "dailyStats": {
+            "damage": 16063,
+            "assists": 8
+          }
+        },
+        {
+          "teamId": 14,
+          "drops": [
+            [
+              12,
+              10
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              9,
+              15
+            ],
+            [
+              12,
+              11
+            ]
+          ],
+          "dailyStats": {
+            "damage": 37802,
+            "assists": 89
+          }
+        },
+        {
+          "teamId": 24,
+          "drops": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              11
+            ]
+          ],
+          "dailyStats": {
+            "damage": 21574,
+            "assists": 32
+          }
+        },
+        {
+          "teamId": 6,
+          "drops": [
+            [
+              6,
+              26
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              9,
+              20
+            ],
+            [
+              6,
+              17
+            ],
+            [
+              2,
+              10
+            ]
+          ],
+          "dailyStats": {
+            "damage": 61359,
+            "assists": 104
+          }
+        },
+        {
+          "teamId": 20,
+          "drops": [
+            [
+              9,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dailyStats": {
+            "damage": 27617,
+            "assists": 61
+          }
+        },
+        {
+          "teamId": 10,
+          "drops": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              8,
+              17
+            ]
+          ],
+          "dailyStats": {
+            "damage": 36054,
+            "assists": 68
+          }
+        },
+        {
+          "teamId": 17,
+          "drops": [
+            [
+              0,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "dailyStats": {
+            "damage": 18930,
+            "assists": 29
+          }
+        },
+        {
+          "teamId": 13,
+          "drops": [
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              12
+            ]
+          ],
+          "dailyStats": {
+            "damage": 21902,
+            "assists": 48
+          }
+        },
+        {
+          "teamId": 21,
+          "drops": [
+            [
+              8,
+              6
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              6,
+              16
+            ]
+          ],
+          "dailyStats": {
+            "damage": 31688,
+            "assists": 79
+          }
+        },
+        {
+          "teamId": 22,
+          "drops": [
+            [
+              1,
+              8
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              17
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              7,
+              21
+            ],
+            [
+              7,
+              11
+            ]
+          ],
+          "dailyStats": {
+            "damage": 34148,
+            "assists": 45
+          }
+        },
+        {
+          "teamId": 23,
+          "drops": [
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "dailyStats": {
+            "damage": 19900,
+            "assists": 25
+          }
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-12-12",
+      "groups": [
+        "A",
+        "D"
+      ],
+      "maps": [
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Nova Terra"
+      ],
+      "rows": [
+        {
+          "teamId": 1,
+          "drops": [
+            [
+              5,
+              13
+            ],
+            [
+              9,
+              15
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              9,
+              21
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              9,
+              30
+            ]
+          ],
+          "dailyStats": {
+            "damage": 62609,
+            "assists": 133
+          }
+        },
+        {
+          "teamId": 5,
+          "drops": [
+            [
+              7,
+              9
+            ],
+            [
+              12,
+              25
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "dailyStats": {
+            "damage": 25911,
+            "assists": 48
+          }
+        },
+        {
+          "teamId": 16,
+          "drops": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "dailyStats": {
+            "damage": 11668,
+            "assists": 10
+          }
+        },
+        {
+          "teamId": 7,
+          "drops": [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "dailyStats": {
+            "damage": 31634,
+            "assists": 58
+          }
+        },
+        {
+          "teamId": 3,
+          "drops": [
+            [
+              12,
+              16
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "dailyStats": {
+            "damage": 37269,
+            "assists": 64
+          }
+        },
+        {
+          "teamId": 2,
+          "drops": [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "dailyStats": {
+            "damage": 30404,
+            "assists": 65
+          }
+        },
+        {
+          "teamId": 10,
+          "drops": [
+            [
+              6,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              1,
+              15
+            ],
+            [
+              5,
+              11
+            ]
+          ],
+          "dailyStats": {
+            "damage": 37161,
+            "assists": 78
+          }
+        },
+        {
+          "teamId": 17,
+          "drops": [
+            [
+              4,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "dailyStats": {
+            "damage": 16562,
+            "assists": 23
+          }
+        },
+        {
+          "teamId": 13,
+          "drops": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              3
+            ]
+          ],
+          "dailyStats": {
+            "damage": 24193,
+            "assists": 28
+          }
+        },
+        {
+          "teamId": 21,
+          "drops": [
+            [
+              9,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              4,
+              10
+            ]
+          ],
+          "dailyStats": {
+            "damage": 26313,
+            "assists": 40
+          }
+        },
+        {
+          "teamId": 22,
+          "drops": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "dailyStats": {
+            "damage": 19634,
+            "assists": 26
+          }
+        },
+        {
+          "teamId": 23,
+          "drops": [
+            [
+              8,
+              12
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              2,
+              9
+            ]
+          ],
+          "dailyStats": {
+            "damage": 17080,
+            "assists": 28
+          }
+        }
+      ]
     }
   ],
   "players": [
@@ -2441,260 +3269,7 @@
     ],
     "granularity": "phase"
   },
-  "aggregateDays": [
-    {
-      "day": 4,
-      "date": "2026-12-11",
-      "groups": [
-        "B",
-        "D"
-      ],
-      "rows": [
-        {
-          "teamId": 6,
-          "matches": 6,
-          "kills": 110,
-          "points": 148,
-          "booyahs": 1,
-          "damage": 61359,
-          "assists": 104
-        },
-        {
-          "teamId": 14,
-          "matches": 6,
-          "kills": 63,
-          "points": 114,
-          "booyahs": 3,
-          "damage": 37802,
-          "assists": 89
-        },
-        {
-          "teamId": 10,
-          "matches": 6,
-          "kills": 56,
-          "points": 93,
-          "booyahs": 0,
-          "damage": 36054,
-          "assists": 68
-        },
-        {
-          "teamId": 19,
-          "matches": 6,
-          "kills": 64,
-          "points": 102,
-          "booyahs": 1,
-          "damage": 41796,
-          "assists": 69
-        },
-        {
-          "teamId": 13,
-          "matches": 6,
-          "kills": 32,
-          "points": 48,
-          "booyahs": 0,
-          "damage": 21902,
-          "assists": 48
-        },
-        {
-          "teamId": 22,
-          "matches": 6,
-          "kills": 63,
-          "points": 91,
-          "booyahs": 0,
-          "damage": 34148,
-          "assists": 45
-        },
-        {
-          "teamId": 21,
-          "matches": 6,
-          "kills": 55,
-          "points": 88,
-          "booyahs": 0,
-          "damage": 31688,
-          "assists": 79
-        },
-        {
-          "teamId": 20,
-          "matches": 6,
-          "kills": 42,
-          "points": 74,
-          "booyahs": 1,
-          "damage": 27617,
-          "assists": 61
-        },
-        {
-          "teamId": 17,
-          "matches": 6,
-          "kills": 24,
-          "points": 44,
-          "booyahs": 0,
-          "damage": 18930,
-          "assists": 29
-        },
-        {
-          "teamId": 18,
-          "matches": 6,
-          "kills": 21,
-          "points": 36,
-          "booyahs": 0,
-          "damage": 16063,
-          "assists": 8
-        },
-        {
-          "teamId": 24,
-          "matches": 6,
-          "kills": 34,
-          "points": 63,
-          "booyahs": 0,
-          "damage": 21574,
-          "assists": 32
-        },
-        {
-          "teamId": 23,
-          "matches": 6,
-          "kills": 30,
-          "points": 35,
-          "booyahs": 0,
-          "damage": 19900,
-          "assists": 25
-        }
-      ],
-      "maps": [
-        "Bermuda",
-        "Solara",
-        "Kalahari",
-        "Purgatório",
-        "Nova Terra",
-        "Bermuda"
-      ]
-    },
-    {
-      "day": 5,
-      "date": "2026-12-12",
-      "groups": [
-        "A",
-        "D"
-      ],
-      "maps": [
-        "Purgatório",
-        "Nova Terra",
-        "Bermuda",
-        "Solara",
-        "Kalahari",
-        "Nova Terra"
-      ],
-      "rows": [
-        {
-          "teamId": 1,
-          "matches": 6,
-          "kills": 108,
-          "points": 164,
-          "booyahs": 2,
-          "damage": 62609,
-          "assists": 133
-        },
-        {
-          "teamId": 10,
-          "matches": 6,
-          "kills": 66,
-          "points": 101,
-          "booyahs": 1,
-          "damage": 37161,
-          "assists": 78
-        },
-        {
-          "teamId": 3,
-          "matches": 6,
-          "kills": 56,
-          "points": 84,
-          "booyahs": 1,
-          "damage": 37269,
-          "assists": 64
-        },
-        {
-          "teamId": 2,
-          "matches": 6,
-          "kills": 50,
-          "points": 73,
-          "booyahs": 0,
-          "damage": 30404,
-          "assists": 65
-        },
-        {
-          "teamId": 13,
-          "matches": 6,
-          "kills": 29,
-          "points": 60,
-          "booyahs": 0,
-          "damage": 24193,
-          "assists": 28
-        },
-        {
-          "teamId": 7,
-          "matches": 6,
-          "kills": 55,
-          "points": 85,
-          "booyahs": 1,
-          "damage": 31634,
-          "assists": 58
-        },
-        {
-          "teamId": 21,
-          "matches": 6,
-          "kills": 36,
-          "points": 74,
-          "booyahs": 0,
-          "damage": 26313,
-          "assists": 40
-        },
-        {
-          "teamId": 22,
-          "matches": 6,
-          "kills": 34,
-          "points": 66,
-          "booyahs": 0,
-          "damage": 19634,
-          "assists": 26
-        },
-        {
-          "teamId": 5,
-          "matches": 6,
-          "kills": 44,
-          "points": 73,
-          "booyahs": 1,
-          "damage": 25911,
-          "assists": 48
-        },
-        {
-          "teamId": 17,
-          "matches": 6,
-          "kills": 27,
-          "points": 41,
-          "booyahs": 0,
-          "damage": 16562,
-          "assists": 23
-        },
-        {
-          "teamId": 23,
-          "matches": 6,
-          "kills": 28,
-          "points": 45,
-          "booyahs": 0,
-          "damage": 17080,
-          "assists": 28
-        },
-        {
-          "teamId": 16,
-          "matches": 6,
-          "kills": 11,
-          "points": 20,
-          "booyahs": 0,
-          "damage": 11668,
-          "assists": 10
-        }
-      ]
-    }
-  ],
+  "aggregateDays": [],
   "mapSchedule": [
     {
       "day": 1,
@@ -2799,5 +3374,19 @@
     "column": "Map Order",
     "type": "scheduled"
   },
-  "rosterObservedAt": "2026-12-11"
+  "rosterObservedAt": "2026-12-11",
+  "dropSource": {
+    "file": "[EXT] Stats - Free Fire LAFF 2026-2 - [GROUPS] - Tabelas Diárias(1).csv",
+    "sheet": "[GROUPS] - Tabelas Diárias",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "granularity": "team-drop",
+    "placementField": "placement points",
+    "individual": false
+  }
 }
