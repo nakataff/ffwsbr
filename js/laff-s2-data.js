@@ -26,7 +26,7 @@ const knownAliases=new Map(Object.entries(aliases).map(([name,target])=>[logoKey
 const original=window.cffResolveTeamLogo;
 window.cffResolveTeamLogo=(name,...args)=>localLogos.get(logoKey(name))||snapshot?.teams?.find(t=>logoKey(t.name)===logoKey(name))?.logo||original?.(knownAliases.get(logoKey(name))||name,...args)||'escudo.webp';
 let pending,snapshot;
-const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261212-day4').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
+const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261212-maps-v1').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
 const cache=new Map;
 async function read(path){
  const file=String(path).split('?')[0].split('/').pop();
@@ -41,7 +41,12 @@ async function read(path){
  else throw Error('Arquivo LAFF não reconhecido: '+file);
  const value=JSON.stringify(result);cache.set(file,value);return value;
 }
-window.CFF_LAFF_EDITION={split:2,read,load};
+function mapStats(d,map){
+ const teams=new Map(d.teams.map(t=>[t.id,t])),rows=new Map,coverage=[];
+ for(const day of d.days||[]){const order=day.maps||d.mapSchedule?.find(x=>x.day===day.day)?.maps;if(!Array.isArray(order))continue;for(let i=0;i<order.length;i++){if(map!=="all"&&order[i]!==map)continue;const validRows=day.rows.filter(r=>Array.isArray(r.drops?.[i])&&r.drops[i].length>=2&&r.drops[i].slice(0,2).every(Number.isFinite)&&teams.has(r.teamId));if(!validRows.length)continue;coverage.push({day:day.day,drop:i+1,map:order[i]});for(const r of validRows){const t=teams.get(r.teamId),[placement,k]=r.drops[i],a=rows.get(t.id)||{team:t.name,equipe:t.name,logo:t.logo,quedas:0,kills:0,pontos:0,booyah:0,dano:null,assistencias:null};a.quedas++;a.kills+=k;a.pontos+=placement+k;a.booyah+=Number(placement===12);rows.set(t.id,a)}}}
+ const ranked=[...rows.values()].sort((a,b)=>b.pontos-a.pontos||b.booyah-a.booyah||b.kills-a.kills||a.team.localeCompare(b.team,'pt-BR')).map((r,i)=>({...r,rank:i+1}));return {rows:ranked,coverage};
+}
+window.CFF_LAFF_EDITION={split:2,read,load,mapStats};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=v=>v.split('-').reverse().join('/');
 let chosen=0,drop=0;
@@ -54,8 +59,8 @@ function qualifier(teams){
  if(drop>max)drop=0;
  const names=new Map(d.teams.map(t=>[t.id,t]));
  const rows=aggregate?aggregate.rows.map(r=>({...r,name:names.get(r.teamId).name,group:names.get(r.teamId).group,logo:window.cffResolveTeamLogo(names.get(r.teamId).name)})).sort((a,b)=>b.points-a.points||b.booyahs-a.booyahs||b.kills-a.kills):day?day.rows.map(r=>{const t=names.get(r.teamId),drops=drop?r.drops.slice(drop-1,drop):r.drops;return {name:t.name,group:t.group,logo:window.cffResolveTeamLogo(t.name),matches:drops.length,points:drops.reduce((a,b)=>a+b[0]+b[1],0),kills:drops.reduce((a,b)=>a+b[1],0),booyahs:drops.filter(x=>x[0]===12).length}}).filter(r=>r.matches).sort((a,b)=>b.points-a.points||b.booyahs-a.booyahs||b.kills-a.kills):teams.map(t=>({...t,damage:names.get(t.id)?.damage??d.teams.find(x=>x.name===t.name)?.damage,assists:names.get(t.id)?.assists??d.teams.find(x=>x.name===t.name)?.assists}));
- const label=day?'Dia '+day.day+(drop?' · Queda '+drop:' · Todas as quedas'):'';
- return '<div data-laff-period><div class="laff-period-filters"><label for="laff-day-filter">Dia<select id="laff-day-filter">'+opts([[0,'Todos os dias'],...[...d.days,...(d.aggregateDays||[])].map(x=>[x.day,'Dia '+x.day+' · '+date(x.date)])],chosen)+'</select></label><label for="laff-drop-filter">Queda<select id="laff-drop-filter"'+(!day||aggregate?' disabled':'')+'>'+opts([[0,'Todas as quedas'],...Array.from({length:max},(_,i)=>[i+1,'Queda '+(i+1)])],drop)+'</select></label>'+(day?'<button type="button" class="btn-mini" data-laff-period-reset>Limpar filtros</button>':'')+'</div>'+window.renderLaffQualifier(rows,{openTeam:true,periodLabel:label})+(aggregate?'<p class="laff-view-note">Dia 4: resultado agregado calculado pela diferença entre os acumulados publicados. Sem detalhamento por queda.</p>':'')+(drop?'<p class="laff-view-note">A ordem considera a pontuação da queda; não representa necessariamente a colocação de sobrevivência.</p>':'')+'</div>';
+ const label=day?'Dia '+day.day+(drop?' · Queda '+drop+(day.maps?.[drop-1]?' · '+day.maps[drop-1]:''):' · Todas as quedas'):'';
+ return '<div data-laff-period><div class="laff-period-filters"><label for="laff-day-filter">Dia<select id="laff-day-filter">'+opts([[0,'Todos os dias'],...[...d.days,...(d.aggregateDays||[])].map(x=>[x.day,'Dia '+x.day+' · '+date(x.date)])],chosen)+'</select></label><label for="laff-drop-filter">Queda<select id="laff-drop-filter"'+(!day||aggregate?' disabled':'')+'>'+opts([[0,'Todas as quedas'],...Array.from({length:max},(_,i)=>[i+1,'Queda '+(i+1)+(day?.maps?.[i]?' · '+day.maps[i]:'')])],drop)+'</select></label>'+(day?'<button type="button" class="btn-mini" data-laff-period-reset>Limpar filtros</button>':'')+'</div>'+window.renderLaffQualifier(rows,{openTeam:true,periodLabel:label})+(aggregate?'<p class="laff-view-note">Dia 4: resultado agregado calculado pela diferença entre os acumulados publicados. Sem detalhamento por queda.</p>':'')+(drop?'<p class="laff-view-note">A ordem considera a pontuação da queda; não representa necessariamente a colocação de sobrevivência.</p>':'')+'</div>';
 }
 window.CFF_LAFF_EDITION.qualifier=qualifier;
 function redraw(){const current=document.querySelector('[data-laff-period]');if(!current||!snapshot)return;const teams=snapshot.teams.map(t=>({...t,logo:window.cffResolveTeamLogo(t.name)}));current.outerHTML=qualifier(teams)}

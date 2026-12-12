@@ -693,6 +693,14 @@
             ]
           ]
         }
+      ],
+      "maps": [
+        "Kalahari",
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Purgatório"
       ]
     },
     {
@@ -1047,6 +1055,14 @@
             ]
           ]
         }
+      ],
+      "maps": [
+        "Kalahari",
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Purgatório"
       ]
     },
     {
@@ -1401,6 +1417,14 @@
             ]
           ]
         }
+      ],
+      "maps": [
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda"
       ]
     }
   ],
@@ -2385,6 +2409,14 @@
       "groups": [
         "A",
         "D"
+      ],
+      "maps": [
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Nova Terra"
       ]
     },
     {
@@ -2393,6 +2425,14 @@
       "groups": [
         "B",
         "C"
+      ],
+      "maps": [
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Nova Terra"
       ]
     }
   ],
@@ -2524,7 +2564,119 @@
           "damage": 19900,
           "assists": 25
         }
+      ],
+      "maps": [
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda"
       ]
     }
-  ]
+  ],
+  "mapSchedule": [
+    {
+      "day": 1,
+      "date": "2026-12-04",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "maps": [
+        "Kalahari",
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Purgatório"
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-05",
+      "groups": [
+        "C",
+        "D"
+      ],
+      "maps": [
+        "Kalahari",
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Purgatório"
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-12-06",
+      "groups": [
+        "A",
+        "C"
+      ],
+      "maps": [
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda"
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2026-12-11",
+      "groups": [
+        "B",
+        "D"
+      ],
+      "maps": [
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda"
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-12-12",
+      "groups": [
+        "A",
+        "D"
+      ],
+      "maps": [
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Nova Terra"
+      ]
+    },
+    {
+      "day": 6,
+      "date": "2026-12-13",
+      "groups": [
+        "B",
+        "C"
+      ],
+      "maps": [
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Nova Terra"
+      ]
+    }
+  ],
+  "mapSource": {
+    "file": "[EXT] LAFF 2026 - S2 (1).xlsx",
+    "sheet": "GROUP STAGE - Match Schedule",
+    "column": "Map Order",
+    "type": "scheduled"
+  }
 }
