@@ -147,7 +147,7 @@ function leagueOrder(name){
  const lbff=name?.match(/^LBFF\s*(\d+)/i);
  if(lbff)return 1990+Number(lbff[1]);
  const wb=name?.match(/^WB\s*(20\d\d).*?[FS]\s*(\d+)/i);
- return wb?Number(wb[1])+Number(wb[2])/10:0;
+ if(wb)return Number(wb[1])+Number(wb[2])/10;const laff=name?.match(/^LAFF\s*(20\d\d).*?S\s*(\d+)/i);if(laff)return Number(laff[1])+Number(laff[2])/10+.05;const y=name?.match(/20\d\d/);return y?Number(y[0])+.12:0;
 }
 function updateTimeline(){
  if(!active)return;
@@ -182,7 +182,7 @@ function updateTimeline(){
   if(t.start)return t.start;
   const edition=t.rows[0]?.name||t.edition||'';
   const year=t.rows[0]?.year||edition.match(/20\d\d/)?.[0]||yearRows(p).find(r=>r.name===edition)?.year;
-  return year?String(year)+'-'+String(Number(edition.match(/(?:LBFF\s*|[FS]\s*)(\d+)$/i)?.[1])||0).padStart(2,'0'):t.end||'';
+  const order=leagueOrder(edition);if(year&&order){const month=order<2000?6:Math.round((order-Math.floor(order))*40)+1;return String(year)+'-'+String(Math.min(12,month)).padStart(2,'0')}return year?String(year)+'-01':t.end||'';
  };
  const html=stops.sort((a,b)=>sortKey(b).localeCompare(sortKey(a))).map(t=>{
   const first=t.rows[0]?.name, last=t.rows.at(-1)?.name;

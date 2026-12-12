@@ -30,7 +30,7 @@
   const results=[],seen=new Map();
   function add(item){
    const row=recordFor(item);if(!row)return;
-   const key=(row.year||'?')+':'+row.key;
+   const canonical=row.key.replace(/^ffwsbr/,'wb').replace(/^globalseries2026$/,'ffwsglobalfinals2026');const key=(row.year||'?')+':'+canonical;
    if(seen.has(key)){
     const previous=results[seen.get(key)];
     for(const metric of ['kills','matches','damage','assists']){
@@ -41,7 +41,7 @@
    }
    seen.set(key,results.length);results.push(row);
   }
-  (Array.isArray(p?.editions)?p.editions:[]).forEach(add);
+  (Array.isArray(p?.editions)?p.editions:[]).forEach(add);(p?.competitions||[]).forEach(add);
   if(p?.global2026){
    const world=p.global2026;
    const s=window.CFF_GLOBAL_2026_BRIDGE?.recordedStats(world,'geral')||world.stats?.geral;

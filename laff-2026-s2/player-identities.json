@@ -532,5 +532,23 @@
       },
       "status": "rejeitado"
     }
+  ],
+  "crossProfiles": [
+    {
+      "canonicalId": "willprodigy",
+      "redirectIds": [
+        "will777"
+      ],
+      "uid": "201709837",
+      "aliases": [
+        "WillProdigy",
+        "WILL777",
+        "WILL7"
+      ],
+      "status": "confirmed",
+      "teamByEdition": {
+        "LBFF 9": "GOD ESPORTS"
+      }
+    }
   ]
 }
