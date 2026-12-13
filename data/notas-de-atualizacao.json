@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-card-player-custom",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Cards de jogadores personalizáveis",
+      "summary": "Escolha as estatísticas, conquistas, equipe, foto e textos do card.",
+      "items": [
+        "Equipe atual confirmada por padrão; opção de ocultar ou personalizar.",
+        "Adicione e reorganize títulos, seleções, Mundiais, competições de elite e outros indicadores.",
+        "Edite valores, rótulos, cor e foto para exportar em Feed ou Story."
+      ],
+      "url": "/jogador/g-dkill#player-card",
+      "linkLabel": "Gerar card"
+    },
+    {
       "id": "2026-12-13-laff-day6",
       "date": "2026-12-13",
       "category": "LAFF",

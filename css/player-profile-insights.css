@@ -152,3 +152,17 @@
  #player-root .pi-timeline-table tbody td span{overflow-wrap:normal}
  #player-root .pi-timeline-table tbody tr:last-child{padding-bottom:0}
 }
+
+#player-card .pi-card-editor{min-width:0;gap:10px}
+#player-card .pi-card-editor input:not([type=checkbox]){box-sizing:border-box;width:100%;min-width:0;background:#142337;border:1px solid #39536b;border-radius:6px;padding:8px;color:#eef4f8;font:inherit}
+#player-card [hidden]{display:none!important}
+#player-card .pi-card-metrics{border:1px solid #30424f;border-radius:8px;padding:9px;min-width:0}
+#player-card .pi-card-metrics summary{font-weight:800;cursor:pointer;font-size:.85rem}
+#player-card .pi-card-metrics p{font-size:.72rem;color:#9eb7c7;line-height:1.45}
+#player-card .pi-card-metric,#player-card .pi-card-metric-head{display:grid;grid-template-columns:20px minmax(0,1.3fr) minmax(0,.8fr) 25px 25px;gap:4px;align-items:center;margin:5px 0}
+#player-card .pi-card-metric-head{font-size:.65rem;color:#9eb7c7}
+#player-card .pi-card-metric input:not([type=checkbox]){padding:5px;font-size:.72rem}
+#player-card .pi-card-metric button{padding:2px;min-height:28px;border-radius:5px}
+#player-card .pi-card-editor small{color:#a5bac9;font-size:.72rem}
+#player-card[open] .pi-body{grid-template-columns:minmax(280px,390px) minmax(0,1fr)}
+@media(max-width:640px){#player-card .pi-card-editor{width:100%}#player-card .pi-card-preview{width:100%;box-sizing:border-box}}
