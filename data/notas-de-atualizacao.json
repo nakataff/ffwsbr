@@ -3,6 +3,22 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-player-card-studio",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Editor de cards com legendas e modelos",
+      "summary": "Personalize cards históricos, estatísticos e de conquistas com novos controles de composição.",
+      "items": [
+        "Legendas automáticas e editáveis por indicador ou no rodapé, com limite de espaço.",
+        "Modelos de estatísticas, histórico, conquistas e recordes; salve seus próprios modelos neste navegador.",
+        "Escala, posição, degradê, cores, nickname, escudos opcionais, colunas e destaque principal.",
+        "Indicadores históricos adicionais e recordes das competições com detalhamento disponível."
+      ],
+      "url": "/jogador/fac#player-card",
+      "linkLabel": "Gerar card"
+    },
+    {
       "id": "2026-12-13-player-hero-cache",
       "date": "2026-12-13",
       "category": "Jogadores",
