@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-card-live-preview",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "Prévia automática dos cards de jogadores",
+      "summary": "A arte é atualizada enquanto você modifica as opções, sem desaparecer durante a geração.",
+      "items": [
+        "Atualização automática de textos, equipe, cor, foto, formato e indicadores.",
+        "Última imagem permanece visível enquanto a nova é preparada.",
+        "Exportação disponível somente quando a imagem atualizada estiver pronta."
+      ],
+      "url": "/jogador/g-dkill#player-card",
+      "linkLabel": "Gerar card"
+    },
+    {
       "id": "2026-12-13-card-player-custom",
       "date": "2026-12-13",
       "category": "Jogadores",

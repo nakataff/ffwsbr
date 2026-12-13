@@ -324,36 +324,55 @@ async function createCard(p,period,story,parent,config){
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error();
  return {blob,filename:p.id+'-'+period.label.replace(/[^a-z0-9]+/gi,'-')+'-'+(story?'story':'feed')+'.png'};
 }
+// Coalesce quick edits and discard stale asynchronous renders.
+function cardPreviewQueue(render,{delay=160,setTimer=setTimeout,clearTimer=clearTimeout}={}){
+ let timer=null,version=0;
+ function cancel(){version++;if(timer!==null){clearTimer(timer);timer=null;}return version;}
+ function schedule(immediate=false){const token=cancel();if(immediate)render(token);else timer=setTimer(()=>{timer=null;if(token===version)render(token)},delay);return token;}
+ return {schedule,cancel,current:token=>token===version};
+}
 function share(parent,p){
  const fields=CARD_METRICS.map(([id,label],i)=>'<div class="pi-card-metric" data-card-metric="'+id+'"><input type="checkbox" aria-label="Exibir '+safe(label)+'" '+(i<3?'checked':'')+'><input data-card-label aria-label="Rótulo de '+safe(label)+'" maxlength="45" value="'+safe(label)+'"><input data-card-value aria-label="Valor de '+safe(label)+'" maxlength="24" placeholder="Auto"><button type="button" data-card-up aria-label="Subir '+safe(label)+'">↑</button><button type="button" data-card-down aria-label="Descer '+safe(label)+'">↓</button></div>').join('');
  parent.insertAdjacentHTML('beforeend',section('Card do jogador','<div class="pi-controls pi-card-editor"><label>Período<select data-card-period>'+options(cardPeriods(p).map(r=>r.label))+'</select></label><label>Formato<select data-card-format><option>Feed · 4:5</option><option>Story · 9:16</option></select></label><label>Nome no card<input data-card-name maxlength="60" value="'+safe(p.name)+'"></label><label>Título da seção<input data-card-heading maxlength="50" placeholder="Automático"></label><label>Equipe<select data-card-team><option value="auto">Equipe atual (se confirmada)</option><option value="none">Sem equipe</option><option value="period">Equipe da edição</option><option value="custom">Personalizar</option></select></label><label data-card-team-custom hidden>Nome da equipe<input data-card-team-name maxlength="65"></label><small data-card-team-status></small><label>Cor de destaque<select data-card-color-mode><option value="auto">Automática</option><option value="custom">Personalizar</option></select></label><input type="color" data-card-color value="#208aaa" aria-label="Cor de destaque" hidden><label>Foto só para este card (opcional)<input type="file" data-card-photo accept="image/png,image/jpeg,image/webp,image/avif"></label><button type="button" data-card-photo-reset>Usar foto do perfil</button><details class="pi-card-metrics" open><summary>Informações do card</summary><p>Marque o que deseja exibir. Altere os rótulos e valores ou deixe o valor vazio para usar o registro do site. Conquistas e participações refletem o acervo disponível.</p><div class="pi-card-metric-head"><span></span><span>Rótulo</span><span>Valor</span><span colspan="2">Ordem</span></div><div data-card-metrics>'+fields+'</div><button type="button" data-card-reset>Restaurar padrão</button></details><button type="button" data-card-preview>Ver prévia</button><button type="button" data-card-download disabled>Baixar PNG</button><button type="button" data-card-share hidden>Compartilhar</button></div><div class="pi-card-preview" hidden><img alt="Prévia do card do jogador"></div><p class="pi-card-status" role="status"></p>'));
  const panel=parent.lastElementChild,$=s=>panel.querySelector(s),period=$('[data-card-period]'),format=$('[data-card-format]'),preview=$('[data-card-preview]'),download=$('[data-card-download]'),shareButton=$('[data-card-share]'),box=$('.pi-card-preview'),image=box.querySelector('img'),status=$('[role=status]'),list=$('[data-card-metrics]'),teamMode=$('[data-card-team]');
- let result=null,url=null,photoURL=null,request=0;
+ let result=null,url=null,photoURL=null;
  const selected=()=>cardPeriods(p)[Number(period.value)]||cardPeriods(p)[0];
  function team(){return teamMode.value==='none'?'':teamMode.value==='custom'?$('[data-card-team-name]').value.trim():teamMode.value==='period'?selected().team||'':confirmedCardTeam(p,career);}
  function refresh(){const values=cardValues(selected(),latestTitles);for(const row of list.children)row.querySelector('[data-card-value]').placeholder=values[row.dataset.cardMetric]??'—';$('[data-card-team-custom]').hidden=teamMode.value!=='custom';$('[data-card-color]').hidden=$('[data-card-color-mode]').value!=='custom';$('[data-card-team-status]').textContent=team()?'Equipe no card: '+team():'O card ficará sem nome de equipe.';}
- function clear(){request++;result=null;download.disabled=true;shareButton.hidden=true;box.hidden=true;if(url){URL.revokeObjectURL(url);url=null;}image.removeAttribute('src');}
- async function render(){
-  clear();const token=request;preview.disabled=true;status.textContent='Gerando prévia…';
+ const queue=cardPreviewQueue(render);
+ function pending(){result=null;download.disabled=true;shareButton.disabled=true;status.textContent=url?'Atualizando prévia…':'Gerando prévia…';box.setAttribute('aria-busy','true');}
+ function schedule(immediate=false){refresh();pending();queue.schedule(immediate);}
+ async function render(token){
+  if(!queue.current(token)||!panel.open)return;
+  pending();
   try{
-   await enrich(p);await window.CFF_LOAD_PLAYER_TITLES?.();if(token!==request)return;refresh();
+   await enrich(p);await window.CFF_LOAD_PLAYER_TITLES?.();if(!queue.current(token))return;refresh();
    const choice=selected(),values=cardValues(choice,latestTitles),metrics=[...list.children].filter(row=>row.querySelector('input[type=checkbox]').checked).map(row=>[row.querySelector('[data-card-label]').value.trim()||CARD_METRICS.find(x=>x[0]===row.dataset.cardMetric)[1],row.querySelector('[data-card-value]').value.trim()||values[row.dataset.cardMetric]||'—']);
    const next=await createCard(p,choice,format.selectedIndex===1,parent,{name:$('[data-card-name]').value,heading:$('[data-card-heading]').value,team:team(),color:$('[data-card-color-mode]').value==='custom'?$('[data-card-color]').value:null,photo:photoURL,metrics});
-   if(token!==request)return;result=next;url=URL.createObjectURL(next.blob);image.src=url;box.hidden=false;download.disabled=false;try{shareButton.hidden=!navigator.canShare?.({files:[new File([next.blob],next.filename,{type:'image/png'})]});}catch{}status.textContent='Prévia pronta.';
-  }catch(e){if(token===request)status.textContent='Não foi possível gerar a prévia. '+(e.message||'Tente novamente.');}finally{if(token===request)preview.disabled=false;}
+   if(!queue.current(token))return;
+   const nextURL=URL.createObjectURL(next.blob);
+   try{
+    // Decode first, keeping the previous card visible until the new one is ready.
+    const decoded=new Image();decoded.src=nextURL;await decoded.decode();
+    if(!queue.current(token)){URL.revokeObjectURL(nextURL);return;}
+   }catch(error){URL.revokeObjectURL(nextURL);throw error;}
+   const previousURL=url;url=nextURL;image.src=url;box.hidden=false;result=next;
+   if(previousURL)URL.revokeObjectURL(previousURL);
+   download.disabled=false;shareButton.disabled=false;try{shareButton.hidden=!navigator.canShare?.({files:[new File([next.blob],next.filename,{type:'image/png'})]});}catch{}status.textContent='Prévia pronta.';
+  }catch(e){if(queue.current(token))status.textContent='Não foi possível atualizar a prévia. '+(e.message||'Tente novamente.')+(url?' A imagem anterior foi mantida.':'');}finally{if(queue.current(token))box.setAttribute('aria-busy','false');}
  }
- function dirty(){refresh();clear();preview.disabled=false;status.textContent='Alterações prontas. Clique em Ver prévia.';}
- panel.addEventListener('input',e=>{if(e.target.matches('input:not([type=file])'))dirty()});
- panel.addEventListener('change',e=>{if(e.target.matches('select'))dirty()});
+ function dirty(){if(panel.open)schedule();else refresh();}
+ panel.addEventListener('input',e=>{if(e.target.matches('input:not([type=file]):not([type=checkbox])'))dirty()});
+ panel.addEventListener('change',e=>{if(e.target.matches('select,input[type=checkbox]'))dirty()});
  list.addEventListener('click',e=>{const row=e.target.closest('[data-card-metric]');if(!row)return;if(e.target.matches('[data-card-up]')&&row.previousElementSibling)list.insertBefore(row,row.previousElementSibling);else if(e.target.matches('[data-card-down]')&&row.nextElementSibling)list.insertBefore(row.nextElementSibling,row);else return;dirty()});
  $('[data-card-photo]').onchange=e=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=e.target.files[0]?URL.createObjectURL(e.target.files[0]):null;dirty()};
  $('[data-card-photo-reset]').onclick=()=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;$('[data-card-photo]').value='';dirty()};
  $('[data-card-reset]').onclick=()=>{list.innerHTML=fields;teamMode.value='auto';$('[data-card-name]').value=p.name;$('[data-card-heading]').value='';$('[data-card-team-name]').value='';$('[data-card-color-mode]').value='auto';dirty()};
- preview.onclick=render;
+ preview.onclick=()=>schedule(true);
  download.onclick=()=>{if(!result||!url)return;const a=document.createElement('a');a.href=url;a.download=result.filename;a.click()};
  shareButton.onclick=async()=>{if(!result)return;try{await navigator.share({files:[new File([result.blob],result.filename,{type:'image/png'})],title:p.name+' · Central Free Fire'});}catch(e){if(e.name!=='AbortError')status.textContent='Não foi possível compartilhar. Use Baixar PNG.';}};
- panel.addEventListener('toggle',e=>{if(e.target===panel&&panel.open&&!result)render()});
- if(active)active.refreshCard=()=>{refresh();if(panel.open&&result)dirty()};
+ panel.addEventListener('toggle',e=>{if(e.target!==panel)return;if(panel.open)schedule(true);else{queue.cancel();box.setAttribute('aria-busy','false')}});
+ if(active)active.refreshCard=()=>{if(panel.open)schedule();else refresh()};
  refresh();
  const shortcut=document.createElement('button');shortcut.type='button';shortcut.className='pi-card-shortcut';shortcut.textContent='Ver card do jogador';shortcut.onclick=()=>{panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});preview.focus({preventScroll:true})};parent.querySelector('.profile-identity')?.append(shortcut);
 }
@@ -392,7 +411,7 @@ function mount(parent,p,teamHref){
  timeline.addEventListener('toggle',()=>{if(timeline.open&&timeline.matches(':focus-within'))loadTimeline();});
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
-window.CFF_PROFILE_INSIGHTS={mount,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
+window.CFF_PROFILE_INSIGHTS={mount,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();active.refreshCard?.();
  if(person.managed){
