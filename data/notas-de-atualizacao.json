@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-profile-social-icons",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Redes sociais com visual mais limpo",
+      "summary": "Logos clicáveis abaixo da situação profissional no cabeçalho dos jogadores.",
+      "items": [
+        "Ícones sem caixas, bordas ou fundos.",
+        "Redes posicionadas abaixo da equipe atual ou do status de ex-jogador, antes dos companheiros de equipe."
+      ],
+      "url": "/jogador/fac",
+      "linkLabel": "Ver perfil"
+    },
+    {
       "id": "2026-12-13-fac-historical-alias",
       "date": "2026-12-13",
       "category": "Jogadores",
