@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-laff-day6",
+      "date": "2026-12-13",
+      "category": "LAFF",
+      "kind": "improvement",
+      "title": "Classificatória da LAFF S2 encerrada",
+      "summary": "Resultados coletivos das 36 quedas registrados; ranking individual ainda até o Dia 5.",
+      "items": [
+        "Dia 6 disponível por queda e mapa.",
+        "Classificação final de grupos com 18 quedas por equipe e faixas de classificação.",
+        "Dano, assistências e ranking individual aguardam o acumulado do último dia."
+      ],
+      "url": "/laff-2026-s2/#laff-classificatoria",
+      "linkLabel": "Ver classificação"
+    },
+    {
       "id": "2026-12-13-timeline-table",
       "date": "2026-12-13",
       "category": "Jogadores",

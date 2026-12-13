@@ -1,6 +1,6 @@
 {
   "edition": "LAFF 2026 S2",
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "source": "[EXT] Stats - Free Fire LAFF 2026-2 (3 CSVs)",
   "teams": [
     {
@@ -15,7 +15,38 @@
       "qualification": "invited",
       "damage": 134195,
       "assists": 311,
-      "placement": 144
+      "placement": 144,
+      "statsMatches": 18
+    },
+    {
+      "id": 6,
+      "group": "B",
+      "name": "TL RISE",
+      "points": 367,
+      "booyahs": 2,
+      "kills": 266,
+      "matches": 18,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/tl%20rise.webp",
+      "qualification": "qualified",
+      "damage": 108483,
+      "assists": 214,
+      "placement": 101,
+      "statsMatches": 12
+    },
+    {
+      "id": 19,
+      "group": "B",
+      "name": "PHOENIX HAWK",
+      "points": 348,
+      "booyahs": 3,
+      "kills": 241,
+      "matches": 18,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/phoenix%20hawk.webp",
+      "qualification": "invited",
+      "damage": 76309,
+      "assists": 139,
+      "placement": 107,
+      "statsMatches": 12
     },
     {
       "id": 10,
@@ -29,21 +60,23 @@
       "qualification": "invited",
       "damage": 116511,
       "assists": 246,
-      "placement": 129
+      "placement": 129,
+      "statsMatches": 18
     },
     {
-      "id": 6,
+      "id": 14,
       "group": "B",
-      "name": "TL RISE",
-      "points": 280,
-      "booyahs": 2,
-      "kills": 205,
-      "matches": 12,
-      "logo": "/laff-2026-s2/logos%20laff%20s2/tl%20rise.webp",
-      "qualification": "qualified",
-      "damage": 108483,
-      "assists": 214,
-      "placement": 75
+      "name": "KBM! FDS",
+      "points": 290,
+      "booyahs": 3,
+      "kills": 175,
+      "matches": 18,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/kabum.webp",
+      "qualification": "invited",
+      "damage": 79270,
+      "assists": 177,
+      "placement": 115,
+      "statsMatches": 12
     },
     {
       "id": 3,
@@ -57,7 +90,8 @@
       "qualification": "qualified",
       "damage": 100748,
       "assists": 174,
-      "placement": 102
+      "placement": 102,
+      "statsMatches": 18
     },
     {
       "id": 2,
@@ -71,7 +105,23 @@
       "qualification": "qualified",
       "damage": 101947,
       "assists": 216,
-      "placement": 90
+      "placement": 90,
+      "statsMatches": 18
+    },
+    {
+      "id": 4,
+      "group": "C",
+      "name": "FURY UNITED",
+      "points": 234,
+      "booyahs": 0,
+      "kills": 149,
+      "matches": 18,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/fury%20united.webp",
+      "qualification": "invited",
+      "damage": 49411,
+      "assists": 82,
+      "placement": 85,
+      "statsMatches": 12
     },
     {
       "id": 13,
@@ -85,21 +135,8 @@
       "qualification": "invited",
       "damage": 84630,
       "assists": 175,
-      "placement": 92
-    },
-    {
-      "id": 14,
-      "group": "B",
-      "name": "KBM! FDS",
-      "points": 219,
-      "booyahs": 3,
-      "kills": 133,
-      "matches": 12,
-      "logo": "/laff-2026-s2/logos%20laff%20s2/kabum.webp",
-      "qualification": "invited",
-      "damage": 79270,
-      "assists": 177,
-      "placement": 86
+      "placement": 92,
+      "statsMatches": 18
     },
     {
       "id": 7,
@@ -113,7 +150,23 @@
       "qualification": "qualified",
       "damage": 89414,
       "assists": 173,
-      "placement": 72
+      "placement": 72,
+      "statsMatches": 18
+    },
+    {
+      "id": 12,
+      "group": "C",
+      "name": "K9 E-SPORTS",
+      "points": 215,
+      "booyahs": 0,
+      "kills": 135,
+      "matches": 18,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/k9.webp",
+      "qualification": "qualified",
+      "damage": 51962,
+      "assists": 80,
+      "placement": 80,
+      "statsMatches": 12
     },
     {
       "id": 21,
@@ -127,7 +180,23 @@
       "qualification": "qualified",
       "damage": 81956,
       "assists": 154,
-      "placement": 93
+      "placement": 93,
+      "statsMatches": 18
+    },
+    {
+      "id": 20,
+      "group": "B",
+      "name": "BELLIGOL",
+      "points": 213,
+      "booyahs": 2,
+      "kills": 120,
+      "matches": 18,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/belligol.webp",
+      "qualification": "qualified",
+      "damage": 47210,
+      "assists": 84,
+      "placement": 93,
+      "statsMatches": 12
     },
     {
       "id": 22,
@@ -141,7 +210,8 @@
       "qualification": "qualified",
       "damage": 74242,
       "assists": 92,
-      "placement": 81
+      "placement": 81,
+      "statsMatches": 18
     },
     {
       "id": 5,
@@ -155,21 +225,83 @@
       "qualification": "invited",
       "damage": 84296,
       "assists": 159,
-      "placement": 89
+      "placement": 89,
+      "statsMatches": 18
     },
     {
-      "id": 19,
-      "group": "B",
-      "name": "PHOENIX HAWK",
-      "points": 174,
+      "id": 9,
+      "group": "C",
+      "name": "VASCO E-SPORTS",
+      "points": 204,
       "booyahs": 1,
-      "kills": 123,
-      "matches": 12,
-      "logo": "/laff-2026-s2/logos%20laff%20s2/phoenix%20hawk.webp",
+      "kills": 109,
+      "matches": 18,
+      "logo": "/Vasco.webp",
       "qualification": "invited",
-      "damage": 76309,
-      "assists": 139,
-      "placement": 51
+      "damage": 51502,
+      "assists": 70,
+      "placement": 95,
+      "statsMatches": 12
+    },
+    {
+      "id": 11,
+      "group": "C",
+      "name": "MAZE GG",
+      "points": 196,
+      "booyahs": 0,
+      "kills": 119,
+      "matches": 18,
+      "logo": "https://i.postimg.cc/CKJ79Zyy/maze.webp",
+      "qualification": "qualified",
+      "damage": 49523,
+      "assists": 66,
+      "placement": 77,
+      "statsMatches": 12
+    },
+    {
+      "id": 18,
+      "group": "B",
+      "name": "CPT VOX ACADEMY",
+      "points": 193,
+      "booyahs": 2,
+      "kills": 111,
+      "matches": 18,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/cpt%20vox%20academy.webp",
+      "qualification": "invited",
+      "damage": 45994,
+      "assists": 62,
+      "placement": 82,
+      "statsMatches": 12
+    },
+    {
+      "id": 8,
+      "group": "C",
+      "name": "SIX EIGHT",
+      "points": 168,
+      "booyahs": 2,
+      "kills": 119,
+      "matches": 18,
+      "logo": "https://i.postimg.cc/QNSc7JY0/SIX8.webp",
+      "qualification": "invited",
+      "damage": 53587,
+      "assists": 99,
+      "placement": 49,
+      "statsMatches": 12
+    },
+    {
+      "id": 24,
+      "group": "B",
+      "name": "ALT F4",
+      "points": 168,
+      "booyahs": 1,
+      "kills": 90,
+      "matches": 18,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/alt%20f4.webp",
+      "qualification": "qualified",
+      "damage": 40303,
+      "assists": 58,
+      "placement": 78,
+      "statsMatches": 12
     },
     {
       "id": 17,
@@ -183,63 +315,23 @@
       "qualification": "invited",
       "damage": 69451,
       "assists": 110,
-      "placement": 61
+      "placement": 61,
+      "statsMatches": 18
     },
     {
-      "id": 20,
-      "group": "B",
-      "name": "BELLIGOL",
-      "points": 136,
-      "booyahs": 2,
-      "kills": 66,
-      "matches": 12,
-      "logo": "/laff-2026-s2/logos%20laff%20s2/belligol.webp",
+      "id": 15,
+      "group": "C",
+      "name": "SANA ESPORTES",
+      "points": 132,
+      "booyahs": 0,
+      "kills": 88,
+      "matches": 18,
+      "logo": "/laff-2026-s2/logos%20laff%20s2/sana.webp",
       "qualification": "qualified",
-      "damage": 47210,
-      "assists": 84,
-      "placement": 70
-    },
-    {
-      "id": 4,
-      "group": "C",
-      "name": "FURY UNITED",
-      "points": 135,
-      "booyahs": 0,
-      "kills": 78,
-      "matches": 12,
-      "logo": "/laff-2026-s2/logos%20laff%20s2/fury%20united.webp",
-      "qualification": "invited",
-      "damage": 49411,
-      "assists": 82,
-      "placement": 57
-    },
-    {
-      "id": 8,
-      "group": "C",
-      "name": "SIX EIGHT",
-      "points": 129,
-      "booyahs": 1,
-      "kills": 93,
-      "matches": 12,
-      "logo": "https://i.postimg.cc/QNSc7JY0/SIX8.webp",
-      "qualification": "invited",
-      "damage": 53587,
-      "assists": 99,
-      "placement": 36
-    },
-    {
-      "id": 9,
-      "group": "C",
-      "name": "VASCO E-SPORTS",
-      "points": 129,
-      "booyahs": 0,
-      "kills": 73,
-      "matches": 12,
-      "logo": "/Vasco.webp",
-      "qualification": "invited",
-      "damage": 51502,
-      "assists": 70,
-      "placement": 56
+      "damage": 38571,
+      "assists": 62,
+      "placement": 44,
+      "statsMatches": 12
     },
     {
       "id": 23,
@@ -253,7 +345,8 @@
       "qualification": "qualified",
       "damage": 55743,
       "assists": 78,
-      "placement": 41
+      "placement": 41,
+      "statsMatches": 18
     },
     {
       "id": 16,
@@ -267,77 +360,8 @@
       "qualification": "invited",
       "damage": 55977,
       "assists": 68,
-      "placement": 52
-    },
-    {
-      "id": 11,
-      "group": "C",
-      "name": "MAZE GG",
-      "points": 117,
-      "booyahs": 0,
-      "kills": 66,
-      "matches": 12,
-      "logo": "https://i.postimg.cc/CKJ79Zyy/maze.webp",
-      "qualification": "qualified",
-      "damage": 49523,
-      "assists": 66,
-      "placement": 51
-    },
-    {
-      "id": 12,
-      "group": "C",
-      "name": "K9 E-SPORTS",
-      "points": 116,
-      "booyahs": 0,
-      "kills": 72,
-      "matches": 12,
-      "logo": "/laff-2026-s2/logos%20laff%20s2/k9.webp",
-      "qualification": "qualified",
-      "damage": 51962,
-      "assists": 80,
-      "placement": 44
-    },
-    {
-      "id": 18,
-      "group": "B",
-      "name": "CPT VOX ACADEMY",
-      "points": 113,
-      "booyahs": 1,
-      "kills": 64,
-      "matches": 12,
-      "logo": "/laff-2026-s2/logos%20laff%20s2/cpt%20vox%20academy.webp",
-      "qualification": "invited",
-      "damage": 45994,
-      "assists": 62,
-      "placement": 49
-    },
-    {
-      "id": 24,
-      "group": "B",
-      "name": "ALT F4",
-      "points": 104,
-      "booyahs": 0,
-      "kills": 57,
-      "matches": 12,
-      "logo": "/laff-2026-s2/logos%20laff%20s2/alt%20f4.webp",
-      "qualification": "qualified",
-      "damage": 40303,
-      "assists": 58,
-      "placement": 47
-    },
-    {
-      "id": 15,
-      "group": "C",
-      "name": "SANA ESPORTES",
-      "points": 103,
-      "booyahs": 0,
-      "kills": 61,
-      "matches": 12,
-      "logo": "/laff-2026-s2/logos%20laff%20s2/sana.webp",
-      "qualification": "qualified",
-      "damage": 38571,
-      "assists": 62,
-      "placement": 42
+      "placement": 52,
+      "statsMatches": 18
     }
   ],
   "days": [
@@ -2254,6 +2278,368 @@
           }
         }
       ]
+    },
+    {
+      "day": 6,
+      "date": "2026-12-13",
+      "rows": [
+        {
+          "teamId": 19,
+          "drops": [
+            [
+              9,
+              15
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              27
+            ],
+            [
+              12,
+              34
+            ],
+            [
+              9,
+              22
+            ]
+          ]
+        },
+        {
+          "teamId": 18,
+          "drops": [
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              14
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              12
+            ]
+          ]
+        },
+        {
+          "teamId": 14,
+          "drops": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              10
+            ]
+          ]
+        },
+        {
+          "teamId": 24,
+          "drops": [
+            [
+              4,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              12,
+              8
+            ]
+          ]
+        },
+        {
+          "teamId": 6,
+          "drops": [
+            [
+              8,
+              10
+            ],
+            [
+              4,
+              18
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              8,
+              13
+            ]
+          ]
+        },
+        {
+          "teamId": 20,
+          "drops": [
+            [
+              7,
+              20
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              12
+            ]
+          ]
+        },
+        {
+          "teamId": 4,
+          "drops": [
+            [
+              5,
+              9
+            ],
+            [
+              7,
+              18
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              2,
+              17
+            ]
+          ]
+        },
+        {
+          "teamId": 8,
+          "drops": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "teamId": 9,
+          "drops": [
+            [
+              12,
+              11
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              3,
+              8
+            ]
+          ]
+        },
+        {
+          "teamId": 12,
+          "drops": [
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              17
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              5,
+              20
+            ]
+          ]
+        },
+        {
+          "teamId": 15,
+          "drops": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              7
+            ]
+          ]
+        },
+        {
+          "teamId": 11,
+          "drops": [
+            [
+              3,
+              6
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              6,
+              21
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ],
+      "maps": [
+        "Purgatório",
+        "Nova Terra",
+        "Bermuda",
+        "Solara",
+        "Kalahari",
+        "Nova Terra"
+      ]
     }
   ],
   "players": [
@@ -3239,25 +3625,8 @@
       "assists": 0
     }
   ],
-  "schedule": [
-    {
-      "day": 6,
-      "date": "2026-12-13",
-      "groups": [
-        "B",
-        "C"
-      ],
-      "maps": [
-        "Purgatório",
-        "Nova Terra",
-        "Bermuda",
-        "Solara",
-        "Kalahari",
-        "Nova Terra"
-      ]
-    }
-  ],
-  "statsSource": "DADOS COMPARTILHADOS LAFF (2).xlsx — EQUIPES / PLAYERS, acumulado da classificatória",
+  "schedule": [],
+  "statsSource": "DADOS COMPARTILHADOS LAFF(1).xlsx — EQUIPES / PLAYERS, acumulado até o Dia 5 (12/12/2026)",
   "statsCoverage": {
     "phase": "classificatoria",
     "days": [
@@ -3267,7 +3636,8 @@
       4,
       5
     ],
-    "granularity": "phase"
+    "granularity": "phase",
+    "updatedAt": "2026-12-12"
   },
   "aggregateDays": [],
   "mapSchedule": [
@@ -3376,17 +3746,19 @@
   },
   "rosterObservedAt": "2026-12-11",
   "dropSource": {
-    "file": "[EXT] Stats - Free Fire LAFF 2026-2 - [GROUPS] - Tabelas Diárias(1).csv",
+    "file": "[EXT] Stats - Free Fire LAFF 2026-2 - [GROUPS] - Tabelas Diárias(2).csv",
     "sheet": "[GROUPS] - Tabelas Diárias",
     "days": [
       1,
       2,
       3,
       4,
-      5
+      5,
+      6
     ],
     "granularity": "team-drop",
     "placementField": "placement points",
     "individual": false
-  }
+  },
+  "qualifierFinished": true
 }
