@@ -191,7 +191,7 @@
     }
   }
 
-  async function uploadFile(file, onStatus) {
+  async function uploadFile(file, onStatus, tags = 'centralfreefire,noticias') {
     const optimized = await optimizeImage(file, onStatus);
     const upload = optimized.file;
     const settings = getSettings();
@@ -204,7 +204,7 @@
     const form = new FormData();
     form.append('file', upload, upload.name);
     form.append('upload_preset', settings.uploadPreset);
-    form.append('tags', 'centralfreefire,noticias');
+    form.append('tags', tags);
     const response = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(settings.cloudName)}/image/upload`, {
       method: 'POST',
       body: form
@@ -464,13 +464,10 @@
     restorePhotoCreditFromContent();
     refreshPreview();
 
-    window.CFF_ADMIN_IMAGE_UPLOAD = {
-      uploadFile,
-      optimizeImage,
-      getSettings,
-      optimizedCloudinaryUrl
-    };
   }
+
+  // The upload API is also consumed by the authenticated careers editor.
+  window.CFF_ADMIN_IMAGE_UPLOAD = {uploadFile,optimizeImage,getSettings,saveSettings,optimizedCloudinaryUrl};
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();

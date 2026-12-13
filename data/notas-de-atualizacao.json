@@ -12,7 +12,8 @@
       "items": [
         "Equipe atual confirmada por padrão; opção de ocultar ou personalizar.",
         "Adicione e reorganize títulos, seleções, Mundiais, competições de elite e outros indicadores.",
-        "Edite valores, rótulos, cor e foto para exportar em Feed ou Story."
+        "Edite valores, rótulos, cor e foto para exportar em Feed ou Story.",
+        "Fotos cadastradas pelo Admin Carreiras aparecem no perfil público e no gerador de cards."
       ],
       "url": "/jogador/g-dkill#player-card",
       "linkLabel": "Gerar card"
