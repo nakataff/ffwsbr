@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-player-portrait",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Retratos mais destacados nos perfis",
+      "summary": "Fotos maiores e mais integradas ao cabeçalho dos jogadores.",
+      "items": [
+        "Transição suave para transparente na base da foto.",
+        "Iluminação discreta que acompanha a identidade visual do perfil.",
+        "Tamanho ajustado para computador e celular, sem modificar as fotos originais."
+      ],
+      "url": "/jogador/fac",
+      "linkLabel": "Ver perfil do Fac"
+    },
+    {
       "id": "2026-12-13-card-live-preview",
       "date": "2026-12-13",
       "category": "Jogadores",
