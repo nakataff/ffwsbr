@@ -234,3 +234,8 @@ body.cff-card-tool #player-card{scroll-margin-top:84px}
  #player-card .pi-card-preview .pi-card-preview-actions{margin-top:5px}
  .cff-card-finder{margin-top:15px}
 }
+
+#player-card .pi-card-legend-row textarea{box-sizing:border-box;width:100%;min-width:0;resize:vertical;background:#142337;color:#eef4f8;border:1px solid #39536b;border-radius:6px;padding:7px;font:inherit;line-height:1.4}
+#player-card .pi-card-legend-row small{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.68rem;color:#a5bac9}
+#player-card .pi-card-legend-row span{flex-wrap:wrap}
+#player-card .pi-card-legend-row button,#player-card .pi-card-legend-row select{font-size:.72rem;min-height:29px;padding:4px 7px}

@@ -3,6 +3,22 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-card-visual-styles",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Novos estilos e legendas ajustáveis nos cards",
+      "summary": "Escolha composições com fotos menores, destaques e legendas multilinha editáveis.",
+      "items": [
+        "Quebras automáticas, 1 a 3 linhas, edição manual, restauração e nomes curtos opcionais.",
+        "Seis estilos visuais e sete modelos por objetivo, incluindo Hall da Fama.",
+        "Dois indicadores em destaque, pesos tipográficos, tamanho e posição da foto, fundos e rodapés personalizáveis.",
+        "Sugestão automática de modelo conforme os registros disponíveis; exportação e modelos locais preservados."
+      ],
+      "url": "/gerador-de-card.html",
+      "linkLabel": "Abrir gerador de card"
+    },
+    {
       "id": "2026-12-13-card-tool-menu",
       "date": "2026-12-13",
       "category": "Jogadores",
