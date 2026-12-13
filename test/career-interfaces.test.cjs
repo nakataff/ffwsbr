@@ -352,3 +352,17 @@ test('bulk arrivals can select several people and update team roster and public 
   assert.equal(market.entries[0].foto,'silhueta.webp,silhueta.webp');
  }finally{f.close();}
 });
+
+test('main player hero shows saved social links even without a confirmed team and removes old links',async()=>{
+ const client=await import('../js/career-client.mjs');
+ const dom=new JSDOM('<body><div id="player-root"><section class="profile-hero"><div class="profile-identity"><h1 class="profile-name">Fac</h1><div class="profile-meta">Jogador</div></div></section></div></body>',{url:'https://centralfreefire.com.br/jogador/fac',runScripts:'outside-only'}),w=dom.window;
+ let reads=0;const people={fac:{id:'fac',name:'Fac',kind:'player',availability:'unknown',current:[],tenures:[],social:{instagram:'https://www.instagram.com/example/',x:'https://x.com/example',tiktok:'javascript:alert(1)'}},other:{id:'other',name:'Outro',kind:'player',availability:'unknown',current:[],tenures:[],social:{}}};
+ Object.assign(w,{esc:client.esc,ROLES:client.ROLES,STATUSES:client.STATUSES,tenureCards:client.tenureCards,careerTrail:client.careerTrail,orderedTenures:client.orderedTenures,competitionPeriodLabel:client.competitionPeriodLabel,personHref:client.personHref,teamHref:client.teamHref,periodLabel:client.periodLabel,readCareer:async(_,query)=>{reads++;return {person:people[query.id]}}});
+ try{
+  w.eval(fs.readFileSync(require.resolve('../js/career-public.js'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,''));
+  const root=w.document.querySelector('#player-root');await w.mountPersonCareer(root,{id:'fac'});await w.mountPersonCareer(root,{id:'fac'});
+  assert.equal(root.querySelectorAll('[data-career-socials]').length,1);
+  const links=[...root.querySelectorAll('.profile-identity [data-career-socials] a')];assert.deepEqual(links.map(a=>a.href),['https://www.instagram.com/example/','https://x.com/example']);assert.deepEqual(links.map(a=>a.querySelector('img').getAttribute('src')),['/assets/social/instagram.webp','/assets/social/x.webp']);assert(links.every(a=>a.target==='_blank'));assert.equal(reads,1);
+  await w.mountPersonCareer(root,{id:'other'});assert.equal(root.querySelectorAll('[data-career-socials]').length,0);assert.equal(reads,2);
+ }finally{w.close();}
+});

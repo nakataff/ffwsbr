@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-profile-social-links",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "Redes sociais no perfil dos jogadores",
+      "summary": "Os links cadastrados no Admin Carreiras agora aparecem também no cabeçalho do perfil principal.",
+      "items": [
+        "Logos de Instagram, X, TikTok, YouTube, Twitch e Liquipedia.",
+        "Somente redes cadastradas e com endereços válidos aparecem; cada logo abre o perfil em nova aba.",
+        "Disponível também para jogadores sem equipe ou aposentados."
+      ],
+      "url": "/jogador/fac",
+      "linkLabel": "Ver perfil"
+    },
+    {
       "id": "2026-12-13-player-portrait",
       "date": "2026-12-13",
       "category": "Jogadores",

@@ -1,7 +1,7 @@
 import './career-team-identities.mjs?v=20261021-team-eras-v1';
 import {readCareer,esc,ROLES,STATUSES,tenureCards,careerTrail,personHref,teamHref,periodLabel,orderedTenures,competitionPeriodLabel} from './career-client.mjs?v=20261018-career-chronology-v2';
 const loaded=new WeakMap();
-function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261021-tournament-assets-v1';link.dataset.careerStyle='1';document.head.append(link);}
+function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261213-social-profile-v1';link.dataset.careerStyle='1';document.head.append(link);}
 function currentHtml(p){return p.current.length?p.current.map(t=>`<a href="${teamHref(t.teamPageName||t.teamName)}">${esc(t.teamName)}</a><span class="career-current-role"> · ${esc(ROLES[t.role]||t.role)}</span>`).join(' · '):p.availability==='free_agent'?`Sem equipe / F/A${p.freeAgentSince?.date?' · desde '+esc(periodLabel(p.freeAgentSince)):''}`:p.availability==='retired'?'Aposentado':'Vínculo atual a confirmar';}
 const trail=p=>careerTrail(p,{resolveLogo:(name,logo,managed)=>managed?logo:window.cffResolveTeamLogo?.(name,logo)||logo||'escudo.webp'});
 function hideLegacy(node){if(!node.hidden)node.hidden=true;if(node.dataset.careerHidden!=='1')node.dataset.careerHidden='1';}
@@ -112,10 +112,23 @@ function correctedPublicCareer(p){
  }
  const corrected={...p,tenures,current};verifiedCareerCache.set(p,corrected);return corrected;
 }
+function applyProfileSocialLinks(root,p){
+ const header=root.querySelector('.profile-identity,.cff-player-hero-content,.player-profile-header');
+ let group=root.querySelector('[data-career-socials]');
+ const links=careerSocialLinks(p);
+ if(!header||!links){group?.remove();return;}
+ if(!group){
+  group=document.createElement('div');group.dataset.careerSocials='1';group.className='career-pro-socials career-profile-socials';group.setAttribute('role','group');group.setAttribute('aria-label','Redes sociais');
+  const anchor=header.querySelector('.profile-meta,.profile-name,.cff-player-hero-content h2');
+  if(anchor?.parentNode===header)anchor.after(group);else header.append(group);
+ }
+ setHtml(group,links);
+}
 function applyPerson(root,p,{standalone=false}={}){
  p=correctedPublicCareer(p);const profile=window.CFF_ACTIVE_PLAYER_PROFILE;if(!standalone&&profile?.laffRegistration&&profile.id===root.dataset.careerPersonId&&p.affiliationSource!=='laffRegistration'){const reg=profile.laffRegistration,manual=p.affiliationSource==='manual',manualDate=[p.freeAgentSince?.date,...(p.current||[]).map(t=>t.start?.date)].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')).sort().at(-1)||new Date(p.affiliationChangedAt||p.lastChangedAt||p.updatedAt||0).toISOString().slice(0,10),keep=(manual&&manualDate>=reg.observedAt)||(!manual&&Number((p.affiliationEdition||'').match(/20\d{2}/)?.[0])>2026);const tenures=[...(p.tenures||[])];for(const c of Object.values(profile.laffCompetitions||{})){const found=tenures.find(t=>t.teamName?.toLowerCase()===c.team.toLowerCase()&&(t.competitions||[]).some(x=>x.name===c.name));if(!found)tenures.push({id:'record-'+c.key,teamName:c.team,teamPageName:c.team,role:'player',status:c.key==='laff-2026-s2'&&!keep?'active':'ended',start:{edition:c.name},end:{},competitions:[{name:c.name}],logo:c.key==='laff-2026-s2'?reg.logo:undefined,order:tenures.length+1})}const current=keep?p.current:tenures.filter(t=>t.teamName?.toLowerCase()===reg.team.toLowerCase()&&(t.competitions||[]).some(c=>c.name==='LAFF 2026 S2')).slice(-1);p={...p,name:profile.name,tenures,current,managed:true,availability:keep?p.availability:'active',teammates:keep?p.teammates:(window.CFF_ACTIVE_LAFF_TEAMMATES||[]).map(t=>({...t,role:'player'}))};}
  if(standalone){document.title=p.name+' · Carreira | Central Free Fire';setHtml(root,standalonePerson(p));bindProfileTabs(root,p);return;}
  const portrait=root.querySelector('.profile-photo');const savedPhoto=String(p.photo||'').trim();if(portrait&&savedPhoto&&!/(?:^|\/)silhueta\.webp$/i.test(savedPhoto)&&(/^(?:https:\/\/|\/[^/])/.test(savedPhoto)||/^[\w .%/-]+\.(?:webp|png|jpe?g|avif)$/i.test(savedPhoto))){const absolute=new URL(savedPhoto,location.origin+'/').href;if(portrait.src!==absolute)portrait.src=absolute;}
+ applyProfileSocialLinks(root,p);
  window.CFF_PROFILE_INSIGHTS?.setCareer(p);
  // Preserve the existing section and its position, replacing only the old list.
  root.querySelectorAll('[data-career-person-history]').forEach(node=>node.remove());
@@ -139,7 +152,7 @@ function applyPerson(root,p,{standalone=false}={}){
 export async function mountPersonCareer(root,query,{standalone=false}={}){
  const marker=JSON.stringify(query),last=loaded.get(root);if(last?.key===marker){if(last.person&&root.isConnected)applyPerson(root,last.person,{standalone});return;}
  const entry={key:marker};loaded.set(root,entry);
- root.querySelectorAll('[data-career-hidden]').forEach(node=>{node.hidden=false;node.removeAttribute('data-career-hidden');});root.querySelectorAll('[data-career-current],[data-career-teammates]').forEach(node=>node.remove());delete root.dataset.careerManaged;
+ root.querySelectorAll('[data-career-hidden]').forEach(node=>{node.hidden=false;node.removeAttribute('data-career-hidden');});root.querySelectorAll('[data-career-current],[data-career-teammates],[data-career-socials]').forEach(node=>node.remove());delete root.dataset.careerManaged;
  try{const [result]=await Promise.all([readCareer('person',query),window.cffLoadTeamLogoMap?.().catch(()=>null)]);if(loaded.get(root)!==entry||!root.isConnected)return;style();entry.person=result.person;applyPerson(root,result.person,{standalone});}
  catch(error){if(standalone&&loaded.get(root)===entry)root.innerHTML=`<section class="career-empty"><h1>Histórico indisponível</h1><p>${esc(error.message)}</p><button type="button" data-career-retry>Tentar novamente</button></section>`;root.querySelector('[data-career-retry]')?.addEventListener('click',()=>{loaded.delete(root);mountPersonCareer(root,query,{standalone});});}
 }
