@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-player-career-first",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Carregamento mais estável dos perfis",
+      "summary": "O cadastro atualizado é consultado junto com os dados competitivos, reduzindo a troca de foto e equipe ao abrir o perfil.",
+      "items": [
+        "Reutiliza a consulta de carreira já existente.",
+        "Quando a resposta está disponível, foto e situação profissional são aplicadas antes da primeira exibição.",
+        "Em conexões lentas, as informações antigas de identidade não são mostradas durante a consulta."
+      ],
+      "url": "/jogador/fac",
+      "linkLabel": "Ver perfil"
+    },
+    {
       "id": "2026-12-13-profile-social-icons",
       "date": "2026-12-13",
       "category": "Jogadores",

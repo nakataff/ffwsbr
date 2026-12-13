@@ -367,3 +367,10 @@ test('main player hero shows saved social links even without a confirmed team an
   await w.mountPersonCareer(root,{id:'other'});assert.equal(root.querySelectorAll('[data-career-socials]').length,0);assert.equal(reads,2);
  }finally{w.close();}
 });
+
+test('prefetched career renders the first player hero without another request',async()=>{
+ const client=await import('../js/career-client.mjs'),dom=new JSDOM('<main id="player-root"><section class="profile-hero"><img class="profile-photo" src="/silhueta.webp"><div class="profile-identity"><h1 class="profile-name">Fac</h1><div class="profile-kicker">PERFIL HISTÓRICO</div><a class="profile-team">Fluxo</a></div></section></main>',{url:'https://centralfreefire.com.br/jogador/fac',runScripts:'outside-only'}),w=dom.window;
+ let reads=0;const person={id:'fac',name:'Fac',kind:'player',managed:true,playerRetired:true,availability:'unknown',current:[],tenures:[],photo:'/player-photos/fac.webp',social:{instagram:'https://instagram.com/example'}};
+ Object.assign(w,{esc:client.esc,ROLES:client.ROLES,STATUSES:client.STATUSES,tenureCards:client.tenureCards,careerTrail:client.careerTrail,orderedTenures:client.orderedTenures,competitionPeriodLabel:client.competitionPeriodLabel,personHref:client.personHref,teamHref:client.teamHref,periodLabel:client.periodLabel,readCareer:async()=>{reads++;return {person}}});
+ try{w.eval(fs.readFileSync(require.resolve('../js/career-public.js'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,''));const root=w.document.querySelector('#player-root'),query={id:'fac',name:'Fac'},data=await w.prefetchPersonCareer(query);const mount=w.mountPersonCareer(root,query,{prefetched:data});assert.equal(root.querySelector('.profile-photo').src,'https://centralfreefire.com.br/player-photos/fac.webp');assert(root.querySelector('.profile-team').hidden);assert(root.querySelector('[data-career-socials]'));await mount;await w.mountPersonCareer(root,query);assert.equal(reads,1);}finally{w.close();}
+});

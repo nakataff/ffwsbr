@@ -130,10 +130,16 @@ function applyProfileSocialLinks(root,p){
  }else if(group.parentNode!==header||header.lastElementChild!==group)header.append(group);
  setHtml(group,links);
 }
+export function careerProfilePhoto(p){
+ const savedPhoto=String(p?.photo||'').trim();
+ if(!savedPhoto||/(?:^|\/)silhueta\.webp$/i.test(savedPhoto))return '';
+ return (/^(?:https:\/\/|\/[^/])/.test(savedPhoto)||/^[\w .%/-]+\.(?:webp|png|jpe?g|avif)$/i.test(savedPhoto))?new URL(savedPhoto,location.origin+'/').href:'';
+}
+export function prefetchPersonCareer(query){return readCareer('person',query);}
 function applyPerson(root,p,{standalone=false}={}){
  p=correctedPublicCareer(p);const profile=window.CFF_ACTIVE_PLAYER_PROFILE;if(!standalone&&profile?.laffRegistration&&profile.id===root.dataset.careerPersonId&&p.affiliationSource!=='laffRegistration'){const reg=profile.laffRegistration,manual=p.affiliationSource==='manual',manualDate=[p.freeAgentSince?.date,...(p.current||[]).map(t=>t.start?.date)].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')).sort().at(-1)||new Date(p.affiliationChangedAt||p.lastChangedAt||p.updatedAt||0).toISOString().slice(0,10),keep=(manual&&manualDate>=reg.observedAt)||(!manual&&Number((p.affiliationEdition||'').match(/20\d{2}/)?.[0])>2026);const tenures=[...(p.tenures||[])];for(const c of Object.values(profile.laffCompetitions||{})){const found=tenures.find(t=>t.teamName?.toLowerCase()===c.team.toLowerCase()&&(t.competitions||[]).some(x=>x.name===c.name));if(!found)tenures.push({id:'record-'+c.key,teamName:c.team,teamPageName:c.team,role:'player',status:c.key==='laff-2026-s2'&&!keep?'active':'ended',start:{edition:c.name},end:{},competitions:[{name:c.name}],logo:c.key==='laff-2026-s2'?reg.logo:undefined,order:tenures.length+1})}const current=keep?p.current:tenures.filter(t=>t.teamName?.toLowerCase()===reg.team.toLowerCase()&&(t.competitions||[]).some(c=>c.name==='LAFF 2026 S2')).slice(-1);p={...p,name:profile.name,tenures,current,managed:true,availability:keep?p.availability:'active',teammates:keep?p.teammates:(window.CFF_ACTIVE_LAFF_TEAMMATES||[]).map(t=>({...t,role:'player'}))};}
  if(standalone){document.title=p.name+' · Carreira | Central Free Fire';setHtml(root,standalonePerson(p));bindProfileTabs(root,p);return;}
- const portrait=root.querySelector('.profile-photo');const savedPhoto=String(p.photo||'').trim();if(portrait&&savedPhoto&&!/(?:^|\/)silhueta\.webp$/i.test(savedPhoto)&&(/^(?:https:\/\/|\/[^/])/.test(savedPhoto)||/^[\w .%/-]+\.(?:webp|png|jpe?g|avif)$/i.test(savedPhoto))){const absolute=new URL(savedPhoto,location.origin+'/').href;if(portrait.src!==absolute)portrait.src=absolute;}
+ const portrait=root.querySelector('.profile-photo'),savedPhoto=careerProfilePhoto(p);if(portrait&&savedPhoto&&portrait.src!==savedPhoto)portrait.src=savedPhoto;
  window.CFF_PROFILE_INSIGHTS?.setCareer(p);
  // Preserve the existing section and its position, replacing only the old list.
  root.querySelectorAll('[data-career-person-history]').forEach(node=>node.remove());
@@ -155,11 +161,15 @@ function applyPerson(root,p,{standalone=false}={}){
  if(!teammates){teammates=document.createElement('details');teammates.className='profile-teammates career-teammates';teammates.dataset.careerTeammates='1';(root.querySelector('[data-career-socials]')||current).after(teammates);}
  setHtml(teammates,`<summary><span class="profile-teammates-title">Companheiros atuais</span><small>${peers.length} integrante(s)</small><span class="profile-teammates-toggle"><span class="when-closed">Ver elenco</span><span class="when-open">Recolher</span></span></summary><div class="profile-teammates-grid">${peers.map(t=>`<a class="profile-teammate-card" href="/jogador.html?id=${encodeURIComponent(t.id)}"><img src="${esc(t.photo||'silhueta.webp')}" alt="" loading="lazy" decoding="async"><span><strong>${esc(t.name)}</strong><small>${ROLES[t.role]||esc(t.role)}</small></span></a>`).join('')}</div>`);
 }
-export async function mountPersonCareer(root,query,{standalone=false}={}){
+export async function mountPersonCareer(root,query,{standalone=false,prefetched}={}){
  const marker=JSON.stringify(query),last=loaded.get(root);if(last?.key===marker){if(last.person&&root.isConnected)applyPerson(root,last.person,{standalone});return;}
  const entry={key:marker};loaded.set(root,entry);
  root.querySelectorAll('[data-career-hidden]').forEach(node=>{node.hidden=false;node.removeAttribute('data-career-hidden');});root.querySelectorAll('[data-career-current],[data-career-teammates],[data-career-socials]').forEach(node=>node.remove());delete root.dataset.careerManaged;
- try{const [result]=await Promise.all([readCareer('person',query),window.cffLoadTeamLogoMap?.().catch(()=>null)]);if(loaded.get(root)!==entry||!root.isConnected)return;style();entry.person=result.person;applyPerson(root,result.person,{standalone});}
+ try{
+  // A ready response is applied synchronously, before the first paint.
+  const result=prefetched?.person?prefetched:prefetched?await prefetched:(await Promise.all([readCareer('person',query),window.cffLoadTeamLogoMap?.().catch(()=>null)]))[0];
+  if(loaded.get(root)!==entry||!root.isConnected)return;style();entry.person=result.person;applyPerson(root,result.person,{standalone});
+ }
  catch(error){if(standalone&&loaded.get(root)===entry)root.innerHTML=`<section class="career-empty"><h1>Histórico indisponível</h1><p>${esc(error.message)}</p><button type="button" data-career-retry>Tentar novamente</button></section>`;root.querySelector('[data-career-retry]')?.addEventListener('click',()=>{loaded.delete(root);mountPersonCareer(root,query,{standalone});});}
 }
 

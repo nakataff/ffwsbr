@@ -182,3 +182,7 @@
 @media(max-width:640px){#player-card .pi-card-editor{width:100%}#player-card .pi-card-preview{width:100%;box-sizing:border-box}}
 
 @media(max-width:380px){#player-root .profile-hero:has(.pi-card-shortcut){grid-template-columns:minmax(0,1fr) minmax(0,34%);gap:8px}#player-root .profile-hero:has(.pi-card-shortcut) .profile-name{font-size:clamp(28px,8vw,40px)}}
+
+/* Only the unconfirmed visual identity is muted while the existing career request is pending. */
+#player-root[data-career-pending] .profile-hero:has(.pi-card-shortcut){background:linear-gradient(112deg,#0c151f 28%,#10232f 100%)}
+#player-root[data-career-pending] .profile-hero :is(.profile-photo,.profile-team-logo,.pi-watermark,.profile-team,.profile-kicker,.profile-teammates){visibility:hidden}
