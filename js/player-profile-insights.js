@@ -297,7 +297,7 @@ async function cardRanking(p){
  const map=new Map();
  for(const person of idx.players||[])for(const name of [person.id,person.name,...person.aliases||[]]){const k=norm(name);if(!k)continue;const old=map.get(k);map.set(k,old&&old!==person.id?'':person.id);}
  const buckets=new Map();
- function add(name,ed,k){if(!Number.isFinite(Number(k))||Number(k)<0)return;const id=map.get(norm(name))||norm(name);if(!id)return;const row=buckets.get(id)||new Map(),key=eventKey(ed);row.set(key,Math.max(row.get(key)||0,Number(k)));buckets.set(id,row);}
+ function add(name,ed,k){if(!Number.isFinite(Number(k))||Number(k)<0)return;const id=map.get(norm(name))||norm(name);if(!id)return;const row=buckets.get(id)||new Map(),key=String(ed).toLowerCase().replace(/^ffws br(?:asil)?/,'wb').replace(/[^a-z0-9]/g,'');row.set(key,Math.max(row.get(key)||0,Number(k)));buckets.set(id,row);}
  for(const [name,eds] of Object.entries(historical))for(const [ed,s] of Object.entries(eds||{}))if(/^lbff|^wb|^ffws br/i.test(ed))add(name,ed,s.k);
  for(const [id,s] of Object.entries(current.players||{}))add(s.name||id,'WB 2026 S2',s.kills??s.k);
  const totals=[...buckets].map(([id,row])=>[id,[...row.values()].reduce((a,b)=>a+b,0)]),id=map.get(norm(p.id))||map.get(norm(p.name))||norm(p.name),own=totals.find(x=>x[0]===id);
@@ -321,22 +321,24 @@ async function cardImage(src){
 }
 // A bounded layout keeps long titles and dense grids within the safe area.
 function cardLayout(metrics,story,config={}){
- const n=metrics.length,cols=Math.max(1,Math.min(n||1,Number(config.columns)|| (n===1?1:n===2||n===4?2:n>12?4:3)));
- const highlight=metrics.find(m=>m.id===config.highlight),rest=metrics.filter(m=>m!==highlight);
- const rows=Math.ceil(rest.length/cols)+(highlight?1:0),legendMode=config.legendMode||'none';
+ const n=metrics.length,requested=Math.max(1,Math.min(4,n||1,Number(config.columns)||(n===1?1:n===2||n===4?2:n>12?4:3)));
+ const highlight=metrics.find(m=>m.id===config.highlight),rest=metrics.filter(m=>m!==highlight),legendMode=config.legendMode||'none';
  const footerItems=legendMode==='footer'?[...new Set(metrics.map(m=>m.legend?.trim()).filter(Boolean))]:[];
- const h=story?1920:1350,footSpace=footerItems.length?88:0,customSpace=config.footer?32:0;
- const desired=130+Math.max(rows,1)*(legendMode==='inline'?166:136)+footSpace+customSpace+75;
- const panelH=Math.min(h-(story?640:430),Math.max(story?530:420,desired));
- const panelY=h-panelH,footer=story?h-118:h-46;
- const gridTop=panelY+94,gridBottom=footer-48-footSpace-customSpace;
- const rowH=(gridBottom-gridTop)/Math.max(1,rows);
- return {cols,highlight,rest,rows,panelY,footer,gridTop,gridBottom,rowH,footerItems,footSpace,customSpace,warning:rowH<(legendMode==='inline'?112:88)||n>12};
+ const h=story?1920:1350,footSpace=footerItems.length?88:0,customSpace=config.footer?32:0,footer=story?h-118:h-46;
+ const gridBottom=footer-48-footSpace-customSpace,limitY=story?640:430;
+ const capacity=gridBottom-limitY-94,minRow=legendMode==='inline'?95:76;
+ let cols=requested,normalRows=Math.ceil(rest.length/cols);
+ const weight=highlight?(rest.length?1.4:1):0;
+ while(cols<Math.min(4,Math.max(1,n))&&capacity/Math.max(1,normalRows+weight)<minRow){cols++;normalRows=Math.ceil(rest.length/cols);}
+ const units=Math.max(1,normalRows+weight),rows=normalRows+(highlight?1:0);
+ const desired=130+units*(legendMode==='inline'?166:136)+footSpace+customSpace+75;
+ const panelH=Math.min(h-limitY,Math.max(story?530:420,desired)),panelY=h-panelH,gridTop=panelY+94,rowH=(gridBottom-gridTop)/units,highlightH=highlight?rowH*weight:0;
+ return {cols,highlight,rest,rows,panelY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace,customSpace,warning:rowH<(legendMode==='inline'?112:88)||n>12||cols!==requested};
 }
 async function createCard(p,period,story,parent,config){
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=story?1920:1350;
  const h=canvas.height,ctx=canvas.getContext('2d'),metrics=config.metrics,layout=cardLayout(metrics,story,config);
- const {cols,highlight,rest,panelY,footer,gridTop,gridBottom,rowH,footerItems,footSpace}=layout;
+ const {cols,highlight,rest,panelY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace}=layout;
  const paper=config.paper||'#f2f0e7',darkPanel=(()=>{const rgb=paper.slice(1).match(/../g)?.map(x=>parseInt(x,16));return rgb?.length===3&&rgb[0]*.299+rgb[1]*.587+rgb[2]*.114<140})(),ink=darkPanel?'#f4f7fa':'#10161c',muted=darkPanel?'#c0cbd3':'#46515b';
  const bg=config.background||'#10161c',top=story?144:66;
  await document.fonts.load('80px ProfileDisplay').catch(()=>{});
@@ -396,16 +398,15 @@ async function createCard(p,period,story,parent,config){
  const colW=960/cols;
  function metric(m,x,y,width,height,large=false){
   if(height<=0)return;
-  const inline=config.legendMode==='inline'&&!!m.legend,legendSize=Math.min(19,Math.max(11,height*.13)),labelSize=Math.min(25,Math.max(12,height*.19)),size=Math.min(large?105:92,Math.max(22,height*(inline?.44:.59)));
+  const inline=config.legendMode==='inline'&&!!m.legend,legendSize=Math.min(19,height*.13),labelSize=Math.min(25,height*.19),size=Math.min(large?126:92,height*(inline?.44:.59));
   type(m.value,x,y+size,size,ink,width,true);
   const labelY=y+size+labelSize*1.14;
   type(String(m.label).toUpperCase(),x,labelY,labelSize,muted,width);
   if(inline&&height>size+labelSize*2+legendSize){truncated=wrap(m.legend,x,labelY+legendSize*1.32,width,legendSize,Math.max(1,Math.min(2,Math.floor((height-size-labelSize*1.2)/ (legendSize*1.3))-1)),muted)||truncated;}
   else if(inline)truncated=true;
  }
- let offset=0;
- if(highlight){metric(highlight,60,gridTop,960,rowH,true);offset=1;}
- rest.forEach((m,i)=>metric(m,60+(i%cols)*colW,gridTop+(Math.floor(i/cols)+offset)*rowH,colW-20,rowH));
+ if(highlight)metric(highlight,60,gridTop,960,highlightH,true);
+ rest.forEach((m,i)=>metric(m,60+(i%cols)*colW,gridTop+highlightH+Math.floor(i/cols)*rowH,colW-20,rowH));
  if(footerItems.length){
   type('CONQUISTAS E REGISTROS',60,gridBottom+23,20,ink,960);
   truncated=wrap(footerItems.join(' · '),60,gridBottom+46,960,19,2,muted)||truncated;
@@ -439,7 +440,7 @@ function share(parent,p){
  +detail('Layout','<label>Colunas'+select('columns',[['0','Automático'],['1','1 coluna'],['2','2 colunas'],['3','3 colunas'],['4','4 colunas']])+'</label><label>Destaque principal<select data-card-highlight><option value="">Sem destaque</option>'+CARD_METRICS.map(([id,label])=>'<option value="'+id+'">'+safe(label)+'</option>').join('')+'</select></label>'+textInput('footer','Rodapé personalizado',120,'Opcional')+'<small>O painel se ajusta à quantidade de indicadores. Prefira poucos destaques para preservar a foto.</small>');
  parent.insertAdjacentHTML('beforeend',section('Card do jogador','<div class="pi-controls pi-card-editor">'+configHtml+'<button type="button" data-card-reset>Restaurar padrão</button><button type="button" data-card-preview>Ver prévia</button><button type="button" data-card-download disabled>Baixar PNG</button><button type="button" data-card-share hidden>Compartilhar</button></div><div class="pi-card-preview" hidden><img alt="Prévia do card do jogador"></div><p class="pi-card-status" role="status"></p>'));
  const panel=parent.lastElementChild,$=s=>panel.querySelector(s),get=k=>$('[data-card-'+k+']'),val=k=>get(k).value,on=k=>get(k).checked,period=get('period'),format=get('format'),preview=get('preview'),download=get('download'),shareButton=get('share'),box=$('.pi-card-preview'),image=box.querySelector('img'),status=$('[role=status]'),list=get('metrics'),teamMode=get('team');
- const settingKeys=['format','heading','team','color-mode','color','background','paper','scale','x','y','fade','name-size','watermark','team-logo','event-logo','columns','highlight','legend-mode','span-mode'];
+ const settingKeys=['format','heading','team','color-mode','color','background','paper','scale','x','y','fade','name-size','watermark','team-logo','event-logo','columns','highlight','legend-mode','span-mode','subtitle','footer','event'];
  let result=null,url=null,photoURL=null,extra={},extraKey='';
  const selected=()=>cardPeriods(p)[Number(period.value)]||cardPeriods(p)[0];
  const team=()=>teamMode.value==='none'?'':teamMode.value==='custom'?val('team-name').trim():teamMode.value==='period'?selected().team||'':confirmedCardTeam(p,career);
@@ -478,7 +479,7 @@ function share(parent,p){
  function applyModel(m){
   for(const k of settingKeys){const v=m.settings[k],el=get(k);if(v===undefined)continue;if(el.type==='checkbox')el.checked=!!v;else el.value=v;}
   list.innerHTML=fields;for(const item of m.metrics){const row=[...list.children].find(r=>r.dataset.cardMetric===item.id);if(!row)continue;row.querySelector('input[type=checkbox]').checked=!!item.checked;row.querySelector('[data-card-label]').value=String(item.label||CARD_METRICS.find(x=>x[0]===item.id)[1]).slice(0,45);row.querySelector('[data-card-no-legend]').checked=!!item.hideLegend;list.append(row);}
-  if(val('team')==='custom')get('team').value='auto';if(val('span-mode')==='custom')get('span-mode').value='auto';get('name').value=p.name;get('subtitle').value='';get('span').value='';get('team-name').value='';get('footer').value='';get('event').value='';dirty();
+  if(val('team')==='custom')get('team').value='auto';if(val('span-mode')==='custom')get('span-mode').value='auto';get('name').value=p.name;get('span').value='';get('team-name').value='';dirty();
  }
  const defaults=capture();
  get('preset').onchange=()=>{const model=CARD_PRESETS[val('preset')];if(!model)return;const settings={...defaults.settings,'legend-mode':model.legend||'none',highlight:model.highlight||''},ordered=[...model.ids,...CARD_METRICS.map(x=>x[0]).filter(id=>!model.ids.includes(id))];applyModel({settings,metrics:ordered.map(id=>({id,checked:model.ids.includes(id),label:CARD_METRICS.find(x=>x[0]===id)[1]}))});};
