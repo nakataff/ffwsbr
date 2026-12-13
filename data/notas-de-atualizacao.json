@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-timeline-results",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "Colocações históricas na linha do tempo",
+      "summary": "A linha do tempo agora aproveita as colocações de equipes já registradas nos Mundiais e Copas FF.",
+      "items": [
+        "Histórico de Fac inclui as LBFF 4, 5 e 6 pelo Fluxo.",
+        "Resultados do arquivo de competições aparecem mesmo sem abates individuais.",
+        "Edições antigas são ordenadas cronologicamente, incluindo os Mundiais."
+      ],
+      "url": "/jogador/fac",
+      "linkLabel": "Ver perfil do Fac"
+    },
+    {
       "id": "2026-12-13-player-archive",
       "date": "2026-12-13",
       "category": "Jogadores",

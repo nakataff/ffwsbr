@@ -10,6 +10,10 @@ on:
       - 'js/copa-player-profile.js'
       - 'css/player-page.css'
       - 'test/player-year-history.test.cjs'
+      - 'test/player-archive-participations.test.cjs'
+      - 'js/player-profile-insights.js'
+      - 'player-data/edition-teams.json'
+      - 'player-data/archive-participations.json'
       - '.github/workflows/test-player-year-history.yml'
 jobs:
   profile:
@@ -29,4 +33,4 @@ jobs:
       - name: Verify player UI and historic totals
         env:
           NODE_PATH: /tmp/cff-player-tests/node_modules
-        run: node --test test/player-year-history.test.cjs test/global-player-bridge.test.cjs test/copa-player-profile.test.cjs
+        run: node --test test/player-archive-participations.test.cjs test/player-year-history.test.cjs test/global-player-bridge.test.cjs test/copa-player-profile.test.cjs

@@ -154,9 +154,17 @@ async function loadTimeline(){
 }
 function leagueOrder(name){
  const lbff=name?.match(/^LBFF\s*(\d+)/i);
- if(lbff)return 1990+Number(lbff[1]);
+ if(lbff)return ({1:2020.08,2:2020.32,3:2020.76,4:2021.20,5:2021.55,6:2021.77,7:2022.28,8:2022.77,9:2023.60})[Number(lbff[1])]||0;
+ const historical={'FFWS 2019':2019.87,'FFWS 2021 Singapura':2021.41,'FFWS 2022 Sentosa':2022.39,'Copa FF 2022':2022.50,'FFWS 2022 Bangkok':2022.90,'FFWS 2023':2023.90,'FFWS Global Finals 2024':2024.90,'FFWS Global Finals 2025':2025.87,'FFWS Global Finals 2026':2026.90};if(historical[name])return historical[name];
  const wb=name?.match(/^WB\s*(20\d\d).*?[FS]\s*(\d+)/i);
  if(wb)return Number(wb[1])+Number(wb[2])/10;const laff=name?.match(/^LAFF\s*(20\d\d).*?S\s*(\d+)/i);if(laff)return Number(laff[1])+Number(laff[2])/10+.05;const y=name?.match(/20\d\d/);return y?Number(y[0])+.12:0;
+}
+function timelinePlacement(row){
+ const pos=placements.get(row.name)?.get(clubKey(row.team));
+ if(pos)return {position:pos,label:placementLabels.get(row.name)?.get(clubKey(row.team))||(row.name==='WB 2024 F1'?' na classificatória':row.name==='WB 2024 F2'?' na final':' lugar')};
+ const archived=String(row.result||'').match(/^(\d+)º lugar da equipe$/);
+ if(archived&&Number(archived[1])>0)return {position:Number(archived[1]),label:' lugar'};
+ return {position:null,label:''};
 }
 function updateTimeline(){
  if(!active)return;
@@ -191,7 +199,7 @@ function updateTimeline(){
   if(t.start)return t.start;
   const edition=t.rows[0]?.name||t.edition||'';
   const year=t.rows[0]?.year||edition.match(/20\d\d/)?.[0]||yearRows(p).find(r=>r.name===edition)?.year;
-  const order=leagueOrder(edition);if(year&&order){const month=order<2000?6:Math.round((order-Math.floor(order))*40)+1;return String(year)+'-'+String(Math.min(12,month)).padStart(2,'0')}return year?String(year)+'-01':t.end||'';
+  const order=leagueOrder(edition);if(year&&order){const month=Math.floor((order-Math.floor(order))*12)+1;return String(year)+'-'+String(Math.min(12,month)).padStart(2,'0')}return year?String(year)+'-01':t.end||'';
  };
  const html=stops.sort((a,b)=>sortKey(b).localeCompare(sortKey(a))).map(t=>{
   const first=t.rows[0]?.name, last=t.rows.at(-1)?.name;
@@ -199,9 +207,8 @@ function updateTimeline(){
    [first||t.edition,last&&last!==first?last:null].filter(Boolean).join(' — ')|| (t.end?'Até '+date(t.end):'Período sem registro');
   const knownLogo=timelineLogos.get(clubKey(t.team))||t.logo||(clubKey(p.laffRegistration?.team)===clubKey(t.team)?p.laffRegistration?.logo:undefined);const resolvedLogo=window.cffResolveTeamLogo?.(t.team,knownLogo);const logo=resolvedLogo&&!/\/(?:escudo|silhueta)\.webp$|^(?:escudo|silhueta)\.webp$/i.test(resolvedLogo)?resolvedLogo:knownLogo||'/escudo.webp';
   const lines=t.rows.map(r=>{
-   const pos=placements.get(r.name)?.get(clubKey(r.team));
-   const stage=placementLabels.get(r.name)?.get(clubKey(r.team))||(r.name==='WB 2024 F1'?' na classificatória':r.name==='WB 2024 F2'?' na final':' lugar');
-   return '<div class="pi-edition"><strong>'+safe(r.name)+'</strong><span><b>'+number(r.kills)+'</b> '+(r.kills===1?'abate':'abates')+'</span><span>'+(pos?'<b>'+pos+'º</b>'+stage:'Colocação indisponível')+'</span></div>';
+   const {position:pos,label:stage}=timelinePlacement(r);
+   return '<div class="pi-edition"><strong>'+safe(r.name)+'</strong><span>'+(r.kills==null?'Abates indisponíveis':'<b>'+number(r.kills)+'</b> '+(r.kills===1?'abate':'abates'))+'</span><span>'+(pos?'<b>'+pos+'º</b>'+stage:'Colocação indisponível')+'</span></div>';
   }).join('');
   return '<li class="pi-stop"><div class="pi-stop-head"><img alt="" loading="lazy" data-team-logo="'+safe(t.team)+'" src="'+safe(logo)+'"><div><small>'+safe(period)+'</small><a href="'+safe(teamHref(t.linkName||t.team))+'">'+safe(t.team)+'</a></div></div>'+lines+'</li>';
  }).join('');
@@ -334,7 +341,7 @@ function mount(parent,p,teamHref){
  timeline.addEventListener('toggle',()=>{if(timeline.open&&timeline.matches(':focus-within'))loadTimeline();});
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
-window.CFF_PROFILE_INSIGHTS={mount,analyze,registerTimelineResults,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline()},setCareer(person){
+window.CFF_PROFILE_INSIGHTS={mount,analyze,registerTimelineResults,timelinePlacement,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();
  if(person.managed){

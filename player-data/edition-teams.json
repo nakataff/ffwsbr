@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-09-02",
-  "source": "passagens.zip — elencos LBFF/WB enviados pelo usuário",
+  "updatedAt": "2026-12-13",
+  "source": "passagens.zip — elencos LBFF/WB enviados pelo usuário; Fac LBFF 4–6: https://ge.globo.com/esports/free-fire/noticia/lbff-2021-free-fire-confira-as-transferencias-de-jogadores-dos-times-para-lbff-4.ghtml ; https://ge.globo.com/esports/free-fire/noticia/lbff-2021-grupos-da-lbff-5-times-datas-jogos-e-mais.ghtml ; https://ge.globo.com/esports/free-fire/noticia/lbff-2021-tabela-atualizada-lbff-6-pontuacao-classificacao-times.ghtml",
   "players": {
     "01pires": {
       "LBFF 1": "Corinthians",
@@ -357,6 +357,9 @@
       "WB 2025 S2": "W7M eSports / RED Canids"
     },
     "fac": {
+      "LBFF 4": "Fluxo",
+      "LBFF 5": "Fluxo",
+      "LBFF 6": "Fluxo",
       "LBFF 7": "Fluxo",
       "LBFF 8": "Fluxo"
     },
