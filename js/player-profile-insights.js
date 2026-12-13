@@ -123,7 +123,7 @@ function registerTimelineResults(wb,copa,qual,rep,final,laff){
  if(wb?.final?.finished){const finalists=wb.final.rows||[],names=new Set(finalists.map(r=>clubKey(r.team)));add('WB 2026 S1',finalists);add('WB 2026 S1',(wb.classificatoria?.rows||[]).filter(r=>!names.has(clubKey(r.team))&&r.position>finalists.length),' lugar (classificatória)')}
  add('Copa FF 2026',copa?.copa?.standings);
  const q=qual?.laffStandings||qual?.rows||[],r=Array.isArray(rep)?rep:[],f=Array.isArray(final)?final:[];if(f.length===12){const names=new Set(f.map(x=>clubKey(x.team||x.equipe)));add('LAFF 2026 S1',f);add('LAFF 2026 S1',r.filter(x=>!names.has(clubKey(x.team||x.equipe))).map(x=>({...x,rank:x.rank+6})),' lugar (repescagem)');add('LAFF 2026 S1',q.filter(x=>x.rank>18),' lugar (classificatória)',false)}else{add('LAFF 2026 S1',q,' na classificatória',false)}
- if(laff?.teams?.length){add('LAFF 2026 S2',laff.teams.filter(t=>t.matches>0).map(t=>({...t,position:laff.teams.indexOf(t)+1})),' na classificação atual');for(const t of laff.teams)if(t.logo)timelineLogos.set(clubKey(t.name),t.logo)}
+ if(laff?.teams?.length){add('LAFF 2026 S2',laff.teams.filter(t=>t.matches>0).map(t=>({...t,position:laff.teams.indexOf(t)+1})),laff.qualifierFinished?' lugar (classificatória)':' na classificação atual');for(const t of laff.teams)if(t.logo)timelineLogos.set(clubKey(t.name),t.logo)}
 }
 
 let seasonPlayers={},timelineLoad;
@@ -290,7 +290,7 @@ async function createCard(p,period,story,parent,config){
  rect(1082,0,8,panelY,'rgba(255,255,255,.22)');ctx.restore();
  type(name,52,panelY*.55,380,'rgba(255,255,255,.12)',976,true);
  const source=config.photo||parent.querySelector('.profile-photo')?.src;
- const photo=await cardImage(source);
+ const photo=await cardImage(source);if(source&&!photo)throw Error('A foto não permite exportação. Envie um arquivo no editor do card ou use uma foto hospedada no Cloudinary.');
  if(photo){
   try{
    await photo.decode();
