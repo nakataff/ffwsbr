@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-fac-historical-alias",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "Histórico de conquistas do Fac",
+      "summary": "Os nomes históricos F4K e Pai da Fac passam a ser vinculados ao perfil do Fac.",
+      "items": [
+        "Título da LBFF 4 reconhecido pelo cadastro de campeões.",
+        "Mundial de Singapura 2021 registrado com o quarto lugar do Fluxo, sem inventar estatísticas individuais.",
+        "Aliases vinculados à pesquisa e ao histórico do jogador."
+      ],
+      "url": "/jogador/fac",
+      "linkLabel": "Ver perfil"
+    },
+    {
       "id": "2026-12-13-profile-social-links",
       "date": "2026-12-13",
       "category": "Jogadores",
