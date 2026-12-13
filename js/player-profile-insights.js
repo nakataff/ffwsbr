@@ -393,7 +393,7 @@ async function createCard(p,period,story,parent,config){
  await document.fonts.load('80px ProfileDisplay').catch(()=>{});
  const measure=(t,size)=>{ctx.font=size+'px Arial, sans-serif';return ctx.measureText(t).width;};
  const first=cardLayout(metrics,story,config),width=960/first.cols-20;
- const measuredLines=Math.max(1,...metrics.map(m=>cardLegendLines(m.legend,width,t=>measure(t,19)).length)),footerText=first.footerItems.join(' · ');
+ const measuredLines=Math.max(1,...metrics.map(m=>cardLegendLines(m.legend,width,t=>measure(t,19)).length)),footerText=first.footerItems.join(config.footerGroup?'\n':' · ');
  const footerLines=cardLegendLines(footerText,960,t=>measure(t,19)).length;
  const layout=cardLayout(metrics,story,{...config,measuredLines,footerLines});
  const {cols,featured,rest,panelY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace}=layout;
@@ -433,7 +433,7 @@ async function createCard(p,period,story,parent,config){
  const fade=Math.max(0,Math.min(100,Number(config.fade??100)))/100;
  if(fade>0){const shade=ctx.createLinearGradient(0,panelY*(1-.52*fade),0,panelY);shade.addColorStop(0,'transparent');shade.addColorStop(1,bg);rect(0,panelY*(1-.52*fade),1080,panelY*.52*fade,shade);}
  ctx.restore();
- const textX=side&&chosenSide==='left'?480:60,textWidth=side?540:960;
+ const textX=side&&chosenSide==='left'?480:60,textWidth=side&&config.photoSize!=='none'?540:960;
  type('CENTRAL FREE FIRE',textX,Math.min(top,panelY*.28),side?24:30,'white',textWidth);
  const logoSlots=[];
  if(config.teamLogo&&team)logoSlots.push(window.cffResolveTeamLogo?.(team)||'');
