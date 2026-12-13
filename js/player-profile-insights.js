@@ -414,10 +414,12 @@ function mount(parent,p,teamHref){
 window.CFF_PROFILE_INSIGHTS={mount,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();active.refreshCard?.();
+ const hero=active.parent.querySelector('.profile-hero');let mark=hero?.querySelector('.pi-watermark');
+ const team=person.managed?person.current?.[0]:null;
  if(person.managed){
-  const hero=active.parent.querySelector('.profile-hero'),mark=hero?.querySelector('.pi-watermark'),team=person.current?.[0];
   hero?.style.setProperty('--club',teamColor(team?.teamName));
+  if(team&&hero&&!mark){mark=document.createElement('img');mark.className='pi-watermark';mark.alt='';hero.prepend(mark);}
   if(mark){mark.hidden=!team;if(team)mark.src=window.cffResolveTeamLogo?.(team.teamName,team.logo)||team.logo||'/escudo.webp';}
- }
+ }else if(hero){hero.style.setProperty('--club',teamColor(active.p.currentTeam||active.p.lastTeam));if(mark){const logo=hero.querySelector('.profile-team-logo');mark.hidden=!logo;if(logo)mark.src=logo.src;}}
 }};
 })();

@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-player-hero-cache",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Cache leve da identidade visual dos jogadores",
+      "summary": "Perfis visitados reaproveitam foto, equipe e situação profissional enquanto o cadastro atualizado é consultado.",
+      "items": [
+        "Cache local de até 24 horas por jogador, limitado a 40 perfis.",
+        "A foto é solicitada antecipadamente e o fundo acompanha a equipe cadastrada.",
+        "Estatísticas continuam sendo carregadas normalmente; a consulta existente renova o cache."
+      ],
+      "url": "/jogador/fac",
+      "linkLabel": "Ver perfil"
+    },
+    {
       "id": "2026-12-13-player-career-first",
       "date": "2026-12-13",
       "category": "Jogadores",
