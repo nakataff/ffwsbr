@@ -166,6 +166,19 @@ function timelinePlacement(row){
  if(archived&&Number(archived[1])>0)return {position:Number(archived[1]),label:' lugar'};
  return {position:null,label:''};
 }
+function timelineTable(rows,team){
+ if(!rows.length)return '';
+ const metric=v=>Number.isFinite(v)&&v>=0?v:null;
+ const format=v=>v==null?'—':number(v);
+ const headers=['Edição','Abates','Quedas','Média','Colocação'];
+ return '<table class="pi-timeline-table" aria-label="Edições por '+safe(team)+'"><colgroup><col class="pi-tl-edition"><col><col><col><col class="pi-tl-placement"></colgroup><thead><tr>'+headers.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>{
+  const kills=metric(row.kills),matches=metric(row.matches),average=kills!==null&&matches>0?(kills/matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+  const {position,label}=timelinePlacement(row);
+  const placement=position?'<strong>'+position+'º</strong>'+safe(label):'—';
+  const cell=(label,value,unknown=false)=>'<td data-label="'+label+'"'+(unknown?' class="pi-tl-unknown"':'')+'><span>'+value+'</span></td>';
+  return '<tr><th scope="row">'+safe(row.name)+'</th>'+cell('Abates',format(kills),kills===null)+cell('Quedas',format(matches),matches===null)+cell('Média',average,average==='—')+cell('Colocação',placement,!position)+'</tr>';
+ }).join('')+'</tbody></table>';
+}
 function updateTimeline(){
  if(!active)return;
  const {p,parent,teamHref}=active,box=parent.querySelector('[data-pi-time]');
@@ -206,10 +219,7 @@ function updateTimeline(){
   const period=t.start?(t.end?date(t.start)+' — '+date(t.end):'Entrada em '+date(t.start)):
    [first||t.edition,last&&last!==first?last:null].filter(Boolean).join(' — ')|| (t.end?'Até '+date(t.end):'Período sem registro');
   const knownLogo=timelineLogos.get(clubKey(t.team))||t.logo||(clubKey(p.laffRegistration?.team)===clubKey(t.team)?p.laffRegistration?.logo:undefined);const resolvedLogo=window.cffResolveTeamLogo?.(t.team,knownLogo);const logo=resolvedLogo&&!/\/(?:escudo|silhueta)\.webp$|^(?:escudo|silhueta)\.webp$/i.test(resolvedLogo)?resolvedLogo:knownLogo||'/escudo.webp';
-  const lines=t.rows.map(r=>{
-   const {position:pos,label:stage}=timelinePlacement(r);
-   return '<div class="pi-edition"><strong>'+safe(r.name)+'</strong><span>'+(r.kills==null?'Abates indisponíveis':'<b>'+number(r.kills)+'</b> '+(r.kills===1?'abate':'abates'))+'</span><span>'+(pos?'<b>'+pos+'º</b>'+stage:'Colocação indisponível')+'</span></div>';
-  }).join('');
+  const lines=timelineTable(t.rows,t.team);
   return '<li class="pi-stop"><div class="pi-stop-head"><img alt="" loading="lazy" data-team-logo="'+safe(t.team)+'" src="'+safe(logo)+'"><div><small>'+safe(period)+'</small><a href="'+safe(teamHref(t.linkName||t.team))+'">'+safe(t.team)+'</a></div></div>'+lines+'</li>';
  }).join('');
  const titles=latestTitles.map(t=>{
@@ -341,7 +351,7 @@ function mount(parent,p,teamHref){
  timeline.addEventListener('toggle',()=>{if(timeline.open&&timeline.matches(':focus-within'))loadTimeline();});
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
-window.CFF_PROFILE_INSIGHTS={mount,analyze,registerTimelineResults,timelinePlacement,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline()},setCareer(person){
+window.CFF_PROFILE_INSIGHTS={mount,analyze,registerTimelineResults,timelinePlacement,timelineTable,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();
  if(person.managed){

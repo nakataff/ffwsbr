@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-timeline-table",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Linha do tempo com estatísticas por edição",
+      "summary": "Novo formato de tabela para acompanhar a carreira dos jogadores.",
+      "items": [
+        "Colunas de edição, abates, quedas, média de abates por queda e colocação.",
+        "Dados indisponíveis são representados por um traço, sem confundir com zero.",
+        "No celular, cada edição tem uma linha de título e quatro indicadores compactos."
+      ],
+      "url": "/jogador/fac#player-timeline",
+      "linkLabel": "Ver linha do tempo"
+    },
+    {
       "id": "2026-12-13-timeline-results",
       "date": "2026-12-13",
       "category": "Jogadores",
