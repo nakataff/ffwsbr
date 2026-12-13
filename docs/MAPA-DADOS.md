@@ -905,3 +905,7 @@ A importação adiciona 480 participações em cada etapa, preserva todas as ant
 ### Raio-X da FFWS Brasil 2026 S2
 
 A rota `/ffws-br-s2/stats/raio-x/` consulta `dados.json` no próprio diretório. Para reconstruir o arquivo, rode `node scripts/build-s2-raio-x.cjs caminho/ffwsLive-2026-s2.json` na raiz. O export precisa incluir `segundaFase` e `final`. A geração combina os lançamentos por queda com a classificatória e os aliases do MVP e confere os quatro jogadores e a soma dos abates de cada equipe em cada queda.
+
+### Participações históricas sem estatísticas individuais
+
+`player-data/archive-participations.json` é gerado com `node scripts/build-player-archive-participations.cjs` (use `--check` para conferir). Compila elencos oficiais de Mundiais e Copas FF anteriores a 2026 em `novos-torneios/`, usando IDs explícitos ou nickname brasileiro único com equipe confirmada em `player-data/passagens.json`. Não infere quedas ou abates. A colocação, quando disponível, é da equipe na final. O perfil combina esse índice com as edições individuais existentes; dados ausentes continuam nulos. Atualize a versão de cache do consumidor ao regenerar.

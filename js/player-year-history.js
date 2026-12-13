@@ -24,7 +24,7 @@
   const kills=numeric(edition.kills),matches=numeric(edition.matches);
   // A genuine 0-kill event has at least one match. A placeholder 0/0 is unknown.
   const known=kills!==null&&(kills>0||(matches!==null&&matches>0));
-  return {name,year:yearFor(edition),kills:known||edition.confirmedZero?kills:null,matches:matches>0||edition.confirmedZero?matches:null,damage:known?numeric(edition.damage):null,assists:known?numeric(edition.assists):null,team:edition.team||'',result:edition.result||'',key:compact(name)};
+  return {name,year:yearFor(edition),kills:known||edition.confirmedZero?kills:null,matches:matches>0||edition.confirmedZero?matches:null,damage:known?numeric(edition.damage):null,assists:known?numeric(edition.assists):null,team:edition.team||'',result:edition.result||'',status:edition.status||'',key:compact(name)};
  }
  function collect(p){
   const results=[],seen=new Map();
@@ -72,7 +72,7 @@
     const metricSummary=key=>{const known=entries.filter(r=>r[key]!==null);return known.length?formatted(known.reduce((sum,r)=>sum+r[key],0))+(known.length<entries.length?' (parcial)':''):'—'};
     return '<details class="player-year-group"><summary class="player-year-head"><h3>'+escapeHTML(year)+'</h3><span>'+entries.length+' ediç'+(entries.length===1?'ão':'ões')+' · '+escapeHTML(summary)+'</span></summary><div class="pi-year-totals"><span>Dano: <b>'+metricSummary('damage')+'</b></span><span>Assistências: <b>'+metricSummary('assists')+'</b></span></div><div class="player-year-rows">'+entries.map(row=>
       '<div class="player-year-row"><div class="player-year-edition"><img class="pi-event-logo" alt="" loading="lazy" data-tournament-name="'+escapeHTML(row.name)+'" src="'+escapeHTML(window.cffResolveTournamentLogo?.(row.name)||'/trofeu.webp')+'"><strong>'+escapeHTML(row.name)+'</strong>'+
-      ([row.team,row.result].filter(Boolean).map(text=>'<small>'+escapeHTML(text)+'</small>').join(''))+'</div>'+
+      ([row.team,row.result,row.status==='Elenco registrado'?row.status:''].filter(Boolean).map(text=>'<small>'+escapeHTML(text)+'</small>').join(''))+'</div>'+
       metricCell(row.kills,'ABATES')+metricCell(row.matches,'QUEDAS')+metricCell(row.damage,'DANO')+metricCell(row.assists,'ASSIST.')+'</div>'
 
     ).join('')+'</div></details>';
@@ -105,5 +105,5 @@
    }catch{requested=false;}
   });
  }
- window.CFF_PLAYER_YEAR_HISTORY=Object.freeze({collect,content,markup,attach});
+ window.CFF_PLAYER_YEAR_HISTORY=Object.freeze({collect,content,markup,attach,yearFor});
 })();

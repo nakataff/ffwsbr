@@ -1,7 +1,22 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-13",
   "entries": [
+    {
+      "id": "2026-12-13-player-archive",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Mundiais e Copa FF no histórico dos jogadores",
+      "summary": "Perfis passam a exibir elencos históricos vinculados mesmo quando não há estatísticas individuais.",
+      "items": [
+        "Busca por GODKILL encontra GØDKILL, preservando o nickname original.",
+        "Mundiais e Copas FF do arquivo aparecem por edição e por ano quando há identificação segura.",
+        "Dados individuais ausentes não entram como zero; a colocação exibida é da equipe."
+      ],
+      "url": "/jogador/g-dkill",
+      "linkLabel": "Ver perfil do GØDKILL"
+    },
     {
       "id": "2026-12-06-laff-edicoes",
       "date": "2026-12-06",
