@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-card-tool-menu",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Gerador de card em Ferramentas",
+      "summary": "Crie cards a partir de uma busca de jogadores, sem precisar abrir o perfil completo.",
+      "items": [
+        "Acesso no menu lateral em Ferramentas > Gerador de card, abaixo de Contato.",
+        "Prévia acompanha a rolagem das opções; exportação junto da imagem.",
+        "Busca por nicknames atuais e antigos, com os mesmos modelos e dados do editor do perfil."
+      ],
+      "url": "/gerador-de-card.html",
+      "linkLabel": "Abrir gerador de card"
+    },
+    {
       "id": "2026-12-13-player-card-studio",
       "date": "2026-12-13",
       "category": "Jogadores",

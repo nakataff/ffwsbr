@@ -425,7 +425,7 @@ function cardPreviewQueue(render,{delay=160,setTimer=setTimeout,clearTimer=clear
 }
 const CARD_MODEL_KEY='cff:card-models:v1';
 function cardModels(){try{const x=JSON.parse(localStorage.getItem(CARD_MODEL_KEY)||'[]');return Array.isArray(x)?x.filter(m=>m&&typeof m.name==='string'&&m.settings&&Array.isArray(m.metrics)).slice(0,20):[]}catch{return []}}
-function share(parent,p){
+function share(parent,p,{standalone=false}={}){
  const fields=CARD_METRICS.map(([id,label],i)=>'<div class="pi-card-metric" data-card-metric="'+id+'"><input type="checkbox" aria-label="Exibir '+safe(label)+'" '+(i<3?'checked':'')+'><input data-card-label aria-label="Rótulo de '+safe(label)+'" maxlength="45" value="'+safe(label)+'"><input data-card-value aria-label="Valor de '+safe(label)+'" maxlength="24" placeholder="Auto"><button type="button" data-card-up aria-label="Subir '+safe(label)+'">↑</button><button type="button" data-card-down aria-label="Descer '+safe(label)+'">↓</button><label class="pi-card-legend-row" hidden>Legenda <input data-card-legend maxlength="260" placeholder="Automática"><span><input type="checkbox" data-card-no-legend> Ocultar legenda</span></label></div>').join('');
  const detail=(label,body,open=false)=>'<details class="pi-card-metrics" '+(open?'open':'')+'><summary>'+label+'</summary><div class="pi-card-detail">'+body+'</div></details>';
  const select=(key,items)=>'<select data-card-'+key+'>'+items.map(([v,t])=>'<option value="'+safe(v)+'">'+safe(t)+'</option>').join('')+'</select>';
@@ -439,9 +439,10 @@ function share(parent,p){
  +detail('Aparência','<label>Cor de destaque'+select('color-mode',[['auto','Automática'],['custom','Personalizar']])+'</label><input type="color" data-card-color value="#208aaa" aria-label="Cor de destaque" hidden><label>Segunda cor do fundo<input type="color" data-card-background value="#10161c"></label><label>Cor do painel<input type="color" data-card-paper value="#f2f0e7"></label>'+range('name-size','Tamanho do nickname',66,180,157)+check('watermark','Nickname em marca d’água',true)+check('team-logo','Escudo da equipe')+check('event-logo','Logo da competição')+'<label data-card-event-wrap hidden>Competição do escudo<select data-card-event><option value="">Selecionar</option>'+[...new Set(yearRows(p).map(r=>r.name))].map(n=>'<option value="'+safe(n)+'">'+safe(n)+'</option>').join('')+'</select></label>')
  +detail('Layout','<label>Colunas'+select('columns',[['0','Automático'],['1','1 coluna'],['2','2 colunas'],['3','3 colunas'],['4','4 colunas']])+'</label><label>Destaque principal<select data-card-highlight><option value="">Sem destaque</option>'+CARD_METRICS.map(([id,label])=>'<option value="'+id+'">'+safe(label)+'</option>').join('')+'</select></label>'+textInput('footer','Rodapé personalizado',120,'Opcional')+'<small>O painel se ajusta à quantidade de indicadores. Prefira poucos destaques para preservar a foto.</small>');
  parent.insertAdjacentHTML('beforeend',section('Card do jogador','<div class="pi-controls pi-card-editor">'+configHtml+'<button type="button" data-card-reset>Restaurar padrão</button><button type="button" data-card-preview>Ver prévia</button><button type="button" data-card-download disabled>Baixar PNG</button><button type="button" data-card-share hidden>Compartilhar</button></div><div class="pi-card-preview" hidden><img alt="Prévia do card do jogador"></div><p class="pi-card-status" role="status"></p>'));
- const panel=parent.lastElementChild,$=s=>panel.querySelector(s),get=k=>$('[data-card-'+k+']'),val=k=>get(k).value,on=k=>get(k).checked,period=get('period'),format=get('format'),preview=get('preview'),download=get('download'),shareButton=get('share'),box=$('.pi-card-preview'),image=box.querySelector('img'),status=$('[role=status]'),list=get('metrics'),teamMode=get('team');
+ const panel=parent.lastElementChild;panel.id='player-card';const $=s=>panel.querySelector(s),get=k=>$('[data-card-'+k+']'),val=k=>get(k).value,on=k=>get(k).checked,period=get('period'),format=get('format'),preview=get('preview'),download=get('download'),shareButton=get('share'),box=$('.pi-card-preview'),image=box.querySelector('img'),status=$('[role=status]'),list=get('metrics'),teamMode=get('team');
  const settingKeys=['format','heading','team','color-mode','color','background','paper','scale','x','y','fade','name-size','watermark','team-logo','event-logo','columns','highlight','legend-mode','span-mode','subtitle','footer','event'];
  let result=null,url=null,photoURL=null,extra={},extraKey='';
+ const actions=document.createElement('div');actions.className='pi-card-preview-actions';box.append(actions);actions.append(download,shareButton);
  const selected=()=>cardPeriods(p)[Number(period.value)]||cardPeriods(p)[0];
  const team=()=>teamMode.value==='none'?'':teamMode.value==='custom'?val('team-name').trim():teamMode.value==='period'?selected().team||'':confirmedCardTeam(p,career);
  const checkedRows=()=>[...list.children].filter(row=>row.querySelector('input[type=checkbox]').checked);
@@ -498,6 +499,7 @@ function share(parent,p){
  panel.addEventListener('toggle',e=>{if(e.target!==panel)return;if(panel.open)schedule(true);else{queue.cancel();box.setAttribute('aria-busy','false')}});
  if(active)active.refreshCard=()=>{if(panel.open)schedule();else refresh()};
  modelsUI();refresh();
+ if(standalone){panel.open=true;return panel;}
  const shortcut=document.createElement('button');shortcut.type='button';shortcut.className='pi-card-shortcut';shortcut.textContent='Ver card do jogador';shortcut.onclick=()=>{panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});preview.focus({preventScroll:true})};parent.querySelector('.profile-identity')?.append(shortcut);
 }
 function profileNavigation(parent){
@@ -534,7 +536,8 @@ function mount(parent,p,teamHref){
  timeline.addEventListener('toggle',()=>{if(timeline.open&&timeline.matches(':focus-within'))loadTimeline();});
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
-window.CFF_PROFILE_INSIGHTS={mount,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardLayout,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
+function mountCard(parent,p,teamHref){cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};return share(parent,p,{standalone:true});}
+window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardLayout,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();active.refreshCard?.();
  const hero=active.parent.querySelector('.profile-hero');let mark=hero?.querySelector('.pi-watermark');

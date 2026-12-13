@@ -31,7 +31,7 @@
       <svg class="cff-menu-featured-chevron" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </summary><div class="cff-menu-items">${worldPages.map(link).join('')}</div>
   </details>`;
-  const menu = '<div class="cff-menu-label">Principal</div>' + mainLinks.map(link).join('') + featured + groups.map(([key,title,events]) => details(key,title,events.map(([id,name,entries]) => details(id,name,entries.map(link).join(''),'cff-menu-tournament')).join(''))).join('') + details('historico','Histórico',historyLinks.map(link).join('')) + details('contato','Contato',link(['Sobre','sobre'])) + '<div class="cff-menu-label">Sistema</div>' + link(['Notas de atualização','/notas-de-atualizacao.html']);
+  const menu = '<div class="cff-menu-label">Principal</div>' + mainLinks.map(link).join('') + featured + groups.map(([key,title,events]) => details(key,title,events.map(([id,name,entries]) => details(id,name,entries.map(link).join(''),'cff-menu-tournament')).join(''))).join('') + details('historico','Histórico',historyLinks.map(link).join(''))  + details('contato','Contato',link(['Sobre','sobre'])) + details('ferramentas','Ferramentas',link(['Gerador de card','/gerador-de-card.html'])) + '<div class="cff-menu-label">Sistema</div>' + link(['Notas de atualização','/notas-de-atualizacao.html']);
   const close = () => { window.closeSidebar?.(); document.getElementById('cff-public-menu-close')?.click(); };
   function go(event, route) {
     if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || route.startsWith('/') || route==='mercado') return;
