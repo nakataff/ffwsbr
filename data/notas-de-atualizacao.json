@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-card-simple-advanced",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Editor de cards simples e avançado",
+      "summary": "Alterne entre uma seleção rápida de indicadores e os ajustes completos de composição.",
+      "items": [
+        "Modo simples padrão: escolha estilo, período, formato e indicadores, com valores automáticos visíveis.",
+        "Modo avançado: edição de textos, ordem, legendas, pesos e ajustes visuais, sem perder alterações ao alternar.",
+        "Lista vertical de conquistas (uma por linha), texto corrido, separador por ponto e edição manual; até quatro linhas ou ajuste automático."
+      ],
+      "url": "/gerador-de-card.html",
+      "linkLabel": "Abrir gerador de card"
+    },
+    {
       "id": "2026-12-13-card-visual-styles",
       "date": "2026-12-13",
       "category": "Jogadores",

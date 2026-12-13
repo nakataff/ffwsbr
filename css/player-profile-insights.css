@@ -239,3 +239,16 @@ body.cff-card-tool #player-card{scroll-margin-top:84px}
 #player-card .pi-card-legend-row small{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.68rem;color:#a5bac9}
 #player-card .pi-card-legend-row span{flex-wrap:wrap}
 #player-card .pi-card-legend-row button,#player-card .pi-card-legend-row select{font-size:.72rem;min-height:29px;padding:4px 7px}
+
+/* Simple/advanced editor: one shared state and one shared preview. */
+#player-card .pi-card-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid #304657;background:#0b1722;border-radius:9px}
+#player-card .pi-card-mode button{border:0;background:transparent;color:#a8bfce;min-height:38px}
+#player-card .pi-card-mode button[aria-pressed=true]{background:#e4f3f8;color:#102332}
+#player-card .pi-card-mode-help{line-height:1.45}
+#player-card .pi-card-editor[data-edit-mode=simple] .pi-card-advanced{display:none!important}
+#player-card .pi-card-editor[data-edit-mode=advanced] :is(.pi-card-simple-name,.pi-card-simple-value){display:none!important}
+#player-card .pi-card-editor[data-edit-mode=simple] .pi-card-metric{grid-template-columns:22px minmax(0,1fr) auto;padding:8px 5px;border-bottom:1px solid #283948;margin:0;gap:8px}
+#player-card .pi-card-simple-name{font-size:.82rem;color:#e1edf4;overflow-wrap:anywhere}
+#player-card .pi-card-simple-value{font-size:.82rem;font-weight:800;color:#b9dfec;font-variant-numeric:tabular-nums;text-align:right;max-width:100px;overflow-wrap:anywhere}
+#player-card .pi-card-editor[data-edit-mode=simple] .pi-card-metric:has(input[type=checkbox]:checked){background:#20374766}
+#player-card .pi-card-legend-row>label{display:grid;gap:4px}
