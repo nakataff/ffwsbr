@@ -909,3 +909,5 @@ A rota `/ffws-br-s2/stats/raio-x/` consulta `dados.json` no próprio diretório.
 ### Participações históricas sem estatísticas individuais
 
 `player-data/archive-participations.json` é gerado com `node scripts/build-player-archive-participations.cjs` (use `--check` para conferir). Compila elencos oficiais de Mundiais e Copas FF anteriores a 2026 em `novos-torneios/`, usando IDs explícitos ou nickname brasileiro único com equipe confirmada em `player-data/passagens.json`. Não infere quedas ou abates. A colocação, quando disponível, é da equipe na final. O perfil combina esse índice com as edições individuais existentes; dados ausentes continuam nulos. Atualize a versão de cache do consumidor ao regenerar.
+
+**Cards do Hall da Fama:** `js/hall-card-studio.js` recebe snapshots dos filtros e resultados de `hall-fame-lite.min.js` e `hall-evolution-export.js`; não busca estatísticas por conta própria. `css/hall-card-studio.css` define o editor responsivo. O PNG é renderizado localmente.

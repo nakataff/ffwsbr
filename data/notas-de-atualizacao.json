@@ -3,6 +3,22 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-hall-card-studio",
+      "date": "2026-12-13",
+      "category": "Hall da Fama",
+      "kind": "improvement",
+      "title": "Gerador de cards do Hall da Fama",
+      "summary": "Crie artes de comparações, resumos e rankings diretamente das informações filtradas.",
+      "items": [
+        "Resumo individual e comparação de jogadores, inclusive comparação histórica equiparada em quedas.",
+        "Rankings geral, por edição e por ano, líderes por ano, edição e equipe, evoluções e prévia de exportação.",
+        "Editor simples e avançado com seis formatos, temas, fundos, rodapés, modelos locais, seleção de colunas e até 20 linhas por card.",
+        "Prévia independente da rolagem das opções, no computador e no celular; exportação PNG no navegador."
+      ],
+      "url": "/index.html#hall-da-fama",
+      "linkLabel": "Abrir Hall da Fama"
+    },
+    {
       "id": "2026-12-13-card-edition-scope-formats",
       "date": "2026-12-13",
       "category": "Jogadores",

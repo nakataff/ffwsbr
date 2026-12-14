@@ -103,6 +103,7 @@ function renderEvolution(){
  state.evoPage=Math.max(0,Math.min(state.evoPage,pages-1));
  const start=state.evoPage*state.evoSize,shown=rows.slice(start,start+state.evoSize);
  const metric=state.evoMetric,fmt=metric==='avg'?avgFmt:numFmt;
+ window.CFF_HALL_CARDS?.register('evolutions','#hall-evolution-results',()=>({kind:'ranking',title:'MAIORES EVOLUÇÕES',subtitle:({avg:'Média de abates',kills:'Abates',matches:'Quedas'})[metric]+(state.evoMin?' · Quedas mínimas':''),initialStart:start,initialCount:state.evoSize,columns:[{key:'name',label:'Jogador',wide:true},{key:'editions',label:'Edições',wide:true},{key:'before',label:'Antes',numeric:true,decimals:metric==='avg'?2:0},{key:'after',label:'Depois',numeric:true,decimals:metric==='avg'?2:0},{key:'change',label:'Evolução',numeric:true,decimals:metric==='avg'?2:0},{key:'percent',label:'Variação (%)',numeric:true,decimals:1}],rows:rows.map((r,i)=>({rank:i+1,name:r.name,photoName:r.name,editions:r.before.edition+' / '+r.after.edition,before:r.before[metric],after:r.after[metric],change:r.difference,percent:r.percent}))}));
  root.innerHTML=shown.map((r,i)=>{
   const change=fmt(r.difference),percent=r.percent!==null?' ('+avgFmt(r.percent)+'%)':'';
   return '<tr><td>'+(start+i+1)+'</td><td class="hall-evo-name">'+esc(r.name)+'<small>'+esc(r.before.team||'Equipe não registrada')+' → '+esc(r.after.team||'Equipe não registrada')+'</small></td>'+
@@ -220,6 +221,7 @@ function renderPreview(){
  const pages=Math.max(1,Math.ceil(rows.length/state.previewSize));
  state.previewPage=Math.max(0,Math.min(state.previewPage,pages-1));
  const start=state.previewPage*state.previewSize,shown=rows.slice(start,start+state.previewSize);
+ window.CFF_HALL_CARDS?.register('export','#hall-export-preview-table',()=>({kind:'ranking',title:'DADOS HISTÓRICOS',subtitle:'Seleção personalizada · Hall da Fama',initialStart:start,initialCount:Math.min(20,state.previewSize),columns:cols.map(c=>({key:c.key,label:c.label,wide:['name','team','edition','position'].includes(c.key),numeric:['kills','matches','avg','year','careerAvg'].includes(c.key),decimals:['avg','careerAvg'].includes(c.key)?2:0})),rows:rows.map((r,i)=>({rank:i+1,...Object.fromEntries(cols.map(c=>[c.key,recordValue(r,c.key)]))})),note:'Respeita as colunas, filtros e linhas de resumo da planilha.'}));
  head.innerHTML=cols.map(c=>'<th>'+esc(c.label)+'</th>').join('');
  body.innerHTML=shown.map(row=>'<tr'+(row.isCareerSummary?' class="hall-export-summary-row" title="Resumo de todas as edições disponíveis na carreira"':'')+'>'+cols.map(c=>{
   const v=recordValue(row,c.key);
