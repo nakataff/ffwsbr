@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-28",
-  "source": "novos-torneios/index.json",
+  "updatedAt": "2026-12-14",
+  "source": "novos-torneios/index.json; premiações nacionais Liquipedia fornecidas pelo administrador (14/12/2026)",
   "collective": [
     {
       "event": "LBFF 1",
@@ -566,7 +566,7 @@
     },
     {
       "event": "LBFF 7",
-      "type": "Revelação",
+      "type": "Jogador Revelação",
       "team": "TEAM SOLID",
       "player": "Trap",
       "note": "",
@@ -614,7 +614,7 @@
     },
     {
       "event": "LBFF 8",
-      "type": "MVP Final",
+      "type": "MVP da Grande Final",
       "team": "KEYD STARS",
       "player": "NANDO9",
       "note": "",
@@ -630,7 +630,7 @@
     },
     {
       "event": "LBFF 8",
-      "type": "Revelação",
+      "type": "Jogador Revelação",
       "team": "TSM",
       "player": "Raone7",
       "note": "",
@@ -686,7 +686,7 @@
     },
     {
       "event": "LBFF 9",
-      "type": "MVP Final",
+      "type": "MVP da Grande Final",
       "team": "LOUD",
       "player": "Mexico",
       "note": "",
@@ -742,25 +742,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 1",
-      "team": "ALFA 34",
-      "player": "HONEY",
-      "note": "2024-04-20",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 2",
       "team": "TEAM SOLID",
       "player": "Trap",
-      "note": "2024-04-21",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 2",
-      "team": "TEAM SOLID",
-      "player": "Guaxa",
       "note": "2024-04-21",
       "source": "wb-2024.json"
     },
@@ -774,25 +758,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 3",
-      "team": "NETSHOES MINERS",
-      "player": "Raone7",
-      "note": "2024-04-22",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 4",
       "team": "TEAM SOLID",
       "player": "Trap",
-      "note": "2024-04-27",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 4",
-      "team": "TEAM SOLID",
-      "player": "Guaxa",
       "note": "2024-04-27",
       "source": "wb-2024.json"
     },
@@ -806,25 +774,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 5",
-      "team": "LOUD",
-      "player": "Yago",
-      "note": "2024-04-28",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 6",
       "team": "TEAM SOLID",
       "player": "Nickz7",
-      "note": "2024-04-29",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 6",
-      "team": "TEAM SOLID",
-      "player": "Trap",
       "note": "2024-04-29",
       "source": "wb-2024.json"
     },
@@ -838,14 +790,6 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 7",
-      "team": "TEAM SOLID",
-      "player": "Tatu13",
-      "note": "2024-05-04",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 8",
       "team": "TEAM SOLID",
       "player": "Nickz7",
@@ -854,23 +798,7 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 8",
-      "team": "FLUXO W7M",
-      "player": "Bops",
-      "note": "2024-05-05",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 9",
-      "team": "MIBR",
-      "player": "Pitbull",
-      "note": "2024-05-06",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 9",
       "team": "MIBR",
       "player": "Pitbull",
       "note": "2024-05-06",
@@ -886,25 +814,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 10",
-      "team": "FLUXO W7M",
-      "player": "But",
-      "note": "2024-05-11",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 11",
       "team": "MIBR",
       "player": "Rigby",
-      "note": "2024-05-12",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 11",
-      "team": "MIBR",
-      "player": "João7",
       "note": "2024-05-12",
       "source": "wb-2024.json"
     },
@@ -918,25 +830,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 12",
-      "team": "NETSHOES MINERS",
-      "player": "General",
-      "note": "2024-05-13",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 13",
       "team": "TEAM SOLID",
       "player": "Nickz7",
-      "note": "2024-05-18",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 13",
-      "team": "TEAM SOLID",
-      "player": "Guaxa7",
       "note": "2024-05-18",
       "source": "wb-2024.json"
     },
@@ -950,25 +846,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 14",
-      "team": "LOUD",
-      "player": "Yago",
-      "note": "2024-05-19",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 15",
       "team": "TEAM SOLID",
       "player": "Trap",
-      "note": "2024-05-20",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 15",
-      "team": "LOUD",
-      "player": "Yago",
       "note": "2024-05-20",
       "source": "wb-2024.json"
     },
@@ -982,25 +862,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 16",
-      "team": "LOUD",
-      "player": "Yago",
-      "note": "2024-05-25",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 17",
       "team": "TEAM SOLID",
       "player": "Trap",
-      "note": "2024-05-26",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 17",
-      "team": "NETSHOES MINERS",
-      "player": "Raone7",
       "note": "2024-05-26",
       "source": "wb-2024.json"
     },
@@ -1014,25 +878,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 18",
-      "team": "LOUD",
-      "player": "Yago",
-      "note": "2024-05-27",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 19",
       "team": "NETSHOES MINERS",
       "player": "General",
-      "note": "2024-05-31",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 19",
-      "team": "NETSHOES MINERS",
-      "player": "Raone7",
       "note": "2024-05-31",
       "source": "wb-2024.json"
     },
@@ -1046,25 +894,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 20",
-      "team": "MIBR",
-      "player": "Stark7",
-      "note": "2024-06-01",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 21",
       "team": "TEAM SOLID",
       "player": "Trap",
-      "note": "2024-06-02",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 21",
-      "team": "TEAM SOLID",
-      "player": "Tatu13",
       "note": "2024-06-02",
       "source": "wb-2024.json"
     },
@@ -1078,14 +910,6 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 22",
-      "team": "PAIN GAMING",
-      "player": "Motovea7",
-      "note": "2024-06-08",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 23",
       "team": "MIBR",
       "player": "Rigby",
@@ -1094,25 +918,9 @@
     },
     {
       "event": "WB 2024",
-      "type": "MVA Dia 23",
-      "team": "INTZ",
-      "player": "GHOST7",
-      "note": "2024-06-09",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
       "type": "MVP Dia 24",
       "team": "FLAMENGO ESPORTS",
       "player": "brota10",
-      "note": "2024-06-10",
-      "source": "wb-2024.json"
-    },
-    {
-      "event": "WB 2024",
-      "type": "MVA Dia 24",
-      "team": "E1 SPORTS",
-      "player": "PÃO7",
       "note": "2024-06-10",
       "source": "wb-2024.json"
     },
@@ -1309,44 +1117,450 @@
       "source": "wb-2024.json"
     },
     {
-      "event": "WB 2024",
-      "type": "Elenco favorito / Favorite Roster",
-      "team": "FLUXO W7M",
-      "player": "LUUUKING",
-      "date": "2024-09-28",
-      "source": "https://liquipedia.net/freefire/LUUUKING"
-    },
-    {
-      "event": "WB 2025 S1",
-      "type": "Seleção da WB (Coach)",
-      "team": "FLUXO W7M",
-      "player": "LUUUKING",
-      "date": "2025-06-22",
-      "source": "https://liquipedia.net/freefire/LUUUKING"
-    },
-    {
-      "event": "WB 2025 S2",
-      "type": "Seleção da WB (Coach)",
-      "team": "FLUXO W7M",
-      "player": "LUUUKING",
-      "date": "2025-10-05",
-      "source": "https://liquipedia.net/freefire/LUUUKING"
-    },
-    {
-      "event": "WB 2026 S1",
-      "type": "Seleção da WB (Coach)",
-      "team": "FLUXO W7M",
-      "player": "LUUUKING",
-      "date": "2026-05-31",
-      "source": "https://liquipedia.net/freefire/LUUUKING"
-    },
-    {
       "event": "FFWS Global Finals 2026",
       "type": "MVP da Grande Final",
       "team": "FLUXO W7M",
       "player": "Bops",
       "date": "2026-11-28",
       "source": "ffws-global-2026/stages.json"
+    },
+    {
+      "event": "WB 2026 S2",
+      "type": "MVP",
+      "team": "LOS",
+      "player": "Yago",
+      "playerId": "yago",
+      "playerAliases": [
+        "Yago"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S2",
+      "type": "Jogador Revelação",
+      "team": "CPT VOX",
+      "player": "bad9",
+      "playerId": "bad9",
+      "playerAliases": [
+        "bad9",
+        "Bad9"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S2",
+      "type": "Seleção da WB",
+      "team": "LOS",
+      "player": "Rigby245",
+      "playerId": "rigby245",
+      "playerAliases": [
+        "Rigby",
+        "Rigby245",
+        "RIGBY"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S2",
+      "type": "Seleção da WB",
+      "team": "LOS",
+      "player": "Yago",
+      "playerId": "yago",
+      "playerAliases": [
+        "Yago"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S2",
+      "type": "Seleção da WB",
+      "team": "LOUD",
+      "player": "TRAP",
+      "playerId": "trap",
+      "playerAliases": [
+        "Trap",
+        "TRAP",
+        "Trap7",
+        "XTRAP7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S2",
+      "type": "Seleção da WB",
+      "team": "INTZ",
+      "player": "kauãxp",
+      "playerId": "kauaxp",
+      "playerAliases": [
+        "Kauã7xp",
+        "kauãxp",
+        "INTZ kauãxp",
+        "Kaua7xp"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S2",
+      "type": "Seleção da WB",
+      "team": "LOUD",
+      "player": "Joker",
+      "playerId": "joker",
+      "playerAliases": [
+        "Joker"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S1",
+      "type": "MVP",
+      "team": "FLUXO W7M",
+      "player": "MT7",
+      "playerId": "mt7",
+      "playerAliases": [
+        "MT7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S1",
+      "type": "Jogador Revelação",
+      "team": "ALPHA7",
+      "player": "JNmvp7",
+      "playerId": "jnmvp7",
+      "playerAliases": [
+        "JNMVP",
+        "JNmvp7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S1",
+      "type": "Seleção da WB",
+      "team": "LOS",
+      "player": "Rigby245",
+      "playerId": "rigby245",
+      "playerAliases": [
+        "Rigby",
+        "Rigby245",
+        "RIGBY"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S1",
+      "type": "Seleção da WB",
+      "team": "FLUXO W7M",
+      "player": "Bops",
+      "playerId": "bops",
+      "playerAliases": [
+        "Bops"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S1",
+      "type": "Seleção da WB",
+      "team": "ALPHA7",
+      "player": "JNmvp7",
+      "playerId": "jnmvp7",
+      "playerAliases": [
+        "JNMVP",
+        "JNmvp7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S1",
+      "type": "Seleção da WB",
+      "team": "FLUXO W7M",
+      "player": "MT7",
+      "playerId": "mt7",
+      "playerAliases": [
+        "MT7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2026 S1",
+      "type": "Seleção da WB (Coach)",
+      "team": "FLUXO W7M",
+      "player": "LUUUKING",
+      "playerId": "luuuking",
+      "playerAliases": [
+        "LUUUKING"
+      ],
+      "date": "2026-05-31",
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "MVP",
+      "team": "FLUXO",
+      "player": "MT7",
+      "playerId": "mt7",
+      "playerAliases": [
+        "MT7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "Jogador Revelação",
+      "team": "VASCO ESPORTS",
+      "player": "Yann7awp",
+      "playerId": "yann7awp",
+      "playerAliases": [
+        "Yann7awp"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "Player Absurdo",
+      "team": "LOS",
+      "player": "Rigby245",
+      "playerId": "rigby245",
+      "playerAliases": [
+        "Rigby",
+        "Rigby245",
+        "RIGBY"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "Player Absurdo",
+      "team": "FLUXO",
+      "player": "MT7",
+      "playerId": "mt7",
+      "playerAliases": [
+        "MT7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "Seleção da WB",
+      "team": "LOS",
+      "player": "Rigby245",
+      "playerId": "rigby245",
+      "playerAliases": [
+        "Rigby",
+        "Rigby245",
+        "RIGBY"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "Seleção da WB",
+      "team": "FLUXO",
+      "player": "Bops",
+      "playerId": "bops",
+      "playerAliases": [
+        "Bops"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "Seleção da WB",
+      "team": "FLUXO",
+      "player": "BuTziN",
+      "playerId": "butzin",
+      "playerAliases": [
+        "Butzin",
+        "BuTziN",
+        "But"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "Seleção da WB",
+      "team": "FLUXO",
+      "player": "MT7",
+      "playerId": "mt7",
+      "playerAliases": [
+        "MT7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "Seleção da WB (Coach)",
+      "team": "FLUXO",
+      "player": "LUUUKING",
+      "playerId": "luuuking",
+      "playerAliases": [
+        "LUUUKING"
+      ],
+      "date": "2025-10-05",
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S1",
+      "type": "MVP",
+      "team": "FLUXO",
+      "player": "MT7",
+      "playerId": "mt7",
+      "playerAliases": [
+        "MT7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S1",
+      "type": "Jogador Revelação",
+      "team": "TEAM SOLID",
+      "player": "BZP",
+      "playerId": "bzp",
+      "playerAliases": [
+        "bzp10",
+        "BZP",
+        "bzp"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S1",
+      "type": "Seleção da WB",
+      "team": "LOS",
+      "player": "Rigby245",
+      "playerId": "rigby245",
+      "playerAliases": [
+        "Rigby",
+        "Rigby245",
+        "RIGBY"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S1",
+      "type": "Seleção da WB",
+      "team": "FLUXO",
+      "player": "Bops",
+      "playerId": "bops",
+      "playerAliases": [
+        "Bops"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S1",
+      "type": "Seleção da WB",
+      "team": "FLUXO",
+      "player": "Giuh",
+      "playerId": "giuh",
+      "playerAliases": [
+        "Giuh",
+        "GIUH.87"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S1",
+      "type": "Seleção da WB",
+      "team": "FLUXO",
+      "player": "MT7",
+      "playerId": "mt7",
+      "playerAliases": [
+        "MT7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2025 S1",
+      "type": "Seleção da WB (Coach)",
+      "team": "FLUXO",
+      "player": "LUUUKING",
+      "playerId": "luuuking",
+      "playerAliases": [
+        "LUUUKING"
+      ],
+      "date": "2025-06-22",
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2024",
+      "type": "MVP Fase Regular",
+      "team": "LOUD",
+      "player": "Yago",
+      "playerId": "yago",
+      "playerAliases": [
+        "Yago"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2024",
+      "type": "MVP da Grande Final",
+      "team": "FLUXO",
+      "player": "Bops",
+      "playerId": "bops",
+      "playerAliases": [
+        "Bops"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2024",
+      "type": "Seleção da WB",
+      "team": "LOUD",
+      "player": "Yago",
+      "playerId": "yago",
+      "playerAliases": [
+        "Yago"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2024",
+      "type": "Seleção da WB",
+      "team": "TEAM SOLID",
+      "player": "TRAP",
+      "playerId": "trap",
+      "playerAliases": [
+        "Trap",
+        "TRAP",
+        "Trap7",
+        "XTRAP7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2024",
+      "type": "Seleção da WB",
+      "team": "NETSHOES MINERS",
+      "player": "Raone7",
+      "playerId": "raone7",
+      "playerAliases": [
+        "Raone7"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2024",
+      "type": "Seleção da WB",
+      "team": "FLUXO",
+      "player": "Bops",
+      "playerId": "bops",
+      "playerAliases": [
+        "Bops"
+      ],
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "WB 2024",
+      "type": "Seleção da WB (Coach)",
+      "team": "FLUXO",
+      "player": "LUUUKING",
+      "playerId": "luuuking",
+      "playerAliases": [
+        "LUUUKING"
+      ],
+      "date": "2024-09-28",
+      "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
     }
   ]
 }

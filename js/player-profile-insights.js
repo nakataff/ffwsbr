@@ -235,7 +235,7 @@ function updateTimeline(){
  box.closest('details').hidden=!content;
 }
 const CARD_METRICS=[
- ['kills','Abates'],['matches','Quedas'],['avg','Abates / queda'],['individual','Títulos individuais'],['selections','Seleções LBFF / WB'],['collective','Títulos coletivos'],['worlds','Mundiais disputados'],['worldWins','Mundiais conquistados'],['editions','Edições disputadas'],['elite','Competições de elite'],['eliteWins','Títulos de elite'],['mvp','Prêmios MVP'],['damage','Dano'],['assists','Assistências'],['teams','Equipes registradas'],['bestEdition','Melhor edição em abates'],['bestAverage','Melhor média por edição'],['bestDay','Melhor dia registrado'],['bestDrop','Melhor queda registrada'],['runnersUp','Vice-campeonatos'],['podiums','Pódios registrados'],['finals','Finais registradas (elite / Mundiais)'],['seasons','Temporadas disputadas'],['debut','Ano de estreia registrado'],['historicalRank','Ranking de abates LBFF / WB'],['editionRankKills','Posição em abates na edição'],['editionRankMatches','Posição em quedas na edição'],['editionRankAvg','Posição em média na edição'],['teamPlacement','Colocação da equipe na edição'],['custom','Destaque personalizado']
+ ['kills','Abates'],['matches','Quedas'],['avg','Abates / queda'],['individual','Títulos individuais'],['selections','Seleções LBFF / WB'],['collective','Títulos coletivos'],['worlds','Mundiais disputados'],['worldWins','Mundiais conquistados'],['editions','Edições disputadas'],['elite','Competições de elite'],['eliteWins','Títulos de elite'],['mvp','Prêmios MVP'],['revelation','Jogador Revelação'],['absurdo','Player Absurdo'],['damage','Dano'],['assists','Assistências'],['teams','Equipes registradas'],['bestEdition','Melhor edição em abates'],['bestAverage','Melhor média por edição'],['bestDay','Melhor dia registrado'],['bestDrop','Melhor queda registrada'],['runnersUp','Vice-campeonatos'],['podiums','Pódios registrados'],['finals','Finais registradas (elite / Mundiais)'],['seasons','Temporadas disputadas'],['debut','Ano de estreia registrado'],['historicalRank','Ranking de abates LBFF / WB'],['editionRankKills','Posição em abates na edição'],['editionRankMatches','Posição em quedas na edição'],['editionRankAvg','Posição em média na edição'],['teamPlacement','Colocação da equipe na edição'],['custom','Destaque personalizado']
 ];
 const eventKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^ffwsbr(?:asil)?/,'wb').replace(/^copafreefire/,'copaff').replace(/^wb2024[fs][12]$/,'wb2024').replace(/^globalseries2026$/,'ffwsglobalfinals2026');
 const isWorld=name=>/^(?:mundial|ffwsglobal(?:finals|series)|freefireworldseries|ffws20\d{2}(?:singapur[ae]|singapore|sentosa|bangkok)?$)/.test(cardScopeKey(name))&&!/^ffwsbr/.test(eventKey(name));
@@ -253,7 +253,7 @@ function cardScopeOptions(period,titles=[]){
  const opts=new Map();
  for(const r of period.rows||[])if(r.name)opts.set(cardScopeKey(r.name),r.name);
  const year=String(period.label).match(/^Temporada (\d{4})$/)?.[1];
- for(const t of titles){if(!t.event)continue;const key=cardScopeKey(t.event);if(period.label==='Carreira'||opts.has(key)||year&&String(t.date||t.event).includes(year))if(!opts.has(key))opts.set(key,t.event);}
+ for(const t of titles){if(!t.event)continue;const key=cardScopeKey(t.event);if(period.label==='Carreira'||opts.has(key)||year&&String(t.date||t.event).includes(year)||/^LBFF \(todas/.test(period.label)&&/^lbff\d+$/.test(key)||/^WB \(todos/.test(period.label)&&/^wb20\d{2}(?:[fs][12])?$/.test(key)||/^LBFF \+ WB/.test(period.label)&&/^(?:lbff\d+|wb20\d{2}(?:[fs][12])?)$/.test(key))if(!opts.has(key))opts.set(key,t.event);}
  return [...opts].map(([key,name])=>({key,name}));
 }
 function cardScopedPeriod(period,titles,selection){
@@ -293,13 +293,14 @@ function cardPeriods(p){
 }
 function cardDetails(period,titles=[],extra={}){
  const rows=period.rows||[],keys=new Set(rows.map(r=>cardScopeKey(r.name))),year=period.label.match(/^Temporada (\d{4})$/)?.[1];
- const scoped=period.scoped||period.label==='Carreira'?titles:titles.filter(t=>keys.has(cardScopeKey(t.event))||year&&String(t.date||t.event).includes(year));
- const individual=scoped.filter(t=>t.kind==='Individual'&&!/coach|técnico/i.test(t.type||'')),collective=scoped.filter(t=>t.kind==='Coletivo'&&!/coach|técnico/i.test(t.type||''));
+ const group=/^LBFF \(todas|^LBFF \+ WB|^WB \(todos/.test(period.label);const groupMatch=t=>group&&(/^LBFF \(todas/.test(period.label)?/^lbff\d+$/.test(cardScopeKey(t.event)):/^WB \(todos/.test(period.label)?/^wb20\d{2}(?:[fs][12])?$/.test(cardScopeKey(t.event)):/^(?:lbff\d+|wb20\d{2}(?:[fs][12])?)$/.test(cardScopeKey(t.event)));const scoped=period.scoped||period.label==='Carreira'?titles:titles.filter(t=>keys.has(cardScopeKey(t.event))||year&&String(t.date||t.event).includes(year)||groupMatch(t));
+ const individual=scoped.filter(t=>t.kind==='Individual'&&!/^\s*MVA\b/i.test(t.type||'')&&!/coach|técnico/i.test(t.type||'')),collective=scoped.filter(t=>t.kind==='Coletivo'&&!/coach|técnico/i.test(t.type||''));
  const uniq=items=>[...new Map(items.map(x=>[cardScopeKey(x.name||x.event),x])).values()];
  const names=items=>uniq(items).map(x=>x.name||x.event).filter(Boolean);
  const list=items=>names(items).join(' · ');
  const awards=items=>[...new Set(items.map(t=>[t.event,t.type].filter(Boolean).join(' — ')))].join(' · ');
- const selections=individual.filter(t=>/sele[cç][aã]o.*(?:lbff|wb)|time das estrelas/i.test(t.type||''));
+ const selections=individual.filter(t=>/sele[cç][aã]o.*(?:lbff|wb)|time das estrelas|favorite roster|elenco favorito/i.test(t.type||''));
+ const revelation=individual.filter(t=>/^(?:jogador revela[cç][aã]o|revela[cç][aã]o|revelation player)$/i.test(t.type||'')),absurdo=individual.filter(t=>/^player absurdo$/i.test(t.type||''));
  const mvp=individual.filter(t=>/\bMVP\b/i.test(t.type||''));
  const worlds=rows.filter(r=>isWorld(r.name)),worldWins=collective.filter(t=>isWorld(t.event)),elite=rows.filter(r=>isElite(r.name)),eliteWins=collective.filter(t=>isElite(t.event));
  const known=rows.filter(r=>Number.isFinite(r.kills)&&r.matches>0);
@@ -319,12 +320,12 @@ function cardDetails(period,titles=[],extra={}){
  const result={
   editionRankKills:rankText(rank?.kills),editionRankMatches:rankText(rank?.matches),editionRankAvg:rankText(rank?.avg),teamPlacement:place?.position?place.position+'º':'—',
   kills:fmt(period.kills),matches:fmt(period.matches),avg:fmt(period.scoped?period.avg:period.avg??(period.matches>0&&Number.isFinite(period.kills)?period.kills/period.matches:null),2),
-  individual:fmt(individual.length),selections:count(selections),collective:count(collective),worlds:count(worlds),worldWins:count(worldWins),editions:fmt(new Set(rows.map(r=>cardScopeKey(r.name)).filter(Boolean)).size),elite:count(elite),eliteWins:count(eliteWins),mvp:fmt(mvp.length),
+  individual:fmt(individual.length),selections:count(selections),collective:count(collective),worlds:count(worlds),worldWins:count(worldWins),editions:fmt(new Set(rows.map(r=>cardScopeKey(r.name)).filter(Boolean)).size),elite:count(elite),eliteWins:count(eliteWins),mvp:fmt(mvp.length),revelation:count(revelation),absurdo:count(absurdo),
   damage:fmt(period.damage),assists:fmt(period.assists),teams:teams.length?fmt(teams.length):'—',
   bestEdition:fmt(best?.kills),bestAverage:fmt(bestAvg?bestAvg.kills/bestAvg.matches:null,2),bestDay:fmt(extra.day?.kills),bestDrop:fmt(extra.drop?.kills),
   runnersUp:placed.length?count(runners):'—',podiums:placed.length?count(podiums):'—',finals:placed.length?count(placed):'—',seasons:years.length?fmt(years.length):'—',debut:years.length?String(years[0]):'—',historicalRank:period.label==='Carreira'&&Number.isInteger(extra.rank)?extra.rank+'º':'—',custom:'—'
  };
- const legends={editionRankKills:rank?.kills?only.name+' · ranking LBFF / WB':'',editionRankMatches:rank?.matches?only.name+' · ranking LBFF / WB':'',editionRankAvg:rank?.avg?only.name+' · ranking LBFF / WB':'',teamPlacement:place?.position?[only.name,only.team,place.label.trim()].filter(Boolean).join(' · '):'',individual:awards(individual),selections:list(selections),collective:list(collective),worlds:list(worlds),worldWins:list(worldWins),editions:[...new Map(rows.map(r=>[cardScopeKey(r.name),r.name])).values()].join(' · '),elite:list(elite),eliteWins:list(eliteWins),mvp:list(mvp),
+ const legends={editionRankKills:rank?.kills?only.name+' · ranking LBFF / WB':'',editionRankMatches:rank?.matches?only.name+' · ranking LBFF / WB':'',editionRankAvg:rank?.avg?only.name+' · ranking LBFF / WB':'',teamPlacement:place?.position?[only.name,only.team,place.label.trim()].filter(Boolean).join(' · '):'',individual:awards(individual),selections:list(selections),collective:list(collective),worlds:list(worlds),worldWins:list(worldWins),editions:[...new Map(rows.map(r=>[cardScopeKey(r.name),r.name])).values()].join(' · '),elite:list(elite),eliteWins:list(eliteWins),mvp:awards(mvp),revelation:list(revelation),absurdo:list(absurdo),
   bestEdition:best?.name||'',bestAverage:bestAvg?.name||'',bestDay:extra.day?.caption||'',bestDrop:extra.drop?.caption||'',runnersUp:list(runners),podiums:list(podiums),finals:list(placed),seasons:years.join(' · '),debut:years.length?list(rows.filter(r=>r.year===years[0])):'',historicalRank:period.label==='Carreira'&&extra.rank?'Acervo LBFF / WB · abates':'',teams:teams.join(' · ')};
  return {values:result,legends};
 }
@@ -344,6 +345,7 @@ const CARD_PRESETS={
  stats:{label:'Estatístico',ids:['kills','matches','avg','damage','assists','bestEdition'],style:'stats'},
  history:{label:'Histórico / legado',ids:['collective','worlds','elite','kills','debut','seasons'],legend:'inline',style:'history',settings:{'span-mode':'auto'}},
  compact:{label:'Compacto clean',ids:['kills','matches','avg'],style:'compact',settings:{watermark:false,fade:'35'}},
+ awards:{label:'Premiações individuais',ids:['individual','mvp','selections','revelation','absurdo'],legend:'inline',style:'trophies',settings:{columns:'2'}},
  trophies:{label:'Conquistas',ids:['collective','individual','worldWins','selections'],legend:'inline',style:'trophies',settings:{columns:'2','legend-lines':'auto'}},
  record:{label:'Recorde',ids:['kills','bestEdition','bestAverage'],highlight:'kills',style:'record'},
  hall:{label:'Hall da Fama',ids:['historicalRank','kills','elite','eliteWins','worldWins'],legend:'inline',style:'stats',highlight:'historicalRank'}
@@ -358,7 +360,7 @@ function shortCardLegend(value){
   .replace(/\b(LBFF\s+\d+)\s*[—–-]\s*(?:Time das Estrelas|Seleção(?: da LBFF)?)\b/gi,'$1')).join('');
 }
 // Only split actual lists of achievements/editions, not contextual labels such as map and day.
-const CARD_LIST_LEGENDS=new Set(['individual','selections','collective','worlds','worldWins','editions','elite','eliteWins','mvp','runnersUp','podiums','finals','seasons','debut','teams']);
+const CARD_LIST_LEGENDS=new Set(['individual','selections','collective','worlds','worldWins','editions','elite','eliteWins','mvp','revelation','absurdo','runnersUp','podiums','finals','seasons','debut','teams']);
 function formatCardLegend(id,value,{mode='vertical',short=false,manual=''}={}){
  const edited=String(manual||'').trim();
  if(edited)return edited;
