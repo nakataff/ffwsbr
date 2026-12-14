@@ -75,7 +75,7 @@
     let quickTimer=null;
     const history=window.CFF_TASKS_PROJECT_HISTORY.create({getState:state,keys:keys.filter(k=>k!=='projectPurged'),validate:normalise,
       onUpdate:info=>{$('project-undo').disabled=!info.undo;$('project-redo').disabled=!info.redo;$('project-undo').title=info.last?'Desfazer nesta sessão: '+info.last:'Nenhuma alteração para desfazer nesta sessão';$('project-action-notice').hidden=true;},
-      onApplied:result=>{if(result.applied){clearTimeout(timer);api.save();pickProject();render();api.toast(result.conflicts?'Algumas alterações já mudaram em outro dispositivo.':result.direction==='undo'?'Alteração desfeita':'Alteração refeita');}else if(result.conflicts)api.toast('Essa alteração já mudou em outro dispositivo.');}
+      onApplied:result=>{if(result.applied){clearTimeout(timer);delivery().purge(state());api.save();pickProject();render();api.toast(result.conflicts?'Algumas alterações já mudaram em outro dispositivo.':result.direction==='undo'?'Alteração desfeita':'Alteração refeita');}else if(result.conflicts)api.toast('Essa alteração já mudou em outro dispositivo.');}
     });
     function undo(){const result=history.undo();if(!result.applied&&result.conflicts)api.toast('Não foi possível desfazer: há alterações mais recentes relacionadas.');}
     function persist(immediate=false,label='Alteração no projeto'){
@@ -125,7 +125,7 @@
       api.toast('Checklist do dia iniciado');
     }
     function renderNfa(){
-      const p=nfaProject();if(!p)return;
+      $('project-delivery-summary').hidden=true;const p=nfaProject();if(!p)return;
       const date=nfaToday();
       if(!p.dailyDate){p.dailyDate=date;p.updatedAt=stamp();persist(true,'Iniciar checklist NFA Legends');}
       const locked=p.dailyDate!==date,fs=nfaFields(),done=fs.filter(f=>f.done).length;
@@ -135,7 +135,7 @@
       const cards=companies().map((c,index)=>{
         const tasks=networks(c.id).flatMap(n=>fields(n.id));
         const completed=tasks.filter(f=>f.done).length;
-        return `<section class="nfa-stage"><div class="nfa-stage-head"><span class="nfa-stage-number">0${index+1}</span><div><h3>${escape(c.name)}</h3><p>${completed} de ${tasks.length} concluídas</p></div><progress value="${completed}" max="${tasks.length||1}"></progress></div><div class="nfa-stage-tasks">${tasks.map(f=>{
+        return `<section class="nfa-stage"><div class="nfa-stage-head"><span class="nfa-stage-number">0${index+1}</span><div><h3>${escape(c.name)}</h3><p>${completed} de ${tasks.length} concluídas</p><button type="button" class="small-btn project-delete-btn" data-delete-company="${escape(c.id)}">Excluir empresa</button></div><progress value="${completed}" max="${tasks.length||1}"></progress></div><div class="nfa-stage-tasks">${tasks.map(f=>{
           const time=/18h40/i.test(f.label)?'18:40':/12h/i.test(f.label)?'12:00':'';
           const link=/^https:\/\//i.test(f.text)?`<a href="${escape(f.text)}" target="_blank" rel="noopener noreferrer">${escape(f.text)}</a>`:escape(f.text);
           return `<label class="nfa-check-item ${f.done?'is-done':''} ${locked?'is-locked':''}"><input type="checkbox" data-field-done="${escape(f.id)}" ${f.done?'checked':''} ${locked?'disabled':''}><span class="nfa-check-copy"><span class="nfa-task-title">${escape(f.label)} ${time?`<em class="nfa-time">${time}</em>`:''}</span>${f.text?`<span class="nfa-task-note">${link}</span>`:''}</span></label>`;
@@ -144,8 +144,9 @@
       const recent=(p.dailyHistory||[]).slice(-7).reverse();
       $('nfa-daily-board').innerHTML=`<div class="nfa-checklist-bar"><div><strong>Rotina do dia · ${escape(displayDate(p.dailyDate))}</strong><p>Marque as entregas conforme concluir. O progresso fica salvo no seu quadro.</p></div><button type="button" class="small-btn" data-nfa-new-day>${locked?'Iniciar hoje':'Reiniciar dia'}</button></div><div class="nfa-stage-grid">${cards}</div>${recent.length?`<details class="nfa-history"><summary>Histórico dos últimos dias</summary><div>${recent.map(row=>`<span>${escape(displayDate(row.date))} · ${row.completed}/${row.total} tarefas</span>`).join('')}</div></details>`:''}`;
     }
-    function renderSummary(){const ns=related(),done=ns.filter(n=>n.status==='done').length,ids=new Set(ns.map(n=>n.id)),fs=state().projectFields.filter(f=>ids.has(f.networkId));
+    function renderSummary(){const postCompanies=new Set(companies().map(c=>c.id)),postTotals=delivery().totals(state().projectPosts.filter(r=>postCompanies.has(r.companyId)));const ns=related(),done=ns.filter(n=>n.status==='done').length,ids=new Set(ns.map(n=>n.id)),fs=state().projectFields.filter(f=>ids.has(f.networkId));
       $('projects-summary').innerHTML=`<div><strong>${done}<span> / ${ns.length}</span></strong><small>redes concluídas</small></div><div><strong>${ns.filter(n=>n.status!=='done').length}</strong><small>redes pendentes</small></div><div><strong>${fs.filter(f=>f.done).length}<span> / ${fs.length}</span></strong><small>campos atualizados</small></div><div class="project-total-progress"><span>${ns.length?Math.round(done/ns.length*100):0}% concluído</span><progress value="${done}" max="${ns.length||1}"></progress></div>`;
+      const postSummary=$('project-delivery-summary');if(postSummary){postSummary.hidden=!postTotals.planned;postSummary.textContent='Posts do projeto (todos os períodos): '+postTotals.done+' / '+postTotals.planned+' concluídos · '+postTotals.pending+' pendentes';}
       $('project-pending-summary').innerHTML=['todo','doing','info','approval','rejected'].map(s=>`<button type="button" class="project-pending-chip status-${s}" data-pending-status="${s}" aria-pressed="${status===s}">${statuses[s]} <strong>${ns.filter(n=>n.status===s).length}</strong></button>`).join('');
     }
     function renderNavigation(){const cs=companies().filter(c=>c.id===companyId||networks(c.id).some(matches)||!networks(c.id).length&&!search&&!status&&!platform);
@@ -197,7 +198,7 @@
       '<div class="project-post-rows">'+(rows.length?rows.map(r=>'<article class="project-post-row"><div class="project-post-info"><strong>'+escape(r.title)+'</strong><small>'+escape(r.date.split('-').reverse().join('/'))+' · @'+escape(r.account)+'</small></div><div class="project-post-progress"><strong>'+r.done+'/'+r.planned+'</strong><progress value="'+r.done+'" max="'+r.planned+'"></progress></div><div class="project-post-actions"><button type="button" class="small-btn" data-post-plus="'+escape(r.id)+'" '+(r.done>=r.planned?'disabled':'')+' title="Registrar mais uma entrega">+1</button><button type="button" class="small-btn" data-post-edit="'+escape(r.id)+'">Editar</button><button type="button" class="small-btn project-delete-btn" data-post-delete="'+escape(r.id)+'">Excluir</button></div></article>').join(''):'<p class="hint">Nenhuma entrega neste período.</p>')+'</div></section>';
       host.querySelector('form').onsubmit=e=>{
         e.preventDefault();if(!delivery().activeCompany(state(),c.id))return;
-        try{const raw=Object.fromEntries(new FormData(e.target)),values=delivery().validatePost(raw),at=stamp(),current=companyPosts(c).find(r=>r.id===postEdit);if(current)Object.assign(current,values,{updatedAt:at,completedAt:values.done===values.planned?at:''});else state().projectPosts.push({id:identifier(),companyId:c.id,...values,updatedAt:at,completedAt:values.done===values.planned?at:''});postEdit='';if(postsMonth&&!values.date.startsWith(postsMonth))postsMonth=values.date.slice(0,7);if(postsAccount&&postsAccount!==values.account)postsAccount='';persist(true,'Salvar entrega Instagram');renderPosts(c);api.toast('Entrega registrada');}catch(error){api.toast(error.message)}
+        try{const raw=Object.fromEntries(new FormData(e.target)),values=delivery().validatePost(raw),at=stamp(),current=companyPosts(c).find(r=>r.id===postEdit);if(current)Object.assign(current,values,{updatedAt:at,completedAt:values.done===values.planned?at:''});else state().projectPosts.push({id:identifier(),companyId:c.id,...values,updatedAt:at,completedAt:values.done===values.planned?at:''});postEdit='';if(postsMonth&&!values.date.startsWith(postsMonth))postsMonth=values.date.slice(0,7);if(postsAccount&&postsAccount!==values.account)postsAccount='';persist(true,'Salvar entrega Instagram');renderPosts(c);renderSummary();api.toast('Entrega registrada');}catch(error){api.toast(error.message)}
       };
       host.querySelector('[data-post-month]').onchange=e=>{postsMonth=e.target.value;renderPosts(c)};
       host.querySelector('[data-post-account]').onchange=e=>{postsAccount=e.target.value;renderPosts(c)};
@@ -210,7 +211,7 @@
         if(b.dataset.postEdit){postEdit=id;renderPosts(c);host.querySelector('[name=title]').focus();return;}
         if(b.dataset.postDelete){if(!window.confirm('Excluir esta entrega? Você pode desfazer nesta sessão.'))return;state().projectPosts=state().projectPosts.filter(x=>x.id!==id);if(postEdit===id)postEdit='';}
         else if(b.dataset.postPlus&&r.done<r.planned){r.done++;r.updatedAt=stamp();r.completedAt=r.done===r.planned?r.updatedAt:'';}else return;
-        persist(true,b.dataset.postDelete?'Excluir entrega':'Concluir mais um post');renderPosts(c);
+        persist(true,b.dataset.postDelete?'Excluir entrega':'Concluir mais um post');renderPosts(c);renderSummary();
       };
     }
 
