@@ -117,7 +117,8 @@ let active,latestTitles=[],career;
 const teamKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const aliases=new Map(['MINERS','MINERSGG','NETSHOESMINERS'].map(key=>[key,'MINERS']));
 const clubKey=name=>aliases.get(teamKey(name))||teamKey(name);
-const placements=new Map(),placementLabels=new Map(),timelineLogos=new Map();
+const placements=new Map(),placementLabels=new Map(),timelineLogos=new Map(),placementAliases=new Map();
+const placementKey=(edition,team)=>placementAliases.get(edition)?.get(teamKey(team))||clubKey(team);
 function registerTimelineResults(wb,copa,qual,rep,final,laff){
  const add=(edition,rows,label=' lugar',overwrite=true)=>{const positions=placements.get(edition)||new Map(),labels=placementLabels.get(edition)||new Map();for(const r of rows||[]){const team=r.team||r.equipe||r.name,rank=Number(r.position??r.rank);if(!team||!Number.isInteger(rank)||rank<1)continue;const k=clubKey(team);if(!overwrite&&positions.has(k))continue;positions.set(k,rank);labels.set(k,label)}placements.set(edition,positions);placementLabels.set(edition,labels)};
  if(wb?.final?.finished){const finalists=wb.final.rows||[],names=new Set(finalists.map(r=>clubKey(r.team)));add('WB 2026 S1',finalists);add('WB 2026 S1',(wb.classificatoria?.rows||[]).filter(r=>!names.has(clubKey(r.team))&&r.position>finalists.length),' lugar (classificatória)')}
@@ -130,15 +131,16 @@ let seasonPlayers={},timelineLoad;
 async function loadTimeline(){
  if(timelineLoad)return timelineLoad;
  async function json(path){const r=await fetch('/'+path);if(!r.ok)throw Error();return r.json();}
- timelineLoad=Promise.allSettled(['team-aliases.json','ranking-data/hall-edition-placements.json','ffws-br-2026-s2/career-summary.json','ffws-br-2026-s2/hall-player-stats.json','ffws-br-2026-s1/stages.json','ranking-data/brasil-2026-source.json','dados%20laff/classificacao.json','dados%20laff/repescagem.json','dados%20laff/final.json','laff-2026-s2/data.json'].map(json)).then(results=>{
+ timelineLoad=Promise.allSettled(['team-aliases.json','ranking-data/hall-edition-placements.json?v=20261214-data-audit-v1','ffws-br-2026-s2/career-summary.json','ffws-br-2026-s2/hall-player-stats.json','ffws-br-2026-s1/stages.json','ranking-data/brasil-2026-source.json','dados%20laff/classificacao.json','dados%20laff/repescagem.json','dados%20laff/final.json','laff-2026-s2/data.json'].map(json)).then(results=>{
   const [teams,hall,s2,stats,wb,copa,qual,rep,final,laff]=results.map(r=>r.value);
   for(const [canonical,list] of Object.entries(teams||{})){
    for(const name of [canonical,...list])aliases.set(teamKey(name),clubKey(canonical));
   }
   for(const [edition,table] of Object.entries(hall?.positions||{})){
-   const positions=new Map();
-   for(const [team,rank] of Object.entries(table))positions.set(clubKey(team),rank);
-   placements.set(edition,positions);
+   const positions=new Map(),labels=new Map(),names=new Map();
+   for(const [team,rank] of Object.entries(table)){const key=clubKey(team);positions.set(key,rank);const stage=hall.stageByEdition?.[edition]?.[team];if(stage)labels.set(key,' lugar ('+stage+')');}
+   for(const [alias,target] of Object.entries(hall.aliasesByEdition?.[edition]||{}))names.set(teamKey(alias),clubKey(target));
+   placements.set(edition,positions);placementLabels.set(edition,labels);placementAliases.set(edition,names);
   }
   if(s2?.finished){
    const positions=new Map();
@@ -160,8 +162,9 @@ function leagueOrder(name){
  if(wb)return Number(wb[1])+Number(wb[2])/10;const laff=name?.match(/^LAFF\s*(20\d\d).*?S\s*(\d+)/i);if(laff)return Number(laff[1])+Number(laff[2])/10+.05;const y=name?.match(/20\d\d/);return y?Number(y[0])+.12:0;
 }
 function timelinePlacement(row){
- const pos=placements.get(row.name)?.get(clubKey(row.team));
- if(pos)return {position:pos,label:placementLabels.get(row.name)?.get(clubKey(row.team))||(row.name==='WB 2024 F1'?' na classificatória':row.name==='WB 2024 F2'?' na final':' lugar')};
+ if(row.teamConflict)return {position:null,label:''};
+ const key=placementKey(row.name,row.team),pos=placements.get(row.name)?.get(key);
+ if(pos)return {position:pos,label:placementLabels.get(row.name)?.get(key)||(row.name==='WB 2024 F1'?' na classificatória':row.name==='WB 2024 F2'?' na final':' lugar')};
  const archived=String(row.result||'').match(/^(\d+)º lugar da equipe$/);
  if(archived&&Number(archived[1])>0)return {position:Number(archived[1]),label:' lugar'};
  return {position:null,label:''};
@@ -232,7 +235,7 @@ function updateTimeline(){
  box.closest('details').hidden=!content;
 }
 const CARD_METRICS=[
- ['kills','Abates'],['matches','Quedas'],['avg','Abates / queda'],['individual','Títulos individuais'],['selections','Seleções LBFF / WB'],['collective','Títulos coletivos'],['worlds','Mundiais disputados'],['worldWins','Mundiais conquistados'],['editions','Edições disputadas'],['elite','Competições de elite'],['eliteWins','Títulos de elite'],['mvp','Prêmios MVP'],['damage','Dano'],['assists','Assistências'],['teams','Equipes registradas'],['bestEdition','Melhor edição em abates'],['bestAverage','Melhor média por edição'],['bestDay','Melhor dia registrado'],['bestDrop','Melhor queda registrada'],['runnersUp','Vice-campeonatos'],['podiums','Pódios registrados'],['finals','Finais registradas (elite / Mundiais)'],['seasons','Temporadas disputadas'],['debut','Ano de estreia registrado'],['historicalRank','Ranking de abates LBFF / WB'],['custom','Destaque personalizado']
+ ['kills','Abates'],['matches','Quedas'],['avg','Abates / queda'],['individual','Títulos individuais'],['selections','Seleções LBFF / WB'],['collective','Títulos coletivos'],['worlds','Mundiais disputados'],['worldWins','Mundiais conquistados'],['editions','Edições disputadas'],['elite','Competições de elite'],['eliteWins','Títulos de elite'],['mvp','Prêmios MVP'],['damage','Dano'],['assists','Assistências'],['teams','Equipes registradas'],['bestEdition','Melhor edição em abates'],['bestAverage','Melhor média por edição'],['bestDay','Melhor dia registrado'],['bestDrop','Melhor queda registrada'],['runnersUp','Vice-campeonatos'],['podiums','Pódios registrados'],['finals','Finais registradas (elite / Mundiais)'],['seasons','Temporadas disputadas'],['debut','Ano de estreia registrado'],['historicalRank','Ranking de abates LBFF / WB'],['editionRankKills','Posição em abates na edição'],['editionRankMatches','Posição em quedas na edição'],['editionRankAvg','Posição em média na edição'],['teamPlacement','Colocação da equipe na edição'],['custom','Destaque personalizado']
 ];
 const eventKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^ffwsbr(?:asil)?/,'wb').replace(/^copafreefire/,'copaff').replace(/^wb2024[fs][12]$/,'wb2024').replace(/^globalseries2026$/,'ffwsglobalfinals2026');
 const isWorld=name=>/^(?:mundial|ffwsglobal(?:finals|series)|freefireworldseries|ffws20\d{2}(?:singapur[ae]|singapore|sentosa|bangkok)?$)/.test(cardScopeKey(name))&&!/^ffwsbr/.test(eventKey(name));
@@ -264,7 +267,7 @@ function cardScopedPeriod(period,titles,selection){
  return {period:{label:'Edições selecionadas',rows,kills:sum('kills'),matches:sum('matches'),damage:sum('damage'),assists:sum('assists'),avg:pairs.length?pairs.reduce((n,r)=>n+r.kills,0)/pairs.reduce((n,r)=>n+r.matches,0):null,partial,scoped:true},titles:filtered,caption:available.length?available.map(o=>o.name).join(' · '):'Nenhuma edição selecionada',partial};
 }
 function cardMetricDetails(period,titles,scopes,extras={}){
- const base=cardDetails(period,titles,extras.all||{}),out={values:{...base.values},legends:{...base.legends},captions:{},partial:false};
+ const base=cardDetails(period,titles,extras.all||{}),out={values:{...base.values},legends:{...base.legends},captions:{},partial:!!period.partial};
  for(const [id,selection] of Object.entries(scopes||{})){
   if(selection==null)continue;
   const scoped=cardScopedPeriod(period,titles,selection),d=cardDetails(scoped.period,scoped.titles,extras[id]||{});
@@ -289,10 +292,10 @@ function cardPeriods(p){
  return [{...(rows.length?aggregate('Carreira',rows):{label:'Carreira',rows:[],...p.allTime}),teamHistory:recordedCareerTeams(p,career)},...years.map(y=>aggregate('Temporada '+y,rows.filter(r=>r.year===y))),...rows.map(r=>({...aggregate(r.name,[r]),team:r.team}))];
 }
 function cardDetails(period,titles=[],extra={}){
- const rows=period.rows||[],keys=new Set(rows.map(r=>eventKey(r.name))),year=period.label.match(/^Temporada (\d{4})$/)?.[1];
- const scoped=period.scoped||period.label==='Carreira'?titles:titles.filter(t=>keys.has(eventKey(t.event))||year&&String(t.date||t.event).includes(year));
+ const rows=period.rows||[],keys=new Set(rows.map(r=>cardScopeKey(r.name))),year=period.label.match(/^Temporada (\d{4})$/)?.[1];
+ const scoped=period.scoped||period.label==='Carreira'?titles:titles.filter(t=>keys.has(cardScopeKey(t.event))||year&&String(t.date||t.event).includes(year));
  const individual=scoped.filter(t=>t.kind==='Individual'&&!/coach|técnico/i.test(t.type||'')),collective=scoped.filter(t=>t.kind==='Coletivo'&&!/coach|técnico/i.test(t.type||''));
- const uniq=items=>[...new Map(items.map(x=>[eventKey(x.name||x.event),x])).values()];
+ const uniq=items=>[...new Map(items.map(x=>[cardScopeKey(x.name||x.event),x])).values()];
  const names=items=>uniq(items).map(x=>x.name||x.event).filter(Boolean);
  const list=items=>names(items).join(' · ');
  const awards=items=>[...new Set(items.map(t=>[t.event,t.type].filter(Boolean).join(' — ')))].join(' · ');
@@ -312,14 +315,16 @@ function cardDetails(period,titles=[],extra={}){
  const fmt=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
  const count=items=>fmt(uniq(items).length);
  const teams=cardTeamNames(rows,period.label==='Carreira'&&!period.scoped?period.teamHistory:[]);
+ const only=rows.length===1?rows[0]:null,rank=only?extra.editionRanks:null,place=only?timelinePlacement(only):null,rankText=n=>Number.isInteger(n)&&n>0?'#'+n:'—';
  const result={
+  editionRankKills:rankText(rank?.kills),editionRankMatches:rankText(rank?.matches),editionRankAvg:rankText(rank?.avg),teamPlacement:place?.position?place.position+'º':'—',
   kills:fmt(period.kills),matches:fmt(period.matches),avg:fmt(period.scoped?period.avg:period.avg??(period.matches>0&&Number.isFinite(period.kills)?period.kills/period.matches:null),2),
   individual:fmt(individual.length),selections:count(selections),collective:count(collective),worlds:count(worlds),worldWins:count(worldWins),editions:fmt(new Set(rows.map(r=>cardScopeKey(r.name)).filter(Boolean)).size),elite:count(elite),eliteWins:count(eliteWins),mvp:fmt(mvp.length),
   damage:fmt(period.damage),assists:fmt(period.assists),teams:teams.length?fmt(teams.length):'—',
   bestEdition:fmt(best?.kills),bestAverage:fmt(bestAvg?bestAvg.kills/bestAvg.matches:null,2),bestDay:fmt(extra.day?.kills),bestDrop:fmt(extra.drop?.kills),
   runnersUp:placed.length?count(runners):'—',podiums:placed.length?count(podiums):'—',finals:placed.length?count(placed):'—',seasons:years.length?fmt(years.length):'—',debut:years.length?String(years[0]):'—',historicalRank:period.label==='Carreira'&&Number.isInteger(extra.rank)?extra.rank+'º':'—',custom:'—'
  };
- const legends={individual:awards(individual),selections:list(selections),collective:list(collective),worlds:list(worlds),worldWins:list(worldWins),editions:[...new Map(rows.map(r=>[cardScopeKey(r.name),r.name])).values()].join(' · '),elite:list(elite),eliteWins:list(eliteWins),mvp:list(mvp),
+ const legends={editionRankKills:rank?.kills?only.name+' · ranking LBFF / WB':'',editionRankMatches:rank?.matches?only.name+' · ranking LBFF / WB':'',editionRankAvg:rank?.avg?only.name+' · ranking LBFF / WB':'',teamPlacement:place?.position?[only.name,only.team,place.label.trim()].filter(Boolean).join(' · '):'',individual:awards(individual),selections:list(selections),collective:list(collective),worlds:list(worlds),worldWins:list(worldWins),editions:[...new Map(rows.map(r=>[cardScopeKey(r.name),r.name])).values()].join(' · '),elite:list(elite),eliteWins:list(eliteWins),mvp:list(mvp),
   bestEdition:best?.name||'',bestAverage:bestAvg?.name||'',bestDay:extra.day?.caption||'',bestDrop:extra.drop?.caption||'',runnersUp:list(runners),podiums:list(podiums),finals:list(placed),seasons:years.join(' · '),debut:years.length?list(rows.filter(r=>r.year===years[0])):'',historicalRank:period.label==='Carreira'&&extra.rank?'Acervo LBFF / WB · abates':'',teams:teams.join(' · ')};
  return {values:result,legends};
 }
@@ -391,24 +396,29 @@ function fitCardLegend(value,width,height,maxLines,measure,preferred=19,onePerLi
  return {lines:shown,size,truncated:true};
 }
 let cardRankingPromise;
-async function cardRanking(p){
- // Use the national Hall of Fame sources, without international / LAFF kills.
- if(!cardRankingPromise)cardRankingPromise=Promise.all(['/lbffData.json?v=20260825-naandox-alias-v1','/ffws-br-2026-s2/hall-player-stats.json?v=20261023-full-s2-v1','/player-data/aliases.json?v=20261213-fac-alias-v1'].map(url=>fetch(url,{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}))).catch(()=>{cardRankingPromise=null;return null;});
- const data=await cardRankingPromise;if(!data)return null;
- const [historical,current,idx]=data,norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[Øø]/g,'o').replace(/[^a-z0-9]/gi,'').toLowerCase();
- const map=new Map();
- for(const person of idx.players||[])for(const name of [person.id,person.name,...person.aliases||[]]){const k=norm(name);if(!k)continue;const old=map.get(k);map.set(k,old&&old!==person.id?'':person.id);}
- const buckets=new Map();
- function add(name,ed,k){if(!Number.isFinite(Number(k))||Number(k)<0)return;const id=map.get(norm(name))||norm(name);if(!id)return;const row=buckets.get(id)||new Map(),key=String(ed).toLowerCase().replace(/^ffws br(?:asil)?/,'wb').replace(/[^a-z0-9]/g,'');row.set(key,Math.max(row.get(key)||0,Number(k)));buckets.set(id,row);}
- for(const [name,eds] of Object.entries(historical))for(const [ed,s] of Object.entries(eds||{}))if(/^lbff|^wb|^ffws br/i.test(ed))add(name,ed,s.k);
- for(const [id,s] of Object.entries(current.players||{}))add(s.name||id,'WB 2026 S2',s.kills??s.k);
- const totals=[...buckets].map(([id,row])=>[id,[...row.values()].reduce((a,b)=>a+b,0)]),id=map.get(norm(p.id))||map.get(norm(p.name))||norm(p.name),own=totals.find(x=>x[0]===id);
- return own&&own[1]>0?1+totals.filter(x=>x[1]>own[1]).length:null;
+function buildCardRanks(p,historical,current,idx,edition=null){
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[Øø]/g,'o').replace(/[^a-z0-9]/gi,'').toLowerCase(),owners=new Map(),ids=new Set();
+ for(const person of idx.players||[]){ids.add(person.id);for(const name of [person.id,person.name,...(person.aliases||[])]){const k=norm(name);if(!k)continue;if(!owners.has(k))owners.set(k,new Set());owners.get(k).add(person.id);}}
+ const unique=name=>{const set=owners.get(norm(name));return set?.size===1?[...set][0]:null},raw=name=>'raw:'+norm(name),keyFor=(name,id)=>id&&ids.has(id)?id:unique(name)||raw(name),buckets=new Map();
+ const n=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v):null;
+ function add(name,ed,k,q,id){const kills=n(k),matches=n(q);if(kills===null&&matches===null||!(kills>0||matches>0))return;const key=cardScopeKey(ed),person=keyFor(name,id),rows=buckets.get(person)||new Map(),prev=rows.get(key);if(prev&&(prev.kills!==kills||prev.matches!==matches)){rows.set(key,{conflict:true,kills:null,matches:null});}else if(!prev)rows.set(key,{kills,matches});buckets.set(person,rows);}
+ for(const [name,eds] of Object.entries(historical||{}))for(const [ed,r] of Object.entries(eds||{}))if(/^(?:lbff|wb|ffws br)/i.test(ed))add(name,ed,r.k,r.q);
+ for(const [id,r] of Object.entries(current?.players||{}))add(r.name||id,'WB 2026 S2',r.kills??r.k,r.matches??r.q,id);
+ const personId=ids.has(p.id)?p.id:unique(p.name)||(!owners.has(norm(p.name))?raw(p.name):null);if(!personId)return null;
+ const wanted=edition?cardScopeKey(edition):null,eligible=[];
+ for(const [id,rows] of buckets){const list=wanted?[rows.get(wanted)].filter(Boolean):[...rows.values()];if(!list.length||list.some(r=>r.conflict))continue;const sum=metric=>list.every(r=>r[metric]!==null)?list.reduce((n,r)=>n+r[metric],0):null,kills=sum('kills'),matches=sum('matches');eligible.push({id,kills,matches,avg:kills!==null&&matches>0?kills/matches:null});}
+ const own=eligible.find(r=>r.id===personId);if(!own)return null;const position=metric=>own[metric]!==null?1+eligible.filter(r=>r[metric]!==null&&r[metric]>own[metric]).length:null;
+ return {kills:position('kills'),matches:position('matches'),avg:position('avg')};
+}
+async function cardRanking(p,edition=null){
+ if(!cardRankingPromise)cardRankingPromise=Promise.all(['/lbffData.json?v=20260825-naandox-alias-v1','/ffws-br-2026-s2/hall-player-stats.json?v=20261023-full-s2-v1','/player-data/aliases.json?v=20261213-fac-alias-v1'].map(url=>fetch(url,{cache:'default'}).then(r=>{if(!r.ok)throw Error();return r.json()}))).catch(()=>{cardRankingPromise=null;return null;});
+ const data=await cardRankingPromise;return data?buildCardRanks(p,...data,edition):null;
 }
 async function cardExtra(p,period,ids){
  const out={};
- if(ids.some(id=>['runnersUp','podiums','finals'].includes(id)))await loadTimeline().catch(()=>{});
- if(ids.includes('historicalRank')&&period.label==='Carreira')out.rank=await cardRanking(p).catch(()=>null);
+ if(ids.some(id=>['runnersUp','podiums','finals','teamPlacement'].includes(id)))await loadTimeline().catch(()=>{});
+ if(ids.includes('historicalRank')&&period.label==='Carreira')out.rank=(await cardRanking(p).catch(()=>null))?.kills??null;
+ if(period.rows?.length===1&&ids.some(id=>['editionRankKills','editionRankMatches','editionRankAvg'].includes(id)))out.editionRanks=await cardRanking(p,period.rows[0].name).catch(()=>null);
  if(ids.includes('bestDay')||ids.includes('bestDrop')){
   const wanted=new Set((period.rows||[]).map(r=>eventKey(r.name)));
   const eligible=sources.filter((s,i)=> (i?s.id(p):p.s2||p.availableSeasons?.includes('s2'))&&(period.label==='Carreira'||wanted.has(eventKey(s.label))));
@@ -610,7 +620,7 @@ function share(parent,p,{standalone=false}={}){
  }
  async function loadCardExtras(choice,ids){
   const result={all:await cardExtra(p,choice,ids.filter(id=>scopes[id]==null))};
-  await Promise.all(ids.filter(id=>scopes[id]!=null&&['bestDay','bestDrop','runnersUp','podiums','finals'].includes(id)).map(async id=>{const scoped=cardScopedPeriod(choice,latestTitles,scopes[id]);result[id]=await cardExtra(p,scoped.period,[id]);}));
+  await Promise.all(ids.filter(id=>scopes[id]!=null&&['bestDay','bestDrop','runnersUp','podiums','finals','teamPlacement','editionRankKills','editionRankMatches','editionRankAvg'].includes(id)).map(async id=>{const scoped=cardScopedPeriod(choice,latestTitles,scopes[id]);result[id]=await cardExtra(p,scoped.period,[id]);}));
   return result;
  }
  const automaticLegend=(id,original)=>formatCardLegend(id,original,{mode:val('legend-format'),short:on('short-legend')});
@@ -717,7 +727,7 @@ function mount(parent,p,teamHref){
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
 function mountCard(parent,p,teamHref){cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};return share(parent,p,{standalone:true});}
-window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardTeamNames,recordedCareerTeams,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
+window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardTeamNames,recordedCareerTeams,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,buildCardRanks,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(placementKey(edition,team)),label:placementLabels.get(edition)?.get(placementKey(edition,team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();active.refreshCard?.();
  const hero=active.parent.querySelector('.profile-hero');let mark=hero?.querySelector('.pi-watermark');

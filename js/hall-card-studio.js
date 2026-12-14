@@ -114,7 +114,7 @@ function open(data,id,launch){
  if(!data||!data.columns?.length||!(data.kind==='compare'?data.subjects?.length:data.rows?.length)){launch?.focus();window.alert('Nenhum dado disponível para gerar o card.');return;}
  const previous=document.getElementById('hall-card-dialog');if(previous){previous.close();previous.remove();}
  ensureStyle();
- const config={...defaultSettings,layout:data.kind==='compare'&&data.subjects.length===1?'tiles':'table',columns:data.columns.slice(0,8).map(c=>c.key),labels:{},names:[],overrides:[],rows:new Set(),photoURLs:[],backgroundURL:null};
+ const config={...defaultSettings,layout:data.kind==='compare'&&data.subjects.length===1?'tiles':'table',columns:data.columns.filter(c=>!c.optional).slice(0,8).map(c=>c.key),labels:{},names:[],overrides:[],rows:new Set(),photoURLs:[],backgroundURL:null};
  const initialStart=data.initialStart||0,initialCount=Math.min(20,data.initialCount||10);for(let i=initialStart;i<Math.min(data.rows?.length||0,initialStart+initialCount);i++)config.rows.add(i);
  const isCompare=data.kind==='compare',dialog=document.createElement('dialog');dialog.id='hall-card-dialog';dialog.className='hall-card-dialog';dialog.dataset.mode='simple';dialog.setAttribute('aria-labelledby','hall-card-title');
  const options=obj=>Object.entries(obj).map(([key,label])=>'<option value="'+esc(key)+'">'+esc(label)+'</option>').join('');

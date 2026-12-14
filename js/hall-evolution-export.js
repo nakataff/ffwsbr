@@ -13,7 +13,7 @@ const fieldDefs=Object.freeze([
  {key:'avg',label:'Média',width:13},{key:'edition',label:'Edição',width:18},
  {key:'year',label:'Ano',width:12},{key:'position',label:'Posição no torneio',width:22}
 ]);
-const state={ready:false,bootPromise:null,rows:[],players:new Map(),editions:[],maxMatches:new Map(),evoMetric:'avg',evoMin:true,evoSearch:'',evoPage:0,evoSize:10,chosen:new Set(),filteredName:'',chosenEditions:new Set(),fields:fieldDefs.map(f=>({...f,active:true})),includeCareerSummary:true,sort:'player-asc',layout:'single',placements:{},champions:{},career:new Map(),aliasKeys:new Map(),positionSources:{},previewPage:0,previewSize:10,exportBusy:false};
+const state={ready:false,bootPromise:null,rows:[],players:new Map(),editions:[],maxMatches:new Map(),evoMetric:'avg',evoMin:true,evoSearch:'',evoPage:0,evoSize:10,chosen:new Set(),filteredName:'',chosenEditions:new Set(),fields:fieldDefs.map(f=>({...f,active:true})),includeCareerSummary:true,sort:'player-asc',layout:'single',placements:{},placementAliases:{},placementStages:{},champions:{},career:new Map(),aliasKeys:new Map(),positionSources:{},previewPage:0,previewSize:10,exportBusy:false};
 const numFmt=value=>num(value).toLocaleString('pt-BR');
 const avgFmt=value=>num(value).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 function setNote(id,message,error=false){const el=$(id);if(el){el.textContent=message;el.classList.toggle('is-error',error);}}
@@ -146,8 +146,8 @@ function renderEditions(){
  $('hall-export-editions-count').textContent=state.chosenEditions.size+' de '+state.editions.length+' edições';
 }
 function rankFor(row){
- const map=state.placements[row.edition]||{};
- let place=map[norm(row.team)];
+ const map=state.placements[row.edition]||{},exact=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'').toUpperCase(),key=exact(row.team),alias=state.placementAliases[row.edition]?.[key];
+ let place=map[key]??(alias?map[alias]:undefined)??map[norm(row.team)];
  if(!place&&row.team){
   const id=canonicalTeam(row.team);
   for(const [name,rank] of Object.entries(map)){
@@ -430,8 +430,8 @@ async function boot(){
   state.ready=true;
   renderEvolution();renderPeople();renderFields();renderEditions();renderPreview();
   try{
-   const response=await fetch('ranking-data/hall-edition-placements.json?v=20261124-v3',{cache:'default'});
-   if(response.ok){const data=await response.json();if(data?.schema>=1&&data.positions){state.placements=data.positions;state.positionSources=data.sourceByEdition||{};state.champions=data.champions||{};rebuildCareer();}}
+   const response=await fetch('ranking-data/hall-edition-placements.json?v=20261214-data-audit-v1',{cache:'default'});
+   if(response.ok){const data=await response.json();if(data?.schema>=1&&data.positions){state.placements=data.positions;state.placementAliases=data.aliasesByEdition||{};state.placementStages=data.stageByEdition||{};state.positionSources=data.sourceByEdition||{};state.champions=data.champions||{};rebuildCareer();}}
   }catch(error){console.warn('[Hall export] Posições finais indisponíveis',error);}
   renderPreview();
   return state;

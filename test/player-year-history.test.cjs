@@ -113,3 +113,5 @@ test('squad, kill distribution and map samples reflect individual entries in bot
   assert.deepEqual([sub.matches,sub.teamMatches,sub.peers.get('giuh')],[13,121,1]);
  }finally{w.close();}
 });
+
+test('duplicate edition aliases fill absent teams without merging WB 2024 phases',()=>{const w=yearAPI();try{const rows=w.CFF_PLAYER_YEAR_HISTORY.collect({editions:[{edition:'WB 2024 F1',kills:10,matches:5},{edition:'WB 2024 F2',kills:20,matches:5},{edition:'FFWS Brasil 2024 F1',team:'Equipe A',kills:10,matches:5}]});assert.equal(rows.length,2);assert.equal(rows.find(r=>r.name==='WB 2024 F1').team,'Equipe A');assert.equal(rows.find(r=>r.name==='WB 2024 F2').kills,20);}finally{w.close();}});

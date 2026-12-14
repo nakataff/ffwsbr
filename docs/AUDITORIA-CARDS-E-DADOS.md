@@ -1,0 +1,75 @@
+# Auditoria de cards, rankings e perfis — Central Free Fire
+
+Revisão inicial: 14/12/2026. Ler antes de alterar dados ou cards do Hall da Fama, gerador de cards, páginas de jogador e equipe. Complementa [MAPA-DADOS.md](MAPA-DADOS.md) e [cards-compartilhaveis.md](cards-compartilhaveis.md).
+
+## Fontes e prioridade
+
+| Informação | Fonte | Regra |
+|---|---|---|
+| Abates/quedas nacionais anteriores à S2 | `lbffData.json` | Uma edição por jogador, não somar LAFF, Copa, EWC ou Mundial ao Hall nacional. |
+| WB 2026 S2 | `ffws-br-2026-s2/hall-player-stats.json` (Hall); `player-stats.json` (perfis) | Conferir sincronização; não contar duas vezes. |
+| Equipe por edição | `player-data/edition-teams.json` e equipe explícita na fonte | Completar lacunas somente por elenco oficial em `novos-torneios/` e identidade confirmada. |
+| Identidade do jogador | `player-data/aliases.json`, `player-data/routes.json` | ID, depois alias único; não escolher primeiro homônimo. |
+| Passagens de carreira | `player-data/passagens.json`, `player-data/card-team-history.json`, cadastro de carreiras | Distinguir jogador e comissão; equipes e edições são contagens diferentes. |
+| Histórico nacional LAFF | `player-data/laff-national-history.json` | Regerar após alterar vínculos; manter LAFF separada. |
+| Colocação coletiva | `ranking-data/hall-edition-placements.json`, `novos-torneios/`, `ffws-br-2026-s1/stages.json`, `ffws-br-2026-s2/career-summary.json` | Distinguir final, classificatória, segunda fase, classificação atual. |
+| Ranking por organização | `team-data/player-team-career.json` | Somar partidas pela organização, não a carreira inteira. |
+| Temporada 2026 por equipe | `team-data/annual-player-stats-2026.json` e fontes dos torneios | Preservar ID, competição, equipe e métricas ausentes. |
+| Perfis/ano | `player-data/s2/`, `player-data/historical.json`, perfis básicos e bridges LAFF/Copa/Mundial/EWC | Mesclar cópias da mesma edição sem somar duas vezes. |
+
+## Identidade, equipes e splits
+
+- Preferir ID explícito; normalização de acentos, espaços e pontuação é para busca. Não aproximar por prefixo, retirar números do nick ou trocar 0 por O como regra de identidade. Alias ambíguo exige confirmação pelo elenco e edição; nunca escolher o primeiro resultado.
+- Não usar o time atual para completar equipe histórica. Manter nome/escudo da época. Fluxo e Fluxo W7M são uma identidade com mudança de nome; W7M Esports é outra organização.
+- Dois times no mesmo campo (Corinthians / Team One) não autorizam distribuir o total a ambos. Sem dados por passagem, preservar o composto e deixar colocação desconhecida.
+- LBFF 1 a 9, WB 2024 F1/F2 e WB 2025/2026 S1/S2 são chaves distintas. FFWS Brasil e WB podem ser equivalentes na mesma edição.
+- WB 2024 F1 usa classificação da Fase 1; F2 usa exclusivamente a Grande Final de 12 equipes. Nunca herdar a classificação de grupos na F2.
+- WB 2026 S1/S2 usam posição oficial da final. Não finalistas têm posição de classificatória com rótulo em `stageByEdition`. Na S2 respeitar Champion Rush, não ordenar por pontos brutos.
+- `aliasesByEdition` permite equivalências históricas locais (SANREAL/Santos Real; REALES/Real E-sports; ANGELS OUTPLAY/Angels na LBFF 8; Miners etc.). Não promover equivalências locais a fusões globais.
+
+## Estatísticas e ranking
+
+- Ranking individual: comparar todos os registros elegíveis antes de busca, paginação e filtros de exibição. Nos indicadores opcionais, empates recebem a mesma posição (1 + valores estritamente maiores); rankings ordenáveis existentes mantêm seus desempates.
+- Média = soma de abates / soma de quedas; nunca média das médias. Zero abates com quedas registradas é zero real; ausência é “—”, não zero.
+- Mínimo de quedas é filtro de elegibilidade explícito. A média sem mínimo pode favorecer jogadores de poucas quedas; informar o escopo.
+- Primeiras N quedas de um comparador não equivalem ao ranking de uma edição inteira. Colocação coletiva nunca é individual. Não criar ranking de LAFF/Mundial/EWC com a base nacional.
+- Os indicadores opcionais ficam desmarcados por padrão. Card de jogador usa uma única edição para posições individuais; card coletivo usa fonte própria. Dados da página e da imagem devem coincidir. Manter centralfreefire.com.br visível e margens adequadas ao mobile.
+
+## Arquivos consumidores
+
+- Hall e comparadores: `js/hall-fame-lite.min.js`; evolução/exportação: `js/hall-evolution-export.js`; editor: `js/hall-card-studio.js`.
+- Jogador e gerador: `js/player-page.min.js`, `js/player-year-history.js`, `js/player-profile-insights.js`.
+- Equipe: `js/team-page-fast.min.js`, `js/team-profile-model.js`, `js/historical-teams.min.js`.
+- Bridges complementares: `js/laff-career-bridge.js`, `js/laff-team-profile-bridge.js`, bridges Copa e Mundial.
+
+## Checklist antes de publicar
+
+1. Executar `node scripts/audit-card-data.cjs --check`; usar `--json` para listar cada pendência. A auditoria é somente leitura. Avisos históricos não devem ser ocultados para obter aprovação.
+2. Conferir TATU13 (7 edições nacionais, 589 abates, 580 quedas, 12º em abates na LBFF 8), Fac/F4K, Noda, Lost, Gus, Goabe7, GØDKILL, homônimos, ex-jogadores e LAFF sem registro nacional.
+3. Conferir LBFF 5/6/7/8, WB 2024 F1/F2, WB 2026 S1/S2, não finalista, campeão, vice, troca de nome e ausência de escudo.
+4. Testar busca versus ranking inteiro, recortes de uma/várias edições, dois jogadores no comparador, mínimo de quedas, empates e métricas ausentes.
+5. Comparar perfil do jogador, equipe, Hall e PNG exportado no mesmo recorte. Testar mobile e desktop.
+6. Verificar versões de cache em index.html, site-shell-fast.min.js, jogador.html, gerador-de-card.html, equipe.html, equipe-historica.html e URLs de dados. Regerar índices derivados quando necessário.
+7. Rodar testes e conferir logs de Actions e publicação Cloudflare; workflow com falha não confirma deploy.
+
+Comandos locais (dependências conforme workflows existentes):
+
+```sh
+node scripts/audit-card-data.cjs --check
+node scripts/audit-card-data.cjs --json > /tmp/auditoria-cff.json
+node scripts/build-laff-national-history.cjs
+node scripts/build-card-team-history.cjs
+node --test test/hall-edition-teams.test.cjs test/hall-card-studio.test.cjs test/hall-evolution-export.test.cjs test/player-year-history.test.cjs test/player-archive-participations.test.cjs test/team-profile.test.cjs
+```
+
+Revisar diffs dos geradores antes de commit. O script de auditoria não escreve arquivos: aponta lacunas, aliases ambíguos, conflitos e diferenças entre índices. O workflow Audit card and profile data executa a auditoria em mudanças relevantes.
+
+## Revisão de 14/12/2026
+
+- Revisão anterior recuperou 128 vínculos por edição, incluindo as sete edições do Tatu. Esta revisão reconciliou 44 novos registros e 1 existente no ranking por organização; quatro conflitos/reduções potenciais foram preservados para conferência.
+- WB 2026 S2 ampliada de 1 para 14 colocações; S1 de 12 para 16, distinguindo classificatória para não finalistas. Aliases locais resolvem posições anteriormente ausentes.
+- Hall: busca preserva posição no ranking; cards oferecem colocação individual e coletiva opcional, conforme recorte.
+- Jogador: registro duplicado completa equipe ausente; 2024 F1/F2 permanecem separados. Correspondências ambíguas não escolhem outro perfil automaticamente. Indicadores opcionais por edição no gerador.
+- Time: vínculo por ID/alias único, sem remoção de números; métricas ausentes não viram zero em cards de elenco/fase; opção de posições da WB S2 compara toda a base. Páginas históricas rotulam números gerais da carreira como tais.
+- Limites: não foram inventados resultados sem fonte, nem solucionados todos os homônimos e registros compostos. A reconciliação conservadora não substitui regeneração integral dos índices com identidade validada. Auditoria não garante que toda edição tenha posição individual ou coletiva disponível.
+- A execução anterior de Actions registrou falhas de catálogos/arquivos gerados e testes de assets/LAFF. Resolver separadamente e confirmar publicação.

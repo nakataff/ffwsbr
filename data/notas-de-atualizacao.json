@@ -1,7 +1,22 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "entries": [
+    {
+      "id": "2026-12-14-card-data-audit",
+      "date": "2026-12-14",
+      "category": "Hall da Fama",
+      "kind": "fix",
+      "title": "Auditoria de dados e posições dos cards",
+      "summary": "Dados históricos, identificação de jogadores e posições por edição revisados no Hall da Fama e nos perfis.",
+      "items": [
+        "Posições opcionais por indicador e colocação da equipe nos cards de jogador.",
+        "Busca preserva a posição do ranking completo.",
+        "Colocações da WB 2026 e vínculos históricos reconciliados; campos desconhecidos permanecem em branco."
+      ],
+      "url": "/index.html#hall-da-fama",
+      "linkLabel": "Abrir Hall da Fama"
+    },
     {
       "id": "2026-12-13-card-team-count",
       "date": "2026-12-13",

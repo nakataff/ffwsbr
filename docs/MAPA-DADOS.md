@@ -3,6 +3,8 @@
 Guia para o Matheus e para qualquer chat que trabalhar no repositório
 `nakataff/ffwsbr`. Caminhos relativos à raiz. Revisto em 20/10/2026.
 
+**Antes de alterar cards, perfis e rankings:** consulte [Auditoria de cards e dados](AUDITORIA-CARDS-E-DADOS.md) e execute `node scripts/audit-card-data.cjs --check`.
+
 ## Comece aqui
 
 1. Identifique a competição e a etapa antes de escolher a fonte.

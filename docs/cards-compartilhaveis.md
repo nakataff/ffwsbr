@@ -133,3 +133,8 @@ com os totais de abates e quedas, sem tirar a média das médias.
 O arquivo de elencos passa de cerca de 16,9 KB para 21,9 KB e continua sendo
 baixado apenas na aba Equipes. Trocar fases e métricas no editor não faz novas
 consultas; exportação e desenho continuam inteiramente no navegador.
+
+
+## Auditoria de dados históricos
+
+Antes de alterar cards e perfis, consulte [AUDITORIA-CARDS-E-DADOS.md](AUDITORIA-CARDS-E-DADOS.md). Execute `node scripts/audit-card-data.cjs --check` para verificar a consistência das fontes.

@@ -11,7 +11,7 @@
  function yearFor(edition){
   const explicit=numeric(edition.year);
   if(explicit>=2010&&explicit<=2100)return explicit;
-  const name=String(edition.edition||edition.name||''),date=String(edition.date||edition.startDate||'');
+  const name=String(edition.edition||edition.name||'').replace(/^WB(\d{2})([FS]\d)$/i,'WB 20$1 $2'),date=String(edition.date||edition.startDate||'');
   const match=(name+' '+date).match(/20\d{2}/);
   if(match)return Number(match[0]);
   const lbff=name.match(/\bLBFF\s*([1-9])\b/i);
@@ -24,19 +24,20 @@
   const kills=numeric(edition.kills),matches=numeric(edition.matches);
   // A genuine 0-kill event has at least one match. A placeholder 0/0 is unknown.
   const known=kills!==null&&(kills>0||(matches!==null&&matches>0));
-  return {name,year:yearFor(edition),kills:known||edition.confirmedZero?kills:null,matches:matches>0||edition.confirmedZero?matches:null,damage:known?numeric(edition.damage):null,assists:known?numeric(edition.assists):null,team:edition.team||'',result:edition.result||'',status:edition.status||'',key:compact(name)};
+  return {name,year:yearFor(edition),kills:known||edition.confirmedZero?kills:null,matches:matches>0||edition.confirmedZero?matches:null,damage:known||matches>0||numeric(edition.damage)>0||edition.confirmedZero?numeric(edition.damage):null,assists:known||matches>0||numeric(edition.assists)>0||edition.confirmedZero?numeric(edition.assists):null,team:edition.team||'',result:edition.result||'',status:edition.status||'',key:compact(name)};
  }
  function collect(p){
   const results=[],seen=new Map();
   function add(item){
    const row=recordFor(item);if(!row)return;
-   const canonical=row.key.replace(/^ffwsbr/,'wb').replace(/^globalseries2026$/,'ffwsglobalfinals2026');const key=(row.year||'?')+':'+canonical;
+   const canonical=row.key.replace(/^ffwsbr(?:asil)?/,'wb').replace(/^wb(\d{2})([fs]\d)$/,'wb20$1$2').replace(/^copafreefire/,'copaff').replace(/^globalseries2026$/,'ffwsglobalfinals2026');const key=(row.year||'?')+':'+canonical;
    if(seen.has(key)){
     const previous=results[seen.get(key)];
     for(const metric of ['kills','matches','damage','assists']){
      if(previous[metric]===null&&row[metric]!==null)previous[metric]=row[metric];
     }
-    if(row.result)previous.result=row.result;
+    if(!previous.team&&row.team)previous.team=row.team;else if(previous.team&&row.team&&compact(previous.team)!==compact(row.team))previous.teamConflict=true;
+    if(!previous.result&&row.result)previous.result=row.result;
     return;
    }
    seen.set(key,results.length);results.push(row);
