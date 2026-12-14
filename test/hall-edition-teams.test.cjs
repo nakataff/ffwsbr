@@ -63,3 +63,10 @@ test('simple team selector changes only team display and sorting, with no additi
   assert.equal(h.w.document.querySelector('#table-history tbody').innerHTML,global);assert.equal(h.calls.length,6);
  }finally{h.close();}
 });
+
+test('TATU13 edition teams recovered from official tournament rosters; optional ranks use the full edition',async()=>{
+ const h=await setup();try{
+  const w=h.w,d=w.document;d.body.insertAdjacentHTML('beforeend','<input id="hall-player-summary-input" value="TATU13"><input id="hall-player-summary-input-2"><div id="hall-player-summary-result"></div>');
+  await w.cffHallRenderPlayerSummary();const result=d.getElementById('hall-player-summary-result'),rows=[...result.querySelectorAll('tbody tr')];assert.equal(rows.length,7);assert(rows.every(r=>r.cells[1].title!=='—'));assert.equal(rows.find(r=>r.cells[0].title==='LBFF 5').cells[1].title,'SANREAL');assert.equal(rows.find(r=>r.cells[0].title==='WB 2024 F2').cells[1].title,'TEAM SOLID');assert(!result.classList.contains('show-edition-ranks'));w.cffHallSetSummaryRanks(true);assert(result.classList.contains('show-edition-ranks'));const row=rows.find(r=>r.cells[0].title==='LBFF 9');const rank=1+Object.values(read('lbffData.json')).filter(p=>p['LBFF 9']?.k>210).length;assert.equal(row.cells[2].querySelector('.hall-summary-rank').textContent,'#'+rank);w.cffHallToggleSummarySplit(0,'LBFF 9');assert(result.classList.contains('show-edition-ranks'));w.cffHallSetSummaryRanks(false);assert(!result.classList.contains('show-edition-ranks'));
+ }finally{h.close();}
+});

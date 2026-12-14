@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13",
-  "source": "passagens.zip — elencos LBFF/WB enviados pelo usuário; Fac LBFF 4–6: https://ge.globo.com/esports/free-fire/noticia/lbff-2021-free-fire-confira-as-transferencias-de-jogadores-dos-times-para-lbff-4.ghtml ; https://ge.globo.com/esports/free-fire/noticia/lbff-2021-grupos-da-lbff-5-times-datas-jogos-e-mais.ghtml ; https://ge.globo.com/esports/free-fire/noticia/lbff-2021-tabela-atualizada-lbff-6-pontuacao-classificacao-times.ghtml",
+  "updatedAt": "2026-12-14",
+  "source": "passagens.zip — elencos LBFF/WB enviados pelo usuário; Fac LBFF 4–6: https://ge.globo.com/esports/free-fire/noticia/lbff-2021-free-fire-confira-as-transferencias-de-jogadores-dos-times-para-lbff-4.ghtml ; https://ge.globo.com/esports/free-fire/noticia/lbff-2021-grupos-da-lbff-5-times-datas-jogos-e-mais.ghtml ; https://ge.globo.com/esports/free-fire/noticia/lbff-2021-tabela-atualizada-lbff-6-pontuacao-classificacao-times.ghtml; Complemento: elencos oficiais em novos-torneios/lbff-*.json e wb-*.json, apenas nicknames únicos com estatística na edição; WB 2024 usa o elenco anual.",
   "players": {
     "01pires": {
       "LBFF 1": "Corinthians",
@@ -1647,6 +1647,210 @@
     },
     "isacksr": {
       "WB 2026 S2": "SX TET"
+    },
+    "noda": {
+      "LBFF 3": "LOUD SNICKERS",
+      "LBFF 4": "LOUD SNICKERS",
+      "LBFF 5": "LOUD SNICKERS",
+      "LBFF 6": "LOUD SNICKERS",
+      "LBFF 7": "LOUD SNICKERS",
+      "LBFF 8": "LOUD SNICKERS",
+      "LBFF 9": "LOUD",
+      "WB 2024 F1": "paiN Gaming",
+      "WB 2024 F2": "paiN Gaming",
+      "WB 2025 S1": "PAIN GAMING",
+      "WB 2025 S2": "PAIN GAMING"
+    },
+    "tatu13": {
+      "LBFF 5": "SANREAL",
+      "LBFF 6": "REALES",
+      "LBFF 7": "REALES",
+      "LBFF 8": "ANGELS OUTPLAY",
+      "LBFF 9": "CORINTHIANS",
+      "WB 2024 F2": "Team Solid",
+      "WB 2025 S1": "INFLUENCE RAGE"
+    },
+    "dorito": {
+      "LBFF 6": "BONDE",
+      "LBFF 9": "PAIN GAMING",
+      "WB 2024 F1": "Influence Rage",
+      "WB 2024 F2": "Influence Rage",
+      "WB 2025 S1": "INFLUENCE RAGE",
+      "WB 2025 S2": "INFLUENCE RAGE"
+    },
+    "lost": {
+      "LBFF 7": "LOUD SNICKERS",
+      "LBFF 8": "LOUD SNICKERS",
+      "LBFF 9": "LOUD",
+      "WB 2024 F1": "LOUD",
+      "WB 2024 F2": "LOUD",
+      "WB 2025 S1": "LOUD"
+    },
+    "gus": {
+      "LBFF 7": "LOS",
+      "LBFF 8": "LOS",
+      "LBFF 9": "PAIN GAMING",
+      "WB 2024 F1": "paiN Gaming",
+      "WB 2024 F2": "paiN Gaming",
+      "WB 2025 S1": "PAIN GAMING",
+      "WB 2025 S2": "PAIN GAMING"
+    },
+    "biel7": {
+      "LBFF 7": "TROPA",
+      "WB 2024 F1": "JACOBINA"
+    },
+    "easy": {
+      "LBFF 7": "BD VASCO",
+      "LBFF 8": "BD VASCO",
+      "LBFF 9": "BLACK DRAGONS E-SPORTS",
+      "WB 2025 S2": "AXS"
+    },
+    "honey": {
+      "LBFF 7": "00 NATION",
+      "LBFF 9": "SÃO PAULO ESPORTS",
+      "WB 2025 S1": "ALPHA7",
+      "WB 2025 S2": "ALPHA7"
+    },
+    "bielgod": {
+      "LBFF 8": "STARS HORIZON",
+      "LBFF 9": "TEAM SOLID",
+      "WB 2024 F1": "iNCO Gaming",
+      "WB 2024 F2": "iNCO Gaming",
+      "WB 2025 S1": "INCO GAMING",
+      "WB 2025 S2": "INCO GAMING"
+    },
+    "stark7": {
+      "LBFF 8": "GOD E-SPORTS",
+      "LBFF 9": "MIBR",
+      "WB 2024 F1": "MIBR",
+      "WB 2024 F2": "MIBR",
+      "WB 2025 S1": "W7M ESPORTS",
+      "WB 2025 S2": "ALPHA7"
+    },
+    "isopor21": {
+      "LBFF 8": "TSM",
+      "LBFF 9": "META GAMING",
+      "WB 2024 F1": "LOS",
+      "WB 2024 F2": "LOS"
+    },
+    "goabe7": {
+      "LBFF 8": "HUMMER ESPORTS",
+      "LBFF 9": "AMAZON CRIPZ",
+      "WB 2024 F1": "iNCO Gaming",
+      "WB 2024 F2": "iNCO Gaming",
+      "WB 2025 S1": "INFLUENCE RAGE"
+    },
+    "ghost7": {
+      "LBFF 8": "KEYD STARS",
+      "LBFF 9": "KEYD STARS",
+      "WB 2024 F1": "JUVE",
+      "WB 2024 F2": "JUVE",
+      "WB 2025 S2": "AXS"
+    },
+    "ghostbb": {
+      "LBFF 8": "HUMMER ESPORTS",
+      "LBFF 9": "XIS"
+    },
+    "mexico": {
+      "LBFF 8": "LOUD SNICKERS",
+      "LBFF 9": "LOUD",
+      "WB 2024 F1": "Flamengo eSports",
+      "WB 2024 F2": "Flamengo eSports"
+    },
+    "zetsu9": {
+      "LBFF 9": "MIBR",
+      "WB 2025 S1": "INCO GAMING"
+    },
+    "nickz7": {
+      "LBFF 9": "META GAMING",
+      "WB 2024 F1": "Team Solid",
+      "WB 2024 F2": "Team Solid",
+      "WB 2025 S1": "TEAM SOLID",
+      "WB 2025 S2": "TEAM SOLID"
+    },
+    "addy7": {
+      "LBFF 9": "XIS",
+      "WB 2024 F1": "JACOBINA",
+      "WB 2024 F2": "JACOBINA",
+      "WB 2025 S1": "SAVEX GAMING"
+    },
+    "redxz7": {
+      "LBFF 9": "W7M ESPORTS",
+      "WB 2025 S2": "VASCO ESPORTS"
+    },
+    "will7": {
+      "LBFF 9": "GOD E-SPORTS"
+    },
+    "peterxl": {
+      "WB 2024 F1": "paiN Gaming",
+      "WB 2024 F2": "paiN Gaming",
+      "WB 2025 S1": "PAIN GAMING",
+      "WB 2025 S2": "PAIN GAMING"
+    },
+    "omala": {
+      "WB 2024 F1": "Corinthians",
+      "WB 2024 F2": "Corinthians",
+      "WB 2025 S1": "CORINTHIANS",
+      "WB 2025 S2": "W7M ESPORTS"
+    },
+    "bruno7w": {
+      "WB 2024 F1": "ANTISOCIAL TEAM",
+      "WB 2024 F2": "ANTISOCIAL TEAM"
+    },
+    "bahiazx": {
+      "WB 2024 F1": "Corinthians",
+      "WB 2024 F2": "Corinthians",
+      "WB 2025 S1": "FLAMENGO ESPORTS",
+      "WB 2025 S2": "LOOPS ESPORTS"
+    },
+    "brota10": {
+      "WB 2024 F1": "Flamengo eSports",
+      "WB 2024 F2": "Flamengo eSports",
+      "WB 2025 S2": "INFLUENCE RAGE"
+    },
+    "kaua7xp": {
+      "WB 2024 F1": "MAGIC SQUAD",
+      "WB 2024 F2": "MAGIC SQUAD",
+      "WB 2025 S2": "PAIN GAMING"
+    },
+    "drey22": {
+      "WB 2024 F1": "MAGIC SQUAD",
+      "WB 2024 F2": "MAGIC SQUAD"
+    },
+    "wmsup": {
+      "WB 2024 F2": "JUVE"
+    },
+    "delta": {
+      "WB 2024 F2": "LOS"
+    },
+    "bzp10": {
+      "WB 2025 S1": "TEAM SOLID",
+      "WB 2025 S2": "TEAM SOLID"
+    },
+    "joker7": {
+      "WB 2025 S1": "SAVEX GAMING"
+    },
+    "shotzz": {
+      "WB 2025 S1": "FLAMENGO ESPORTS",
+      "WB 2025 S2": "W7M ESPORTS"
+    },
+    "prozin10": {
+      "WB 2025 S2": "RUSH GAMING"
+    },
+    "erick1ng": {
+      "WB 2025 S2": "W7M ESPORTS"
+    },
+    "fnx04": {
+      "WB 2025 S2": "RUSH GAMING"
+    },
+    "rojao10": {
+      "WB 2025 S2": "RED CANIDS"
+    },
+    "rzn7": {
+      "WB 2025 S2": "INCO GAMING"
+    },
+    "rennan7": {
+      "WB 2025 S2": "AXS"
     }
   }
 }
