@@ -1402,6 +1402,7 @@
       const safeScale=Math.min(1,Math.sqrt(24000000/(w*h)));
       canvas.width=Math.max(1,Math.floor(w*safeScale)); canvas.height=Math.max(1,Math.floor(h*safeScale));
       if(safeScale<1){outWidth.value=canvas.width;outHeight.value=canvas.height;}
+      if(image&&!fastModeToggle.checked)baseScale=fitMode==='fit'?Math.min(canvas.width/image.width,canvas.height/image.height):Math.max(canvas.width/image.width,canvas.height/image.height);
       updateStageSize();
       draw();
     }
@@ -1456,8 +1457,9 @@
     function resetEraseMask() {
       const width = image ? (image.naturalWidth || image.width) : 1;
       const height = image ? (image.naturalHeight || image.height) : 1;
-      eraseMaskCanvas.width = Math.max(1, width);
-      eraseMaskCanvas.height = Math.max(1, height);
+      const scale=Math.min(1,4096/width,4096/height,Math.sqrt(4000000/(width*height)));
+      eraseMaskCanvas.width = Math.max(1, Math.round(width*scale));
+      eraseMaskCanvas.height = Math.max(1, Math.round(height*scale));
       eraseMaskCtx.clearRect(0, 0, eraseMaskCanvas.width, eraseMaskCanvas.height);
       eraserHasChanges = false;
       clearEraserBtn.disabled = true;
@@ -1502,7 +1504,9 @@
       const mapped = imageCoordinatesFromCanvas(canvasPosition);
       if (!mapped) return;
 
-      const radius = Math.max(0.5, (Number(eraserSizeRange.value) / 2) / mapped.scale);
+      const maskScale=eraseMaskCanvas.width/(image.naturalWidth||image.width);
+      mapped.x*=maskScale;mapped.y*=eraseMaskCanvas.height/(image.naturalHeight||image.height);
+      const radius = Math.max(0.5, (Number(eraserSizeRange.value) / 2) / mapped.scale*maskScale);
       if (mapped.x < -radius || mapped.y < -radius || mapped.x > eraseMaskCanvas.width + radius || mapped.y > eraseMaskCanvas.height + radius) return;
 
       const hardness = Math.max(0, Math.min(100, Number(eraserHardnessRange.value))) / 100;
@@ -2120,21 +2124,22 @@
     }
 
     function loadImageFromFile(file) {
+      if(stBusy)return;
       if (!isSupportedImageFile(file)) {
         setStatus('Arquivo inválido. Envie uma imagem PNG, JPG, WebP ou outro formato de imagem compatível.', 'error');
         return;
       }
 
       const request=++loadVersion;
-      sourceFile = file;
-      originalSize.textContent = formatBytes(file.size);
-      resetOutputInfo();
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
+      ++estimateVersion;clearTimeout(estimateTimer);
+      const url=URL.createObjectURL(file),img=new Image();
+      setStatus('Abrindo imagem...');
+      img.onload = () => {
+          URL.revokeObjectURL(url);
           if(request!==loadVersion)return;
+          sourceFile=file;
+          originalSize.textContent=formatBytes(file.size);
+          resetOutputInfo();
           stNewImage(img);
           image = img;
           sourceImageWidth = img.naturalWidth || img.width;
@@ -2166,10 +2171,8 @@
           setStatus(`Imagem carregada: ${sourceImageWidth}×${sourceImageHeight}px — ${formatBytes(file.size)}.${/\.gif$/i.test(file.name)?' GIF: somente quadro estático será exportado.':''}`, 'ok');
           scheduleEstimate();
         };
-        img.onerror = () => setStatus('Não consegui ler essa imagem.', 'error');
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+      img.onerror=()=>{URL.revokeObjectURL(url);if(request===loadVersion)setStatus('Não consegui ler essa imagem.','error');};
+      img.src=url;
     }
 
     function canvasPoint(event) {
@@ -2234,11 +2237,12 @@
     });
 
     dropArea.addEventListener('drop', (event) => {
+      if(stBusy)return;
       const files=Array.from(event.dataTransfer.files||[]);const zips=files.filter(f=>/\.zip$/i.test(f.name));if(zips.length){stMode('batch');loadImagesFromZips(zips);}else if(files.length>1){stMode('batch');setBatchSelection(files,f=>f.name,'arquivos arrastados');}else if(files[0])loadImageFromFile(files[0]);
     });
 
     canvas.addEventListener('pointerdown', (event) => {
-      if (!image || stPicking) return;
+      if (!image || stPicking || fastModeToggle.checked || stBusy) return;
       stRemember();
       canvas.setPointerCapture?.(event.pointerId);
       const point = canvasPoint(event);
@@ -2495,7 +2499,7 @@
     const stNum=(id,min,max,def)=>{const v=Number(st(id).value);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):def};
     let stPicking=false,stBusy=false,stCancelled=false,stOriginal=null,stUndoStack=[],stRedoStack=[],stThumbs=[],stCompareUrls=[],stArchiveName='imagens';
     const stSettingsIds=['stBright','stContrast','stSat','stOpacity','stGray','stTint','stTintColor','stKey','stKeyColor','stTolerance','stTrim','stLogoSize','stMargin','stAlpha','stTargetOn','stTarget','stPriority'];
-    const stSettings=()=>({bright:stNum('stBright',0,200,100),contrast:stNum('stContrast',0,200,100),sat:stNum('stSat',0,200,100),opacity:stNum('stOpacity',0,100,100),gray:st('stGray').checked,tint:st('stTint').checked,tintColor:st('stTintColor').value,key:st('stKey').checked,keyColor:st('stKeyColor').value,tolerance:stNum('stTolerance',0,100,15),trim:st('stTrim').value,logo:stNum('stLogoSize',16,4096,512),margin:stNum('stMargin',0,45,8),alpha:stNum('stAlpha',0,254,5),target:st('stTargetOn').checked?stNum('stTarget',1,100000,100)*1024:0,priority:st('stPriority').value,format:selectedOutputFormat(),quality:Number(qualityRange.value)/100,jpeg:jpegBackground.value,fast:fastModeToggle.checked,w:Number(outWidth.value),h:Number(outHeight.value),fit:fitMode,zoom,offsetX,offsetY});
+    const stSettings=()=>({bright:stNum('stBright',0,200,100),contrast:stNum('stContrast',0,200,100),sat:stNum('stSat',0,200,100),opacity:stNum('stOpacity',0,100,100),gray:st('stGray').checked,tint:st('stTint').checked,tintColor:st('stTintColor').value,key:st('stKey').checked,keyColor:st('stKeyColor').value,tolerance:stNum('stTolerance',0,100,15),trim:st('stTrim').value,logo:stNum('stLogoSize',16,4096,512),margin:stNum('stMargin',0,45,8),alpha:stNum('stAlpha',0,254,5),target:st('stTargetOn').checked?stNum('stTarget',1,100000,100)*1024:0,priority:st('stPriority').value,format:selectedOutputFormat(),quality:Number(qualityRange.value)/100,jpeg:jpegBackground.value,fast:fastModeToggle.checked,w:Math.max(1,Number(outWidth.value)||canvas.width||1000),h:Math.max(1,Number(outHeight.value)||canvas.height||1000),fit:fitMode,zoom,offsetX,offsetY});
     function stMode(mode){
       document.querySelectorAll('[data-st-mode]').forEach(b=>{const on=b.dataset.stMode===mode;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
       document.querySelectorAll('[data-st-panel]').forEach(p=>p.hidden=p.dataset.stPanel!==mode);
@@ -2525,7 +2529,8 @@
       const w=r-l+1,h=b-t+1;
       if(q.trim==='square'){const o=stCanvas(q.logo,q.logo),size=o.width*(1-2*q.margin/100),f=Math.min(size/w,size/h);o.getContext('2d').drawImage(c,l,t,w,h,(o.width-w*f)/2,(o.height-h*f)/2,w*f,h*f);return o;}
       const mx=Math.round(w*q.margin/100),my=Math.round(h*q.margin/100),o=stCanvas(w+2*mx,h+2*my);
-      o.getContext('2d').drawImage(c,l,t,w,h,mx,my,o.width-2*mx,o.height-2*my);return o;
+      const sx=o.width/(w+2*mx),sy=o.height/(h+2*my);
+      o.getContext('2d').drawImage(c,l,t,w,h,mx*sx,my*sy,w*sx,h*sy);return o;
     }
     function stRender(img,q,individual=false,preview=false){
       const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
@@ -2555,7 +2560,7 @@
         next.getContext('2d').drawImage(work,0,0,next.width,next.height);work=next;
       }return smallest;
     }
-    generateImageBlob=async function(){if(!image)return null;const q=stSettings(),v=await stOptimize(stRender(image,q,true),q);if(q.target)st('stOptStatus').textContent=(v.blob.size<=q.target?'Meta atingida: ':'Meta não atingida: ')+formatBytes(v.blob.size)+' · '+v.w+' × '+v.h+' px'+(q.format.lossy?' · '+Math.round(v.quality*100)+'% de qualidade':'');return v.blob;};
+    generateImageBlob=async function(){if(!image)return null;const q=stSettings(),version=estimateVersion,v=await stOptimize(stRender(image,q,true),q);if(q.target&&version===estimateVersion)st('stOptStatus').textContent=(v.blob.size<=q.target?'Meta atingida: ':'Meta não atingida: ')+formatBytes(v.blob.size)+' · '+v.w+' × '+v.h+' px'+(q.format.lossy?' · '+Math.round(v.quality*100)+'% de qualidade':'');if(version===estimateVersion)stLastExport={w:v.w,h:v.h,size:v.blob.size};return v.blob;};
     generateImageBlobFromImage=async function(img){const q=stSettings();return (await stOptimize(stRender(img,q,false),q)).blob;};
     // Preview: preserve the existing canvas/eraser coordinate system. Trim is shown in comparison/export.
     const stBaseDraw=draw;
@@ -2566,8 +2571,8 @@
     resetEraseMask=function(){stBaseMask();};
     function stSnapshot(){let mask=null;if(eraserHasChanges&&eraseMaskCanvas.width*eraseMaskCanvas.height<=4000000){mask=stCanvas(eraseMaskCanvas.width,eraseMaskCanvas.height);mask.getContext('2d').drawImage(eraseMaskCanvas,0,0);}return {img:image,mask,zoom,offsetX,offsetY,fit:fitMode,w:outWidth.value,h:outHeight.value,fast:fastModeToggle.checked,values:stSettingsIds.map(id=>[id,st(id).type==='checkbox'?st(id).checked:st(id).value])};}
     function stHistoryUI(){st('stUndo').disabled=!stUndoStack.length;st('stRedo').disabled=!stRedoStack.length;}
-    function stRemember(){if(!image||stBusy)return;stUndoStack.push(stSnapshot());if(stUndoStack.length>12)stUndoStack.shift();stRedoStack=[];stHistoryUI();}
-    function stNewImage(img){stOriginal=img;stUndoStack=[];stRedoStack=[];stHistoryUI();}
+    function stRemember(){if(!image||stBusy)return;stUndoStack.push(stSnapshot());while(stUndoStack.length>12||stUndoStack.reduce((n,v)=>n+(v.mask?v.mask.width*v.mask.height:0),0)>16000000)stUndoStack.shift();stRedoStack=[];stHistoryUI();}
+    function stNewImage(img){stOriginal=img;stUndoStack=[];stRedoStack=[];st('stCompareBox').hidden=true;stFreeCompare();stHistoryUI();}
     function stRestore(v){image=v.img;sourceImageWidth=image.naturalWidth||image.width;sourceImageHeight=image.naturalHeight||image.height;sourceResolution.textContent=sourceImageWidth+' × '+sourceImageHeight+' px';v.values.forEach(([id,val])=>{if(st(id).type==='checkbox')st(id).checked=val;else st(id).value=val;});fastModeToggle.checked=v.fast;outWidth.value=v.w;outHeight.value=v.h;resetEraseMask();if(v.mask){eraseMaskCtx.drawImage(v.mask,0,0);eraserHasChanges=true;}updateModeUI();if(!v.fast){fitImage(v.fit);zoom=v.zoom;zoomRange.value=zoom*100;zoomValue.textContent=Math.round(zoom*100)+'%';offsetX=v.offsetX;offsetY=v.offsetY;syncPositionInputs();}updateEraserAvailability();draw();scheduleEstimate();stHistoryUI();}
     function stUndoRedo(redo){const from=redo?stRedoStack:stUndoStack,to=redo?stUndoStack:stRedoStack;if(!from.length||stBusy)return;to.push(stSnapshot());stRestore(from.pop());}
     st('stUndo').onclick=()=>stUndoRedo(false);st('stRedo').onclick=()=>stUndoRedo(true);
@@ -2620,6 +2625,13 @@
     }
     const stPrefs=stRead('central-studio-prefs',{});if(OUTPUT_FORMATS[stPrefs.format])outputFormat.value=stPrefs.format;if(stPrefs.quality)qualityRange.value=stPrefs.quality;
     outputFormat.addEventListener('change',stSavePrefs);qualityRange.addEventListener('change',stSavePrefs);
+    // Record a history entry before changing existing editor controls.
+    [fitBtn,fillBtn,centerBtn,resetBtn,clearEraserBtn,fastModeToggle,ratioLockBtn,useOriginalSizeBtn,originalPresetBtn,swapDimensionsBtn,...document.querySelectorAll('[data-size-preset]')].forEach(b=>b.addEventListener('click',stRemember,true));
+    [zoomRange,posXInput,posYInput,outWidth,outHeight,resizeRange].forEach(b=>b.addEventListener('focus',stRemember));
+    // Original/converted comparison remains available for trim and compression; use live output dimensions.
+    const stOldSaving=updateSavingInfo;
+    let stLastExport=null;
+    updateSavingInfo=function(size){stOldSaving(size);if(stLastExport&&stLastExport.size===size){const f=selectedOutputFormat();outputSize.title=stLastExport.w+' × '+stLastExport.h+' px · '+f.label;outputSize.textContent=formatBytes(size)+' · '+stLastExport.w+'×'+stLastExport.h;}};
     stRenderPresets();stMode('convert');
 
     checkAvifSupport();
