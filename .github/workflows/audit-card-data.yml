@@ -37,3 +37,4 @@ jobs:
         run: |
           for f in js/hall-fame-lite.min.js js/hall-evolution-export.js js/hall-card-studio.js js/player-page.min.js js/player-year-history.js js/player-profile-insights.js js/team-page-fast.min.js js/historical-teams.min.js; do node --check "$f" || exit 1; done
           node scripts/audit-card-data.cjs --check
+          node --test test/hall-relative-analysis.test.cjs

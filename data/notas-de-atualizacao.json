@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-14",
   "entries": [
     {
+      "id": "2026-12-14-relative-analysis",
+      "date": "2026-12-14",
+      "category": "Hall da Fama",
+      "kind": "feature",
+      "title": "Comparação histórica ajustada por edição",
+      "summary": "Mediana, média ponderada, índice relativo e distância dos extremos por edição, com recortes e cards.",
+      "items": [
+        "Mínimo de 50% das quedas máximas registradas por padrão.",
+        "Média equivalente entre épocas, posições no split e predefinições no gerador de cards.",
+        "Dados reais preservados; projeções identificadas como teóricas."
+      ],
+      "url": "/index.html#hall-da-fama",
+      "linkLabel": "Abrir Hall da Fama"
+    },
+    {
       "id": "2026-12-14-card-data-audit",
       "date": "2026-12-14",
       "category": "Hall da Fama",
