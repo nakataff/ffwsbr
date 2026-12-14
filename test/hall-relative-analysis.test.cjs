@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
-const code=fs.readFileSync('js/hall-fame-lite.min.js','utf8'),model=code.slice(code.indexOf('/* BEGIN HALL RELATIVE MODEL'),code.indexOf('/* END HALL RELATIVE MODEL')),api=new Function(model+'return {relativeMedian,relativeBaseline,relativeAnalysis};')();
+const code=fs.readFileSync('js/hall-fame-lite.min.js','utf8'),model=code.slice(code.indexOf('/* BEGIN HALL RELATIVE MODEL'),code.indexOf('/* END HALL RELATIVE MODEL')),api=new Function(model+'return {relativeMedian,relativeBaseline,relativeAnalysis,relativeCareer};')();
 const {relativeBaseline,relativeAnalysis}=api;
 test('median, weighted mean, cutoff and reference are computed without short participation bias',()=>{
  const rows=[{name:'A',k:20,q:10},{name:'B',k:5,q:5},{name:'C',k:0,q:5},{name:'D',k:100,q:1},{name:'E',k:null,q:10}];
@@ -23,3 +23,5 @@ test('comparators and cards include split positions and contextual presets',()=>
  const studio=fs.readFileSync('js/hall-card-studio.js','utf8'),html=fs.readFileSync('index.html','utf8');assert(html.indexOf('id="hall-edition-context"')<html.indexOf('id="hist-comp-p1"'));
  assert(code.includes("cardRegister('edition-context'"));assert(code.includes('compareRelativePanel(root,p1,p2,e1,e2,a,b,limit)'));assert(studio.includes('data-analysis-preset'));assert(studio.includes("c.better==='lower'?Math.min"));
 });
+
+test('career correction weights every eligible drop and excludes short splits',()=>{const a=api.relativeCareer([{k:20,q:10,pivot:1,minimum:5},{k:60,q:30,pivot:2,minimum:15},{k:100,q:1,pivot:1,minimum:5}]);assert.equal(a.k,180);assert.equal(a.q,41);assert.equal(a.eligibleK,80);assert.equal(a.eligibleQ,40);assert.equal(a.eligibleCount,2);assert.equal(a.index,125);assert.equal(a.expected,70);assert.equal(a.surplus,10);assert.equal(api.relativeCareer([{k:2,q:1,pivot:1,minimum:5}]).index,null);});
