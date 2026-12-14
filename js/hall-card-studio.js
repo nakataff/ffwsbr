@@ -7,8 +7,9 @@ const formatLabels={feed:'Feed 4:5',story:'Stories 9:16',square:'Quadrado 1:1',p
 const themes={classic:{label:'Clássico',bg:'#10161c',accent:'#207d98',paper:'#f2f0e7'},dark:{label:'Dark esportivo',bg:'#09111a',accent:'#1a4a68',paper:'#152332'},light:{label:'Editorial claro',bg:'#223d52',accent:'#66889b',paper:'#ffffff'},gold:{label:'Hall da Fama',bg:'#241e15',accent:'#8e7134',paper:'#f5efde'}};
 const defaultSettings={format:'feed',theme:'classic',background:'gradient',footer:'normal',layout:'table',accent:'#207d98',bg:'#10161c',paper:'#f2f0e7',photos:true,highlight:true,showRank:true,showDetails:false,note:'',title:'',subtitle:'',customColor:false,scope:'page'};
 const MODEL_KEY='cff:hall-card-models:v1';
+function ensureStyle(){if(!document.querySelector('[data-hall-card-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/css/hall-card-studio.css?v=20261213-hall-cards-v2';link.dataset.hallCardCss='1';document.head.append(link);}}
 function register(id,selector,provider,label='Gerar card',inside=false){
- const anchor=document.querySelector(selector);if(!anchor)return;
+ const anchor=document.querySelector(selector);if(!anchor)return;ensureStyle();
  registry.set(id,provider);
  let button=document.querySelector('[data-hall-card-open="'+id+'"]');
  if(!button){button=document.createElement('button');button.type='button';button.className='btn-action hall-card-launch';button.dataset.hallCardOpen=id;button.textContent=label;button.onclick=()=>{const data=registry.get(id)?.();if(data)open(data,id,button);};}
@@ -34,7 +35,7 @@ function loadImage(url){if(!url)return Promise.resolve(null);return new Promise(
 async function render(data,config){
  const model=selectedData(data,config),[w,h]=formats[config.format]||formats.feed,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d'),compare=model.kind==='compare',subjects=model.subjects||[],cols=model.columns,rows=model.rows||[],count=compare?cols.length:rows.length,style=themes[config.theme]||themes.classic,bg=config.customColor?config.bg:style.bg,accent=config.customColor?config.accent:style.accent,paper=config.customColor?config.paper:style.paper;
  if(!cols.length||!count)throw Error('Selecione pelo menos um indicador e uma linha.');
- const detailRows=compare&&subjects.length===1&&config.showDetails?(subjects[0].details||[]).slice(0,10):[],g=geometry(w,h,compare,count+(compare?0:1),detailRows.length),{margin:m,header,footer,start,end,rowH}=g,inner=w-2*m;
+ const detailRows=compare&&subjects.length===1&&config.showDetails?(subjects[0].details||[]).slice(0,10):[],g=geometry(w,h,compare,count+(compare?0:1),detailRows.length?detailRows.length+1:0),{margin:m,header,footer,start,end,rowH}=g,inner=w-2*m;
  const light=hex=>{const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return r*.299+g*.587+b*.114>140;};
  const ink=light(paper)?'#10161c':'#f5f7fa',muted=light(paper)?'#485764':'#bacbd8',rule=light(paper)?'#10161c18':'#ffffff20';
  const rect=(x,y,ww,hh,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,ww,hh);};
@@ -54,7 +55,7 @@ async function render(data,config){
  text(title,m,g.top+31,Math.min(54,w*.05),'#fff',inner);
  caption(sub,m,g.top+61,inner,Math.min(23,w*.021),'#e1edf5','left',2);
  if(compare){
-  const sw=inner/subjects.length,photoH=Math.max(65,header-g.top-126);
+  const sw=inner/subjects.length,photoH=Math.max(0,header-g.top-170);
   if(config.photos)await window.cffLoadPlayerPhotoMap?.();
   const imgs=await Promise.all(subjects.map((s,i)=>config.photos?loadImage(config.photoURLs[i]||window.cffResolvePlayerPhoto?.(s.photoName||s.name)):null));
   for(let i=0;i<subjects.length;i++){
@@ -74,7 +75,7 @@ async function render(data,config){
     if(config.layout==='table'&&i<cols.length-1)rect(m,y+rowH-2,inner,1,rule);
    });
   }
-  if(detailRows.length){const y=end+18,dc=model.detailColumns||[],rh=Math.max(8,(g.detailH-35)/Math.max(1,detailRows.length)),cw=inner/Math.max(1,dc.length);text('EDIÇÕES SELECIONADAS',m,y,20,ink,inner);detailRows.forEach((r,i)=>dc.forEach((c,j)=>text(fmt(r[c.key],c),m+j*cw,y+18+(i+1)*rh,Math.min(18,rh*.78),muted,cw-9))); }
+  if(detailRows.length){const y=end+18,dc=model.detailColumns||[],rh=Math.max(8,(g.detailH-35)/Math.max(1,detailRows.length)),cw=inner/Math.max(1,dc.length);text('EDIÇÕES SELECIONADAS'+((subjects[0].details||[]).length>10?' · 10 primeiras':''),m,y,20,ink,inner);const drh=Math.max(8,(g.detailH-42)/(detailRows.length+1));dc.forEach((c,j)=>text(c.label.toUpperCase(),m+j*cw,y+17+drh,Math.min(15,drh*.75),ink,cw-9));detailRows.forEach((r,i)=>dc.forEach((c,j)=>text(fmt(r[c.key],c),m+j*cw,y+17+(i+2)*drh,Math.min(17,drh*.78),muted,cw-9))); }
  }else{
   const rankW=config.showRank?Math.min(inner*.07,80):0,weights=cols.map(c=>c.wide?2:1),weight=weights.reduce((a,b)=>a+b,0),widths=weights.map(a=>(inner-rankW)*a/weight),pos=cols.map((c,i)=>m+rankW+widths.slice(0,i).reduce((a,b)=>a+b,0));
   if(config.showRank)text('#',m+rankW*.5,start+rowH*.58,Math.min(24,rowH*.36),muted,rankW,'center');
@@ -94,7 +95,7 @@ function models(){try{const a=JSON.parse(localStorage.getItem(MODEL_KEY)||'[]');
 function open(data,id,launch){
  if(!data||!data.columns?.length||!(data.kind==='compare'?data.subjects?.length:data.rows?.length)){launch?.focus();window.alert('Nenhum dado disponível para gerar o card.');return;}
  const previous=document.getElementById('hall-card-dialog');if(previous){previous.close();previous.remove();}
- if(!document.querySelector('[data-hall-card-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/css/hall-card-studio.css?v=20261213-hall-cards-v1';link.dataset.hallCardCss='1';document.head.append(link);}
+ ensureStyle();
  const config={...defaultSettings,layout:data.kind==='compare'&&data.subjects.length===1?'tiles':'table',columns:data.columns.slice(0,8).map(c=>c.key),labels:{},names:[],overrides:[],rows:new Set(),photoURLs:[],backgroundURL:null};
  const initialStart=data.initialStart||0,initialCount=Math.min(20,data.initialCount||10);for(let i=initialStart;i<Math.min(data.rows?.length||0,initialStart+initialCount);i++)config.rows.add(i);
  const isCompare=data.kind==='compare',dialog=document.createElement('dialog');dialog.id='hall-card-dialog';dialog.className='hall-card-dialog';dialog.dataset.mode='simple';dialog.setAttribute('aria-labelledby','hall-card-title');
