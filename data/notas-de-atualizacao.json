@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-laff-national-history",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "Histórico nacional de jogadores da LAFF",
+      "summary": "Os perfis da LAFF com identidade confirmada no acervo nacional passam a incluir também suas edições de LBFF/WB.",
+      "items": [
+        "TATU13: sete edições nacionais recuperadas do Hall da Fama, sem duplicar as estatísticas da LAFF.",
+        "Correção aplicada aos demais perfis com correspondência única no cadastro.",
+        "Indicador opcional de edições disputadas, incluindo competições fora da elite."
+      ],
+      "url": "/jogador/tatu13",
+      "linkLabel": "Ver perfil"
+    },
+    {
       "id": "2026-12-13-hall-card-compare-mobile",
       "date": "2026-12-13",
       "category": "Hall da Fama",
