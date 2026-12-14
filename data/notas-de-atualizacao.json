@@ -3,6 +3,22 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-card-edition-scope-formats",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "improvement",
+      "title": "Cards com filtros individuais e novos formatos",
+      "summary": "Escolha as edições que entram em cada indicador e customize a arte com novos fundos e rodapés.",
+      "items": [
+        "Botão de três pontos em cada indicador filtrável, com todas as edições do período como padrão.",
+        "Cálculos e conquistas recalculados por recorte; a seleção aparece na arte.",
+        "Exportação quadrada, retrato, pôster e paisagem, além de Feed e Story.",
+        "Fundos em degradê, iluminação, blocos, recorte editorial e imagem própria; rodapés variados com endereço do site obrigatório."
+      ],
+      "url": "/gerador-de-card.html",
+      "linkLabel": "Abrir gerador de card"
+    },
+    {
       "id": "2026-12-13-card-simple-advanced",
       "date": "2026-12-13",
       "category": "Jogadores",

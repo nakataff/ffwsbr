@@ -252,3 +252,14 @@ body.cff-card-tool #player-card{scroll-margin-top:84px}
 #player-card .pi-card-simple-value{font-size:.82rem;font-weight:800;color:#b9dfec;font-variant-numeric:tabular-nums;text-align:right;max-width:100px;overflow-wrap:anywhere}
 #player-card .pi-card-editor[data-edit-mode=simple] .pi-card-metric:has(input[type=checkbox]:checked){background:#20374766}
 #player-card .pi-card-legend-row>label{display:grid;gap:4px}
+
+/* Each indicator has its own edition selector, available in both modes. */
+#player-card .pi-card-editor[data-edit-mode=simple] .pi-card-metric{grid-template-columns:22px minmax(0,1fr) auto 32px}
+#player-card .pi-card-editor[data-edit-mode=advanced] .pi-card-metric{grid-template-columns:20px minmax(0,1.3fr) minmax(0,.8fr) 25px 25px 30px}
+#player-card .pi-card-scope-toggle{min-width:28px;min-height:28px;padding:0 5px;font-size:1.05rem;line-height:1;border:1px solid #436176;background:#142738;color:#c9e9f4}
+#player-card .pi-card-scope-toggle.is-filtered{background:#c6ecf6;color:#10232f;border-color:#c6ecf6}
+#player-card .pi-card-scope{grid-column:1/-1;display:grid;gap:7px;padding:9px;background:#101e2b;border:1px solid #375065;border-radius:8px}
+#player-card .pi-card-scope-actions{display:flex;gap:4px;flex-wrap:wrap}
+#player-card .pi-card-scope-actions button{font-size:.7rem;padding:5px 7px;min-height:28px}
+#player-card [data-card-scope-options]{display:grid;gap:5px;max-height:220px;overflow:auto}
+#player-card [data-card-scope-options] label{display:flex;align-items:center;gap:7px;font-size:.77rem}

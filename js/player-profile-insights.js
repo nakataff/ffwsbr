@@ -242,6 +242,37 @@ function confirmedCardTeam(p,person){
  const roster=p.currentRoster||{};if(roster.left||/saiu/i.test(roster.rosterStatus||''))return '';
  return p.laffRegistration?.team||(p.profileType==='full'&&roster.team?roster.team:'')||'';
 }
+// Scope identity keeps distinct national splits and joins equivalent event names.
+function cardScopeKey(name){
+ return String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^ffwsbr(?:asil)?/,'wb').replace(/^copafreefire/,'copaff').replace(/^ffws2019(?:brasil|brazil)$/,'ffws2019').replace(/^ffws2021(?:singapura|singapore)$/,'ffws2021singapore').replace(/^globalseries2026$/,'ffwsglobalfinals2026');
+}
+function cardScopeOptions(period,titles=[]){
+ const opts=new Map();
+ for(const r of period.rows||[])if(r.name)opts.set(cardScopeKey(r.name),r.name);
+ const year=String(period.label).match(/^Temporada (\d{4})$/)?.[1];
+ for(const t of titles){if(!t.event)continue;const key=cardScopeKey(t.event);if(period.label==='Carreira'||opts.has(key)||year&&String(t.date||t.event).includes(year))if(!opts.has(key))opts.set(key,t.event);}
+ return [...opts].map(([key,name])=>({key,name}));
+}
+function cardScopedPeriod(period,titles,selection){
+ if(selection==null)return {period,titles,caption:'',partial:!!period.partial};
+ const options=cardScopeOptions(period,titles),chosen=new Set(selection),available=options.filter(o=>chosen.has(o.key));
+ const rows=(period.rows||[]).filter(r=>chosen.has(cardScopeKey(r.name)));
+ const filtered=titles.filter(t=>available.some(o=>o.key===cardScopeKey(t.event)));
+ const sum=k=>rows.some(r=>Number.isFinite(r[k]))?rows.reduce((n,r)=>n+(Number.isFinite(r[k])?r[k]:0),0):null;
+ const pairs=rows.filter(r=>Number.isFinite(r.kills)&&Number.isFinite(r.matches)&&r.matches>0);
+ const partial=rows.some(r=>r.kills==null||r.matches==null);
+ return {period:{label:'Edições selecionadas',rows,kills:sum('kills'),matches:sum('matches'),damage:sum('damage'),assists:sum('assists'),avg:pairs.length?pairs.reduce((n,r)=>n+r.kills,0)/pairs.reduce((n,r)=>n+r.matches,0):null,partial,scoped:true},titles:filtered,caption:available.length?available.map(o=>o.name).join(' · '):'Nenhuma edição selecionada',partial};
+}
+function cardMetricDetails(period,titles,scopes,extras={}){
+ const base=cardDetails(period,titles,extras.all||{}),out={values:{...base.values},legends:{...base.legends},captions:{},partial:false};
+ for(const [id,selection] of Object.entries(scopes||{})){
+  if(selection==null)continue;
+  const scoped=cardScopedPeriod(period,titles,selection),d=cardDetails(scoped.period,scoped.titles,extras[id]||{});
+  out.values[id]=d.values[id];out.legends[id]=d.legends[id];out.captions[id]=scoped.caption;out.partial=out.partial||scoped.partial;
+  if(!cardScopeOptions(period,titles).some(o=>selection.includes(o.key))){out.values[id]='—';out.legends[id]='';}
+ }
+ return out;
+}
 function cardPeriods(p){
  const rows=yearRows(p),years=[...new Set(rows.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a);
  const aggregate=(label,selected)=>{const sum=k=>selected.some(r=>r[k]!=null)?selected.reduce((n,r)=>n+(r[k]??0),0):null;const pairs=selected.filter(r=>Number.isFinite(r.kills)&&r.matches>0);return {label,rows:selected,kills:sum('kills'),matches:sum('matches'),damage:sum('damage'),assists:sum('assists'),avg:pairs.length?pairs.reduce((n,r)=>n+r.kills,0)/pairs.reduce((n,r)=>n+r.matches,0):null,partial:selected.some(r=>r.kills==null||r.matches==null)}};
@@ -249,7 +280,7 @@ function cardPeriods(p){
 }
 function cardDetails(period,titles=[],extra={}){
  const rows=period.rows||[],keys=new Set(rows.map(r=>eventKey(r.name))),year=period.label.match(/^Temporada (\d{4})$/)?.[1];
- const scoped=period.label==='Carreira'?titles:titles.filter(t=>keys.has(eventKey(t.event))||year&&String(t.date||t.event).includes(year));
+ const scoped=period.scoped||period.label==='Carreira'?titles:titles.filter(t=>keys.has(eventKey(t.event))||year&&String(t.date||t.event).includes(year));
  const individual=scoped.filter(t=>t.kind==='Individual'&&!/coach|técnico/i.test(t.type||'')),collective=scoped.filter(t=>t.kind==='Coletivo'&&!/coach|técnico/i.test(t.type||''));
  const uniq=items=>[...new Map(items.map(x=>[eventKey(x.name||x.event),x])).values()];
  const names=items=>uniq(items).map(x=>x.name||x.event).filter(Boolean);
@@ -271,7 +302,7 @@ function cardDetails(period,titles=[],extra={}){
  const fmt=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
  const count=items=>fmt(uniq(items).length);
  const result={
-  kills:fmt(period.kills),matches:fmt(period.matches),avg:fmt(period.avg??(period.matches>0&&Number.isFinite(period.kills)?period.kills/period.matches:null),2),
+  kills:fmt(period.kills),matches:fmt(period.matches),avg:fmt(period.scoped?period.avg:period.avg??(period.matches>0&&Number.isFinite(period.kills)?period.kills/period.matches:null),2),
   individual:fmt(individual.length),selections:count(selections),collective:count(collective),worlds:count(worlds),worldWins:count(worldWins),elite:count(elite),eliteWins:count(eliteWins),mvp:fmt(mvp.length),
   damage:fmt(period.damage),assists:fmt(period.assists),teams:fmt(new Set(rows.map(r=>clubKey(r.team)).filter(Boolean)).size),
   bestEdition:fmt(best?.kills),bestAverage:fmt(bestAvg?bestAvg.kills/bestAvg.matches:null,2),bestDay:fmt(extra.day?.kills),bestDrop:fmt(extra.drop?.kills),
@@ -282,6 +313,8 @@ function cardDetails(period,titles=[],extra={}){
  return {values:result,legends};
 }
 function cardValues(period,titles,extra){return cardDetails(period,titles,extra).values}
+const CARD_FORMATS={feed:{w:1080,h:1350,label:'Feed · 4:5'},story:{w:1080,h:1920,label:'Story · 9:16'},square:{w:1080,h:1080,label:'Quadrado · 1:1'},portrait:{w:1080,h:1440,label:'Retrato · 3:4'},poster:{w:1080,h:1620,label:'Pôster · 2:3'},wide:{w:1920,h:1080,label:'Paisagem · 16:9'}};
+function cardDimensions(story,config={}){const f=CARD_FORMATS[config.format]||CARD_FORMATS[story?'story':'feed'];return {...f,wide:f.w>f.h,logicalHeight:f.w>f.h?f.h/(1056/1080):f.h};}
 const CARD_STYLES={
  classic:{label:'Clássico',header:0,photo:1},
  stats:{label:'Estatístico',header:310,photo:.85,side:'right'},
@@ -383,31 +416,31 @@ function cardLayout(metrics,story,config={}){
  const highlight=metrics.find(m=>m.id===config.highlight),second=metrics.find(m=>m.id===config.highlight2&&m!==highlight);
  const featured=[highlight,second].filter(Boolean),rest=metrics.filter(m=>!featured.includes(m)),legendMode=config.legendMode||'none';
  const footerItems=legendMode==='footer'?[...new Set(metrics.map(m=>m.legend?.trim()).filter(Boolean))]:[];
- const style=CARD_STYLES[config.style]||CARD_STYLES.classic,h=story?1920:1350,footer=story?h-118:h-46;
+ const style=CARD_STYLES[config.style]||CARD_STYLES.classic,dim=cardDimensions(story,config),h=dim.logicalHeight,footer=story?h-118:h-46;
  const chosenLines=config.legendLines||'auto',lineTarget=chosenLines==='auto'?Math.max(2,Math.min(12,Number(config.measuredLines)||3)):Math.max(1,Number(chosenLines)||2);
  const footLines=chosenLines==='auto'?Math.max(2,Math.min(14,Number(config.footerLines)||4)):lineTarget;
- const footSpace=footerItems.length?44+footLines*23:0,customSpace=config.footer?32:0;
- const gridBottom=footer-48-footSpace-customSpace,limitY=style.header?Math.max(story?290:230,style.header*.78):story?640:430;
- const capacity=gridBottom-limitY-94,minRow=legendMode==='inline'?Math.max(95,65+lineTarget*15):76;
+ const footSpace=footerItems.length?Math.min(44+footLines*23,h*.28):0,customSpace=config.footer?32:0;
+ const gridBottom=footer-48-footSpace-customSpace,limitY=dim.wide?0:Math.min(h*.36,style.header?Math.max(story?290:230,style.header*.78):story?640:430);
+ const capacity=gridBottom-limitY-94,minRow=metrics.some(m=>m.scope)||legendMode==='inline'?Math.max(95,65+lineTarget*15):76;
  let cols=requested,normalRows=Math.ceil(rest.length/cols);
  const weight=featured.length?(rest.length?1.4:1):0;
  while(cols<Math.min(4,Math.max(1,n))&&capacity/Math.max(1,normalRows+weight)<minRow){cols++;normalRows=Math.ceil(rest.length/cols);}
  const units=Math.max(1,normalRows+weight),rows=normalRows+(featured.length?1:0);
- const desired=130+units*(legendMode==='inline'?125+lineTarget*24:136)+footSpace+customSpace+75;
- const panelH=Math.min(h-limitY,Math.max(story?530:420,desired)),panelY=style.header?Math.max(limitY,Math.min(story?style.header*1.35:style.header,h-panelH)):h-panelH;
+ const desired=130+units*(legendMode==='inline'||metrics.some(m=>m.scope)?125+lineTarget*24:136)+footSpace+customSpace+75;
+ const panelH=Math.min(h-limitY,Math.max(story?530:420,desired)),panelY=dim.wide?0:style.header?Math.max(limitY,Math.min(story?style.header*1.35:style.header,h-panelH)):h-panelH;
  const gridTop=panelY+94,rowH=(gridBottom-gridTop)/units,highlightH=featured.length?rowH*weight:0;
  return {cols,highlight,second,featured,rest,rows,panelY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace,customSpace,warning:rowH<(legendMode==='inline'?95:76)||n>12||cols!==requested};
 }
 async function createCard(p,period,story,parent,config){
- const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=story?1920:1350;
- const h=canvas.height,ctx=canvas.getContext('2d'),metrics=config.metrics,style=CARD_STYLES[config.style]||CARD_STYLES.classic,side=style.side;
+ const canvas=document.createElement('canvas'),dim=cardDimensions(story,config);canvas.width=dim.w;canvas.height=dim.h;
+ const h=dim.logicalHeight,ctx=canvas.getContext('2d'),metrics=config.metrics,style=CARD_STYLES[config.style]||CARD_STYLES.classic,side=dim.wide?null:style.side;
  await document.fonts.load('80px ProfileDisplay').catch(()=>{});
  const measure=(t,size)=>{ctx.font=size+'px Arial, sans-serif';return ctx.measureText(t).width;};
  const first=cardLayout(metrics,story,config),width=960/first.cols-20;
- const measuredLines=Math.max(1,...metrics.map(m=>cardLegendLines(m.legend,width,t=>measure(t,19)).length)),footerText=first.footerItems.join(config.footerGroup||config.legendFormat==='vertical'?'\n':' · ');
+ const measuredLines=Math.max(1,...metrics.map(m=>cardLegendLines([m.scope,m.legend].filter(Boolean).join('\n'),width,t=>measure(t,19)).length)),footerText=first.footerItems.join(config.footerGroup||config.legendFormat==='vertical'?'\n':' · ');
  const footerLines=cardLegendLines(footerText,960,t=>measure(t,19)).length;
  const layout=cardLayout(metrics,story,{...config,measuredLines,footerLines});
- const {cols,featured,rest,panelY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace}=layout;
+ const {cols,featured,rest,panelY:statsY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace}=layout,panelY=dim.wide?1350:statsY;
  const paper=config.paper||'#f2f0e7',darkPanel=(()=>{const rgb=paper.slice(1).match(/../g)?.map(x=>parseInt(x,16));return rgb?.length===3&&rgb[0]*.299+rgb[1]*.587+rgb[2]*.114<140})(),ink=darkPanel?'#f4f7fa':'#10161c',muted=darkPanel?'#c0cbd3':'#46515b';
  const bg=config.background||'#10161c',top=story?144:66;
  function type(value,x,y,size,color,width,display=false){
@@ -428,9 +461,17 @@ async function createCard(p,period,story,parent,config){
   truncated=truncated||fit.truncated;
  }
  const name=String(config.name||p.name||p.id).toUpperCase(),team=config.team||'',accent=config.color||teamColor(team);
- rect(0,0,1080,h,bg);
+ rect(0,0,canvas.width,canvas.height,bg);
+ ctx.save();if(dim.wide)ctx.scale(.8,.8);
  ctx.save();ctx.beginPath();ctx.rect(0,0,1080,panelY);ctx.clip();
- if(config.backgroundMode!=='solid'){const glow=ctx.createLinearGradient(0,panelY,1080,0);glow.addColorStop(0,bg);glow.addColorStop(1,accent);rect(0,0,1080,panelY,glow);}
+ const backgroundMode=config.backgroundMode||'gradient';
+ if(backgroundMode==='spotlight'){const glow=ctx.createRadialGradient(540,panelY*.35,0,540,panelY*.35,Math.max(700,panelY));glow.addColorStop(0,accent);glow.addColorStop(1,bg);rect(0,0,1080,panelY,glow);}
+ else if(backgroundMode==='split'){rect(0,0,1080,panelY,bg);rect(540,0,540,panelY,accent);}
+ else if(backgroundMode==='vertical'||backgroundMode==='horizontal'||backgroundMode==='gradient'){
+  const glow=backgroundMode==='vertical'?ctx.createLinearGradient(0,panelY,0,0):backgroundMode==='horizontal'?ctx.createLinearGradient(0,0,1080,0):ctx.createLinearGradient(0,panelY,1080,0);
+  glow.addColorStop(0,bg);glow.addColorStop(1,accent);rect(0,0,1080,panelY,glow);
+ }else if(backgroundMode==='editorial'){rect(0,0,1080,panelY,bg);ctx.globalAlpha=.65;ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(700,0);ctx.lineTo(1080,0);ctx.lineTo(1080,panelY);ctx.lineTo(410,panelY);ctx.closePath();ctx.fill();ctx.globalAlpha=1;}
+ if(config.backgroundPhoto){const image=await cardImage(config.backgroundPhoto);if(image){const scale=Math.max(1080/image.naturalWidth,panelY/image.naturalHeight),w=image.naturalWidth*scale,hh=image.naturalHeight*scale;ctx.drawImage(image,(1080-w)/2,(panelY-hh)/2,w,hh);rect(0,0,1080,panelY,'rgba(0,0,0,'+Math.min(.9,Math.max(0,Number(config.backgroundDim??45)/100))+')');}}
  if(config.watermark!==false)type(name,52,panelY*.55,side?220:380,'rgba(255,255,255,.12)',976,true);
  if(config.crestWatermark&&team){const crest=await cardImage(window.cffResolveTeamLogo?.(team));if(crest){const max=Math.min(panelY*.9,650),ratio=Math.min(max/crest.naturalWidth,max/crest.naturalHeight),w=crest.naturalWidth*ratio,hh=crest.naturalHeight*ratio;ctx.globalAlpha=.13;ctx.drawImage(crest,(1080-w)/2,(panelY-hh)/2,w,hh);ctx.globalAlpha=1;}}
  const source=config.photo||parent.querySelector('.profile-photo')?.src,photo=config.photoSize==='none'?null:await cardImage(source);
@@ -455,18 +496,19 @@ async function createCard(p,period,story,parent,config){
  const detail=[team,config.subtitle,config.careerSpan].filter(Boolean).join(' · ');
  if(detail)type(detail.toUpperCase(),textX,lineY-ns*.86-12,side?24:29,'white',textWidth);
  type(name,textX,lineY,ns,'white',textWidth,true);
- rect(0,panelY,1080,h-panelY,paper);
- type(String(config.heading||period.label).toUpperCase(),60,panelY+61,42,ink,960,true);
+ ctx.restore();ctx.save();if(dim.wide){ctx.translate(864,0);ctx.scale(1056/1080,1056/1080);}
+ rect(0,statsY,1080,h-statsY,paper);
+ type(String(config.heading||period.label).toUpperCase(),60,statsY+61,42,ink,960,true);
  const colW=960/cols;
  function metric(m,x,y,width,height,large=false){
   if(height<=0)return;
-  const inline=config.legendMode==='inline'&&!!m.legend,weight=({large:1.2,small:.78})[m.weight]||1;
+  const legend=[m.scope,config.legendMode==='inline'?m.legend:''].filter(Boolean).join('\n'),inline=!!legend,weight=({large:1.2,small:.78})[m.weight]||1;
   const labelSize=Math.min(25,height*(inline?.15:.19)),size=Math.min(large?140:98,height*(inline?.30:.57)*weight);
   type(m.value,x,y+size,size,ink,width,true);
   if(config.numbersOnly&&!inline)return;
   const labelY=y+size+labelSize*1.2;
   type(String(m.label).toUpperCase(),x,labelY,labelSize,muted,width);
-  if(inline)caption(m.legend,x,labelY+5,width,Math.max(0,y+height-labelY-9));
+  if(inline)caption(legend,x,labelY+5,width,Math.max(0,y+height-labelY-9));
  }
  if(featured.length){const fw=960/featured.length;featured.forEach((m,i)=>metric(m,60+i*fw,gridTop,fw-20,highlightH,true));}
  rest.forEach((m,i)=>{
@@ -479,12 +521,15 @@ async function createCard(p,period,story,parent,config){
   caption(footerItems.join(config.footerGroup||config.legendFormat==='vertical'?'\n':' · '),60,gridBottom+31,960,footSpace-33);
  }
  if(config.footer)type(config.footer,60,footer-44,19,muted,960);
- if(config.footerMode!=='none'){
-  const text=config.footerMode==='period'?period.label+' · centralfreefire.com.br':config.footerMode==='source'?'Fonte: acervo Central Free Fire':period.partial?'Dados disponíveis no acervo · centralfreefire.com.br':'centralfreefire.com.br';
-  type(text,60,footer,22,muted,960);
- }
+ // Branding is mandatory in every footer, with contrast and safe margins.
+ const brand='centralfreefire.com.br',footerMode=config.footerMode||'normal';
+ const text=footerMode==='period'?period.label+' · '+brand:footerMode==='source'?'Fonte: acervo · '+brand:footerMode==='normal'&&period.partial?'Dados disponíveis no acervo · '+brand:brand;
+ if(footerMode==='bar'){rect(0,footer-29,1080,44,bg);type(brand,60,footer,22,'#ffffff',960);}
+ else if(footerMode==='center'||footerMode==='right'){ctx.font='bold 22px Arial, sans-serif';const tw=ctx.measureText(brand).width;type(brand,footerMode==='center'?(1080-tw)/2:1020-tw,footer,22,muted,960);}
+ else type(text,60,footer,22,muted,960);
+ ctx.restore();
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('Não foi possível exportar.');
- return {blob,warning:layout.warning||truncated,truncated,filename:p.id+'-'+period.label.replace(/[^a-z0-9]+/gi,'-')+'-'+(story?'story':'feed')+'.png'};
+ return {blob,warning:layout.warning||truncated,truncated,filename:p.id+'-'+period.label.replace(/[^a-z0-9]+/gi,'-')+'-'+(config.format||(story?'story':'feed'))+'.png'};
 }
 // Coalesce quick edits and discard stale asynchronous renders.
 function cardPreviewQueue(render,{delay=160,setTimer=setTimeout,clearTimer=clearTimeout}={}){
@@ -496,7 +541,7 @@ function cardPreviewQueue(render,{delay=160,setTimer=setTimeout,clearTimer=clear
 const CARD_MODEL_KEY='cff:card-models:v1';
 function cardModels(){try{const x=JSON.parse(localStorage.getItem(CARD_MODEL_KEY)||'[]');return Array.isArray(x)?x.filter(m=>m&&typeof m.name==='string'&&m.settings&&Array.isArray(m.metrics)).slice(0,20):[]}catch{return []}}
 function share(parent,p,{standalone=false}={}){
- const fields=CARD_METRICS.map(([id,label],i)=>'<div class="pi-card-metric" data-card-metric="'+id+'"><input type="checkbox" aria-label="Exibir '+safe(label)+'" '+(i<3?'checked':'')+'><span class="pi-card-simple-name">'+safe(label)+'</span><span class="pi-card-simple-value" data-card-simple-value>—</span><input class="pi-card-advanced" data-card-label aria-label="Rótulo de '+safe(label)+'" maxlength="45" value="'+safe(label)+'"><input class="pi-card-advanced" data-card-value aria-label="Valor de '+safe(label)+'" maxlength="24" placeholder="Auto"><button class="pi-card-advanced" type="button" data-card-up aria-label="Subir '+safe(label)+'">↑</button><button class="pi-card-advanced" type="button" data-card-down aria-label="Descer '+safe(label)+'">↓</button><div class="pi-card-legend-row pi-card-advanced" hidden><label>Legenda <textarea data-card-legend maxlength="1000" rows="3" placeholder="Automática"></textarea></label><small data-card-legend-original></small><span><button type="button" data-card-edit-legend>Editar automática</button><button type="button" data-card-restore-legend>Restaurar</button></span><span><input type="checkbox" data-card-no-legend> Ocultar legenda</span><span>Peso do indicador <select data-card-weight><option value="normal">Médio</option><option value="large">Grande</option><option value="small">Pequeno</option></select></span></div></div>').join('');
+ const fields=CARD_METRICS.map(([id,label],i)=>'<div class="pi-card-metric" data-card-metric="'+id+'"><input type="checkbox" aria-label="Exibir '+safe(label)+'" '+(i<3?'checked':'')+'><span class="pi-card-simple-name">'+safe(label)+'</span><span class="pi-card-simple-value" data-card-simple-value>—</span><input class="pi-card-advanced" data-card-label aria-label="Rótulo de '+safe(label)+'" maxlength="45" value="'+safe(label)+'"><input class="pi-card-advanced" data-card-value aria-label="Valor de '+safe(label)+'" maxlength="24" placeholder="Auto"><button class="pi-card-advanced" type="button" data-card-up aria-label="Subir '+safe(label)+'">↑</button><button class="pi-card-advanced" type="button" data-card-down aria-label="Descer '+safe(label)+'">↓</button><button class="pi-card-scope-toggle" type="button" data-card-scope-toggle aria-label="Selecionar edições de '+safe(label)+'" aria-expanded="false" title="Selecionar edições">⋯</button><div class="pi-card-scope" data-card-scope hidden><small data-card-scope-summary></small><div class="pi-card-scope-actions"><button type="button" data-card-scope-all>Todas</button><button type="button" data-card-scope-none>Limpar</button><button type="button" data-card-scope-copy>Aplicar aos marcados</button></div><div data-card-scope-options></div></div><div class="pi-card-legend-row pi-card-advanced" hidden><label>Legenda <textarea data-card-legend maxlength="1000" rows="3" placeholder="Automática"></textarea></label><small data-card-legend-original></small><span><button type="button" data-card-edit-legend>Editar automática</button><button type="button" data-card-restore-legend>Restaurar</button></span><span><input type="checkbox" data-card-no-legend> Ocultar legenda</span><span>Peso do indicador <select data-card-weight><option value="normal">Médio</option><option value="large">Grande</option><option value="small">Pequeno</option></select></span></div></div>').join('');
  const detail=(label,body,open=false)=>'<details class="pi-card-metrics" '+(open?'open':'')+'><summary>'+label+'</summary><div class="pi-card-detail">'+body+'</div></details>';
  const select=(key,items)=>'<select data-card-'+key+'>'+items.map(([v,t])=>'<option value="'+safe(v)+'">'+safe(t)+'</option>').join('')+'</select>';
  const range=(key,label,min,max,val)=>'<label>'+label+' <output data-card-output="'+key+'">'+val+'</output><input type="range" data-card-'+key+' min="'+min+'" max="'+max+'" value="'+val+'"></label>';
@@ -504,19 +549,19 @@ function share(parent,p,{standalone=false}={}){
  const textInput=(key,label,max,placeholder='')=>'<label>'+label+'<input data-card-'+key+' maxlength="'+max+'" placeholder="'+safe(placeholder)+'"></label>';
  const modeHtml='<div class="pi-card-mode" role="group" aria-label="Modo de edição"><button type="button" data-card-edit-mode="simple" aria-pressed="true">Simples</button><button type="button" data-card-edit-mode="advanced" aria-pressed="false">Avançado</button></div><small class="pi-card-mode-help" data-card-mode-help>Escolha o estilo e marque os dados que quer na arte.</small>';
  const configHtml=modeHtml+detail('Modelos', '<label>Modelo por objetivo'+select('preset',[['','Personalizado'],...Object.entries(CARD_PRESETS).map(([k,v])=>[k,v.label])])+'</label><button type="button" data-card-smart>Montar card automaticamente</button><label>Meus modelos<select data-card-model><option value="">Selecionar</option></select></label>'+textInput('model-name','Nome do modelo',45,'Ex.: Lendas da LBFF')+'<div class="pi-card-actions"><button type="button" data-card-save-model>Salvar modelo</button><button type="button" data-card-delete-model>Excluir</button></div><small>Os modelos ficam neste navegador e reaproveitam os dados automáticos de cada jogador.</small>',true)
- +detail('Informações','<label>Período<select data-card-period>'+options(cardPeriods(p).map(r=>r.label))+'</select></label><label>Formato'+select('format',[['feed','Feed · 4:5'],['story','Story · 9:16']])+'</label><label>Nome no card<input data-card-name maxlength="60" value="'+safe(p.name)+'"></label>'+textInput('heading','Título da seção',50,'Automático')+textInput('subtitle','Subtítulo',70,'Ex.: Lenda do competitivo')+'<label>Período da carreira'+select('span-mode',[['none','Oculto'],['auto','Anos registrados'],['custom','Personalizado']])+'</label><label data-card-span-custom hidden>Período personalizado<input data-card-span maxlength="30"></label><label>Equipe'+select('team',[['auto','Equipe atual (se confirmada)'],['none','Sem equipe'],['period','Equipe da edição'],['custom','Personalizar']])+'</label><label data-card-team-custom hidden>Nome da equipe<input data-card-team-name maxlength="65"></label><small data-card-team-status></small>',true)
+ +detail('Informações','<label>Período<select data-card-period>'+options(cardPeriods(p).map(r=>r.label))+'</select></label><label>Formato'+select('format',Object.entries(CARD_FORMATS).map(([k,f])=>[k,f.label]))+'</label><label>Nome no card<input data-card-name maxlength="60" value="'+safe(p.name)+'"></label>'+textInput('heading','Título da seção',50,'Automático')+textInput('subtitle','Subtítulo',70,'Ex.: Lenda do competitivo')+'<label>Período da carreira'+select('span-mode',[['none','Oculto'],['auto','Anos registrados'],['custom','Personalizado']])+'</label><label data-card-span-custom hidden>Período personalizado<input data-card-span maxlength="30"></label><label>Equipe'+select('team',[['auto','Equipe atual (se confirmada)'],['none','Sem equipe'],['period','Equipe da edição'],['custom','Personalizar']])+'</label><label data-card-team-custom hidden>Nome da equipe<input data-card-team-name maxlength="65"></label><small data-card-team-status></small>',true)
  +detail('Indicadores e conquistas','<p>Marque os indicadores que deseja incluir. Dados indisponíveis aparecem como —.</p><label>Legendas das conquistas'+select('legend-mode',[['none','Sem legendas'],['inline','Abaixo do indicador'],['footer','No rodapé']])+'</label><label class="pi-card-advanced">Organização das conquistas'+select('legend-format',[['vertical','Uma conquista por linha'],['compact','Separadas por ponto'],['text','Texto corrido'],['manual','Manual / texto original']])+'</label><label class="pi-card-advanced">Máximo de linhas'+select('legend-lines',[['auto','Automático (ajustar para caber)'],['1','1 linha'],['2','2 linhas'],['3','3 linhas'],['4','4 linhas']])+'</label>'+check('short-legend','Usar nomes curtos automaticamente')+check('footer-group','Agrupar legendas do rodapé por indicador')+'<small class="pi-card-advanced">Uma conquista por linha separa os títulos automaticamente. Use Enter para editar manualmente. Os valores não mudam.</small><div class="pi-card-metric-head pi-card-advanced"><span></span><span>Rótulo</span><span>Valor</span><span>Ordem</span></div><div data-card-metrics>'+fields+'</div>',true)
  +detail('Foto','<label>Foto só para este card<input type="file" data-card-photo accept="image/png,image/jpeg,image/webp,image/avif"></label><button type="button" data-card-photo-reset>Usar foto do perfil</button>'+ '<label>Tamanho da foto'+select('photo-size',[['auto','Automático'],['large','Grande'],['medium','Média'],['small','Pequena'],['none','Sem foto']])+'</label><label>Posição da foto'+select('photo-position',[['auto','Automática'],['center','Centro'],['left','Esquerda'],['right','Direita']])+'</label>'+range('scale','Escala da foto (%)',50,200,100)+range('x','Posição horizontal',-70,70,0)+range('y','Posição vertical',-70,70,0)+range('fade','Degradê inferior (%)',0,100,100))
- +detail('Aparência','<label>Estilo visual'+select('style',Object.entries(CARD_STYLES).map(([k,v])=>[k,v.label]))+'</label><label>Fundo'+select('background-mode',[['gradient','Degradê com cor de destaque'],['solid','Cor lisa']])+'</label><label>Cor de destaque'+select('color-mode',[['auto','Automática'],['custom','Personalizar']])+'</label><input type="color" data-card-color value="#208aaa" aria-label="Cor de destaque" hidden><label>Segunda cor do fundo<input type="color" data-card-background value="#10161c"></label><label>Cor do painel<input type="color" data-card-paper value="#f2f0e7"></label>'+range('name-size','Tamanho do nickname',66,180,157)+check('watermark','Nickname em marca d’água',true)+check('crest-watermark','Escudo grande transparente')+check('team-logo','Escudo da equipe')+check('event-logo','Logo da competição')+'<label data-card-event-wrap hidden>Competição do escudo<select data-card-event><option value="">Selecionar</option>'+[...new Set(yearRows(p).map(r=>r.name))].map(n=>'<option value="'+safe(n)+'">'+safe(n)+'</option>').join('')+'</select></label>')
- +detail('Layout','<label>Colunas'+select('columns',[['0','Automático'],['1','1 coluna'],['2','2 colunas'],['3','3 colunas'],['4','4 colunas']])+'</label><label>Destaque principal<select data-card-highlight><option value="">Sem destaque</option>'+CARD_METRICS.map(([id,label])=>'<option value="'+id+'">'+safe(label)+'</option>').join('')+'</select></label><label>Segundo destaque<select data-card-highlight2><option value="">Sem destaque</option>'+CARD_METRICS.map(([id,label])=>'<option value="'+id+'">'+safe(label)+'</option>').join('')+'</select></label>'+check('numbers-only','Modo só números (sem rótulo quando não há legenda)')+check('separators','Mini divisórias entre linhas')+'<label>Rodapé'+select('footer-mode',[['normal','Normal'],['period','Recorte temporal'],['source','Fonte dos dados'],['none','Sem assinatura padrão']])+'</label>'+textInput('footer','Rodapé personalizado',120,'Opcional')+'<small>O painel se ajusta à quantidade de indicadores. Prefira poucos destaques para preservar a foto.</small>');
+ +detail('Aparência','<label>Estilo visual'+select('style',Object.entries(CARD_STYLES).map(([k,v])=>[k,v.label]))+'</label><label>Fundo'+select('background-mode',[['gradient','Degradê diagonal'],['vertical','Degradê vertical'],['horizontal','Degradê horizontal'],['spotlight','Iluminação central'],['split','Duas cores em blocos'],['editorial','Recorte editorial'],['solid','Cor lisa']])+'</label><label class="pi-card-advanced">Imagem de fundo<input type="file" data-card-background-photo accept="image/png,image/jpeg,image/webp,image/avif"></label><button class="pi-card-advanced" type="button" data-card-background-reset>Remover imagem de fundo</button>'+range('background-dim','Escurecer imagem de fundo (%)',0,90,45)+'<label>Cor de destaque'+select('color-mode',[['auto','Automática'],['custom','Personalizar']])+'</label><input type="color" data-card-color value="#208aaa" aria-label="Cor de destaque" hidden><label>Segunda cor do fundo<input type="color" data-card-background value="#10161c"></label><label>Cor do painel<input type="color" data-card-paper value="#f2f0e7"></label>'+range('name-size','Tamanho do nickname',66,180,157)+check('watermark','Nickname em marca d’água',true)+check('crest-watermark','Escudo grande transparente')+check('team-logo','Escudo da equipe')+check('event-logo','Logo da competição')+'<label data-card-event-wrap hidden>Competição do escudo<select data-card-event><option value="">Selecionar</option>'+[...new Set(yearRows(p).map(r=>r.name))].map(n=>'<option value="'+safe(n)+'">'+safe(n)+'</option>').join('')+'</select></label>')
+ +detail('Layout','<label>Colunas'+select('columns',[['0','Automático'],['1','1 coluna'],['2','2 colunas'],['3','3 colunas'],['4','4 colunas']])+'</label><label>Destaque principal<select data-card-highlight><option value="">Sem destaque</option>'+CARD_METRICS.map(([id,label])=>'<option value="'+id+'">'+safe(label)+'</option>').join('')+'</select></label><label>Segundo destaque<select data-card-highlight2><option value="">Sem destaque</option>'+CARD_METRICS.map(([id,label])=>'<option value="'+id+'">'+safe(label)+'</option>').join('')+'</select></label>'+check('numbers-only','Modo só números (sem rótulo quando não há legenda)')+check('separators','Mini divisórias entre linhas')+'<label>Rodapé'+select('footer-mode',[['normal','Normal'],['period','Recorte temporal'],['source','Fonte dos dados'],['minimal','Apenas endereço'],['center','Endereço centralizado'],['right','Endereço à direita'],['bar','Faixa de cor']])+'</label>'+textInput('footer','Rodapé personalizado',120,'Opcional')+'<small>O painel se ajusta à quantidade de indicadores. Prefira poucos destaques para preservar a foto.</small>');
  parent.insertAdjacentHTML('beforeend',section('Card do jogador','<div class="pi-controls pi-card-editor" data-edit-mode="simple">'+configHtml+'<button type="button" data-card-reset>Restaurar padrão</button><button type="button" data-card-preview>Ver prévia</button><button type="button" data-card-download disabled>Baixar PNG</button><button type="button" data-card-share hidden>Compartilhar</button></div><div class="pi-card-preview" hidden><img alt="Prévia do card do jogador"></div><p class="pi-card-status" role="status"></p>'));
  const panel=parent.lastElementChild;panel.id='player-card';const $=s=>panel.querySelector(s),get=k=>$('[data-card-'+k+']'),val=k=>get(k).value,on=k=>get(k).checked,period=get('period'),format=get('format'),preview=get('preview'),download=get('download'),shareButton=get('share'),box=$('.pi-card-preview'),image=box.querySelector('img'),status=$('[role=status]'),list=get('metrics'),teamMode=get('team');
- const settingKeys=['format','heading','team','color-mode','color','background','paper','scale','x','y','fade','name-size','watermark','team-logo','event-logo','columns','highlight','legend-mode','span-mode','subtitle','footer','event','style','legend-lines','legend-format','short-legend','footer-group','photo-size','photo-position','background-mode','crest-watermark','highlight2','numbers-only','separators','footer-mode'];
- let result=null,url=null,photoURL=null,extra={},extraKey='';
+ const settingKeys=['format','heading','team','color-mode','color','background','paper','scale','x','y','fade','name-size','watermark','team-logo','event-logo','columns','highlight','legend-mode','span-mode','subtitle','footer','event','style','legend-lines','legend-format','short-legend','footer-group','photo-size','photo-position','background-mode','crest-watermark','highlight2','numbers-only','separators','footer-mode','background-dim'];
+ let result=null,url=null,photoURL=null,backgroundURL=null,extra={},extraKey='';let scopes={};
  const actions=document.createElement('div');actions.className='pi-card-preview-actions';box.append(actions);actions.append(download,shareButton);
  const editor=panel.querySelector('.pi-card-editor'),modeHelp=get('mode-help');
  // Hide advanced controls without resetting their values, even when a model is loaded.
- const advancedKeys=['model-name','save-model','delete-model','name','heading','subtitle','span-mode','span-custom','team-custom','short-legend','footer-group','photo-position','scale','x','y','fade','background-mode','color-mode','color','background','paper','name-size','watermark','crest-watermark','team-logo','event-logo','event-wrap','columns','highlight','highlight2','numbers-only','separators','footer-mode','footer'];
+ const advancedKeys=['model-name','save-model','delete-model','name','heading','subtitle','span-mode','span-custom','team-custom','short-legend','footer-group','photo-position','scale','x','y','fade','background-dim','color-mode','color','background','paper','name-size','watermark','crest-watermark','team-logo','event-logo','event-wrap','columns','highlight','highlight2','numbers-only','separators','footer-mode','footer'];
  for(const key of advancedKeys){const control=get(key);if(control)(control.closest('label')||control).classList.add('pi-card-advanced');}
  get('save-model').parentElement.classList.add('pi-card-advanced');
  get('columns').closest('details').classList.add('pi-card-advanced');
@@ -533,11 +578,30 @@ function share(parent,p,{standalone=false}={}){
  const checkedRows=()=>[...list.children].filter(row=>row.querySelector('input[type=checkbox]').checked);
  const activeIds=()=>checkedRows().map(row=>row.dataset.cardMetric);
  const autoSpan=()=>{const years=yearRows(p).map(r=>r.year).filter(Number.isInteger);return years.length?(Math.min(...years)===Math.max(...years)?String(years[0]):Math.min(...years)+'–'+Math.max(...years)):''};
- const detailData=()=>cardDetails(selected(),latestTitles,extraKey===selected().label+'|'+activeIds().sort().join(',')?extra:{});
+ const scopeKey=()=>JSON.stringify([selected().label,activeIds().sort().map(id=>[id,scopes[id]??null])]);
+ const detailData=()=>cardMetricDetails(selected(),latestTitles,scopes,extraKey===scopeKey()?extra:{});
+ const selectedScopeOptions=()=>cardScopeOptions(selected(),latestTitles);
+ function refreshScope(row,options){
+  const id=row.dataset.cardMetric,box=row.querySelector('[data-card-scope]'),toggle=row.querySelector('[data-card-scope-toggle]'),selection=scopes[id],picked=selection==null?options:options.filter(o=>selection.includes(o.key));
+  toggle.hidden=id==='historicalRank'||id==='custom';
+  toggle.classList.toggle('is-filtered',selection!=null);
+  toggle.title=selection==null?'Todas as edições':'Recorte: '+picked.map(o=>o.name).join(', ');
+  toggle.setAttribute('aria-label',(selection==null?'Todas as edições; selecionar recorte':'Editar recorte')+' — '+CARD_METRICS.find(m=>m[0]===id)[1]);
+  if(box.hidden)return;
+  box.querySelector('[data-card-scope-summary]').textContent=selection==null?'Todas as edições do período selecionado':picked.length+' de '+options.length+' edições selecionadas';
+  const target=box.querySelector('[data-card-scope-options]'),key=JSON.stringify(options);
+  if(target.dataset.optionsKey!==key){target.dataset.optionsKey=key;target.innerHTML=options.length?options.map(o=>'<label><input type="checkbox" data-card-edition value="'+safe(o.key)+'"> '+safe(o.name)+'</label>').join(''):'<small>Sem edições disponíveis neste período.</small>';}
+  for(const cb of target.querySelectorAll('[data-card-edition]'))cb.checked=selection==null||selection.includes(cb.value);
+ }
+ async function loadCardExtras(choice,ids){
+  const result={all:await cardExtra(p,choice,ids.filter(id=>scopes[id]==null))};
+  await Promise.all(ids.filter(id=>scopes[id]!=null&&['bestDay','bestDrop','runnersUp','podiums','finals'].includes(id)).map(async id=>{const scoped=cardScopedPeriod(choice,latestTitles,scopes[id]);result[id]=await cardExtra(p,scoped.period,[id]);}));
+  return result;
+ }
  const automaticLegend=(id,original)=>formatCardLegend(id,original,{mode:val('legend-format'),short:on('short-legend')});
  function refresh(){
-  const {values,legends}=detailData();
-  for(const row of list.children){const id=row.dataset.cardMetric;row.querySelector('[data-card-value]').placeholder=values[id]??'—';row.querySelector('[data-card-simple-value]').textContent=row.querySelector('[data-card-value]').value.trim()||values[id]||'—';row.querySelector('.pi-card-simple-name').textContent=row.querySelector('[data-card-label]').value.trim()||CARD_METRICS.find(x=>x[0]===id)[1];const original=legends[id]||'';row.querySelector('[data-card-legend]').placeholder=automaticLegend(id,original)||'Automática';row.querySelector('[data-card-legend-original]').textContent=original?'Original: '+original:'Sem legenda automática';row.querySelector('[data-card-legend-original]').title=original;row.querySelector('.pi-card-legend-row').hidden=!row.querySelector('input[type=checkbox]').checked;}
+  const {values,legends}=detailData(),scopeOptions=selectedScopeOptions();
+  for(const row of list.children){const id=row.dataset.cardMetric;refreshScope(row,scopeOptions);row.querySelector('[data-card-value]').placeholder=values[id]??'—';row.querySelector('[data-card-simple-value]').textContent=row.querySelector('[data-card-value]').value.trim()||values[id]||'—';row.querySelector('.pi-card-simple-name').textContent=row.querySelector('[data-card-label]').value.trim()||CARD_METRICS.find(x=>x[0]===id)[1];const original=legends[id]||'';row.querySelector('[data-card-legend]').placeholder=automaticLegend(id,original)||'Automática';row.querySelector('[data-card-legend-original]').textContent=original?'Original: '+original:'Sem legenda automática';row.querySelector('[data-card-legend-original]').title=original;row.querySelector('.pi-card-legend-row').hidden=!row.querySelector('input[type=checkbox]').checked;}
   get('team-custom').hidden=teamMode.value!=='custom';get('color').hidden=val('color-mode')!=='custom';get('span-custom').hidden=val('span-mode')!=='custom';get('event-wrap').hidden=!on('event-logo');
   get('team-status').textContent=team()?'Equipe no card: '+team():'O card ficará sem nome de equipe.';
   for(const out of panel.querySelectorAll('[data-card-output]'))out.value=val(out.dataset.cardOutput);
@@ -549,11 +613,11 @@ function share(parent,p,{standalone=false}={}){
   if(!queue.current(token)||!panel.open)return;pending();
   try{
    await enrich(p);await window.CFF_LOAD_PLAYER_TITLES?.();if(!queue.current(token))return;
-   const choice=selected(),ids=activeIds(),key=choice.label+'|'+ids.slice().sort().join(',');
-   if(extraKey!==key){const nextExtra=await cardExtra(p,choice,ids);if(!queue.current(token))return;extra=nextExtra;extraKey=key;}
+   const choice=selected(),ids=activeIds(),key=scopeKey();
+   if(extraKey!==key){const nextExtra=await loadCardExtras(choice,ids);if(!queue.current(token))return;extra=nextExtra;extraKey=key;}
    refresh();
-   const {values,legends}=detailData(),metrics=checkedRows().map(row=>{const id=row.dataset.cardMetric;return{id,label:row.querySelector('[data-card-label]').value.trim()||CARD_METRICS.find(x=>x[0]===id)[1],value:row.querySelector('[data-card-value]').value.trim()||values[id]||'—',weight:row.querySelector('[data-card-weight]').value,legend:row.querySelector('[data-card-no-legend]').checked?'':formatCardLegend(id,legends[id],{mode:val('legend-format'),short:on('short-legend'),manual:row.querySelector('[data-card-legend]').value})}});
-   const next=await createCard(p,choice,format.value==='story',parent,{name:val('name'),heading:val('heading'),team:team(),color:val('color-mode')==='custom'?val('color'):null,photo:photoURL,metrics,legendMode:val('legend-mode'),legendLines:val('legend-lines'),legendFormat:val('legend-format'),style:val('style'),photoSize:val('photo-size'),photoPosition:val('photo-position'),backgroundMode:val('background-mode'),crestWatermark:on('crest-watermark'),highlight2:val('highlight2'),numbersOnly:on('numbers-only'),separators:on('separators'),footerMode:val('footer-mode'),footerGroup:on('footer-group'),columns:val('columns'),highlight:val('highlight'),scale:val('scale'),x:val('x'),y:val('y'),fade:val('fade'),nameSize:val('name-size'),background:val('background'),paper:val('paper'),subtitle:val('subtitle'),careerSpan:val('span-mode')==='auto'?autoSpan():val('span-mode')==='custom'?val('span'):'',footer:val('footer'),watermark:on('watermark'),teamLogo:on('team-logo'),eventLogo:on('event-logo'),event:val('event')|| (choice.rows?.length===1?choice.rows[0].name:'')});
+   const {values,legends,captions,partial}=detailData(),metrics=checkedRows().map(row=>{const id=row.dataset.cardMetric;return{id,label:row.querySelector('[data-card-label]').value.trim()||CARD_METRICS.find(x=>x[0]===id)[1],value:row.querySelector('[data-card-value]').value.trim()||values[id]||'—',weight:row.querySelector('[data-card-weight]').value,scope:captions[id]||'',legend:row.querySelector('[data-card-no-legend]').checked?'':formatCardLegend(id,legends[id],{mode:val('legend-format'),short:on('short-legend'),manual:row.querySelector('[data-card-legend]').value})}});
+   const next=await createCard(p,{...choice,partial:choice.partial||partial},format.value==='story',parent,{format:format.value,backgroundPhoto:backgroundURL,backgroundDim:val('background-dim'),name:val('name'),heading:val('heading'),team:team(),color:val('color-mode')==='custom'?val('color'):null,photo:photoURL,metrics,legendMode:val('legend-mode'),legendLines:val('legend-lines'),legendFormat:val('legend-format'),style:val('style'),photoSize:val('photo-size'),photoPosition:val('photo-position'),backgroundMode:val('background-mode'),crestWatermark:on('crest-watermark'),highlight2:val('highlight2'),numbersOnly:on('numbers-only'),separators:on('separators'),footerMode:val('footer-mode'),footerGroup:on('footer-group'),columns:val('columns'),highlight:val('highlight'),scale:val('scale'),x:val('x'),y:val('y'),fade:val('fade'),nameSize:val('name-size'),background:val('background'),paper:val('paper'),subtitle:val('subtitle'),careerSpan:val('span-mode')==='auto'?autoSpan():val('span-mode')==='custom'?val('span'):'',footer:val('footer'),watermark:on('watermark'),teamLogo:on('team-logo'),eventLogo:on('event-logo'),event:val('event')|| (choice.rows?.length===1?choice.rows[0].name:'')});
    if(!queue.current(token))return;const nextURL=URL.createObjectURL(next.blob);
    try{const decoded=new Image();decoded.src=nextURL;await decoded.decode();if(!queue.current(token)){URL.revokeObjectURL(nextURL);return;}}catch(error){URL.revokeObjectURL(nextURL);throw error;}
    const previousURL=url;url=nextURL;image.src=url;box.hidden=false;result=next;if(previousURL)URL.revokeObjectURL(previousURL);
@@ -564,8 +628,8 @@ function share(parent,p,{standalone=false}={}){
  function modelsUI(){const chosen=val('model');get('model').innerHTML='<option value="">Selecionar</option>'+cardModels().map((m,i)=>'<option value="'+i+'">'+safe(m.name)+'</option>').join('');if([...get('model').options].some(o=>o.value===chosen))get('model').value=chosen;}
  function capture(){return {settings:Object.fromEntries(settingKeys.map(k=>[k,get(k).type==='checkbox'?on(k):val(k)])),metrics:[...list.children].map(row=>({id:row.dataset.cardMetric,checked:row.querySelector('input[type=checkbox]').checked,label:row.querySelector('[data-card-label]').value,weight:row.querySelector('[data-card-weight]').value,hideLegend:row.querySelector('[data-card-no-legend]').checked}))};}
  function applyModel(m){
-  for(const k of settingKeys){const v=m.settings[k]??defaults.settings[k],el=get(k);if(v===undefined)continue;if(el.type==='checkbox')el.checked=!!v;else el.value=v;}
-  list.innerHTML=fields;for(const item of m.metrics){const row=[...list.children].find(r=>r.dataset.cardMetric===item.id);if(!row)continue;row.querySelector('input[type=checkbox]').checked=!!item.checked;row.querySelector('[data-card-label]').value=String(item.label||CARD_METRICS.find(x=>x[0]===item.id)[1]).slice(0,45);row.querySelector('[data-card-no-legend]').checked=!!item.hideLegend;row.querySelector('[data-card-weight]').value=['normal','large','small'].includes(item.weight)?item.weight:'normal';list.append(row);}
+  for(const k of settingKeys){const v=m.settings[k]??defaults.settings[k],el=get(k);if(v===undefined)continue;if(el.type==='checkbox')el.checked=!!v;else{el.value=v;if(el.tagName==='SELECT'&&el.selectedIndex<0)el.value=defaults.settings[k];}}
+  scopes={};list.innerHTML=fields;for(const item of m.metrics){const row=[...list.children].find(r=>r.dataset.cardMetric===item.id);if(!row)continue;row.querySelector('input[type=checkbox]').checked=!!item.checked;row.querySelector('[data-card-label]').value=String(item.label||CARD_METRICS.find(x=>x[0]===item.id)[1]).slice(0,45);row.querySelector('[data-card-no-legend]').checked=!!item.hideLegend;row.querySelector('[data-card-weight]').value=['normal','large','small'].includes(item.weight)?item.weight:'normal';list.append(row);}
   if(val('team')==='custom')get('team').value='auto';if(val('span-mode')==='custom')get('span-mode').value='auto';get('name').value=p.name;get('span').value='';get('team-name').value='';dirty();
  }
  const defaults=capture();
@@ -575,11 +639,25 @@ function share(parent,p,{standalone=false}={}){
  get('save-model').onclick=()=>{const name=val('model-name').trim();if(!name){status.textContent='Informe o nome do modelo.';return;}try{const all=cardModels().filter(m=>m.name!==name);all.unshift({name,...capture()});localStorage.setItem(CARD_MODEL_KEY,JSON.stringify(all.slice(0,20)));modelsUI();get('model').value='0';status.textContent='Modelo salvo neste navegador.';}catch{status.textContent='Não foi possível salvar o modelo no navegador.';}};
  get('delete-model').onclick=()=>{if(val('model')==='')return;try{const all=cardModels();all.splice(Number(val('model')),1);localStorage.setItem(CARD_MODEL_KEY,JSON.stringify(all));get('model').value='';modelsUI();status.textContent='Modelo removido.';}catch{status.textContent='Não foi possível remover o modelo.';}};
  panel.addEventListener('input',e=>{if(e.target.matches('textarea,input:not([type=file]):not([type=checkbox])')&&!e.target.matches('[data-card-model-name]'))dirty()});
- panel.addEventListener('change',e=>{if(e.target===teamMode&&teamMode.value==='custom')setMode('advanced');if(e.target.matches('select,input[type=checkbox]')&&!e.target.matches('[data-card-preset],[data-card-model]'))dirty()});
- list.addEventListener('click',e=>{const row=e.target.closest('[data-card-metric]');if(!row)return;if(e.target.matches('[data-card-edit-legend]')){row.querySelector('[data-card-legend]').value=automaticLegend(row.dataset.cardMetric,detailData().legends[row.dataset.cardMetric]);if(val('legend-mode')==='none')get('legend-mode').value='inline';row.querySelector('[data-card-legend]').focus();dirty();return;}if(e.target.matches('[data-card-restore-legend]')){row.querySelector('[data-card-legend]').value='';row.querySelector('[data-card-no-legend]').checked=false;dirty();return;}if(e.target.matches('[data-card-up]')&&row.previousElementSibling)list.insertBefore(row,row.previousElementSibling);else if(e.target.matches('[data-card-down]')&&row.nextElementSibling)list.insertBefore(row.nextElementSibling,row);else return;dirty()});
+ panel.addEventListener('change',e=>{
+  if(e.target.matches('[data-card-edition]')){const row=e.target.closest('[data-card-metric]'),id=row.dataset.cardMetric,options=selectedScopeOptions(),chosen=[...row.querySelectorAll('[data-card-edition]:checked')].map(c=>c.value);scopes[id]=chosen.length===options.length?null:chosen;dirty();return;}
+  if(e.target===period){scopes={};}
+  if(e.target===teamMode&&teamMode.value==='custom')setMode('advanced');if(e.target.matches('select,input[type=checkbox]')&&!e.target.matches('[data-card-preset],[data-card-model]'))dirty()});
+ list.addEventListener('click',e=>{const row=e.target.closest('[data-card-metric]');if(!row)return;
+  const id=row.dataset.cardMetric,scopeBox=row.querySelector('[data-card-scope]'),toggle=row.querySelector('[data-card-scope-toggle]');
+  if(e.target.matches('[data-card-scope-toggle]')){const opening=scopeBox.hidden;for(const other of list.children){other.querySelector('[data-card-scope]').hidden=true;other.querySelector('[data-card-scope-toggle]').setAttribute('aria-expanded','false');}scopeBox.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));refreshScope(row,selectedScopeOptions());return;}
+  if(e.target.matches('[data-card-scope-all],[data-card-scope-none],[data-card-scope-copy]')){
+   if(e.target.matches('[data-card-scope-all]'))scopes[id]=null;
+   else if(e.target.matches('[data-card-scope-none]'))scopes[id]=[];
+   else for(const other of activeIds())if(!['custom','historicalRank'].includes(other))scopes[other]=scopes[id]==null?null:[...scopes[id]];
+   dirty();return;
+  }
+  if(e.target.matches('[data-card-edit-legend]')){row.querySelector('[data-card-legend]').value=automaticLegend(row.dataset.cardMetric,detailData().legends[row.dataset.cardMetric]);if(val('legend-mode')==='none')get('legend-mode').value='inline';row.querySelector('[data-card-legend]').focus();dirty();return;}if(e.target.matches('[data-card-restore-legend]')){row.querySelector('[data-card-legend]').value='';row.querySelector('[data-card-no-legend]').checked=false;dirty();return;}if(e.target.matches('[data-card-up]')&&row.previousElementSibling)list.insertBefore(row,row.previousElementSibling);else if(e.target.matches('[data-card-down]')&&row.nextElementSibling)list.insertBefore(row.nextElementSibling,row);else return;dirty()});
+ get('background-photo').onchange=e=>{if(backgroundURL)URL.revokeObjectURL(backgroundURL);backgroundURL=e.target.files[0]?URL.createObjectURL(e.target.files[0]):null;dirty()};
+ get('background-reset').onclick=()=>{if(backgroundURL)URL.revokeObjectURL(backgroundURL);backgroundURL=null;get('background-photo').value='';dirty()};
  get('photo').onchange=e=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=e.target.files[0]?URL.createObjectURL(e.target.files[0]):null;dirty()};
  get('photo-reset').onclick=()=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;get('photo').value='';dirty()};
- get('reset').onclick=()=>{get('preset').value='';get('model').value='';applyModel(defaults);period.value='0';if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;get('photo').value='';dirty()};
+ get('reset').onclick=()=>{get('preset').value='';get('model').value='';applyModel(defaults);period.value='0';if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;get('photo').value='';if(backgroundURL)URL.revokeObjectURL(backgroundURL);backgroundURL=null;get('background-photo').value='';dirty()};
  preview.onclick=()=>schedule(true);
  download.onclick=()=>{if(!result||!url)return;const a=document.createElement('a');a.href=url;a.download=result.filename;a.click()};
  shareButton.onclick=async()=>{if(!result)return;try{await navigator.share({files:[new File([result.blob],result.filename,{type:'image/png'})],title:p.name+' · Central Free Fire'});}catch(e){if(e.name!=='AbortError')status.textContent='Não foi possível compartilhar. Use Baixar PNG.';}};
@@ -624,7 +702,7 @@ function mount(parent,p,teamHref){
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
 function mountCard(parent,p,teamHref){cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};return share(parent,p,{standalone:true});}
-window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardLayout,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
+window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();active.refreshCard?.();
  const hero=active.parent.querySelector('.profile-hero');let mark=hero?.querySelector('.pi-watermark');
