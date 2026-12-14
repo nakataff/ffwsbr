@@ -119,7 +119,7 @@ function mount(api,projects){
    complete.onclick=()=>{api.completeTask(t,finished?'todo':'done');render();};edit.onclick=()=>editMission(t);
    const archive=e('button','small-btn',isArchived?'↶ Restaurar':'Arquivar'),remove=e('button','small-btn ffcp-danger','Excluir');archive.type=remove.type='button';
    archive.onclick=()=>{api.update(t,{ffcp:meta({...t.ffcp,source:isArchived?'ffcp':'archived'})},isArchived?'Missão restaurada':'Missão arquivada');render();};
-   remove.onclick=async()=>{if(!confirm('Excluir permanentemente a missão “'+t.title+'”? Esta ação não poderá ser desfeita.'))return;const next=api.copy(state());next.tasks=next.tasks.filter(item=>item.id!==t.id);try{await api.replace(next);render();}catch(err){preview.textContent='Erro ao excluir missão: '+err.message;}};
+   remove.onclick=async()=>{if(!confirm('Excluir permanentemente a missão “'+t.title+'”? Esta ação não poderá ser desfeita.'))return;try{await api.deleteTask(t.id);render();}catch(err){preview.textContent='Erro ao excluir missão: '+err.message;}};
    if(isArchived)complete.disabled=true;actions.append(complete,edit,archive,remove);head.append(caption,actions);card.append(head);
    const tags=e('div','ffcp-meta');if(t.ffcp?.hashtags)tags.append(pill(t.ffcp.hashtags));if(t.ffcp?.code)tags.append(pill('Códiguin: '+t.ffcp.code));if(t.ffcp?.items)tags.append(e('p','ffcp-items','Itens: '+t.ffcp.items));card.append(tags);
    if(t.note){const details=e('details','ffcp-instructions'),toggle=e('summary','','Ver instruções completas'),body=e('p','',t.note);details.append(toggle,body);card.append(details);}

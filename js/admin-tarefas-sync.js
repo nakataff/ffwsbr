@@ -2,7 +2,7 @@
   'use strict';
   const clone = value => JSON.parse(JSON.stringify(value));
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  const lists = ['tasks', 'templates', 'notes', 'usefulLinks', 'dailyPosts', 'services', 'columns', 'platforms', 'tags', 'projects', 'projectCompanies', 'projectNetworks', 'projectFields', 'projectPosts', 'projectPurged'];
+  const lists = ['tasks', 'templates', 'notes', 'usefulLinks', 'dailyPosts', 'services', 'columns', 'platforms', 'tags', 'projects', 'projectCompanies', 'projectNetworks', 'projectFields', 'projectPosts', 'projectPurged', 'projectGoals', 'taskDeleted'];
   // Realtime Database omits empty arrays. Repair older board payloads before validation.
   function decode(payload) {
     if (!payload) return null;
@@ -31,9 +31,10 @@
     for(const [id,item] of after){const previous=before.get(id);if(!previous)current.set(id,clone(item));else if(!same(previous,item))current.set(id,fields(previous,item,current.get(id)||previous));}
     return [...current.values()];
   }
+  function reconcileDeleted(state,...sources){const ids=new Set([state,...sources].flatMap(s=>(s?.taskDeleted||[]).map(r=>r.id)));state.taskDeleted=[...ids].map(id=>({id}));state.tasks=(state.tasks||[]).filter(t=>!ids.has(t.id));return state;}
   // Apply only this device's edits to the latest server state, preserving other edits.
   function merge(base, local, remote) {
-    if (!base) {const result=clone(local);window.CFF_TASKS_PROJECT_DELIVERIES?.purge(result);return result;}
+    if (!base) {const result=reconcileDeleted(clone(local),remote);window.CFF_TASKS_PROJECT_DELIVERIES?.purge(result);return result;}
     const result = fields(base, local, remote);
     lists.forEach(key => {
       const before = new Map((base[key] || []).map(item => [item.id, item]));
@@ -55,9 +56,10 @@
     result.settings = fields(base.settings, local.settings, remote.settings);
     // Permanent tombstones prevent stale offline edits and built-in seeds from resurrecting purged content.
     result.projectPurged=[...new Map([...(remote.projectPurged||[]),...(local.projectPurged||[])].map(r=>[r.id,r])).values()];
+    reconcileDeleted(result,base,local,remote);
     window.CFF_TASKS_PROJECT_DELIVERIES?.purge(result);
     return result;
   }
-  window.CFF_TASKS_SYNC = { decode, merge, same };
+  window.CFF_TASKS_SYNC = { decode, merge, same, reconcileDeleted };
 })();
 
