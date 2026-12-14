@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Conversor de Imagens | Central Free Fire</title>
+<title>Central Studio | Central Free Fire</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/webp" href="/central%20free%20fire.webp">
@@ -778,24 +778,27 @@
         max-width: 100%;
       }
     }
-  </style>
+  
+.st-nav,.st-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.st-nav{padding:6px;background:var(--panel);border:1px solid var(--border);border-radius:14px}.st-nav button{flex:1;min-width:90px;padding:11px;border-radius:9px;color:var(--muted);background:transparent}.st-nav button.active{background:var(--accent);color:white}.st-tools button,.st-tools select{width:auto;font-size:12px;padding:9px;border-radius:9px}.st-hide,[hidden].st-panel,[hidden].st-compare{display:none!important}.st-panel{display:grid;gap:12px;border:1px solid var(--border);border-radius:16px;background:var(--panel);padding:14px}.st-panel h2{font-size:13px;text-transform:uppercase;color:var(--accent-2);margin:0}.st-panel label:not(.checkline){font-size:12px;color:var(--muted);font-weight:700}.st-field{display:grid;gap:5px;min-width:0}.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st-panel button{padding:10px;font-size:12px;border-radius:9px}.st-panel input[type=number],.st-panel input[type=text],.st-panel select{padding:9px}.st-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st-compare img{width:100%;height:150px;object-fit:contain;background:#272b36;border-radius:8px}.st-compare span{font-size:11px;color:var(--muted)}.st-full{position:fixed!important;inset:0;z-index:100;background:var(--bg);overflow:auto;border-radius:0}.st-full .canvas-wrap{min-height:calc(100vh - 190px)}.st-guide{position:absolute;inset:12% 6%;border:1px dashed white;pointer-events:none;z-index:3}.st-guide[hidden]{display:none}.st-thumb{width:34px;height:34px;object-fit:contain;background:#11151c;border-radius:5px;flex:none}.st-row{align-items:center}.st-row strong{flex:1}.st-row button{padding:6px 8px;font-size:11px;flex:none}.st-row span{white-space:nowrap}.st-active{outline:2px solid var(--accent)}@media(max-width:600px){.st-nav button{font-size:12px;min-width:85px}.st-compare img{height:100px}.st-row span{display:none}}
+</style>
 </head>
 <body>
 <div class="page-shell">
 <nav class="tool-nav" aria-label="Navegação do painel"><a href="admin.html">← Voltar ao painel</a><span>Central Free Fire · Ferramentas de imagem</span></nav>
-<main class="app">
+<nav class="st-nav" aria-label="Modos do Studio"><button type="button" data-st-mode="convert" aria-pressed="true" class="active">Converter</button><button type="button" data-st-mode="edit" aria-pressed="false" class="">Editar</button><button type="button" data-st-mode="logos" aria-pressed="false" class="">Logos</button><button type="button" data-st-mode="optimize" aria-pressed="false" class="">Otimizar</button><button type="button" data-st-mode="batch" aria-pressed="false" class="">Lote / ZIP</button></nav><main class="app">
 <section class="card preview-card">
 <div class="header">
 <div class="header-copy">
-<h1>Conversor de Imagens</h1>
+<h1>Central Studio</h1>
 <p class="subtitle">Converta para WebP, PNG, JPG e AVIF. Cole com Ctrl+V, arraste, selecione pastas ou abra ZIPs. Mantenha a resolução original ou ajuste recorte e borracha. O processamento acontece no seu navegador; nenhuma imagem é enviada ao servidor.</p>
 </div>
 <button class="primary top-download" disabled="" id="downloadBtn" type="button">Baixar WebP original</button>
 </div>
-<div class="canvas-wrap" id="dropArea">
+<div class="st-tools"><button id="stUndo" type="button" disabled>Desfazer</button><button id="stRedo" type="button" disabled>Refazer</button><button id="stCompare" type="button">Antes / depois</button><button id="stCopy" type="button">Copiar PNG</button><button id="stFull" type="button">Tela cheia</button><select id="stBg" aria-label="Fundo do preview"><option value="">Quadriculado</option><option value="#fff">Branco</option><option value="#000">Preto</option><option value="#777">Cinza</option></select><select id="stView" aria-label="Zoom de visualização"><option value="fit">Encaixar preview</option><option value="1">Pixels reais (1:1)</option><option value="2">Pixels reais (2:1)</option></select></div>
+<div class="st-compare" id="stCompareBox" hidden><div><span>Original</span><img id="stBefore" alt="Imagem original"></div><div><span>Exportação</span><img id="stAfter" alt="Imagem convertida"></div></div><div class="canvas-wrap" id="dropArea">
 <div class="stage">
 <canvas height="1000" id="canvas" width="1000"></canvas>
-<div class="circle-overlay" id="circleOverlay"></div>
+<div class="circle-overlay" id="circleOverlay"></div><div class="st-guide" id="stGuide" hidden></div>
 <div aria-hidden="true" class="eraser-cursor" id="eraserCursor"></div>
 </div>
 <div class="drop-hint" id="dropHint">
@@ -824,12 +827,12 @@
 <div class="dimension-grid">
 <div class="control">
 <label class="control-row" for="outWidth">Largura</label>
-<input id="outWidth" max="16384" min="1" type="number" value="1000"/>
+<input id="outWidth" max="8192" min="1" type="number" value="1000"/>
 </div>
 <button aria-label="Manter proporção" aria-pressed="true" class="ratio-lock-btn active" id="ratioLockBtn" title="Manter proporção entre largura e altura" type="button">🧲</button>
 <div class="control">
 <label class="control-row" for="outHeight">Altura</label>
-<input id="outHeight" max="16384" min="1" type="number" value="1000"/>
+<input id="outHeight" max="8192" min="1" type="number" value="1000"/>
 </div>
 </div>
 <div class="ratio-meta"><span>Ímã de proporção: <strong id="ratioLockStatus">ligado</strong></span><span id="ratioValue">1:1</span></div>
@@ -962,7 +965,7 @@
 </div>
 <button class="danger" disabled="" id="clearEraserBtn" type="button">Restaurar áreas apagadas</button>
 <p class="small-text">Disponível no modo recorte. Arraste sobre a imagem para apagar. A edição vale somente para a imagem atual, não para o lote.</p>
-</div></div></aside>
+</div></div><section class="st-panel" data-st-panel="edit" hidden><h2>Ajustes de imagem</h2><div class="st-grid"><div class="st-field"><label for="stBright">Brilho (%)</label><input id="stBright" type="number" value="100" min="0" max="200"></div><div class="st-field"><label for="stContrast">Contraste (%)</label><input id="stContrast" type="number" value="100" min="0" max="200"></div><div class="st-field"><label for="stSat">Saturação (%)</label><input id="stSat" type="number" value="100" min="0" max="200"></div><div class="st-field"><label for="stOpacity">Opacidade (%)</label><input id="stOpacity" type="number" value="100" min="0" max="100"></div></div><label class="checkline"><input type="checkbox" id="stGray"> Preto e branco</label><div class="st-grid"><button type="button" id="stLeft">Girar -90°</button><button type="button" id="stRight">Girar +90°</button><button type="button" id="stFlipX">Espelhar horizontal</button><button type="button" id="stFlipY">Espelhar vertical</button></div><button type="button" id="stReset">Restaurar ajustes</button><label class="checkline"><input type="checkbox" id="stGuideOn"> Mostrar margem de segurança</label><p class="small-text">Ajustes de cor também são aplicados ao lote. Rotação e espelhamento são individuais.</p></section><section class="st-panel" data-st-panel="logos" hidden><h2>Logos e transparência</h2><label class="checkline"><input type="checkbox" id="stTint"> Colorir pixels visíveis</label><div class="st-field"><label for="stTintColor">Cor da logo</label><input id="stTintColor" type="color" value="#ffffff" ></div><div class="grid-3"><button type="button" data-st-color="#ffffff">Branco</button><button type="button" data-st-color="#000000">Preto</button><button type="button" data-st-color="#009fd8">Azul</button></div><label class="checkline"><input type="checkbox" id="stKey"> Remover cor de fundo</label><div class="st-grid"><div class="st-field"><label for="stKeyColor">Cor do fundo</label><input id="stKeyColor" type="color" value="#ffffff" ></div><div class="st-field"><label for="stTolerance">Tolerância (0–100)</label><input id="stTolerance" type="number" value="15" min="0" max="100"></div></div><button type="button" id="stPick">Escolher cor no preview</button><p class="small-text">Remove pixels próximos à cor selecionada, inclusive detalhes internos da mesma cor.</p><h2>Padronização automática</h2><div class="st-grid"><div class="st-field"><label for="stTrim">Ajuste automático</label><select id="stTrim"><option value="none">Desligado</option><option value="trim">Recortar transparência</option><option value="square">Padronizar quadrado</option></select></div><div class="st-field"><label for="stLogoSize">Tamanho quadrado (px)</label><input id="stLogoSize" type="number" value="512" min="16" max="4096"></div><div class="st-field"><label for="stMargin">Margem por lado (%)</label><input id="stMargin" type="number" value="8" min="0" max="45"></div><div class="st-field"><label for="stAlpha">Limiar de transparência</label><input id="stAlpha" type="number" value="5" min="0" max="254"></div></div><p class="small-text">Centraliza sem distorcer. Funciona também no lote. Use PNG ou WebP para manter transparência.</p></section><section class="st-panel" data-st-panel="optimize" hidden><h2>Compressão inteligente</h2><label class="checkline"><input type="checkbox" id="stTargetOn"> Definir tamanho máximo</label><div class="st-grid"><div class="st-field"><label for="stTarget">Limite (KB)</label><input id="stTarget" type="number" value="100" min="1" max="100000"></div><div class="st-field"><label for="stPriority">Prioridade</label><select id="stPriority"><option value="resolution">Manter resolução</option><option value="quality">Preservar qualidade</option><option value="balance">Equilíbrio</option></select></div></div><div class="st-grid"><button type="button" data-st-target="25">25 KB</button><button type="button" data-st-target="50">50 KB</button><button type="button" data-st-target="100">100 KB</button><button type="button" data-st-target="250">250 KB</button><button type="button" data-st-target="500">500 KB</button></div><div class="status" id="stOptStatus" aria-live="polite">Defina uma meta de tamanho.</div><p class="small-text">A busca testa qualidades e, conforme prioridade, reduz dimensões. Metas inviáveis são sinalizadas.</p></section><section class="st-panel" data-st-panel="convert" hidden><h2>Predefinições</h2><div id="stPresets" class="st-grid"></div><div class="st-grid"><div class="st-field"><label for="stPresetName">Nome do preset</label><input id="stPresetName" type="text" value="" maxlength="60"></div><button type="button" id="stSavePreset">Salvar configuração</button></div><div id="stCustom" class="st-grid"></div></section><section class="st-panel" data-st-panel="batch" hidden><h2>Configurações do lote</h2><div class="st-grid"><div class="st-field"><label for="stPrefix">Prefixo</label><input id="stPrefix" type="text" value="" ></div><div class="st-field"><label for="stSuffix">Sufixo</label><input id="stSuffix" type="text" value="" ></div></div><label class="checkline"><input type="checkbox" id="stNumber"> Numerar arquivos</label><label class="checkline"><input type="checkbox" id="stClean"> Padronizar nomes</label><label class="checkline"><input type="checkbox" id="stSkip"> Manter arquivo original se já atende à meta (sem edições)</label><label class="checkline"><input type="checkbox" id="stMulti"> Exportar também PNG</label><div class="st-grid"><button type="button" id="stClearBatch">Limpar lote</button><button id="stCancel" type="button" disabled>Cancelar</button></div><p class="small-text">As configurações de Logos e Otimizar valem para toda a fila. Clique no nome para visualizar uma imagem; a borracha não é replicada.</p></section></aside>
 </main>
 </div>
 <script>
@@ -1045,6 +1048,7 @@
     let estimateTimer = null;
     let imageName = 'imagem-convertida';
     let baseScale = 1;
+    let fitMode='fill', estimateVersion=0, loadVersion=0;
     let zoom = 1;
     let offsetX = 0;
     let offsetY = 0;
@@ -1250,7 +1254,7 @@
     }
 
     const MIN_OUTPUT_DIMENSION = 1;
-    const MAX_OUTPUT_DIMENSION = 16384;
+    const MAX_OUTPUT_DIMENSION = 8192;
 
     function clampOutputDimension(value, fallback = 1000) {
       const numeric = Number(value);
@@ -1395,8 +1399,9 @@
       const h = clampOutputDimension(outHeight.value, fallbackH);
       if (preserveEditingAxis !== 'width') outWidth.value = w;
       if (preserveEditingAxis !== 'height') outHeight.value = h;
-      canvas.width = w;
-      canvas.height = h;
+      const safeScale=Math.min(1,Math.sqrt(24000000/(w*h)));
+      canvas.width=Math.max(1,Math.floor(w*safeScale)); canvas.height=Math.max(1,Math.floor(h*safeScale));
+      if(safeScale<1){outWidth.value=canvas.width;outHeight.value=canvas.height;}
       updateStageSize();
       draw();
     }
@@ -1437,6 +1442,7 @@
     }
 
     function fitImage(mode = 'fill') {
+      fitMode=mode;
       if (!image) return;
       const scaleX = canvas.width / image.width;
       const scaleY = canvas.height / image.height;
@@ -1615,22 +1621,22 @@
     async function updateEstimate(){
       if(!image)return;
       resetOutputInfo();estimateBtn.disabled=true;
-      const requested=selectedOutputFormat();
+      const requested=selectedOutputFormat(),version=++estimateVersion;
       setStatus('Calculando tamanho da imagem...','');
       try{
         const blob=await generateImageBlob();
-        if(requested!==selectedOutputFormat())return;
+        if(version!==estimateVersion||requested!==selectedOutputFormat())return;
         convertedBlob=blob;updateSavingInfo(blob.size);
         setStatus(requested.label+' pronto: '+formatBytes(blob.size)+(fastModeToggle.checked?' (resolução original).':' ('+canvas.width+'×'+canvas.height+' px).'),'ok');
-      }catch(error){setStatus(error.message||'Não foi possível gerar a imagem.','error');}
-      finally{estimateBtn.disabled=false;}
+      }catch(error){if(version===estimateVersion)setStatus(error.message||'Não foi possível gerar a imagem.','error');}
+      finally{if(version===estimateVersion)estimateBtn.disabled=false;}
     }
 
     function scheduleEstimate() {
       if (!image) return;
       resetOutputInfo();
-      clearTimeout(estimateTimer);
-      estimateTimer = setTimeout(updateEstimate, 250);
+      ++estimateVersion; clearTimeout(estimateTimer);
+      estimateTimer = setTimeout(updateEstimate, 350);
     }
 
 
@@ -1675,15 +1681,9 @@
           return;
         }
 
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => resolve(img);
-          img.onerror = () => reject(new Error(`Não consegui ler ${file.name || 'imagem'}.`));
-          img.src = reader.result;
-        };
-        reader.onerror = () => reject(new Error(`Não consegui abrir ${file.name || 'imagem'}.`));
-        reader.readAsDataURL(file);
+        const url=URL.createObjectURL(file),img=new Image();
+        img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+        img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Não consegui ler '+file.name))};img.src=url;
       });
     }
 
@@ -1712,7 +1712,7 @@
 
       const scaleX = w / img.width;
       const scaleY = h / img.height;
-      const currentBaseScale = Math.max(scaleX, scaleY);
+      const currentBaseScale = fitMode==='fit'?Math.min(scaleX,scaleY):Math.max(scaleX,scaleY);
       const scale = currentBaseScale * zoom;
       const drawW = img.width * scale;
       const drawH = img.height * scale;
@@ -2066,65 +2066,7 @@
       return new Blob([...localParts, ...centralParts, endRecord], { type: 'application/zip' });
     }
 
-    async function exportBatchZip() {
-      if (!batchFiles.length) {
-        setBatchStatus('Selecione imagens, uma pasta ou um ou vários ZIPs antes de exportar.', 'error');
-        return;
-      }
-
-      batchZipBtn.disabled = true;
-      outputFormat.disabled = true;
-      const format=selectedOutputFormat();
-      setBatchStatus('Gerando '+format.label+' em lote...', '');
-      setBatchProgress(0, batchFiles.length);
-
-      const usedPaths = new Map();
-      const entries = [];
-      let totalOriginal = 0;
-      let totalOutput = 0;
-
-      try {
-        for (let i = 0; i < batchFiles.length; i++) {
-          const file = batchFiles[i];
-          const sourcePath = getBatchRelativePath(file);
-          setBatchStatus(`Convertendo ${i + 1}/${batchFiles.length}: ${sourcePath || file.name || 'imagem'}...`, '');
-          const img = await loadImageElementFromFile(file);
-          const blob = await generateImageBlobFromImage(img);
-
-          if (!blob) throw new Error(`Falha ao converter ${sourcePath || file.name || 'imagem'}.`);
-
-          const desiredPath = replacePathExtensionForOutput(sourcePath, i + 1);
-          const finalPath = makeUniqueArchivePath(desiredPath, usedPaths);
-
-          entries.push({ name: finalPath, blob });
-          totalOriginal += file.size || 0;
-          totalOutput += blob.size || 0;
-          setBatchProgress(i + 1, batchFiles.length);
-        }
-
-        setBatchStatus('Compactando ZIP e mantendo a estrutura de pastas...', '');
-        const zipBlob = await createZipBlob(entries);
-        const zipName = sanitizeFileName(fileName.value || 'imagens-'+format.ext);
-
-        const url = URL.createObjectURL(zipBlob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${zipName}.zip`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-
-        const saving = totalOriginal ? Math.max(-999, Math.min(100, (1 - (totalOutput / totalOriginal)) * 100)).toFixed(1) : '0.0';
-        setBatchStatus(`ZIP baixado com ${entries.length} ${format.label} e as pastas preservadas. Original: ${formatBytes(totalOriginal)} · Saída: ${formatBytes(totalOutput)} · Redução: ${saving}%.`, 'ok');
-      } catch (error) {
-        console.error(error);
-        setBatchStatus(error.message || 'Erro ao gerar o lote.', 'error');
-      } finally {
-        outputFormat.disabled = false;
-        batchZipBtn.disabled = !batchFiles.length;
-      }
-    }
+    async function exportBatchZip(){await stExportBatch();}
 
     function updateModeUI() {
       const fast = fastModeToggle.checked;
@@ -2183,6 +2125,7 @@
         return;
       }
 
+      const request=++loadVersion;
       sourceFile = file;
       originalSize.textContent = formatBytes(file.size);
       resetOutputInfo();
@@ -2191,6 +2134,8 @@
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
+          if(request!==loadVersion)return;
+          stNewImage(img);
           image = img;
           sourceImageWidth = img.naturalWidth || img.width;
           sourceImageHeight = img.naturalHeight || img.height;
@@ -2204,8 +2149,8 @@
           syncingDimensions = false;
           lockedAspectRatio = sourceImageWidth / sourceImageHeight;
           resizeSliderTouched = false;
-          resizeRange.value = 50;
-          resizeValue.textContent = '50%';
+          resizeRange.value = 100;
+          resizeValue.textContent = '100%';
           refreshRatioUI();
 
           useOriginalSizeBtn.disabled = fastModeToggle.checked;
@@ -2218,7 +2163,7 @@
           downloadBtn.disabled = false;
           estimateBtn.disabled = false;
           updateModeUI();
-          setStatus(`Imagem carregada: ${sourceImageWidth}×${sourceImageHeight}px — ${formatBytes(file.size)}.`, 'ok');
+          setStatus(`Imagem carregada: ${sourceImageWidth}×${sourceImageHeight}px — ${formatBytes(file.size)}.${/\.gif$/i.test(file.name)?' GIF: somente quadro estático será exportado.':''}`, 'ok');
           scheduleEstimate();
         };
         img.onerror = () => setStatus('Não consegui ler essa imagem.', 'error');
@@ -2289,12 +2234,12 @@
     });
 
     dropArea.addEventListener('drop', (event) => {
-      const file = event.dataTransfer.files?.[0];
-      loadImageFromFile(file);
+      const files=Array.from(event.dataTransfer.files||[]);const zips=files.filter(f=>/\.zip$/i.test(f.name));if(zips.length){stMode('batch');loadImagesFromZips(zips);}else if(files.length>1){stMode('batch');setBatchSelection(files,f=>f.name,'arquivos arrastados');}else if(files[0])loadImageFromFile(files[0]);
     });
 
     canvas.addEventListener('pointerdown', (event) => {
-      if (!image) return;
+      if (!image || stPicking) return;
+      stRemember();
       canvas.setPointerCapture?.(event.pointerId);
       const point = canvasPoint(event);
 
@@ -2353,7 +2298,7 @@
     canvas.addEventListener('pointerenter', updateEraserCursor);
 
     canvas.addEventListener('wheel', (event) => {
-      if (!image) return;
+      if (!image || fastModeToggle.checked) return;
       event.preventDefault();
       const next = Number(zoomRange.value) + (event.deltaY < 0 ? 5 : -5);
       setZoomValue(next);
@@ -2499,7 +2444,7 @@
       const outputName=sanitizeFileName(fileName.value||imageName),format=selectedOutputFormat();
       downloadBtn.disabled=true;setStatus('Gerando '+format.label+'...','');
       try{
-        const blob=convertedBlob||await generateImageBlob();
+        const blob=await generateImageBlob();
         if(!blob||blob.type.toLowerCase()!==format.mime)throw new Error('Não foi possível gerar o formato escolhido.');
         convertedBlob=blob;updateSavingInfo(blob.size);
         const url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -2544,7 +2489,141 @@
     }
 
 
+
+    // Central Studio: interface and shared local image pipeline.
+    const st=id=>document.getElementById(id);
+    const stNum=(id,min,max,def)=>{const v=Number(st(id).value);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):def};
+    let stPicking=false,stBusy=false,stCancelled=false,stOriginal=null,stUndoStack=[],stRedoStack=[],stThumbs=[],stCompareUrls=[],stArchiveName='imagens';
+    const stSettingsIds=['stBright','stContrast','stSat','stOpacity','stGray','stTint','stTintColor','stKey','stKeyColor','stTolerance','stTrim','stLogoSize','stMargin','stAlpha','stTargetOn','stTarget','stPriority'];
+    const stSettings=()=>({bright:stNum('stBright',0,200,100),contrast:stNum('stContrast',0,200,100),sat:stNum('stSat',0,200,100),opacity:stNum('stOpacity',0,100,100),gray:st('stGray').checked,tint:st('stTint').checked,tintColor:st('stTintColor').value,key:st('stKey').checked,keyColor:st('stKeyColor').value,tolerance:stNum('stTolerance',0,100,15),trim:st('stTrim').value,logo:stNum('stLogoSize',16,4096,512),margin:stNum('stMargin',0,45,8),alpha:stNum('stAlpha',0,254,5),target:st('stTargetOn').checked?stNum('stTarget',1,100000,100)*1024:0,priority:st('stPriority').value,format:selectedOutputFormat(),quality:Number(qualityRange.value)/100,jpeg:jpegBackground.value,fast:fastModeToggle.checked,w:Number(outWidth.value),h:Number(outHeight.value),fit:fitMode,zoom,offsetX,offsetY});
+    function stMode(mode){
+      document.querySelectorAll('[data-st-mode]').forEach(b=>{const on=b.dataset.stMode===mode;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+      document.querySelectorAll('[data-st-panel]').forEach(p=>p.hidden=p.dataset.stPanel!==mode);
+      document.querySelectorAll('[data-section]').forEach(p=>{const key=p.dataset.section;p.classList.toggle('st-hide',key==='section-input'?false:key==='section-output'? !['convert','batch','optimize'].includes(mode):key==='section-batch'?mode!=='batch':!['edit','logos'].includes(mode))});
+    }
+    document.querySelectorAll('[data-st-mode]').forEach(b=>b.addEventListener('click',()=>stMode(b.dataset.stMode)));
+    function stCanvas(w,h,strict=false){
+      w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));const f=Math.min(1,8192/w,8192/h,Math.sqrt(24000000/(w*h)));
+      if(strict&&f<1)throw Error('Imagem grande demais para conversão na resolução original. Use recorte/redimensionamento.');
+      const c=document.createElement('canvas');c.width=Math.max(1,Math.floor(w*f));c.height=Math.max(1,Math.floor(h*f));return c;
+    }
+    function stEffects(c,q){
+      if(!q.key&&!q.tint&&!q.gray&&q.bright===100&&q.contrast===100&&q.sat===100&&q.opacity===100)return c;
+      const x=c.getContext('2d',{willReadFrequently:true}),d=x.getImageData(0,0,c.width,c.height),a=d.data,hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)],key=hex(q.keyColor),tint=hex(q.tintColor),tol=q.tolerance*4.4167;
+      for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;
+        let r=a[i],g=a[i+1],b=a[i+2];
+        if(q.key&&Math.hypot(r-key[0],g-key[1],b-key[2])<=tol){a[i+3]=0;continue;}
+        if(q.tint){r=tint[0];g=tint[1];b=tint[2]}else{const l=.2126*r+.7152*g+.0722*b,ss=q.gray?0:q.sat/100;r=l+(r-l)*ss;g=l+(g-l)*ss;b=l+(b-l)*ss;r=(r*q.bright/100-128)*q.contrast/100+128;g=(g*q.bright/100-128)*q.contrast/100+128;b=(b*q.bright/100-128)*q.contrast/100+128;}
+        a[i]=r;a[i+1]=g;a[i+2]=b;a[i+3]*=q.opacity/100;
+      }x.putImageData(d,0,0);return c;
+    }
+    function stTrimmed(c,q){
+      if(q.trim==='none')return c;
+      const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let l=c.width,t=c.height,r=-1,b=-1;
+      for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(a[(y*c.width+x)*4+3]>q.alpha){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+      if(r<l)return q.trim==='square'?stCanvas(q.logo,q.logo):c;
+      const w=r-l+1,h=b-t+1;
+      if(q.trim==='square'){const o=stCanvas(q.logo,q.logo),size=o.width*(1-2*q.margin/100),f=Math.min(size/w,size/h);o.getContext('2d').drawImage(c,l,t,w,h,(o.width-w*f)/2,(o.height-h*f)/2,w*f,h*f);return o;}
+      const mx=Math.round(w*q.margin/100),my=Math.round(h*q.margin/100),o=stCanvas(w+2*mx,h+2*my);
+      o.getContext('2d').drawImage(c,l,t,w,h,mx,my,o.width-2*mx,o.height-2*my);return o;
+    }
+    function stRender(img,q,individual=false,preview=false){
+      const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+      let w=q.fast?iw:q.w,h=q.fast?ih:q.h;
+      if(preview){const f=Math.min(1,1200/Math.max(w,h));w=Math.max(1,Math.round(w*f));h=Math.max(1,Math.round(h*f));}
+      const c=stCanvas(w,h,q.fast&&!preview),x=c.getContext('2d');x.imageSmoothingQuality='high';
+      if(q.fast)x.drawImage(img,0,0,c.width,c.height);
+      else{const fit=q.fit==='fit'?Math.min(c.width/iw,c.height/ih):Math.max(c.width/iw,c.height/ih),dw=iw*fit*q.zoom,dh=ih*fit*q.zoom,dx=(c.width-dw)/2+q.offsetX*c.width/q.w,dy=(c.height-dh)/2+q.offsetY*c.height/q.h;
+        drawImageWithMask(x,img,dx,dy,dw,dh,individual);
+      }
+      return stTrimmed(stEffects(c,q),q);
+    }
+    const stEncode=(c,q,quality)=>new Promise((resolve,reject)=>{
+      let o=c;if(q.format.mime==='image/jpeg'){o=stCanvas(c.width,c.height);const x=o.getContext('2d',{alpha:false});x.fillStyle=q.jpeg;x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0);}
+      try{o.toBlob(b=>b&&b.type===q.format.mime?resolve(b):reject(Error('Formato não suportado pelo navegador: '+q.format.label)),q.format.mime,q.format.lossy?quality:undefined);}catch(e){reject(e)}
+    });
+    async function stOptimize(c,q){
+      if(!q.target)return {blob:await stEncode(c,q,q.quality),w:c.width,h:c.height,quality:q.quality};
+      let candidate=null,smallest=null,work=c;const floor=q.priority==='quality'?.78:q.priority==='balance'?.52:.01;
+      for(let pass=0;pass<10;pass++){
+        const tryQ=async k=>{const blob=await stEncode(work,q,k),v={blob,w:work.width,h:work.height,quality:k};if(!smallest||blob.size<smallest.blob.size)smallest=v;return v;};
+        let hi=await tryQ(1);if(hi.blob.size<=q.target)return hi;
+        let lo=q.format.lossy?await tryQ(floor):hi;
+        if(lo.blob.size<=q.target){candidate=lo;if(q.format.lossy){let a=floor,b=1;for(let n=0;n<7;n++){const mid=(a+b)/2,v=await tryQ(mid);if(v.blob.size<=q.target){candidate=v;a=mid}else b=mid;}}return candidate;}
+        if(q.priority==='resolution'||work.width===1&&work.height===1)break;
+        const f=Math.max(.25,Math.min(.85,Math.sqrt(q.target/lo.blob.size)*.92)),next=stCanvas(Math.max(1,Math.floor(work.width*f)),Math.max(1,Math.floor(work.height*f)));
+        next.getContext('2d').drawImage(work,0,0,next.width,next.height);work=next;
+      }return smallest;
+    }
+    generateImageBlob=async function(){if(!image)return null;const q=stSettings(),v=await stOptimize(stRender(image,q,true),q);if(q.target)st('stOptStatus').textContent=(v.blob.size<=q.target?'Meta atingida: ':'Meta não atingida: ')+formatBytes(v.blob.size)+' · '+v.w+' × '+v.h+' px'+(q.format.lossy?' · '+Math.round(v.quality*100)+'% de qualidade':'');return v.blob;};
+    generateImageBlobFromImage=async function(img){const q=stSettings();return (await stOptimize(stRender(img,q,false),q)).blob;};
+    // Preview: preserve the existing canvas/eraser coordinate system. Trim is shown in comparison/export.
+    const stBaseDraw=draw;
+    draw=function(){stBaseDraw();if(image&&!stPicking){const q=stSettings();stEffects(canvas,q);}};
+    const stBaseStage=updateStageSize;
+    updateStageSize=function(){stBaseStage();const v=st('stView').value;if(v!=='fit'){stage.style.width=canvas.width*Number(v)+'px';stage.style.height=canvas.height*Number(v)+'px';dropArea.style.overflow='auto';dropArea.style.justifyContent='flex-start';dropArea.style.alignItems='flex-start';}else{dropArea.style.overflow='';dropArea.style.justifyContent='';dropArea.style.alignItems='';}};
+    const stBaseMask=resetEraseMask;
+    resetEraseMask=function(){stBaseMask();};
+    function stSnapshot(){let mask=null;if(eraserHasChanges&&eraseMaskCanvas.width*eraseMaskCanvas.height<=4000000){mask=stCanvas(eraseMaskCanvas.width,eraseMaskCanvas.height);mask.getContext('2d').drawImage(eraseMaskCanvas,0,0);}return {img:image,mask,zoom,offsetX,offsetY,fit:fitMode,w:outWidth.value,h:outHeight.value,fast:fastModeToggle.checked,values:stSettingsIds.map(id=>[id,st(id).type==='checkbox'?st(id).checked:st(id).value])};}
+    function stHistoryUI(){st('stUndo').disabled=!stUndoStack.length;st('stRedo').disabled=!stRedoStack.length;}
+    function stRemember(){if(!image||stBusy)return;stUndoStack.push(stSnapshot());if(stUndoStack.length>12)stUndoStack.shift();stRedoStack=[];stHistoryUI();}
+    function stNewImage(img){stOriginal=img;stUndoStack=[];stRedoStack=[];stHistoryUI();}
+    function stRestore(v){image=v.img;sourceImageWidth=image.naturalWidth||image.width;sourceImageHeight=image.naturalHeight||image.height;sourceResolution.textContent=sourceImageWidth+' × '+sourceImageHeight+' px';v.values.forEach(([id,val])=>{if(st(id).type==='checkbox')st(id).checked=val;else st(id).value=val;});fastModeToggle.checked=v.fast;outWidth.value=v.w;outHeight.value=v.h;resetEraseMask();if(v.mask){eraseMaskCtx.drawImage(v.mask,0,0);eraserHasChanges=true;}updateModeUI();if(!v.fast){fitImage(v.fit);zoom=v.zoom;zoomRange.value=zoom*100;zoomValue.textContent=Math.round(zoom*100)+'%';offsetX=v.offsetX;offsetY=v.offsetY;syncPositionInputs();}updateEraserAvailability();draw();scheduleEstimate();stHistoryUI();}
+    function stUndoRedo(redo){const from=redo?stRedoStack:stUndoStack,to=redo?stUndoStack:stRedoStack;if(!from.length||stBusy)return;to.push(stSnapshot());stRestore(from.pop());}
+    st('stUndo').onclick=()=>stUndoRedo(false);st('stRedo').onclick=()=>stUndoRedo(true);
+    document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){if(e.key.toLowerCase()==='z'){e.preventDefault();stUndoRedo(e.shiftKey)}else if(e.key.toLowerCase()==='y'){e.preventDefault();stUndoRedo(true)}}if(e.key==='Escape'&&document.querySelector('.st-full'))st('stFull').click();});
+    stSettingsIds.forEach(id=>{st(id).addEventListener('focus',stRemember);st(id).addEventListener('change',()=>{draw();scheduleEstimate();stSavePrefs()});});
+    function stTransform(angle,fx,fy){if(!image)return;stRemember();const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;try{const c=stCanvas(angle?ih:iw,angle?iw:ih,true),x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(angle*Math.PI/180);x.scale(fx,fy);drawImageWithMask(x,image,-iw/2,-ih/2,iw,ih,true);image=c;sourceImageWidth=c.width;sourceImageHeight=c.height;sourceResolution.textContent=c.width+' × '+c.height+' px';outWidth.value=c.width;outHeight.value=c.height;lockedAspectRatio=c.width/c.height;resetEraseMask();updateModeUI();scheduleEstimate();}catch(e){setStatus(e.message,'error')}}
+    st('stLeft').onclick=()=>stTransform(-90,1,1);st('stRight').onclick=()=>stTransform(90,1,1);st('stFlipX').onclick=()=>stTransform(0,-1,1);st('stFlipY').onclick=()=>stTransform(0,1,-1);
+    st('stReset').onclick=()=>{stRemember();['stBright','stContrast','stSat','stOpacity'].forEach(id=>st(id).value=100);st('stGray').checked=false;draw();scheduleEstimate();};
+    document.querySelectorAll('[data-st-color]').forEach(b=>b.onclick=()=>{stRemember();st('stTint').checked=true;st('stTintColor').value=b.dataset.stColor;draw();scheduleEstimate()});
+    document.querySelectorAll('[data-st-target]').forEach(b=>b.onclick=()=>{st('stTargetOn').checked=true;st('stTarget').value=b.dataset.stTarget;scheduleEstimate()});
+    st('stPick').onclick=()=>{if(!image)return;stPicking=!stPicking;st('stPick').textContent=stPicking?'Clique no preview':'Escolher cor no preview';draw();};
+    canvas.addEventListener('click',e=>{if(!stPicking)return;const p=canvasPoint(e),a=ctx.getImageData(Math.min(canvas.width-1,Math.max(0,Math.floor(p.x))),Math.min(canvas.height-1,Math.max(0,Math.floor(p.y))),1,1).data;stRemember();st('stKeyColor').value='#'+Array.from(a.slice(0,3)).map(v=>v.toString(16).padStart(2,'0')).join('');st('stKey').checked=true;stPicking=false;st('stPick').textContent='Escolher cor no preview';draw();scheduleEstimate();});
+    st('stGuideOn').onchange=()=>st('stGuide').hidden=!st('stGuideOn').checked;
+    st('stBg').onchange=()=>dropArea.style.background=st('stBg').value;st('stView').onchange=updateStageSize;
+    st('stFull').onclick=()=>{const p=document.querySelector('.preview-card');p.classList.toggle('st-full');st('stFull').textContent=p.classList.contains('st-full')?'Sair da tela cheia':'Tela cheia';updateStageSize();};
+    function stFreeCompare(){stCompareUrls.forEach(URL.revokeObjectURL);stCompareUrls=[];}
+    st('stCompare').onclick=async()=>{const box=st('stCompareBox');if(!box.hidden){box.hidden=true;stFreeCompare();return;}if(!image)return;try{const b=await generateImageBlob(),before=sourceFile?URL.createObjectURL(sourceFile):'';stFreeCompare();stCompareUrls=[before,URL.createObjectURL(b)];st('stBefore').src=stCompareUrls[0];st('stAfter').src=stCompareUrls[1];box.hidden=false;}catch(e){setStatus(e.message,'error')}};
+    st('stCopy').onclick=async()=>{if(!image)return;try{const q=stSettings();q.format=OUTPUT_FORMATS.png;q.target=0;const b=await stEncode(stRender(image,q,true),q,1);await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);setStatus('Imagem copiada em PNG.','ok');}catch(e){setStatus('Não foi possível copiar a imagem neste navegador.','error')}};
+    function stSavePrefs(){try{localStorage.setItem('central-studio-prefs',JSON.stringify({format:outputFormat.value,quality:qualityRange.value}));}catch(e){}}
+    function stRead(key,def){try{return JSON.parse(localStorage.getItem(key))||def}catch(e){return def}}
+    const stDefaults=[['Logo de equipe',512,512,'webp'],['Foto de jogador',800,800,'webp'],['Jogador recortado',0,0,'webp'],['Ícone branco',256,256,'png'],['Foto de perfil',500,500,'webp'],['Capa de notícia',1200,630,'webp'],['Feed Instagram',1080,1350,'png'],['Stories',1080,1920,'png'],['YouTube',1920,1080,'png']];
+    let stCustom=stRead('central-studio-presets',[]);
+    function stApplyPreset(p){stRemember();outputFormat.value=p[3];if(p[4]!=null)qualityRange.value=p[4];fastModeToggle.checked=!p[1];updateModeUI();if(p[1]){setOutputDimensions(p[1],p[2],{refit:true});if(/logo|ícone/i.test(p[0]))fitImage('fit');}if(p[0]==='Ícone branco'){st('stTint').checked=true;st('stTintColor').value='#ffffff';}updateFormatUI();draw();scheduleEstimate();}
+    function stRenderPresets(){const mount=(id,arr,custom)=>{st(id).replaceChildren();arr.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[0]+' · '+(p[1]?p[1]+'×'+p[2]:'Original');b.onclick=()=>stApplyPreset(p);st(id).append(b);if(custom){const del=document.createElement('button');del.type='button';del.textContent='Excluir '+p[0];del.onclick=()=>{stCustom.splice(i,1);stStorePresets()};st(id).append(del);}});};mount('stPresets',stDefaults,false);mount('stCustom',stCustom,true);}
+    function stStorePresets(){try{localStorage.setItem('central-studio-presets',JSON.stringify(stCustom))}catch(e){}stRenderPresets();}
+    st('stSavePreset').onclick=()=>{const n=st('stPresetName').value.trim();if(!n)return;const p=[n,fastModeToggle.checked?0:Number(outWidth.value),fastModeToggle.checked?0:Number(outHeight.value),outputFormat.value,qualityRange.value],i=stCustom.findIndex(v=>v[0]===n);if(i>=0)stCustom[i]=p;else stCustom.push(p);stStorePresets();};
+    const stBaseList=renderBatchList;
+    renderBatchList=function(){stThumbs.forEach(URL.revokeObjectURL);stThumbs=[];stBaseList();if(!batchFiles.length)return;batchList.replaceChildren();batchFiles.forEach((f,i)=>{const row=document.createElement('div');row.className='batch-item st-row';const img=document.createElement('img');img.className='st-thumb';img.alt='';img.loading='lazy';const url=URL.createObjectURL(f);stThumbs.push(url);img.src=url;const name=document.createElement('strong');name.textContent=getBatchRelativePath(f);name.title=name.textContent;name.tabIndex=0;name.style.cursor='pointer';name.onclick=()=>loadImageFromFile(f);name.onkeydown=e=>{if(e.key==='Enter')name.click()};img.onclick=name.onclick;const size=document.createElement('span');size.textContent=formatBytes(f.size);const del=document.createElement('button');del.type='button';del.textContent='×';del.title='Remover arquivo';del.onclick=()=>{if(stBusy)return;batchFiles.splice(i,1);batchFilePaths.delete(f);renderBatchList()};row.append(img,name,size,del);batchList.append(row)});};
+    const stBaseArchive=syncBatchArchiveName;syncBatchArchiveName=function(n){stArchiveName=sanitizeFileName(n);stBaseArchive(n)};
+    st('stClearBatch').onclick=()=>{if(stBusy)return;batchFiles=[];batchFilePaths.clear();renderBatchList();setBatchStatus('Lote limpo.');};st('stCancel').onclick=()=>{stCancelled=true;st('stCancel').disabled=true;};
+    async function stExportBatch(){
+      if(stBusy||!batchFiles.length)return;stBusy=true;stCancelled=false;const q=stSettings(),files=batchFiles.slice(),paths=new Map(batchFilePaths),multi=st('stMulti').checked,skip=st('stSkip').checked,prefix=st('stPrefix').value,suffix=st('stSuffix').value,number=st('stNumber').checked,clean=st('stClean').checked;
+      const entries=[],errors=[],used=new Map(),control=Array.from(document.querySelectorAll('.side input,.side select,.side button')).filter(e=>e!==st('stCancel')),disabled=control.map(e=>e.disabled);control.forEach(e=>e.disabled=true);st('stCancel').disabled=false;setBatchProgress(0,files.length);
+      let before=0,after=0,miss=0;
+      try{for(let i=0;i<files.length&&!stCancelled;i++){
+        const f=files[i],source=paths.get(f)||f.name;setBatchStatus('Convertendo '+(i+1)+'/'+files.length+': '+source);
+        try{const img=await loadImageElementFromFile(f),c=stRender(img,q,false),parts=source.split('/'),base=parts.pop().replace(/\.[^.]+$/,'');let n=prefix+(number?String(i+1).padStart(3,'0')+'-':'')+base+suffix;if(clean)n=sanitizeFileName(n);n=n.replace(/[\\/:*?"<>|\0]/g,'-')||'imagem';const dir=parts.length?parts.join('/')+'/':'';
+          const noEdit=q.fast&&q.trim==='none'&&!q.tint&&!q.key&&!q.gray&&q.bright===100&&q.contrast===100&&q.sat===100&&q.opacity===100;
+          const v=skip&&noEdit&&q.target&&f.type===q.format.mime&&f.size<=q.target?{blob:f}:await stOptimize(c,q);if(stCancelled)break;
+          if(q.target&&v.blob.size>q.target)miss++;entries.push({name:makeUniqueArchivePath(dir+n+'.'+q.format.ext,used),blob:v.blob});before+=f.size;after+=v.blob.size;
+          if(multi&&q.format.ext!=='png'){const png=await stEncode(c,{...q,format:OUTPUT_FORMATS.png},1);entries.push({name:makeUniqueArchivePath(dir+n+'.png',used),blob:png});after+=png.size;}
+        }catch(e){errors.push(source+': '+e.message);}setBatchProgress(i+1,files.length);
+      }
+      if(stCancelled){setBatchStatus('Processamento cancelado. Nenhum ZIP foi baixado.','error');return;}
+      if(!entries.length)throw Error('Nenhum arquivo convertido. '+errors.slice(0,3).join(' · '));
+      if(errors.length)entries.push({name:makeUniqueArchivePath('erros-conversao.txt',used),blob:new Blob([errors.join('\n')],{type:'text/plain'})});
+      setBatchStatus('Preparando ZIP…');const blob=await createZipBlob(entries);if(stCancelled){setBatchStatus('Processamento cancelado.','error');return;}
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=stArchiveName+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);setBatchStatus('ZIP pronto · '+(entries.length-(errors.length?1:0))+' arquivos · '+formatBytes(before)+' → '+formatBytes(after)+(miss?' · '+miss+' acima da meta':'')+(errors.length?' · '+errors.length+' erros (relatório no ZIP)':''),errors.length?'':'ok');
+      }catch(e){setBatchStatus(e.message,'error')}finally{stBusy=false;control.forEach((e,i)=>e.disabled=disabled[i]);st('stCancel').disabled=true;batchZipBtn.disabled=!batchFiles.length;}
+    }
+    const stPrefs=stRead('central-studio-prefs',{});if(OUTPUT_FORMATS[stPrefs.format])outputFormat.value=stPrefs.format;if(stPrefs.quality)qualityRange.value=stPrefs.quality;
+    outputFormat.addEventListener('change',stSavePrefs);qualityRange.addEventListener('change',stSavePrefs);
+    stRenderPresets();stMode('convert');
+
     checkAvifSupport();
+    if(outputFormat.selectedOptions[0]?.disabled)outputFormat.value='webp';
     initializeCollapsibleSections();
     setAspectLock(true, true);
     updateCanvasSize();
