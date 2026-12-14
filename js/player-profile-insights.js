@@ -235,7 +235,7 @@ const CARD_METRICS=[
  ['kills','Abates'],['matches','Quedas'],['avg','Abates / queda'],['individual','Títulos individuais'],['selections','Seleções LBFF / WB'],['collective','Títulos coletivos'],['worlds','Mundiais disputados'],['worldWins','Mundiais conquistados'],['elite','Competições de elite'],['eliteWins','Títulos de elite'],['mvp','Prêmios MVP'],['damage','Dano'],['assists','Assistências'],['teams','Equipes registradas'],['bestEdition','Melhor edição em abates'],['bestAverage','Melhor média por edição'],['bestDay','Melhor dia registrado'],['bestDrop','Melhor queda registrada'],['runnersUp','Vice-campeonatos'],['podiums','Pódios registrados'],['finals','Finais registradas (elite / Mundiais)'],['seasons','Temporadas disputadas'],['debut','Ano de estreia registrado'],['historicalRank','Ranking de abates LBFF / WB'],['custom','Destaque personalizado']
 ];
 const eventKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^ffwsbr(?:asil)?/,'wb').replace(/^copafreefire/,'copaff').replace(/^wb2024[fs][12]$/,'wb2024').replace(/^globalseries2026$/,'ffwsglobalfinals2026');
-const isWorld=name=>/^(?:mundial|ffwsglobal(?:finals|series)|freefireworldseries|ffws20\d{2}(?:singapur[ae]|sentosa|bangkok)?$)/.test(eventKey(name))&&!/^ffwsbr/.test(eventKey(name));
+const isWorld=name=>/^(?:mundial|ffwsglobal(?:finals|series)|freefireworldseries|ffws20\d{2}(?:singapur[ae]|singapore|sentosa|bangkok)?$)/.test(cardScopeKey(name))&&!/^ffwsbr/.test(eventKey(name));
 const isElite=name=>/^(?:lbff\d+|wb20\d{2}(?:[fs][12])?|copaff20\d{2}.*)$/.test(eventKey(name));
 function confirmedCardTeam(p,person){
  if(person){if(person.availability==='free_agent'||person.availability==='retired'||person.playerRetired)return '';return person.current?.find(t=>t.role==='player'||!t.role)?.teamName||'';}
@@ -437,7 +437,7 @@ async function createCard(p,period,story,parent,config){
  await document.fonts.load('80px ProfileDisplay').catch(()=>{});
  const measure=(t,size)=>{ctx.font=size+'px Arial, sans-serif';return ctx.measureText(t).width;};
  const first=cardLayout(metrics,story,config),width=960/first.cols-20;
- const measuredLines=Math.max(1,...metrics.map(m=>cardLegendLines([m.scope,m.legend].filter(Boolean).join('\n'),width,t=>measure(t,19)).length)),footerText=first.footerItems.join(config.footerGroup||config.legendFormat==='vertical'?'\n':' · ');
+ const measuredLines=Math.max(1,...metrics.map(m=>cardLegendLines([m.scope,config.legendMode==='inline'?m.legend:''].filter(Boolean).join('\n'),width,t=>measure(t,19)).length)),footerText=first.footerItems.join(config.footerGroup||config.legendFormat==='vertical'?'\n':' · ');
  const footerLines=cardLegendLines(footerText,960,t=>measure(t,19)).length;
  const layout=cardLayout(metrics,story,{...config,measuredLines,footerLines});
  const {cols,featured,rest,panelY:statsY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace}=layout,panelY=dim.wide?1350:statsY;
@@ -492,7 +492,7 @@ async function createCard(p,period,story,parent,config){
  if(config.eventLogo&&config.event)logoSlots.push(window.cffResolveTournamentLogo?.(config.event)||'');
  const logos=await Promise.all(logoSlots.filter(Boolean).map(cardImage));
  logos.filter(Boolean).forEach((logo,i)=>{const size=side?50:82,ratio=Math.min(size/logo.naturalWidth,size/logo.naturalHeight),w=logo.naturalWidth*ratio,hh=logo.naturalHeight*ratio;const x=side?textX+i*65:1020-size-i*102,y=side?Math.min(top,panelY*.28)+10:top-30;ctx.drawImage(logo,x+(size-w)/2,y+(size-hh)/2,w,hh);});
- const ns=Math.max(50,Math.min(side?115:180,Number(config.nameSize)||157,side?panelY*.39:180)),lineY=panelY-28;
+ const ns=Math.max(36,Math.min(side?115:180,Number(config.nameSize)||157,side?panelY*.39:panelY*.42)),lineY=panelY-28;
  const detail=[team,config.subtitle,config.careerSpan].filter(Boolean).join(' · ');
  if(detail)type(detail.toUpperCase(),textX,lineY-ns*.86-12,side?24:29,'white',textWidth);
  type(name,textX,lineY,ns,'white',textWidth,true);
@@ -502,13 +502,17 @@ async function createCard(p,period,story,parent,config){
  const colW=960/cols;
  function metric(m,x,y,width,height,large=false){
   if(height<=0)return;
-  const legend=[m.scope,config.legendMode==='inline'?m.legend:''].filter(Boolean).join('\n'),inline=!!legend,weight=({large:1.2,small:.78})[m.weight]||1;
+  const legend=config.legendMode==='inline'?m.legend:'',inline=!!(m.scope||legend),weight=({large:1.2,small:.78})[m.weight]||1;
   const labelSize=Math.min(25,height*(inline?.15:.19)),size=Math.min(large?140:98,height*(inline?.30:.57)*weight);
   type(m.value,x,y+size,size,ink,width,true);
   if(config.numbersOnly&&!inline)return;
   const labelY=y+size+labelSize*1.2;
   type(String(m.label).toUpperCase(),x,labelY,labelSize,muted,width);
-  if(inline)caption(legend,x,labelY+5,width,Math.max(0,y+height-labelY-9));
+  if(inline){
+   let available=Math.max(0,y+height-labelY-9),cy=labelY+5;
+   if(m.scope){const fit=fitCardLegend(m.scope,width,legend?available*.55:available,'auto',measure,17);ctx.font=fit.size+'px Arial, sans-serif';ctx.fillStyle=muted;fit.lines.forEach((line,i)=>ctx.fillText(line,x,cy+fit.size*(1+i*1.2)));const used=fit.lines.length*fit.size*1.2+3;cy+=used;available=Math.max(0,available-used);truncated=truncated||fit.truncated;}
+   if(legend)caption(legend,x,cy,width,available);
+  }
  }
  if(featured.length){const fw=960/featured.length;featured.forEach((m,i)=>metric(m,60+i*fw,gridTop,fw-20,highlightH,true));}
  rest.forEach((m,i)=>{
@@ -524,7 +528,7 @@ async function createCard(p,period,story,parent,config){
  // Branding is mandatory in every footer, with contrast and safe margins.
  const brand='centralfreefire.com.br',footerMode=config.footerMode||'normal';
  const text=footerMode==='period'?period.label+' · '+brand:footerMode==='source'?'Fonte: acervo · '+brand:footerMode==='normal'&&period.partial?'Dados disponíveis no acervo · '+brand:brand;
- if(footerMode==='bar'){rect(0,footer-29,1080,44,bg);type(brand,60,footer,22,'#ffffff',960);}
+ if(footerMode==='bar'){rect(0,footer-29,1080,44,'#10161c');type(brand,60,footer,22,'#ffffff',960);}
  else if(footerMode==='center'||footerMode==='right'){ctx.font='bold 22px Arial, sans-serif';const tw=ctx.measureText(brand).width;type(brand,footerMode==='center'?(1080-tw)/2:1020-tw,footer,22,muted,960);}
  else type(text,60,footer,22,muted,960);
  ctx.restore();
@@ -616,7 +620,7 @@ function share(parent,p,{standalone=false}={}){
    const choice=selected(),ids=activeIds(),key=scopeKey();
    if(extraKey!==key){const nextExtra=await loadCardExtras(choice,ids);if(!queue.current(token))return;extra=nextExtra;extraKey=key;}
    refresh();
-   const {values,legends,captions,partial}=detailData(),metrics=checkedRows().map(row=>{const id=row.dataset.cardMetric;return{id,label:row.querySelector('[data-card-label]').value.trim()||CARD_METRICS.find(x=>x[0]===id)[1],value:row.querySelector('[data-card-value]').value.trim()||values[id]||'—',weight:row.querySelector('[data-card-weight]').value,scope:captions[id]||'',legend:row.querySelector('[data-card-no-legend]').checked?'':formatCardLegend(id,legends[id],{mode:val('legend-format'),short:on('short-legend'),manual:row.querySelector('[data-card-legend]').value})}});
+   const {values,legends,captions,partial}=detailData(),metrics=checkedRows().map(row=>{const id=row.dataset.cardMetric;return{id,label:row.querySelector('[data-card-label]').value.trim()||CARD_METRICS.find(x=>x[0]===id)[1],value:row.querySelector('[data-card-value]').value.trim()||values[id]||'—',weight:row.querySelector('[data-card-weight]').value,scope:captions[id]?'Recorte: '+captions[id]:'',legend:row.querySelector('[data-card-no-legend]').checked?'':formatCardLegend(id,legends[id],{mode:val('legend-format'),short:on('short-legend'),manual:row.querySelector('[data-card-legend]').value})}});
    const next=await createCard(p,{...choice,partial:choice.partial||partial},format.value==='story',parent,{format:format.value,backgroundPhoto:backgroundURL,backgroundDim:val('background-dim'),name:val('name'),heading:val('heading'),team:team(),color:val('color-mode')==='custom'?val('color'):null,photo:photoURL,metrics,legendMode:val('legend-mode'),legendLines:val('legend-lines'),legendFormat:val('legend-format'),style:val('style'),photoSize:val('photo-size'),photoPosition:val('photo-position'),backgroundMode:val('background-mode'),crestWatermark:on('crest-watermark'),highlight2:val('highlight2'),numbersOnly:on('numbers-only'),separators:on('separators'),footerMode:val('footer-mode'),footerGroup:on('footer-group'),columns:val('columns'),highlight:val('highlight'),scale:val('scale'),x:val('x'),y:val('y'),fade:val('fade'),nameSize:val('name-size'),background:val('background'),paper:val('paper'),subtitle:val('subtitle'),careerSpan:val('span-mode')==='auto'?autoSpan():val('span-mode')==='custom'?val('span'):'',footer:val('footer'),watermark:on('watermark'),teamLogo:on('team-logo'),eventLogo:on('event-logo'),event:val('event')|| (choice.rows?.length===1?choice.rows[0].name:'')});
    if(!queue.current(token))return;const nextURL=URL.createObjectURL(next.blob);
    try{const decoded=new Image();decoded.src=nextURL;await decoded.decode();if(!queue.current(token)){URL.revokeObjectURL(nextURL);return;}}catch(error){URL.revokeObjectURL(nextURL);throw error;}
