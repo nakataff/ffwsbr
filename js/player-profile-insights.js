@@ -273,10 +273,20 @@ function cardMetricDetails(period,titles,scopes,extras={}){
  }
  return out;
 }
+function cardTeamNames(rows,history=[]){
+ const names=[...rows.map(r=>r.team),...history].map(t=>String(t||'').trim()).filter(t=>t&&!/^(?:—|-|n\/a|sem equipe|desconhecid[oa]|a confirmar)$/i.test(t));
+ return [...new Map(names.map(name=>[clubKey(name),name])).values()];
+}
+function recordedCareerTeams(p,person){
+ const staff=/coach|t[eé]cnico|analist|manager|treinador/i;
+ const legacy=(p.teamHistory||[]).filter(t=>!staff.test(t.cargo||t.role||'')).map(t=>t.team);
+ const tenures=(person?.tenures||[]).filter(t=>!t.deleted&&String(t.role||'').toLowerCase()==='player').map(t=>t.teamName);
+ return [...legacy,...tenures];
+}
 function cardPeriods(p){
  const rows=yearRows(p),years=[...new Set(rows.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a);
  const aggregate=(label,selected)=>{const sum=k=>selected.some(r=>r[k]!=null)?selected.reduce((n,r)=>n+(r[k]??0),0):null;const pairs=selected.filter(r=>Number.isFinite(r.kills)&&r.matches>0);return {label,rows:selected,kills:sum('kills'),matches:sum('matches'),damage:sum('damage'),assists:sum('assists'),avg:pairs.length?pairs.reduce((n,r)=>n+r.kills,0)/pairs.reduce((n,r)=>n+r.matches,0):null,partial:selected.some(r=>r.kills==null||r.matches==null)}};
- return [rows.length?aggregate('Carreira',rows):{label:'Carreira',rows:[],...p.allTime},...years.map(y=>aggregate('Temporada '+y,rows.filter(r=>r.year===y))),...rows.map(r=>({...aggregate(r.name,[r]),team:r.team}))];
+ return [{...(rows.length?aggregate('Carreira',rows):{label:'Carreira',rows:[],...p.allTime}),teamHistory:recordedCareerTeams(p,career)},...years.map(y=>aggregate('Temporada '+y,rows.filter(r=>r.year===y))),...rows.map(r=>({...aggregate(r.name,[r]),team:r.team}))];
 }
 function cardDetails(period,titles=[],extra={}){
  const rows=period.rows||[],keys=new Set(rows.map(r=>eventKey(r.name))),year=period.label.match(/^Temporada (\d{4})$/)?.[1];
@@ -301,15 +311,16 @@ function cardDetails(period,titles=[],extra={}){
  const podiums=placed.filter(r=>r.position<=3),runners=placed.filter(r=>r.position===2);
  const fmt=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
  const count=items=>fmt(uniq(items).length);
+ const teams=cardTeamNames(rows,period.label==='Carreira'&&!period.scoped?period.teamHistory:[]);
  const result={
   kills:fmt(period.kills),matches:fmt(period.matches),avg:fmt(period.scoped?period.avg:period.avg??(period.matches>0&&Number.isFinite(period.kills)?period.kills/period.matches:null),2),
   individual:fmt(individual.length),selections:count(selections),collective:count(collective),worlds:count(worlds),worldWins:count(worldWins),editions:fmt(new Set(rows.map(r=>cardScopeKey(r.name)).filter(Boolean)).size),elite:count(elite),eliteWins:count(eliteWins),mvp:fmt(mvp.length),
-  damage:fmt(period.damage),assists:fmt(period.assists),teams:fmt(new Set(rows.map(r=>clubKey(r.team)).filter(Boolean)).size),
+  damage:fmt(period.damage),assists:fmt(period.assists),teams:teams.length?fmt(teams.length):'—',
   bestEdition:fmt(best?.kills),bestAverage:fmt(bestAvg?bestAvg.kills/bestAvg.matches:null,2),bestDay:fmt(extra.day?.kills),bestDrop:fmt(extra.drop?.kills),
   runnersUp:placed.length?count(runners):'—',podiums:placed.length?count(podiums):'—',finals:placed.length?count(placed):'—',seasons:years.length?fmt(years.length):'—',debut:years.length?String(years[0]):'—',historicalRank:period.label==='Carreira'&&Number.isInteger(extra.rank)?extra.rank+'º':'—',custom:'—'
  };
  const legends={individual:awards(individual),selections:list(selections),collective:list(collective),worlds:list(worlds),worldWins:list(worldWins),editions:[...new Map(rows.map(r=>[cardScopeKey(r.name),r.name])).values()].join(' · '),elite:list(elite),eliteWins:list(eliteWins),mvp:list(mvp),
-  bestEdition:best?.name||'',bestAverage:bestAvg?.name||'',bestDay:extra.day?.caption||'',bestDrop:extra.drop?.caption||'',runnersUp:list(runners),podiums:list(podiums),finals:list(placed),seasons:years.join(' · '),debut:years.length?list(rows.filter(r=>r.year===years[0])):'',historicalRank:period.label==='Carreira'&&extra.rank?'Acervo LBFF / WB · abates':'',teams:[...new Set(rows.map(r=>r.team).filter(Boolean))].join(' · ')};
+  bestEdition:best?.name||'',bestAverage:bestAvg?.name||'',bestDay:extra.day?.caption||'',bestDrop:extra.drop?.caption||'',runnersUp:list(runners),podiums:list(podiums),finals:list(placed),seasons:years.join(' · '),debut:years.length?list(rows.filter(r=>r.year===years[0])):'',historicalRank:period.label==='Carreira'&&extra.rank?'Acervo LBFF / WB · abates':'',teams:teams.join(' · ')};
  return {values:result,legends};
 }
 function cardValues(period,titles,extra){return cardDetails(period,titles,extra).values}
@@ -706,7 +717,7 @@ function mount(parent,p,teamHref){
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
 function mountCard(parent,p,teamHref){cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};return share(parent,p,{standalone:true});}
-window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
+window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardTeamNames,recordedCareerTeams,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(clubKey(team)),label:placementLabels.get(edition)?.get(clubKey(team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();active.refreshCard?.();
  const hero=active.parent.querySelector('.profile-hero');let mark=hero?.querySelector('.pi-watermark');

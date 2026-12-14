@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-card-team-count",
+      "date": "2026-12-13",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "Contagem de equipes nos cards",
+      "summary": "O total de equipes considera as passagens registradas como jogador, além das equipes identificadas nas competições.",
+      "items": [
+        "TATU13 tem sete equipes registradas, incluindo XLD Gaming.",
+        "Resumo do Hall da Fama e gerador do perfil usam a carreira completa quando não há recorte.",
+        "Recortes por edição não atribuem equipes desconhecidas; dados ausentes aparecem como —."
+      ],
+      "url": "/index.html#hall-da-fama",
+      "linkLabel": "Abrir Hall da Fama"
+    },
+    {
       "id": "2026-12-13-laff-national-history",
       "date": "2026-12-13",
       "category": "Jogadores",
