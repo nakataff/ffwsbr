@@ -2,7 +2,7 @@
   'use strict';
   const clone = value => JSON.parse(JSON.stringify(value));
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  const lists = ['tasks', 'templates', 'notes', 'usefulLinks', 'dailyPosts', 'services', 'columns', 'platforms', 'tags', 'projects', 'projectCompanies', 'projectNetworks', 'projectFields'];
+  const lists = ['tasks', 'templates', 'notes', 'usefulLinks', 'dailyPosts', 'services', 'columns', 'platforms', 'tags', 'projects', 'projectCompanies', 'projectNetworks', 'projectFields', 'projectPosts', 'projectPurged'];
   // Realtime Database omits empty arrays. Repair older board payloads before validation.
   function decode(payload) {
     if (!payload) return null;
@@ -33,7 +33,7 @@
   }
   // Apply only this device's edits to the latest server state, preserving other edits.
   function merge(base, local, remote) {
-    if (!base) return clone(local);
+    if (!base) {const result=clone(local);window.CFF_TASKS_PROJECT_DELIVERIES?.purge(result);return result;}
     const result = fields(base, local, remote);
     lists.forEach(key => {
       const before = new Map((base[key] || []).map(item => [item.id, item]));
@@ -53,6 +53,9 @@
       result[key] = ordered ? [...after.keys(), ...[...current.keys()].filter(id => !after.has(id))].filter(id => current.has(id)).map(id => current.get(id)) : [...current.values()];
     });
     result.settings = fields(base.settings, local.settings, remote.settings);
+    // Permanent tombstones prevent stale offline edits and built-in seeds from resurrecting purged content.
+    result.projectPurged=[...new Map([...(remote.projectPurged||[]),...(local.projectPurged||[])].map(r=>[r.id,r])).values()];
+    window.CFF_TASKS_PROJECT_DELIVERIES?.purge(result);
     return result;
   }
   window.CFF_TASKS_SYNC = { decode, merge, same };

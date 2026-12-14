@@ -2,6 +2,8 @@
 
 const crypto = require('crypto');
 const { onRequest } = require('firebase-functions/v2/https');
+const { onSchedule } = require('firebase-functions/v2/scheduler');
+const { purge: purgeTaskProjects } = require('./tasks-project-retention.cjs');
 const { defineSecret } = require('firebase-functions/params');
 const { logger } = require('firebase-functions');
 const { initializeApp, getApps } = require('firebase-admin/app');
@@ -712,3 +714,15 @@ exports.campGithubBackup = onRequest(
 );
 
 
+
+// Remove expired project/company content even when the admin panel is closed.
+exports.purgeExpiredTaskProjects = onSchedule({schedule:'every 60 minutes',region:REGION,timeZone:TIME_ZONE},async()=>{
+ const board=getDatabase().ref('adminLiquipediaEditor/tasksBoard');
+ await board.transaction(current=>{
+  if(!current||typeof current.stateJson!=='string')return;
+  let state;try{state=JSON.parse(current.stateJson);}catch{return;}
+  if(!Array.isArray(state.projects)||!Array.isArray(state.projectCompanies))return;
+  if(!purgeTaskProjects(state))return;
+  return {...current,stateJson:JSON.stringify(state),updatedAt:Date.now(),clientId:'project-retention'};
+ });
+});

@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const keys = ['projects','projectCompanies','projectNetworks','projectFields'];
+  const keys = ['projects','projectCompanies','projectNetworks','projectFields','projectPosts','projectPurged'];
+  const delivery=()=>window.CFF_TASKS_PROJECT_DELIVERIES;
   const NFA_DAILY_ID = 'nfa-legends-daily';
   const nfaToday = () => window.CFF_TASKS_DAILY?.today() || new Date().toISOString().slice(0,10);
   const statuses = {todo:'A fazer',doing:'Em andamento',info:'Falta informação',approval:'Aguardando aprovação',done:'Concluído',rejected:'Recusado'};
@@ -16,6 +17,7 @@
       const ids=new Set();return rows.map(row=>{const id=str(row.id,150);if(!id||ids.has(id))throw Error('ID de projeto inválido');ids.add(id);return {id,...parse(row)};});
     };
     const dates = row => ({updatedAt:str(row.updatedAt||'',50),completedAt:str(row.completedAt||'',50)});
+    const deleted = r=>{const deletedAt=str(r.deletedAt||'',50);if(deletedAt&&!Number.isFinite(Date.parse(deletedAt)))throw Error('Data de exclusão inválida');return {deletedAt};};
     const projects=list('projects',r=>{
       const dailyDate=str(r.dailyDate||'',10);
       if(dailyDate && !/^\d{4}-\d{2}-\d{2}$/.test(dailyDate))throw Error('Data do checklist inválida');
@@ -24,22 +26,25 @@
         if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isInteger(completed)||!Number.isInteger(total)||completed<0||total<0||completed>total)throw Error('Histórico do checklist inválido');
         return {date,completed,total};
       });
-      return {name:str(r.name,160),description:str(r.description||'',1000),dailyDate,dailyHistory,...dates(r)};
+      return {name:str(r.name,160),description:str(r.description||'',1000),dailyDate,dailyHistory,...deleted(r),...dates(r)};
     });
     const projectIds=new Set(projects.map(r=>r.id));
-    const projectCompanies=list('projectCompanies',r=>({projectId:str(r.projectId,150),name:str(r.name,160),...dates(r)}));
+    const projectCompanies=list('projectCompanies',r=>({projectId:str(r.projectId,150),name:str(r.name,160),...deleted(r),...dates(r)}));
     const companyIds=new Set(projectCompanies.map(r=>r.id));
     const projectNetworks=list('projectNetworks',r=>{if(!statuses[r.status])throw Error('Status de projeto inválido');return {companyId:str(r.companyId,150),name:str(r.name,80),status:r.status,url:url(str(r.url||'',2000)),note:str(r.note||'',4000),...dates(r)};});
     const networkIds=new Set(projectNetworks.map(r=>r.id));
     const projectFields=list('projectFields',r=>({networkId:str(r.networkId,150),label:str(r.label,80),original:str(r.original??r.text),text:str(r.text),done:!!r.done,...dates(r)}));
     if(projectCompanies.some(r=>!projectIds.has(r.projectId))||projectNetworks.some(r=>!companyIds.has(r.companyId))||projectFields.some(r=>!networkIds.has(r.networkId)))throw Error('Referência de projeto inválida');
-    return {projects,projectCompanies,projectNetworks,projectFields};
+    const projectPosts=list('projectPosts',r=>({companyId:str(r.companyId,150),...delivery().validatePost(r),...dates(r)}));
+    const projectPurged=list('projectPurged',r=>({}));
+    if(projectPosts.some(r=>!companyIds.has(r.companyId)))throw Error('Empresa da entrega inválida');
+    return {projects,projectCompanies,projectNetworks,projectFields,projectPosts,projectPurged};
   }
   function seed(state) {
     keys.forEach(k=>state[k]??=[]);
     let created=false;
     for(const source of [window.CFF_TASKS_PROJECTS_SEED,window.CFF_TASKS_PROJECTS_DAILY_SEED].filter(Boolean)){
-      if(state.projects.some(p=>p.id===source.id))continue;
+      if(state.projects.some(p=>p.id===source.id)||state.projectPurged.some(p=>p.id==='project:'+source.id))continue;
       const at=stamp();
       state.projects.push({id:source.id,name:source.name,description:source.description,dailyDate:'',dailyHistory:[],updatedAt:at,completedAt:''});
       for(const c of source.companies){
@@ -58,17 +63,17 @@
   function mount(api) {
     const root=document.getElementById('projects-view');if(!root)return;
     const $=id=>document.getElementById(id);
-    let projectId=api.getState().projects[0]?.id||'',companyId='',view='tasks',search='',status='',platform='',pending=false,timer=null;
+    let projectId=api.getState().projects.find(p=>!p.deletedAt)?.id||'',companyId='',view='tasks',search='',status='',platform='',pending=false,timer=null;
     const expanded=new Set(),visitedCompanies=new Set();
     const state=()=>api.getState();
     const isNfaDaily=()=>projectId===NFA_DAILY_ID;
     const fields=id=>state().projectFields.filter(f=>f.networkId===id);
     const networks=id=>state().projectNetworks.filter(n=>n.companyId===id);
-    const companies=()=>state().projectCompanies.filter(c=>c.projectId===projectId);
+    const companies=()=>state().projectCompanies.filter(c=>c.projectId===projectId&&!c.deletedAt&&delivery().activeProject(state(),projectId));
     const related=()=>{const ids=new Set(companies().map(c=>c.id));return state().projectNetworks.filter(n=>ids.has(n.companyId));};
     const matches=n=>(!status||status==='pending'&&n.status!=='done'||n.status===status)&&(!platform||n.name===platform)&&(!search||[n.name,...fields(n.id).map(f=>f.text),state().projectCompanies.find(c=>c.id===n.companyId)?.name].join(' ').toLocaleLowerCase('pt-BR').includes(search));
     let quickTimer=null;
-    const history=window.CFF_TASKS_PROJECT_HISTORY.create({getState:state,keys,validate:normalise,
+    const history=window.CFF_TASKS_PROJECT_HISTORY.create({getState:state,keys:keys.filter(k=>k!=='projectPurged'),validate:normalise,
       onUpdate:info=>{$('project-undo').disabled=!info.undo;$('project-redo').disabled=!info.redo;$('project-undo').title=info.last?'Desfazer nesta sessão: '+info.last:'Nenhuma alteração para desfazer nesta sessão';$('project-action-notice').hidden=true;},
       onApplied:result=>{if(result.applied){clearTimeout(timer);api.save();pickProject();render();api.toast(result.conflicts?'Algumas alterações já mudaram em outro dispositivo.':result.direction==='undo'?'Alteração desfeita':'Alteração refeita');}else if(result.conflicts)api.toast('Essa alteração já mudou em outro dispositivo.');}
     });
@@ -155,14 +160,67 @@
     function renderContent(){const c=companies().find(c=>c.id===companyId);if(!c){$('project-company-content').innerHTML='<div class="project-empty"><h3>Nenhum resultado</h3><p>Mude os filtros ou adicione uma empresa.</p></div>';return;}
       const ns=networks(c.id).filter(matches);
       if(!visitedCompanies.has(c.id)){if(!ns.some(n=>expanded.has(n.id))&&ns.length)expanded.add(ns[0].id);visitedCompanies.add(c.id);}
-      $('project-company-content').innerHTML=`<div class="project-company-heading"><div><p class="project-eyebrow">EMPRESA</p><h2>${escape(c.name)}</h2><p>${progress(networks(c.id))} redes concluídas</p></div><div><button class="small-btn" data-copy-company="${escape(c.id)}">Copiar empresa</button><button class="small-btn" id="project-add-network">+ Rede</button></div></div>${ns.map(networkHtml).join('')||(networks(c.id).length?'<p class="hint">Nenhuma rede desta empresa corresponde aos filtros.</p>':'<p class="hint">Adicione uma rede social para começar.</p>')}`;
+      $('project-company-content').innerHTML=`<div class="project-company-heading"><div><p class="project-eyebrow">EMPRESA</p><h2>${escape(c.name)}</h2><p>${progress(networks(c.id))} redes concluídas</p></div><div><button class="small-btn" data-copy-company="${escape(c.id)}">Copiar empresa</button><button class="small-btn" id="project-add-network">+ Rede</button><button type="button" class="small-btn project-delete-btn" data-delete-company="${escape(c.id)}">Excluir empresa</button></div></div><div id="project-posts-mount"></div>${ns.map(networkHtml).join('')||(networks(c.id).length?'<p class="hint">Nenhuma rede desta empresa corresponde aos filtros.</p>':'<p class="hint">Adicione uma rede social para começar.</p>')}`;
     }
+
+    function updateTrashCount(){const b=$('project-trash-open');if(b)b.textContent='Lixeira ('+delivery().trash(state()).length+')';}
+    function moveToTrash(kind,id){
+      const item=(kind==='project'?state().projects:state().projectCompanies).find(r=>r.id===id);
+      if(!item||item.deletedAt)return;
+      if(!window.confirm('Mover '+item.name+' para a lixeira por 7 dias? '+(kind==='project'?'As empresas e entregas do projeto serão incluídas.':'As redes e entregas da empresa serão incluídas.')+' Tarefas vinculadas serão preservadas.'))return;
+      item.deletedAt=stamp();item.updatedAt=item.deletedAt;persist(true,'Mover '+item.name+' para lixeira');companyId='';pickProject();render();api.toast('Enviado à lixeira · 7 dias para restaurar');
+    }
+    function renderTrash(){
+      const rows=delivery().trash(state()),host=$('project-trash-list');
+      host.innerHTML=rows.length?rows.map(r=>{const remaining=Math.max(1,Math.ceil((Date.parse(r.deletedAt)+delivery().TTL-Date.now())/86400000));return '<div class="project-trash-row"><div><strong>'+escape(r.name)+'</strong><small>'+ (r.kind==='project'?'Projeto':'Empresa · '+escape(r.parent))+' · '+remaining+' dia(s) restantes</small></div><button type="button" class="small-btn" data-restore-kind="'+r.kind+'" data-restore-id="'+escape(r.id)+'">Restaurar</button></div>'}).join(''):'<p class="hint">A lixeira está vazia.</p>';
+    }
+    $('project-delete').onclick=()=>moveToTrash('project',projectId);
+    $('project-trash-open').onclick=()=>{renderTrash();$('project-trash-dialog').showModal()};
+    $('project-trash-close').onclick=()=>$('project-trash-dialog').close();
+    $('project-trash-list').onclick=e=>{
+      const b=e.target.closest('[data-restore-id]');if(!b)return;
+      const item=(b.dataset.restoreKind==='project'?state().projects:state().projectCompanies).find(r=>r.id===b.dataset.restoreId);
+      if(!item?.deletedAt||delivery().expired(item,Date.now())){renderTrash();return;}
+      if(b.dataset.restoreKind==='company'&&!delivery().activeProject(state(),item.projectId)){api.toast('Restaure primeiro o projeto desta empresa.');return;}
+      item.deletedAt='';item.updatedAt=stamp();persist(true,'Restaurar '+item.name);pickProject();render();renderTrash();api.toast('Restaurado');
+    };
+    let postsMonth='',postsAccount='',postsCompany='',postEdit='';
+    const postToday=()=>nfaToday();
+    const companyPosts=c=>state().projectPosts.filter(r=>r.companyId===c.id);
+    function renderPosts(c){
+      const host=$('project-posts-mount');if(!host)return;
+      if(postsCompany!==c.id){postsCompany=c.id;postsMonth=postToday().slice(0,7);postsAccount='';postEdit='';}
+      const all=companyPosts(c),accounts=[...new Set(all.map(r=>r.account))].sort(),rows=all.filter(r=>(!postsMonth||r.date.startsWith(postsMonth))&&(!postsAccount||r.account===postsAccount)).sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'pt-BR')),t=delivery().totals(rows),edit=all.find(r=>r.id===postEdit);
+      host.innerHTML='<section class="project-posts"><div class="project-posts-head"><div><h3>Controle de posts · Instagram</h3><p class="hint">Registre a entrega e acompanhe o previsto e o concluído.</p></div><button type="button" class="small-btn" data-post-export>Exportar CSV</button></div><div class="project-post-totals"><div><small>Previstos</small><strong>'+t.planned+'</strong></div><div><small>Concluídos</small><strong>'+t.done+'</strong></div><div><small>Pendentes</small><strong>'+t.pending+'</strong></div><div><small>Progresso</small><strong>'+t.percent+'%</strong><progress value="'+t.done+'" max="'+(t.planned||1)+'"></progress></div></div>'+
+      '<form class="project-post-form"><label>Data<input type="date" name="date" required value="'+escape(edit?.date||postToday())+'"></label><label>Post / entrega<input name="title" required maxlength="200" placeholder="Ex.: Post de anúncio" value="'+escape(edit?.title||'')+'"></label><label>Instagram<input name="account" list="project-post-accounts" required maxlength="31" placeholder="@perfil" value="'+escape(edit?'@'+edit.account:postsAccount?'@'+postsAccount:'')+'"><datalist id="project-post-accounts">'+accounts.map(a=>'<option value="@'+escape(a)+'">').join('')+'</datalist></label><label>Previstos<input name="planned" type="number" min="1" max="10000" required value="'+(edit?.planned||1)+'"></label><label>Concluídos<input name="done" type="number" min="0" max="10000" required value="'+(edit?.done||0)+'"></label><button class="primary" type="submit">'+(edit?'Salvar':'Adicionar')+'</button>'+(edit?'<button type="button" class="small-btn" data-post-cancel>Cancelar</button>':'')+'</form>'+
+      '<div class="project-post-filters"><label>Mês<input type="month" data-post-month value="'+escape(postsMonth)+'"></label><button type="button" class="small-btn" data-post-all>Todo o período</button><label>Instagram<select data-post-account><option value="">Todos os perfis</option>'+accounts.map(a=>'<option value="'+escape(a)+'" '+(a===postsAccount?'selected':'')+'>@'+escape(a)+'</option>').join('')+'</select></label></div>'+
+      '<div class="project-post-rows">'+(rows.length?rows.map(r=>'<article class="project-post-row"><div class="project-post-info"><strong>'+escape(r.title)+'</strong><small>'+escape(r.date.split('-').reverse().join('/'))+' · @'+escape(r.account)+'</small></div><div class="project-post-progress"><strong>'+r.done+'/'+r.planned+'</strong><progress value="'+r.done+'" max="'+r.planned+'"></progress></div><div class="project-post-actions"><button type="button" class="small-btn" data-post-plus="'+escape(r.id)+'" '+(r.done>=r.planned?'disabled':'')+' title="Registrar mais uma entrega">+1</button><button type="button" class="small-btn" data-post-edit="'+escape(r.id)+'">Editar</button><button type="button" class="small-btn project-delete-btn" data-post-delete="'+escape(r.id)+'">Excluir</button></div></article>').join(''):'<p class="hint">Nenhuma entrega neste período.</p>')+'</div></section>';
+      host.querySelector('form').onsubmit=e=>{
+        e.preventDefault();if(!delivery().activeCompany(state(),c.id))return;
+        try{const raw=Object.fromEntries(new FormData(e.target)),values=delivery().validatePost(raw),at=stamp(),current=companyPosts(c).find(r=>r.id===postEdit);if(current)Object.assign(current,values,{updatedAt:at,completedAt:values.done===values.planned?at:''});else state().projectPosts.push({id:identifier(),companyId:c.id,...values,updatedAt:at,completedAt:values.done===values.planned?at:''});postEdit='';if(postsMonth&&!values.date.startsWith(postsMonth))postsMonth=values.date.slice(0,7);if(postsAccount&&postsAccount!==values.account)postsAccount='';persist(true,'Salvar entrega Instagram');renderPosts(c);api.toast('Entrega registrada');}catch(error){api.toast(error.message)}
+      };
+      host.querySelector('[data-post-month]').onchange=e=>{postsMonth=e.target.value;renderPosts(c)};
+      host.querySelector('[data-post-account]').onchange=e=>{postsAccount=e.target.value;renderPosts(c)};
+      host.querySelector('[data-post-all]').onclick=()=>{postsMonth='';renderPosts(c)};
+      host.onclick=e=>{
+        const b=e.target.closest('button');if(!b||!delivery().activeCompany(state(),c.id))return;
+        if(b.hasAttribute('data-post-cancel')){postEdit='';renderPosts(c);return;}
+        if(b.hasAttribute('data-post-export')){const quote=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'    function renderLinkedTasks(c)").replace(/"/g,'""')+'"',csv=[['Data','Post','Instagram','Previstos','Concluídos','Pendentes'],...rows.map(r=>[r.date,r.title,'@'+r.account,r.planned,r.done,r.planned-r.done])].map(r=>r.map(quote).join(';')).join('\r\n'),href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=href;a.download='posts-'+slug(c.name)+'-'+(postsMonth||'todos')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(href),1500);return;}
+        const id=b.dataset.postPlus||b.dataset.postEdit||b.dataset.postDelete,r=companyPosts(c).find(x=>x.id===id);if(!r)return;
+        if(b.dataset.postEdit){postEdit=id;renderPosts(c);host.querySelector('[name=title]').focus();return;}
+        if(b.dataset.postDelete){if(!window.confirm('Excluir esta entrega? Você pode desfazer nesta sessão.'))return;state().projectPosts=state().projectPosts.filter(x=>x.id!==id);if(postEdit===id)postEdit='';}
+        else if(b.dataset.postPlus&&r.done<r.planned){r.done++;r.updatedAt=stamp();r.completedAt=r.done===r.planned?r.updatedAt:'';}else return;
+        persist(true,b.dataset.postDelete?'Excluir entrega':'Concluir mais um post');renderPosts(c);
+      };
+    }
+
     function renderLinkedTasks(c){const host=document.createElement('section');host.className='project-linked-tasks';const h=document.createElement('h3');h.textContent='Tarefas desta empresa';host.append(h);const tasks=api.linkedTasks?.(c.id)||[];for(const t of tasks){const b=document.createElement('button');b.type='button';b.className='small-btn';b.textContent=(t.status==='done'?'✓ ':'')+t.title+(t.date?' · '+t.date.split('-').reverse().join('/'):'');b.onclick=()=>api.openTask?.(t);host.append(b);}if(!tasks.length){const p=document.createElement('p');p.className='hint';p.textContent='Vincule as entregas desta empresa a uma tarefa.';host.append(p);}const b=document.createElement('button');b.type='button';b.className='small-btn';b.textContent='+ Nova tarefa';b.onclick=()=>api.newTask?.(c.projectId,c.id);host.append(b);$('project-company-content').querySelector('.project-company-heading').after(host);}
-    function render(){if(isNfaDaily()){renderNfa();return;}const y=window.scrollY,active=document.activeElement;const selector=active?.dataset.projectStatus?`[data-project-status="${CSS.escape(active.dataset.projectStatus)}"]`:active?.dataset.quickComplete?`[data-quick-complete="${CSS.escape(active.dataset.quickComplete)}"]`:active?.dataset.fieldDone?`[data-field-done="${CSS.escape(active.dataset.fieldDone)}"]`:null;renderSummary();renderNavigation();renderContent();const company=companies().find(c=>c.id===companyId);if(company)renderLinkedTasks(company);pending=false;if(selector)root.querySelector(selector)?.focus({preventScroll:true});window.scrollTo({top:y,left:window.scrollX,behavior:'instant'});}
+    function render(){updateTrashCount();if(isNfaDaily()){renderNfa();return;}const y=window.scrollY,active=document.activeElement;const selector=active?.dataset.projectStatus?`[data-project-status="${CSS.escape(active.dataset.projectStatus)}"]`:active?.dataset.quickComplete?`[data-quick-complete="${CSS.escape(active.dataset.quickComplete)}"]`:active?.dataset.fieldDone?`[data-field-done="${CSS.escape(active.dataset.fieldDone)}"]`:null;renderSummary();renderNavigation();renderContent();const company=companies().find(c=>c.id===companyId);if(company){renderLinkedTasks(company);renderPosts(company);}pending=false;if(selector)root.querySelector(selector)?.focus({preventScroll:true});window.scrollTo({top:y,left:window.scrollX,behavior:'instant'});}
     function refresh(){if(!root.contains(document.activeElement)||!document.activeElement.matches('input,textarea'))render();else pending=true;}
-    function pickProject(){const ps=state().projects;if(!ps.some(p=>p.id===projectId))projectId=ps[0]?.id||'';
+    function pickProject(){const ps=state().projects.filter(p=>!p.deletedAt);if(!ps.some(p=>p.id===projectId))projectId=ps[0]?.id||'';
       $('project-select').innerHTML=ps.map(p=>`<option value="${escape(p.id)}">${escape(p.name)}</option>`).join('');$('project-select').value=projectId;
       $('project-description').textContent=ps.find(p=>p.id===projectId)?.description||'';
+      $('project-delete').disabled=!projectId;$('project-add-company').disabled=!projectId;$('project-report-open').disabled=!projectId;updateTrashCount();
       const daily=isNfaDaily();
       $('projects-heading').textContent=daily?'Rotina de transmissão':'Redes sociais, organizadas.';
       $('projects-layout').hidden=daily;
@@ -172,12 +230,12 @@
     }
     function switchView(next){if(!['tasks','projects','missions','locator'].includes(next))return;if(view==='locator'&&next!==view&&window.CFF_TASKS_LOCATOR_UI?.beforeLeave()===false)return;view=next;document.querySelectorAll('[data-workspace-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.workspaceView===view)));$('tasks-view').hidden=view!=='tasks';root.hidden=view!=='projects';const locator=$('locator-view');if(locator)locator.hidden=view!=='locator';window.CFF_TASKS_LOCATOR_UI?.setVisible(view==='locator');const missions=$('ffcp-missions-view');if(missions)missions.hidden=view!=='missions';$('new-card').hidden=view!=='tasks';$('manage-columns').hidden=view!=='tasks';document.getElementById('ffcp-side-shortcut')?.setAttribute('aria-pressed',String(view==='missions'));if(view==='projects'){pickProject();render();}if(view==='missions')window.CFF_TASKS_MISSIONS_UI?.render();}
     const dialog=$('project-add-dialog'),form=$('project-add-form');let addKind='',addNetworkId='';
-    function add(kind){addKind=kind;$('project-add-title').textContent={project:'Novo projeto',company:'Nova empresa',network:'Nova rede social',field:'Novo campo'}[kind];$('project-add-name').value='';$('project-add-extra').value='';$('project-add-extra-label').hidden=kind!=='project';dialog.showModal();$('project-add-name').focus();}
+    function add(kind){if(kind!=='project'&&!delivery().activeProject(state(),projectId))return;addKind=kind;$('project-add-title').textContent={project:'Novo projeto',company:'Nova empresa',network:'Nova rede social',field:'Novo campo'}[kind];$('project-add-name').value='';$('project-add-extra').value='';$('project-add-extra-label').hidden=kind!=='project';dialog.showModal();$('project-add-name').focus();}
     form.addEventListener('submit',e=>{e.preventDefault();const name=$('project-add-name').value.trim();if(!name)return;const at=stamp(),id=identifier();
       if(addKind==='project'){state().projects.push({id,name,description:$('project-add-extra').value.trim(),updatedAt:at,completedAt:''});projectId=id;companyId='';}
-      if(addKind==='company'&&projectId){state().projectCompanies.push({id,projectId,name,updatedAt:at,completedAt:''});companyId=id;}
-      if(addKind==='network'&&companyId){state().projectNetworks.push({id,companyId,name,status:'todo',url:'',note:'',updatedAt:at,completedAt:''});state().projectFields.push({id:id+'-description',networkId:id,label:'Descrição',original:'',text:'',done:false,updatedAt:at,completedAt:''});expanded.add(id);}
-      if(addKind==='field'&&addNetworkId){state().projectFields.push({id,networkId:addNetworkId,label:name,original:'',text:'',done:false,updatedAt:at,completedAt:''});const n=state().projectNetworks.find(n=>n.id===addNetworkId);if(n?.status==='done'){n.status='doing';n.completedAt='';n.updatedAt=at;}expanded.add(addNetworkId);}
+      if(addKind==='company'&&delivery().activeProject(state(),projectId)){state().projectCompanies.push({id,projectId,name,updatedAt:at,completedAt:''});companyId=id;}
+      if(addKind==='network'&&delivery().activeCompany(state(),companyId)){state().projectNetworks.push({id,companyId,name,status:'todo',url:'',note:'',updatedAt:at,completedAt:''});state().projectFields.push({id:id+'-description',networkId:id,label:'Descrição',original:'',text:'',done:false,updatedAt:at,completedAt:''});expanded.add(id);}
+      if(addKind==='field'&&addNetworkId&&delivery().activeCompany(state(),state().projectNetworks.find(n=>n.id===addNetworkId)?.companyId)){state().projectFields.push({id,networkId:addNetworkId,label:name,original:'',text:'',done:false,updatedAt:at,completedAt:''});const n=state().projectNetworks.find(n=>n.id===addNetworkId);if(n?.status==='done'){n.status='doing';n.completedAt='';n.updatedAt=at;}expanded.add(addNetworkId);}
       search='';status='';platform='';$('project-search').value='';$('project-status-filter').value='';persist(true,'Adicionar '+{project:'projeto',company:'empresa',network:'rede',field:'campo'}[addKind]);dialog.close();pickProject();render();api.toast('Adicionado ao projeto');
     });
     $('project-add-close').addEventListener('click',()=>dialog.close());$('project-add-cancel').addEventListener('click',()=>dialog.close());
@@ -186,8 +244,9 @@
     $('project-new').addEventListener('click',()=>add('project'));$('project-add-company').addEventListener('click',()=>add('company'));
     $('project-search').addEventListener('input',e=>{search=e.target.value.trim().toLocaleLowerCase('pt-BR');render();});
     $('project-status-filter').addEventListener('change',e=>{status=e.target.value;render();});$('project-platform-filter').addEventListener('change',e=>{platform=e.target.value;render();});
-    $('project-company-select').addEventListener('change',e=>{companyId=e.target.value;renderContent();renderNavigation();});
+    $('project-company-select').addEventListener('change',e=>{companyId=e.target.value;render();});
     root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.deleteCompany){moveToTrash('company',b.dataset.deleteCompany);return;}
       if(b.hasAttribute('data-nfa-new-day')){startNfaDay();return;}
       if(b.dataset.quickComplete)quickComplete(b.dataset.quickComplete);
       if(b.dataset.pendingStatus){status=status===b.dataset.pendingStatus?'':b.dataset.pendingStatus;$('project-status-filter').value=status;render();}
@@ -243,7 +302,7 @@
     });
     window.addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);api.save();}});
     pickProject();render();
-    return {refresh:()=>{history.sync();pickProject();refresh();},refreshTasks:()=>{if(view!=='projects')return;root.querySelector('.project-linked-tasks')?.remove();const c=companies().find(c=>c.id===companyId);if(c)renderLinkedTasks(c);},switchView};
+    return {refresh:()=>{history.sync();pickProject();if($('project-trash-dialog').open)renderTrash();refresh();},refreshTasks:()=>{if(view!=='projects')return;root.querySelector('.project-linked-tasks')?.remove();const c=companies().find(c=>c.id===companyId);if(c)renderLinkedTasks(c);},switchView};
   }
   let baseline=null;
   function seedBaseline(key,id){if(!baseline){baseline={};seed(baseline);}return baseline[key]?.find(row=>row.id===id);}
