@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-13",
   "entries": [
     {
+      "id": "2026-12-13-hall-card-compare-mobile",
+      "date": "2026-12-13",
+      "category": "Hall da Fama",
+      "kind": "fix",
+      "title": "Comparação de dois jogadores e ações no celular",
+      "summary": "O resumo e o comparador têm um botão principal de card dos dois jogadores, separado da grade de resultados.",
+      "items": [
+        "Barra de ação junto aos filtros; botão de largura completa no celular.",
+        "Comparação preserva os dois recortes e apresenta os dois lados, com reaproveitamento das fotos recentes do perfil e silhueta de reserva.",
+        "Opções de composição específicas para resumo individual e comparações."
+      ],
+      "url": "/index.html#hall-da-fama",
+      "linkLabel": "Abrir Hall da Fama"
+    },
+    {
       "id": "2026-12-13-hall-card-studio",
       "date": "2026-12-13",
       "category": "Hall da Fama",

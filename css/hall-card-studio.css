@@ -33,3 +33,15 @@
 @media(max-width:700px){.hall-card-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}.hall-card-dialog .hc-body{display:flex;flex-direction:column}.hall-card-dialog .hc-preview{order:-1;flex:0 0 40%;box-sizing:border-box;padding:8px;border-bottom:1px solid #314759}.hall-card-dialog .hc-editor{flex:1;border-right:0}.hall-card-dialog>header{height:54px}.hall-card-dialog .hc-body{height:calc(100% - 54px)}}
 
 .hall-player-summary-card>.hall-card-launch{margin:0 0 10px;align-self:flex-start}.hall-card-dialog .hc-preview-image img:not([src]){display:none}
+
+/* Keep card actions outside data grids, beside the selected filters. */
+#hall-da-fama .hall-card-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;width:100%;margin:10px 0 12px;padding:8px 10px;background:#101f2c;border:1px solid #2b4354;border-radius:8px}
+#hall-da-fama .hall-card-toolbar-caption{color:#a4bdcd;font-size:.76rem;font-weight:700;white-space:nowrap}
+#hall-da-fama .hall-card-toolbar .hall-card-launch{display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin:0;padding:8px 14px;border:1px solid #91c3d8;border-radius:6px;background:#d9edf4;color:#132c3b;font:inherit;font-size:.78rem;font-weight:850;cursor:pointer;white-space:normal;text-align:center}
+#hall-da-fama .hall-card-toolbar .hall-card-launch:hover{background:#b9dbe9}
+@media(max-width:700px){
+ #hall-da-fama .hall-card-toolbar{margin:8px 0 12px;padding:0;border:0;background:transparent;display:block}
+ #hall-da-fama .hall-card-toolbar-caption{display:none}
+ #hall-da-fama .hall-card-toolbar .hall-card-launch{width:100%;min-height:44px;font-size:.84rem}
+ #hall-da-fama .hall-summary-search-row{margin-bottom:8px}
+}

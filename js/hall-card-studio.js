@@ -7,17 +7,23 @@ const formatLabels={feed:'Feed 4:5',story:'Stories 9:16',square:'Quadrado 1:1',p
 const themes={classic:{label:'Clássico',bg:'#10161c',accent:'#207d98',paper:'#f2f0e7'},dark:{label:'Dark esportivo',bg:'#09111a',accent:'#1a4a68',paper:'#152332'},light:{label:'Editorial claro',bg:'#223d52',accent:'#66889b',paper:'#ffffff'},gold:{label:'Hall da Fama',bg:'#241e15',accent:'#8e7134',paper:'#f5efde'}};
 const defaultSettings={format:'feed',theme:'classic',background:'gradient',footer:'normal',layout:'table',accent:'#207d98',bg:'#10161c',paper:'#f2f0e7',photos:true,highlight:true,showRank:true,showDetails:false,note:'',title:'',subtitle:'',customColor:false,scope:'page'};
 const MODEL_KEY='cff:hall-card-models:v1';
-function ensureStyle(){if(!document.querySelector('[data-hall-card-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/css/hall-card-studio.css?v=20261213-hall-cards-v2';link.dataset.hallCardCss='1';document.head.append(link);}}
+function ensureStyle(){if(!document.querySelector('[data-hall-card-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/css/hall-card-studio.css?v=20261213-hall-cards-v3';link.dataset.hallCardCss='1';document.head.append(link);}}
 function register(id,selector,provider,label='Gerar card',inside=false){
  const anchor=document.querySelector(selector);if(!anchor)return;ensureStyle();
  registry.set(id,provider);
- let button=document.querySelector('[data-hall-card-open="'+id+'"]');
- if(!button){button=document.createElement('button');button.type='button';button.className='btn-action hall-card-launch';button.dataset.hallCardOpen=id;button.textContent=label;button.onclick=()=>{const data=registry.get(id)?.();if(data)open(data,id,button);};}
- button.textContent=label;
- if(inside){anchor.prepend(button);}
- else{const target=anchor.closest('.table-container,.hall-export-table-scroll')||anchor;target.before(button);}
+ let bar=document.querySelector('[data-hall-card-bar="'+id+'"]');
+ if(!bar){
+  bar=document.createElement('div');bar.className='hall-card-toolbar';bar.dataset.hallCardBar=id;
+  const caption=document.createElement('span');caption.className='hall-card-toolbar-caption';caption.textContent='Criar arte';
+  const button=document.createElement('button');button.type='button';button.className='hall-card-launch';button.dataset.hallCardOpen=id;
+  button.onclick=()=>{const data=registry.get(id)?.();if(data)open(data,id,button);};
+  bar.append(caption,button);
+ }
+ const button=bar.querySelector('button');button.textContent=label;
+ if(inside){if(bar.parentNode!==anchor)anchor.append(bar);}
+ else{const target=anchor.closest('.table-container,.hall-export-table-scroll')||anchor;if(bar.nextElementSibling!==target)target.before(bar);}
 }
-function unregister(id){registry.delete(id);document.querySelector('[data-hall-card-open="'+id+'"]')?.remove();}
+function unregister(id){registry.delete(id);document.querySelector('[data-hall-card-bar="'+id+'"]')?.remove();document.querySelector('[data-hall-card-open="'+id+'"]')?.remove();}
 function fmt(value,col={}){if(value==null||value==='')return '—';if(typeof value==='number')return Number.isFinite(value)?value.toLocaleString('pt-BR',{minimumFractionDigits:col.decimals||0,maximumFractionDigits:col.decimals||0}):'—';return String(value);}
 function selectedData(data,config){
  const cols=data.columns.filter(c=>config.columns.includes(c.key)).map(c=>({...c,label:config.labels[c.key]||c.label}));
@@ -32,6 +38,17 @@ function geometry(w,h,compare,n,details=0){
  return {margin,top,footer,header,start,end,rowH,detailH};
 }
 function loadImage(url){if(!url)return Promise.resolve(null);return new Promise(resolve=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=url;});}
+function photoKey(name){return String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'').toLowerCase();}
+function cachedPortrait(subject){
+ try{const data=JSON.parse(localStorage.getItem('cff:player-hero:v1')||'{}'),keys=[subject.name,subject.photoName].map(photoKey).filter(Boolean),now=Date.now();
+ const entries=Object.values(data).filter(e=>e?.person&&Number.isFinite(e.at)&&e.at<=now&&now-e.at<86400000&&[e.person.name,e.person.id].map(photoKey).some(k=>keys.includes(k))).sort((a,b)=>b.at-a.at);
+ const url=String(entries[0]?.person.photo||'').trim();return /^(?:https:\/\/|\/[^/])/.test(url)||/^[\w .%/-]+\.(?:webp|png|jpe?g|avif)$/i.test(url)?url:'';
+ }catch{return '';}
+}
+async function subjectPortrait(subject,custom){
+ const candidates=[custom,cachedPortrait(subject),window.cffResolvePlayerPhoto?.(subject.photoName||subject.name),window.cffResolvePlayerPhoto?.(subject.name),'/silhueta.webp'].filter(Boolean);
+ for(const url of [...new Set(candidates)]){const img=await loadImage(url);if(img)return img;}return null;
+}
 async function render(data,config){
  const model=selectedData(data,config),[w,h]=formats[config.format]||formats.feed,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d'),compare=model.kind==='compare',subjects=model.subjects||[],cols=model.columns,rows=model.rows||[],count=compare?cols.length:rows.length,style=themes[config.theme]||themes.classic,bg=config.customColor?config.bg:style.bg,accent=config.customColor?config.accent:style.accent,paper=config.customColor?config.paper:style.paper;
  if(!cols.length||!count)throw Error('Selecione pelo menos um indicador e uma linha.');
@@ -55,12 +72,12 @@ async function render(data,config){
  text(title,m,g.top+31,Math.min(54,w*.05),'#fff',inner);
  caption(sub,m,g.top+61,inner,Math.min(23,w*.021),'#e1edf5','left',2);
  if(compare){
-  const sw=inner/subjects.length,photoH=Math.max(0,header-g.top-170);
+  const sw=inner/subjects.length,photoH=Math.max(0,header-g.top-158);
   if(config.photos)await window.cffLoadPlayerPhotoMap?.();
-  const imgs=await Promise.all(subjects.map((s,i)=>config.photos?loadImage(config.photoURLs[i]||window.cffResolvePlayerPhoto?.(s.photoName||s.name)):null));
+  const imgs=await Promise.all(subjects.map((s,i)=>config.photos?subjectPortrait(s,config.photoURLs[i]):null));
   for(let i=0;i<subjects.length;i++){
    const s=subjects[i],cx=m+sw*(i+.5),photo=imgs[i];
-   if(photo&&photoH>65){const scale=Math.min(sw*.68/photo.naturalWidth,photoH/photo.naturalHeight),pw=photo.naturalWidth*scale,ph=photo.naturalHeight*scale;ctx.drawImage(photo,cx-pw/2,header-73-ph,pw,ph);}
+   if(config.photos&&photoH>45){if(photo){const scale=Math.min(sw*.8/photo.naturalWidth,photoH/photo.naturalHeight),pw=photo.naturalWidth*scale,ph=photo.naturalHeight*scale;ctx.drawImage(photo,cx-pw/2,header-73-ph,pw,ph);}else{const radius=Math.min(photoH*.2,sw*.1),y=header-73-photoH;ctx.fillStyle='#ffffff30';ctx.beginPath();ctx.arc(cx,y+radius,radius,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(cx,header-73-photoH*.18,Math.min(sw*.24,photoH*.43),photoH*.32,0,Math.PI,Math.PI*2);ctx.fill();}}
    text(s.name,cx,header-42,Math.min(48,sw*.095),'#fff',sw-24,'center');caption(s.subtitle,cx,header-18,sw-24,Math.min(17,sw*.038),'#e5edf5','center',1);
   }
   if(subjects.length===1&&config.layout==='tiles'){
@@ -93,6 +110,7 @@ async function render(data,config){
 }
 function models(){try{const a=JSON.parse(localStorage.getItem(MODEL_KEY)||'[]');return Array.isArray(a)?a:[]}catch{return []}}
 function open(data,id,launch){
+ if((id==='compare'||id==='summary')&&data?.kind==='compare'&&data.expectedSubjects===2&&data.subjects?.length!==2){window.alert('Carregue os dois jogadores antes de gerar a comparação.');return;}
  if(!data||!data.columns?.length||!(data.kind==='compare'?data.subjects?.length:data.rows?.length)){launch?.focus();window.alert('Nenhum dado disponível para gerar o card.');return;}
  const previous=document.getElementById('hall-card-dialog');if(previous){previous.close();previous.remove();}
  ensureStyle();
@@ -103,7 +121,7 @@ function open(data,id,launch){
  const select=(label,key,obj)=>'<label>'+label+'<select data-setting="'+key+'">'+options(obj)+'</select></label>';
  const check=(label,key)=>'<label class="hc-check"><input type="checkbox" data-setting="'+key+'"> '+label+'</label>';
  const input=(label,key,type='text')=>'<label>'+label+'<input type="'+type+'" data-setting="'+key+'" maxlength="160"></label>';
- dialog.innerHTML='<header><div><strong id="hall-card-title">Gerador de card</strong><small>'+esc(data.title)+'</small></div><button type="button" data-close aria-label="Fechar">×</button></header><div class="hc-body"><div class="hc-editor"><div class="hc-mode"><button data-mode="simple" aria-pressed="true">Simples</button><button data-mode="advanced" aria-pressed="false">Avançado</button></div><details open><summary>Formato e estilo</summary>'+select('Formato','format',formatLabels)+select('Tema','theme',Object.fromEntries(Object.entries(themes).map(([k,t])=>[k,t.label])))+select('Composição','layout',isCompare?{table:'Comparação limpa',bars:'Comparação com barras',tiles:'Grade (um jogador)'}:{table:'Tabela clean',tiles:'Linhas alternadas',minimal:'Sem divisórias'})+select('Fundo','background',{gradient:'Degradê',solid:'Cor lisa',spotlight:'Iluminação central',split:'Duas cores',editorial:'Editorial'})+select('Rodapé','footer',{normal:'Normal',center:'Centralizado',right:'À direita',bar:'Faixa escura'})+(isCompare?check('Foto dos jogadores','photos'):check('Mostrar posição / ordem','showRank'))+check('Destaque de valores','highlight')+'</details><details open><summary>Indicadores / colunas</summary><div data-columns></div></details>'+(isCompare?'<details class="hc-advanced"><summary>Textos e fotos dos jogadores</summary><div data-subjects></div>'+ (data.subjects.length===1?check('Incluir até 10 edições do recorte','showDetails'):'')+'</details>':'<details open><summary>Jogadores / linhas</summary><div class="hc-row-actions"><button data-pick="page">Recorte atual</button><button data-pick="5">Top 5</button><button data-pick="10">Top 10</button><button data-pick="15">Top 15</button><button data-pick="20">Top 20</button><button data-pick="none">Limpar</button></div><input type="search" data-row-search placeholder="Buscar nas linhas filtradas"><small data-row-count></small><div data-rows></div></details>')+'<details class="hc-advanced"><summary>Personalização</summary>'+input('Título','title')+input('Subtítulo','subtitle')+input('Observação no rodapé','note')+check('Cores personalizadas','customColor')+input('Cor do fundo','bg','color')+input('Cor de destaque','accent','color')+input('Cor do painel','paper','color')+'<label>Imagem de fundo<input type="file" data-bg-image accept="image/png,image/webp,image/jpeg,image/avif"></label><button type="button" data-bg-reset>Remover fundo enviado</button></details><details class="hc-advanced"><summary>Meus modelos</summary><select data-model><option value="">Escolher modelo</option></select><input data-model-name placeholder="Nome do modelo" maxlength="45"><div class="hc-row-actions"><button data-save>Salvar</button><button data-delete>Excluir</button></div></details><button data-reset>Restaurar padrão</button></div><div class="hc-preview"><div class="hc-preview-image"><img alt="Prévia do card"></div><p data-status role="status"></p><div class="hc-row-actions"><button data-download disabled>Baixar PNG</button><button data-share hidden>Compartilhar</button></div></div></div>';
+ dialog.innerHTML='<header><div><strong id="hall-card-title">Gerador de card</strong><small>'+esc(data.kind==='compare'&&data.subjects.length===2?data.subjects.map(s=>s.name).join(' × '):data.title)+'</small></div><button type="button" data-close aria-label="Fechar">×</button></header><div class="hc-body"><div class="hc-editor"><div class="hc-mode"><button data-mode="simple" aria-pressed="true">Simples</button><button data-mode="advanced" aria-pressed="false">Avançado</button></div><details open><summary>Formato e estilo</summary>'+select('Formato','format',formatLabels)+select('Tema','theme',Object.fromEntries(Object.entries(themes).map(([k,t])=>[k,t.label])))+select('Composição','layout',isCompare?(data.subjects.length===2?{table:'Dois jogadores lado a lado',bars:'Comparação com barras'}:{tiles:'Grade de estatísticas',table:'Lista de indicadores'}):{table:'Tabela clean',tiles:'Linhas alternadas',minimal:'Sem divisórias'})+select('Fundo','background',{gradient:'Degradê',solid:'Cor lisa',spotlight:'Iluminação central',split:'Duas cores',editorial:'Editorial'})+select('Rodapé','footer',{normal:'Normal',center:'Centralizado',right:'À direita',bar:'Faixa escura'})+(isCompare?check('Foto dos jogadores','photos'):check('Mostrar posição / ordem','showRank'))+check('Destaque de valores','highlight')+'</details><details open><summary>Indicadores / colunas</summary><div data-columns></div></details>'+(isCompare?'<details class="hc-advanced"><summary>Textos e fotos dos jogadores</summary><div data-subjects></div>'+ (data.subjects.length===1?check('Incluir até 10 edições do recorte','showDetails'):'')+'</details>':'<details open><summary>Jogadores / linhas</summary><div class="hc-row-actions"><button data-pick="page">Recorte atual</button><button data-pick="5">Top 5</button><button data-pick="10">Top 10</button><button data-pick="15">Top 15</button><button data-pick="20">Top 20</button><button data-pick="none">Limpar</button></div><input type="search" data-row-search placeholder="Buscar nas linhas filtradas"><small data-row-count></small><div data-rows></div></details>')+'<details class="hc-advanced"><summary>Personalização</summary>'+input('Título','title')+input('Subtítulo','subtitle')+input('Observação no rodapé','note')+check('Cores personalizadas','customColor')+input('Cor do fundo','bg','color')+input('Cor de destaque','accent','color')+input('Cor do painel','paper','color')+'<label>Imagem de fundo<input type="file" data-bg-image accept="image/png,image/webp,image/jpeg,image/avif"></label><button type="button" data-bg-reset>Remover fundo enviado</button></details><details class="hc-advanced"><summary>Meus modelos</summary><select data-model><option value="">Escolher modelo</option></select><input data-model-name placeholder="Nome do modelo" maxlength="45"><div class="hc-row-actions"><button data-save>Salvar</button><button data-delete>Excluir</button></div></details><button data-reset>Restaurar padrão</button></div><div class="hc-preview"><div class="hc-preview-image"><img alt="Prévia do card"></div><p data-status role="status"></p><div class="hc-row-actions"><button data-download disabled>Baixar PNG</button><button data-share hidden>Compartilhar</button></div></div></div>';
  document.body.append(dialog);const $=q=>dialog.querySelector(q),all=q=>[...dialog.querySelectorAll(q)];let url=null,blob=null,seq=0,timer=null,closed=false;const image=$('.hc-preview img'),status=$('[data-status]'),download=$('[data-download]'),share=$('[data-share]');
  const defaults={...config,columns:[...config.columns],rows:new Set(config.rows)};
  function sync(){all('[data-setting]').forEach(e=>{const v=config[e.dataset.setting];if(e.type==='checkbox')e.checked=!!v;else e.value=v??'';});all('[data-column]').forEach(e=>e.checked=config.columns.includes(e.dataset.column));all('[data-col-label]').forEach(e=>e.value=config.labels[e.dataset.colLabel]||'');}
@@ -118,5 +136,5 @@ function open(data,id,launch){
  dialog.addEventListener('close',()=>{closed=true;seq++;clearTimeout(timer);if(url)URL.revokeObjectURL(url);for(const u of config.photoURLs)if(u)URL.revokeObjectURL(u);if(config.backgroundURL)URL.revokeObjectURL(config.backgroundURL);dialog.remove();launch?.focus();},{once:true});
  sync();showRows();modelList();dialog.showModal();schedule();
 }
-window.CFF_HALL_CARDS={register,unregister,open,selectedData,geometry,render,formats};
+window.CFF_HALL_CARDS={register,unregister,open,selectedData,geometry,render,formats,cachedPortrait};
 })();
