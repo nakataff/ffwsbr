@@ -45,3 +45,21 @@
  #hall-da-fama .hall-card-toolbar .hall-card-launch{width:100%;min-height:44px;font-size:.84rem}
  #hall-da-fama .hall-summary-search-row{margin-bottom:8px}
 }
+
+/* Team card editor is a normal panel, not a modal. Same page flow as player cards. */
+.hall-card-dialog.hall-card-inline{width:100%;max-width:none;height:auto;max-height:none;margin:0;overflow:visible;border:1px solid #2c4052;background:#111b25;border-radius:12px}
+.hall-card-inline>header{height:auto;min-height:56px;background:transparent;padding:15px 20px}
+.hall-card-inline>header strong{font:clamp(18px,2vw,24px)/1.15 ProfileDisplay,Impact,sans-serif;color:#f3f8fc}
+.hall-card-inline .hc-body{height:auto;grid-template-columns:minmax(280px,390px) minmax(0,1fr);gap:20px;padding:14px 20px 20px;align-items:start}
+.hall-card-inline .hc-editor{overflow:visible;border:0;padding:0;min-width:0;gap:10px}
+.hall-card-inline .hc-mode{position:static;background:#0c1722;border:1px solid #304656;border-radius:9px}
+.hall-card-inline .hc-mode button{min-height:40px}
+.hall-card-inline details{background:#111c27;border-color:#304656}
+.hall-card-inline .hc-editor input:not([type=checkbox]),.hall-card-inline .hc-editor select{background:#142337;border:1px solid #39536b;min-height:40px;border-radius:7px}
+.hall-card-inline .hc-editor input[type=color]{min-height:34px}
+.hall-card-inline .hc-preview{position:sticky;top:84px;align-self:start;border:1px solid #2c4052;border-radius:11px;background:#091119;max-height:calc(100dvh - 104px);padding:14px;overflow:auto}
+.hall-card-inline .hc-preview-image{flex:none;width:100%}
+.hall-card-inline .hc-preview img{width:auto;height:auto;max-height:calc(100dvh - 188px);max-width:100%;border-radius:5px}
+.hall-card-inline .hc-preview [data-download]{background:#e4f3f8;color:#11232d}
+.hc-rookie-hint{display:block;font-size:.72rem;line-height:1.4;color:#9fb6c8;margin:4px 0 8px}
+@media(max-width:700px){.hall-card-dialog.hall-card-inline{width:100%;max-width:100%;height:auto;max-height:none;border:1px solid #2c4052;border-radius:10px}.hall-card-inline>header{height:auto;min-height:48px;padding:12px}.hall-card-inline .hc-body{display:flex;flex-direction:column;height:auto;padding:10px;gap:10px;align-items:stretch}.hall-card-inline .hc-preview{order:-1;flex:none;top:62px;max-height:42dvh;z-index:4;padding:7px;min-width:0}.hall-card-inline .hc-preview img{max-height:30dvh}.hall-card-inline .hc-preview .hc-row-actions button{min-height:34px}.hall-card-inline .hc-editor{flex:none;width:100%}.hall-card-inline .hc-editor input:not([type=checkbox]),.hall-card-inline .hc-editor select{font-size:16px}}
