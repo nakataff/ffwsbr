@@ -886,6 +886,14 @@
 .maskTools output{float:right;color:var(--accent-2)}
 #maskEditor [hidden],#stLayerPanel [hidden],#layerMenu[hidden]{display:none!important}
 @media(max-width:680px){.maskLayout{grid-template-columns:100%}.maskStage{height:36dvh}.maskTools{height:40dvh}}
+#projectDialog{margin:auto;width:min(94vw,540px);max-height:80dvh;overflow:auto;padding:18px;border-radius:14px;background:var(--panel);color:var(--text);border:1px solid var(--border)}
+#projectDialog::backdrop{background:#000a}
+#projectDialog button{width:auto;padding:9px;font-size:13px}
+#projectClose{float:right}
+#projectList>div{display:flex;gap:6px;align-items:center;padding:12px 0;border-top:1px solid var(--border)}
+#projectList>div>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#projectList small,#projectStatus{display:block;color:var(--muted);margin:5px 0 10px;overflow-wrap:anywhere}
+#projectResume[hidden],.st-layer-active #projectResume{display:none!important}
 </style>
 </head>
 <body>
@@ -900,7 +908,7 @@
 </div>
 <button class="primary top-download" disabled="" id="downloadBtn" type="button">Baixar WebP original</button>
 </div>
-<div class="st-tools"><button id="stNewCanvas" type="button">+ Nova arte</button><span id="stLayerMeta" hidden></span><button id="stUndo" type="button" disabled>Desfazer</button><button id="stRedo" type="button" disabled>Refazer</button><button id="stCompare" type="button">Antes / depois</button><button id="stCopy" type="button">Copiar PNG</button><button id="stFull" type="button">Tela cheia</button><select id="stBg" aria-label="Fundo do preview"><option value="">Quadriculado</option><option value="#fff">Branco</option><option value="#000">Preto</option><option value="#777">Cinza</option></select><select id="stView" aria-label="Zoom de visualização"><option value="fit">Encaixar preview</option><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">Pixels reais (1:1)</option><option value="2">Pixels reais (2:1)</option></select></div>
+<div class="st-tools"><button id="projectOpen" type="button">Projetos</button><button id="projectResume" type="button" hidden>Continuar último</button><button id="stNewCanvas" type="button">+ Nova arte</button><span id="stLayerMeta" hidden></span><button id="stUndo" type="button" disabled>Desfazer</button><button id="stRedo" type="button" disabled>Refazer</button><button id="stCompare" type="button">Antes / depois</button><button id="stCopy" type="button">Copiar PNG</button><button id="stFull" type="button">Tela cheia</button><select id="stBg" aria-label="Fundo do preview"><option value="">Quadriculado</option><option value="#fff">Branco</option><option value="#000">Preto</option><option value="#777">Cinza</option></select><select id="stView" aria-label="Zoom de visualização"><option value="fit">Encaixar preview</option><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">Pixels reais (1:1)</option><option value="2">Pixels reais (2:1)</option></select></div>
 <div class="st-compare" id="stCompareBox" hidden><div><span>Original</span><img id="stBefore" alt="Imagem original"></div><div><span>Exportação</span><img id="stAfter" alt="Imagem convertida"></div></div><div class="canvas-wrap" id="dropArea">
 <div class="stage">
 <canvas height="1000" id="canvas" width="1000"></canvas><canvas id="stLayerPreview" tabindex="0" class="st-layer-preview" aria-label="Composição de imagens" hidden></canvas><canvas id="stEffectPreview" class="st-effect-preview" aria-label="Prévia dos efeitos" hidden></canvas>
@@ -1072,7 +1080,7 @@
 </div>
 <button class="danger" disabled="" id="clearEraserBtn" type="button">Restaurar áreas apagadas</button>
 <p class="small-text">Disponível no modo recorte. Arraste sobre a imagem para apagar. A edição vale somente para a imagem atual, não para o lote.</p>
-</div></div><section class="st-panel" data-st-panel="edit" hidden><div id="stLayerIntro"><h2>Editor de artes</h2><p class="small-text">Comece com uma tela vazia ou transforme a imagem atual em uma camada editável.</p><div class="st-grid"><button class="primary" id="stLayerBlank" type="button">+ Criar do zero</button><button id="stLayerStart" type="button">Usar imagem atual</button></div><p id="stLayerIntroStatus" class="small-text" role="status"></p></div><div id="stLayerPanel" hidden><div class="st-document-box"><div class="st-document-head"><h2>Tela da arte</h2><span id="stLayerSizeLabel" class="st-doc-size"></span></div>
+</div></div><section class="st-panel" data-st-panel="edit" hidden><div id="stLayerIntro"><h2>Editor de artes</h2><p class="small-text">Comece com uma tela vazia ou transforme a imagem atual em uma camada editável.</p><div class="st-grid"><button class="primary" id="stLayerBlank" type="button">+ Criar do zero</button><button id="stLayerStart" type="button">Usar imagem atual</button></div><p id="stLayerIntroStatus" class="small-text" role="status"></p></div><div id="stLayerPanel" hidden><button type="button" id="projectSave">Salvar projeto como…</button><small id="projectStatus" role="status"></small><div class="st-document-box"><div class="st-document-head"><h2>Tela da arte</h2><span id="stLayerSizeLabel" class="st-doc-size"></span></div>
 <div class="st-doc-presets"><button type="button" data-layer-size="1080x1350" aria-pressed="false"><strong>4:5 · Feed</strong><small>1080 × 1350</small></button><button type="button" data-layer-size="1080x1920" aria-pressed="false"><strong>9:16 · Stories</strong><small>1080 × 1920</small></button><button type="button" data-layer-size="1080x1080" aria-pressed="false"><strong>1:1 · Quadrado</strong><small>1080 × 1080</small></button><button type="button" data-layer-size="1920x1080" aria-pressed="false"><strong>16:9 · Horizontal</strong><small>1920 × 1080</small></button><button type="button" data-layer-size="1200x630" aria-pressed="false"><strong>Notícia</strong><small>1200 × 630</small></button><button type="button" data-layer-size="2560x1440" aria-pressed="false"><strong>16:9 · 2K</strong><small>2560 × 1440</small></button></div>
 <label class="st-field">Tamanho personalizado (px)</label><div class="st-grid"><label class="st-field">Largura<input id="stLayerW" type="number" min="1" max="8192" step="1" required></label><label class="st-field">Altura<input id="stLayerH" type="number" min="1" max="8192" step="1" required></label></div>
 <label class="st-field">Ao mudar a resolução<select id="stLayerResizeMode"><option value="canvas">Só mudar a tela (camadas mantêm tamanho)</option><option value="scale">Adaptar tela e camadas proporcionalmente</option></select></label>
@@ -1759,6 +1767,7 @@
     }
 
     function scheduleEstimate() {
+      if(stComposition)window.stProjectChange?.();
       if (!image&&!stComposition) return;
       resetOutputInfo();
       ++estimateVersion; clearTimeout(estimateTimer);
@@ -2782,12 +2791,12 @@
     }
     function stLayerList(){const mount=st('stLayerList');mount.replaceChildren();for(const l of [...stComposition.layers].reverse()){const row=document.createElement('div');row.className='st-layer-row'+(l.id===stComposition.selected?' active':'');const name=document.createElement('button');name.type='button';name.className='st-layer-name';name.setAttribute('aria-pressed',String(l.id===stComposition.selected));const thumb=document.createElement('canvas');thumb.width=34;thumb.height=34;thumb.style.width='34px';thumb.style.height='34px';thumb.style.flex='none';const iw=l.img.naturalWidth||l.img.width,ih=l.img.naturalHeight||l.img.height,f=Math.min(34/iw,34/ih);thumb.getContext('2d').drawImage(l.img,(34-iw*f)/2,(34-ih*f)/2,iw*f,ih*f);const label=document.createElement('span');label.textContent=l.name;name.append(thumb,label);name.onclick=()=>{stComposition.selected=l.id;stLayerList();stLayerFields();draw()};const toggle=(key,on,off)=>{const b=document.createElement('button');b.type='button';b.textContent=l[key]?on:off;b.setAttribute('aria-pressed',String(l[key]));b.onclick=()=>{stLayerRemember();l[key]=!l[key];stLayerRefresh()};return b};row.append(name,toggle('visible','Visível','Oculta'),toggle('locked','Travada','Livre'));window.stBindRow?.(row,l);mount.append(row);}}
     function stLayerRefresh(estimate=true){if(!stComposition)return;if(st('stLayerStatus').className==='error'){st('stLayerStatus').className='';st('stLayerStatus').textContent='';}stLayerList();stLayerFields();stHistoryUI();draw();if(estimate)scheduleEstimate();}
-    function stStartComposition(fromImage=false){
+    function stStartComposition(fromImage=false,restored=null){
       if(stBusy)return;
       if(fromImage&&!image){st('stLayerIntroStatus').textContent='Selecione uma imagem primeiro.';return;}
-      if(stComposition&&!confirm('Criar uma nova arte e descartar a composição atual?'))return;
+      if(stComposition&&!restored&&!confirm('Criar outra arte? Ao editar, o rascunho anterior será substituído. Salve uma cópia com nome para mantê-lo.'))return;
       try{
-        let next=LC.documentState(1080,1350);
+        let next=restored||LC.documentState(1080,1350);
         if(fromImage){
           const q=stSettings(),base=stRender(image,{...q,edge:false,shadow:false},true,false);
           next=LC.documentState(base.width,base.height);
@@ -2813,8 +2822,8 @@
     }
     function stCloseComposition(ask=true){
       if(!stComposition)return;
-      if(ask&&!confirm('Sair do editor e descartar as camadas? Baixe a composição antes de sair.'))return;
-      stComposition=null;stCompositionFromImage=false;stLayerEpoch++;++estimateVersion;clearTimeout(estimateTimer);
+      if(ask&&!confirm('Sair do editor? Confira se o rascunho foi salvo ou salve uma cópia antes de sair.'))return;
+      window.stProjectExit?.();stComposition=null;stCompositionFromImage=false;stLayerEpoch++;++estimateVersion;clearTimeout(estimateTimer);
       stLayerUndo=[];stLayerRedo=[];stLayerDrag=null;
       document.body.classList.remove('st-layer-active');stage.classList.remove('st-layer-active');stage.style.backgroundColor='';delete stage.dataset.previewSolid;
       lc.hidden=true;lc.width=1;lc.height=1;lp.hidden=true;st('stLayerIntro').hidden=false;st('stSingleEdit').hidden=false;st('stLayerMeta').hidden=true;
@@ -2825,7 +2834,7 @@
       stMode('edit');updateFormatUI();stHistoryUI();updateStageSize();draw();
       if(!image){resetOutputInfo();setStatus('Nenhuma imagem carregada.');}else scheduleEstimate();
     }
-    async function stAddLayers(files){if(!stComposition||stBusy)return;const epoch=stLayerEpoch;let remembered=false,errors=[];for(const file of Array.from(files)){if(!stComposition||epoch!==stLayerEpoch)return;if(stComposition.layers.length>=12){errors.push('Limite de 12 camadas.');break;}try{const img=await loadImageElementFromFile(file);if(!stComposition||epoch!==stLayerEpoch)return;if(stComposition.layers.length>=12){errors.push('Limite de 12 camadas.');break;}if(!remembered){stLayerRemember();remembered=true}const l=LC.layer(layerId(),img,file.name||'Imagem PIP',stComposition.w,stComposition.h,stComposition.layers.length===0);stComposition.layers.push(l);stComposition.selected=l.id;}catch(e){errors.push(e.message)}}if(stComposition&&epoch===stLayerEpoch){stLayerRefresh();if(errors.length)setStatus(errors.join(' · '),'error');}}
+    async function stAddLayers(files){if(!stComposition||stBusy)return;const epoch=stLayerEpoch;let remembered=false,errors=[];for(const file of Array.from(files)){if(!stComposition||epoch!==stLayerEpoch)return;if(stComposition.layers.length>=12){errors.push('Limite de 12 camadas.');break;}try{const img=await loadImageElementFromFile(file);if(!stComposition||epoch!==stLayerEpoch)return;if(stComposition.layers.length>=12){errors.push('Limite de 12 camadas.');break;}if(!remembered){stLayerRemember();remembered=true}window.stCacheSource?.(img,file);const l=LC.layer(layerId(),img,file.name||'Imagem PIP',stComposition.w,stComposition.h,stComposition.layers.length===0);stComposition.layers.push(l);stComposition.selected=l.id;}catch(e){errors.push(e.message)}}if(stComposition&&epoch===stLayerEpoch){stLayerRefresh();if(errors.length)setStatus(errors.join(' · '),'error');}}
     st('stLayerStart').onclick=()=>stStartComposition(true);
     for(const id of ['stLayerBlank','stNewCanvas','stBlankHint'])st(id).onclick=()=>stStartComposition(false);
     st('stLayerSafe').onchange=e=>st('stGuide').hidden=!e.target.checked;
@@ -2891,5 +2900,6 @@
     requestAnimationFrame(updateStageSize);
   </script>
 <script src="/js/studio-mask-ui.js?v=20261217-mask-v4"></script>
-</body>
+<dialog id="projectDialog"><button id="projectClose" type="button">Fechar</button><h2>Meus projetos</h2><p class="small-text">Salvos só neste navegador. Limpar os dados do site apaga os projetos.</p><div id="projectList"></div></dialog>
+<script src="/js/studio-projects.js?v=1"></script></body>
 </html>
