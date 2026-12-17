@@ -126,7 +126,7 @@
    menu.hidden=false;menu.style.left=Math.max(0,Math.min(e.clientX,innerWidth-menu.offsetWidth-5))+'px';
    menu.style.top=Math.max(0,Math.min(e.clientY,innerHeight-menu.offsetHeight-5))+'px';
  }
- lc.oncontextmenu=e=>{const p=point(e);show(e,LC.pick(stComposition,p.x,p.y))};
+ lc.oncontextmenu=e=>{if(!stComposition)return;const p=point(e);show(e,LC.selectHit(LC.hitLayers(stComposition,p.x,p.y,stCanvas),stComposition.selected))};
  document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))menu.hidden=true},true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.hidden=true;if(dialog.open||!menu.hidden)e.stopPropagation()},true);
  // Keep the list mounted during pointer capture, including when scrolling.

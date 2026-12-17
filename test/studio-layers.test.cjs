@@ -49,3 +49,42 @@ test('drop above and below with reversed display order',()=>{
  assert.deepEqual(s.layers.map(l=>l.id),['b','c','a']);
  L.moveLayer(s,'a','b',false);assert.deepEqual(s.layers.map(l=>l.id),['a','b','c']);
 });
+
+test('clicks cycle through three overlapping visible layers; dragging retains current selection',()=>{
+  const s=state();const c=L.duplicate(s,'b','c');c.x=50;c.y=50;
+  const hits=L.hitLayers(s,50,50);
+  assert.deepEqual(hits.map(l=>l.id),['c','b','a']);
+  assert.equal(L.selectHit(hits,'x').id,'c');
+  assert.equal(L.selectHit(hits,'c',true).id,'b');
+  assert.equal(L.selectHit(hits,'b').id,'b');
+  assert.equal(L.selectHit(hits,'b',true).id,'a');
+  assert.equal(L.selectHit(hits,'a',true).id,'c');
+  c.visible=false;s.layers[0].opacity=0;
+  assert.deepEqual(L.hitLayers(s,50,50).map(l=>l.id),['b']);
+  assert.equal(L.selectHit([],null),null);
+});
+test('transparent pixels do not block selection; hit tests account for mirror and rotation',()=>{
+  const s=state();const img={width:100,height:50};
+  const l=L.layer('alpha',img,'Alpha',100,100,true);s.layers.push(l);
+  // A synthetic alpha raster with an opaque right half simulates a cut-out.
+  const make=(w,h)=>({width:w,height:h,getContext:()=>({
+    drawImage(){},getImageData(){const data=new Uint8ClampedArray(w*h*4);for(let y=0;y<h;y++)for(let x=Math.ceil(w/2);x<w;x++)data[(y*w+x)*4+3]=255;return {data}}
+  })});
+  assert.equal(L.pixelHit(l,25,50,make),false);
+  assert.equal(L.pixelHit(l,75,50,make),true);
+  l.flipX=true;
+  assert.equal(L.pixelHit(l,25,50,make),true);
+  assert.equal(L.pixelHit(l,75,50,make),false);
+  l.flipX=false;l.angle=90;
+  assert.equal(L.pixelHit(l,50,25,make),false);
+  assert.equal(L.pixelHit(l,50,75,make),true);
+});
+test('rotation is relative to start angle and can snap to 15 degrees',()=>{
+  assert.equal(L.dragAngle(10,0,Math.PI/6),40);
+  assert.equal(L.dragAngle(10,0,Math.PI/6,true),45);
+  assert.equal(L.dragAngle(170,0,Math.PI/6),-160);
+  const l={x:100,y:50,angle:90};
+  const p=L.layerPoint(l,20,0);
+  assert.ok(Math.abs(p.x-100)<1e-6&&Math.abs(p.y-70)<1e-6);
+  const q=L.layerLocal(l,p.x,p.y);assert.ok(Math.abs(q.x-20)<1e-6&&Math.abs(q.y)<1e-6);
+});

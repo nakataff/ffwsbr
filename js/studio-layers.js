@@ -61,6 +61,52 @@ function duplicate(state,id,newId){const i=state.layers.findIndex(l=>l.id===id);
 function reorder(state,id,step){const i=state.layers.findIndex(l=>l.id===id),j=clamp(i+step,0,state.layers.length-1);if(i<0||i===j)return false;[state.layers[i],state.layers[j]]=[state.layers[j],state.layers[i]];return true}
 function hit(l,x,y){const a=-l.angle*Math.PI/180,dx=x-l.x,dy=y-l.y,u=dx*Math.cos(a)-dy*Math.sin(a),v=dx*Math.sin(a)+dy*Math.cos(a);return Math.abs(u)<=l.w/2&&Math.abs(v)<=l.h/2}
 function pick(state,x,y){return [...state.layers].reverse().find(l=>l.visible&&hit(l,x,y))||null}
+// Pixel-aware hit testing uses a small cached raster before outline/shadow.
+function layerLocal(l,x,y){
+ const a=-l.angle*Math.PI/180,dx=x-l.x,dy=y-l.y;
+ return {x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)};
+}
+function layerPoint(l,x,y){
+ const a=l.angle*Math.PI/180;
+ return {x:l.x+x*Math.cos(a)-y*Math.sin(a),y:l.y+x*Math.sin(a)+y*Math.cos(a)};
+}
+const hitCache=new WeakMap();
+function pixelHit(l,x,y,make){
+ if(!hit(l,x,y))return false;
+ if(!make||!l.img)return true;
+ try{
+   const scale=Math.min(1,512/Math.max(l.w,l.h)),w=Math.max(1,Math.round(l.w*scale)),h=Math.max(1,Math.round(l.h*scale));
+   const key=[w,h,scale,l.radius,l.kind,l.text,l.fillColor,l.font,l.bold].join('|');
+   let entries=hitCache.get(l.img);
+   if(!entries){entries=new Map();hitCache.set(l.img,entries)}
+   let entry=entries.get(l.id);
+   if(!entry||entry.key!==key||entry.mask!==l.mask){
+     const c=make(w,h,true),ctx=c.getContext('2d',{willReadFrequently:true});
+     if(l.radius>0){ctx.save();roundedPath(ctx,w,h,l.radius*scale);ctx.clip()}
+     if(l.kind)paintElement(ctx,l,w,h);else ctx.drawImage(l.img,0,0,w,h);
+     if(l.radius>0)ctx.restore();
+     applyMask(c,l.mask,make);
+     entry={key,mask:l.mask,pixels:ctx.getImageData(0,0,w,h).data};
+     entries.set(l.id,entry);while(entries.size>12)entries.delete(entries.keys().next().value);
+   }
+   const p=layerLocal(l,x,y),u=(l.flipX?-p.x:p.x)/l.w+.5,v=(l.flipY?-p.y:p.y)/l.h+.5;
+   const ix=clamp(Math.floor(u*w),0,w-1),iy=clamp(Math.floor(v*h),0,h-1);
+   return entry.pixels[(iy*w+ix)*4+3]>8;
+ }catch{return true} // A canvas that cannot be read still supports rectangular selection.
+}
+function hitLayers(state,x,y,make){
+ return [...state.layers].reverse().filter(l=>l.visible&&l.opacity>0&&pixelHit(l,x,y,make));
+}
+function selectHit(hits,selected,cycle=false){
+ const i=hits.findIndex(l=>l.id===selected);
+ if(i<0)return hits[0]||null;
+ return hits[(i+(cycle?1:0))%hits.length]||null;
+}
+function dragAngle(angle,start,end,snap=false){
+ let next=angle+(end-start)*180/Math.PI;
+ if(snap)next=Math.round(next/15)*15;
+ return ((next%360+540)%360)-180;
+}
 function limitLayer(l){const f=Math.min(1,8192/l.w,8192/l.h,Math.sqrt(23990000/(l.w*l.h)));l.w=Math.max(1,l.w*f);l.h=Math.max(1,l.h*f);}
 function resize(l,w,h,lock,axis){const oldW=l.w,oldH=l.h;if(axis==='w'){l.w=clamp(num(w,oldW),1,8192);if(lock){l.h=oldH*l.w/oldW;}else l.w=Math.min(l.w,23990000/l.h);}else{l.h=clamp(num(h,oldH),1,8192);if(lock){l.w=oldW*l.h/oldH;}else l.h=Math.min(l.h,23990000/l.w);}limitLayer(l);}
 function center(l,state){l.x=state.w/2;l.y=state.h/2}
@@ -129,5 +175,5 @@ function render(state,make,edges,preview=false,overlay=false){const scale=previe
  for(const l of state.layers){if(!l.visible||l.opacity<=0)continue;const src=raster(l,make,edges,scale,preview);x.save();x.translate(l.x*scale,l.y*scale);x.rotate(l.angle*Math.PI/180);x.scale(l.flipX?-1:1,l.flipY?-1:1);x.globalAlpha=l.opacity/100;x.drawImage(src,-src.width/2,-src.height/2);x.restore();}
  if(overlay){const l=state.layers.find(l=>l.id===state.selected&&l.visible);if(l){x.save();x.translate(l.x*scale,l.y*scale);x.rotate(l.angle*Math.PI/180);x.strokeStyle=l.locked?'#aeb4c2':'#00c7ff';x.lineWidth=2;x.setLineDash([6,4]);x.strokeRect(-l.w*scale/2,-l.h*scale/2,l.w*scale,l.h*scale);if(!l.locked){x.setLineDash([]);x.fillStyle='#00c7ff';for(const u of [-1,1])for(const v of [-1,1])x.fillRect(u*l.w*scale/2-4,v*l.h*scale/2-4,8,8);}x.restore();}}
  return c}
-return {applyMask,moveLayer,fxDefaults,dimensions,documentState,resizeDocument,align,moveToEdge,element,remakeElement,layer,clone,duplicate,reorder,hit,pick,resize,center,fit,render};
+return {hitLayers,selectHit,pixelHit,layerLocal,layerPoint,dragAngle,applyMask,moveLayer,fxDefaults,dimensions,documentState,resizeDocument,align,moveToEdge,element,remakeElement,layer,clone,duplicate,reorder,hit,pick,resize,center,fit,render};
 });
