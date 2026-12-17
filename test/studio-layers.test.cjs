@@ -44,3 +44,8 @@ test('alignment accounts for rotated dimensions and moving to front/back preserv
   L.moveToEdge(s,'b',false);assert.equal(s.layers[0].id,'b');
   L.moveToEdge(s,'b',true);assert.equal(s.layers[1].id,'b');assert.equal(s.selected,'b');
 });
+test('drop above and below with reversed display order',()=>{
+ const s=state();L.duplicate(s,'b','c');L.moveLayer(s,'a','c',true);
+ assert.deepEqual(s.layers.map(l=>l.id),['b','c','a']);
+ L.moveLayer(s,'a','b',false);assert.deepEqual(s.layers.map(l=>l.id),['a','b','c']);
+});
