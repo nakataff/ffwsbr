@@ -6,3 +6,41 @@ test('resize retains aspect and validates document limits',()=>{const s=state(),
 test('export does not draw selection outline and skips hidden layers',()=>{const s=state();s.layers[0].visible=false;let strokes=0,draws=0;const make=(w,h)=>({width:w,height:h,getContext:()=>({drawImage(){draws++},save(){},restore(){},translate(){},rotate(){},scale(){},setLineDash(){},strokeRect(){strokes++},fillRect(){}})}),edges={render:c=>c};L.render(s,make,edges,false,false);assert.equal(strokes,0);assert.equal(draws,2);L.render(s,make,edges,false,true);assert.equal(strokes,1)});
 
 test('preview uses cached layer raster while position changes',()=>{const s=state();s.layers[0].visible=false;let calls=0;const make=(w,h)=>({width:w,height:h,getContext:()=>({drawImage(){},save(){},restore(){},translate(){},rotate(){},scale(){}})}),edges={render:c=>{calls++;return c}};L.render(s,make,edges,true,false);s.layers[1].x+=10;L.render(s,make,edges,true,false);assert.equal(calls,1);s.layers[1].edge=true;L.render(s,make,edges,true,false);assert.equal(calls,2)});
+
+test('empty canvas has a fixed transparent resolution and no image dependency',()=>{
+  const s=L.documentState(1080,1350);
+  assert.deepEqual(s,{w:1080,h:1350,background:false,color:'#ffffff',layers:[],selected:null});
+  let draws=0, fills=0;
+  const make=(w,h)=>({width:w,height:h,getContext:()=>({drawImage(){draws++},fillRect(){fills++}})});
+  assert.equal(L.render(s,make,{},false,false).width,1080);
+  assert.equal(draws,0);assert.equal(fills,0);
+  s.background=true;
+  assert.equal(L.render(s,make,{},false,false).height,1350);assert.equal(fills,1);
+});
+test('canvas-only resize preserves layer sizes, adjusts positions about center and does not mutate original',()=>{
+  const s=state(),before=L.clone(s),next=L.resizeDocument(s,200,100);
+  assert.equal(next.w,200);assert.equal(next.h,100);
+  assert.equal(next.layers[1].w,s.layers[1].w);
+  assert.equal(next.layers[1].x,100);assert.equal(next.layers[1].y,50);
+  assert.deepEqual(s,before);
+});
+test('proportional canvas resize scales the composition, preserving aspect ratio, effects and layer ordering',()=>{
+  const s=state();s.layers[1].x=25;s.layers[1].edgeWidth=4;
+  const next=L.resizeDocument(s,300,200,'scale');
+  assert.equal(next.layers[1].w,s.layers[1].w*2);
+  assert.equal(next.layers[1].h,s.layers[1].h*2);
+  assert.equal(next.layers[1].x,100);
+  assert.equal(next.layers[1].edgeWidth,8);
+  assert.equal(next.layers[1].id,'b');assert.equal(next.selected,'b');
+  assert.throws(()=>L.resizeDocument(s,'',100));
+  assert.throws(()=>L.resizeDocument(s,'NaN',100));
+  assert.throws(()=>L.resizeDocument(s,1.3,100));
+});
+test('alignment accounts for rotated dimensions and moving to front/back preserves selection',()=>{
+  const s=state(),l=s.layers[1];l.w=40;l.h=20;l.angle=90;
+  L.align(l,s,'right');assert.ok(Math.abs(l.x-90)<1e-6);
+  L.align(l,s,'top');assert.ok(Math.abs(l.y-20)<1e-6);
+  L.align(l,s,'hcenter');assert.equal(l.x,50);
+  L.moveToEdge(s,'b',false);assert.equal(s.layers[0].id,'b');
+  L.moveToEdge(s,'b',true);assert.equal(s.layers[1].id,'b');assert.equal(s.selected,'b');
+});
