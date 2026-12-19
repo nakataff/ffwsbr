@@ -11,9 +11,9 @@ const tile=t=>'<a class="home-global-team home-laff-team" href="'+teamLink(t)+'"
 const section=(title,rows,kind)=>'<section class="home-global-region home-laff-region '+kind+'"><header><h3>'+esc(title)+'</h3><span class="home-global-region-count">'+rows.length+'</span></header><div class="home-global-team-grid">'+rows.map(tile).join('')+'</div></section>';
 const alpha=(a,b)=>a.name.localeCompare(b.name,'pt-BR');
 let homeStat='kills';const homeStats={kills:['Abates','K'],damage:['Dano','D'],assists:['Assistências','A']};
-function rankings(d){const teams=new Map(d.teams.map(t=>[t.id,t]));const standings=[...d.teams].sort((a,b)=>b.points-a.points||b.booyahs-a.booyahs||b.kills-a.kills);
+function rankings(d){const teams=new Map(d.teams.map(t=>[t.id,t]));const standings=d.teams;
  $('home-tbody-teams').innerHTML=standings.slice(0,6).map((t,i)=>'<tr><td class="home-rank-pos">'+(i+1)+'</td><td class="home-rank-media"><a href="'+teamLink(t)+'">'+img(logo(t),'home-rank-team-logo',30)+'</a></td><td class="home-rank-main"><a class="home-rank-identity" href="'+teamLink(t)+'"><span><b>'+esc(t.name)+'</b><small>Final · '+t.matches+' Q</small></span></a></td><td class="home-rank-number home-rank-points">'+fmt(t.points)+'</td><td class="home-rank-number">'+fmt(t.kills)+'</td></tr>').join('');
- const widget=$('home-ranking-kills'),heading=widget.querySelector('h3'),head=widget.querySelector('thead th:nth-child(4)');heading.textContent='Top 6 '+homeStats[homeStat][0];if(head)head.textContent=homeStats[homeStat][1];
+ const widget=$('home-ranking-kills'),heading=widget.querySelector('h3'),head=widget.querySelector('thead th:nth-child(4)');heading.textContent='Top 6 abates · Final';if(head)head.textContent=homeStats[homeStat][1];
  $('home-tbody-players').innerHTML=[...d.players].filter(p=>Number.isFinite(p[homeStat])).sort((a,b)=>b[homeStat]-a[homeStat]||b.kills-a.kills||b.matches-a.matches).slice(0,6).map((p,i)=>{const t=teams.get(p.teamId);return '<tr><td class="home-rank-pos">'+(i+1)+'</td><td class="home-rank-media"><a href="'+playerLink+'">'+img(logo(t),'home-rank-team-logo',30)+'</a></td><td class="home-rank-main"><a class="home-rank-identity" href="'+playerLink+'"><span><b>'+esc(p.name)+'</b><small>'+esc(t?.name)+'</small></span></a></td><td class="home-rank-number">'+fmt(p[homeStat])+'</td><td class="home-rank-number">'+fmt(p.matches)+'</td></tr>'}).join('');
  $('home-ranking-teams').dataset.homeRankingStage=$('home-ranking-kills').dataset.homeRankingStage='Final · Dia 1';
 }
@@ -21,9 +21,6 @@ function rankings(d){const teams=new Map(d.teams.map(t=>[t.id,t]));const standin
 function renderSelection(d){
  const host=$('home-laff-selection');if(!host)return;
  const teams=new Map(d.teams.map(t=>[t.id,t])),players=[...d.players].sort((a,b)=>b.kills-a.kills||b.kills/b.matches-a.kills/a.matches||a.name.localeCompare(b.name,'pt-BR')).slice(0,5);
- const dates=[...d.days,...(d.aggregateDays||[])].map(x=>x.date).sort(),shortDate=v=>v?.slice(8,10)+'/'+v?.slice(5,7);
- // This snapshot contains the first week only, not player-by-day splits.
- const firstWeek=dates.length&&Date.parse(dates.at(-1))-Date.parse(dates[0])<7*86400000;
  host.innerHTML='<h3>Destaques da final</h3><p class="home-laff-selection-meta">Dia 1 · 5 destaques por abates</p><div class="home-laff-selection-list">'+players.map((p,i)=>{const t=teams.get(p.teamId);return '<a class="home-weekly-player home-laff-selection-player" href="'+playerLink+'">'+img(logo(t),'home-rank-avatar',42)+'<span class="home-weekly-player-name"><b>'+esc(p.name)+'</b><small>'+esc(t?.name)+'</small></span><span class="home-weekly-stat"><small>K</small><b>'+fmt(p.kills)+'</b></span><span class="home-weekly-stat"><small>K/Q</small><b>'+ (p.kills/p.matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></span></a>'}).join('')+'</div><a class="home-widget-link-btn" href="'+base+'#laff-selecoes">Ver seleções completas →</a>';
 }
 let schedule=[],broadcastTimer=null,lastBroadcastKey='';
@@ -47,14 +44,15 @@ function initBroadcast(d){const completed=new Set(d.days.map(r=>r.day));schedule
 document.addEventListener('visibilitychange',syncBroadcast);
 new MutationObserver(()=>{if(schedule.length)syncBroadcast()}).observe(home,{attributes:true,attributeFilter:['class']});
 
-function render(d){$('home-laff-summary').textContent='Final parcial · 6 quedas · Dia 2 em 20/12';const qualified=d.teams.filter(t=>t.qualification==='qualified').sort(alpha),invited=d.teams.filter(t=>t.qualification==='invited').sort(alpha);
- $('home-laff-panel-teams').innerHTML='<div class="home-laff-origin-grid">'+section('Equipes convidadas',invited,'invited')+section('Equipes classificadas',qualified,'qualified')+'</div>';
- $('home-laff-panel-groups').innerHTML='<div class="home-laff-groups-grid">'+['A','B','C','D'].map(g=>section('Grupo '+g,d.teams.filter(t=>t.group===g).sort(alpha),'group')).join('')+'</div>';
- const f=d.stages.final,final={...d,teams:f.teams.map(r=>({...d.teams.find(t=>t.id===r.teamId),...r})),players:f.players};
+function render(d){$('home-laff-summary').textContent='Final · 12 equipes · 6 quedas · Dia 2 em 20/12';const rows=d.stages.final.teams.map(r=>({...d.teams.find(t=>t.id===r.teamId),...r}));
+ const viaRep=t=>d.stages.repescagem.teams.some(r=>r.teamId===t.id);
+ $('home-laff-panel-teams').innerHTML='<div class="home-laff-origin-grid">'+section('Classificação direta',rows.filter(t=>!viaRep(t)),'invited')+section('Via repescagem',rows.filter(viaRep),'qualified')+'</div>';
+  $('home-laff-panel-groups').innerHTML='<div class="home-laff-groups-grid">'+['A','B','C','D'].map(g=>section('Grupo '+g,d.teams.filter(t=>t.group===g).sort(alpha),'group')).join('')+'</div>';
+ const f=d.stages.final,final={...d,teams:rows,players:f.players};
  rankings(final);renderSelection(final);initBroadcast(d);
 }
 let pending=null,loaded=false;
-function load(){if(loaded||!home.classList.contains('active'))return pending;if(pending)return pending;pending=fetch(base+'data.json?v=20261219-final1',{cache:'default'}).then(r=>{if(!r.ok)throw Error('Resultados indisponíveis');return r.json()}).then(d=>{if(!Array.isArray(d.teams)||!Array.isArray(d.players))throw Error('Dados inválidos');render(d);loaded=true}).catch(()=>{const panel=$('home-laff-panel-teams');panel.innerHTML='<p class="home-global-error">Não foi possível carregar as equipes. <button class="home-global-tab" type="button" id="home-laff-retry">Tentar novamente</button></p>';$('home-laff-retry').onclick=load;for(const id of ['home-tbody-teams','home-tbody-players'])$(id).innerHTML='<tr><td colspan="5" class="home-weekly-empty">Resultados indisponíveis.</td></tr>'}).finally(()=>pending=null);return pending}
+function load(){if(loaded||!home.classList.contains('active'))return pending;if(pending)return pending;pending=fetch(base+'data.json?v=20261219-final2',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Resultados indisponíveis');return r.json()}).then(d=>{if(!Array.isArray(d.teams)||!Array.isArray(d.players))throw Error('Dados inválidos');render(d);loaded=true}).catch(()=>{const panel=$('home-laff-panel-teams');panel.innerHTML='<p class="home-global-error">Não foi possível carregar as equipes. <button class="home-global-tab" type="button" id="home-laff-retry">Tentar novamente</button></p>';$('home-laff-retry').onclick=load;for(const id of ['home-tbody-teams','home-tbody-players'])$(id).innerHTML='<tr><td colspan="5" class="home-weekly-empty">Resultados indisponíveis.</td></tr>'}).finally(()=>pending=null);return pending}
 window.cffHomeRenderFinalStats=()=>{load();return true};
 new MutationObserver(load).observe(home,{attributes:true,attributeFilter:['class']});load();
 })();

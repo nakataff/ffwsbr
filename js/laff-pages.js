@@ -7,7 +7,7 @@
  const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const number=v=>Number(v)||0,fmt=(v,d=0)=>number(v).toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:d});
  const current=id=>document.querySelector('.page.active')?.id===id;
- let stage='classificatoria',view='totals',mapFilter='all',statsRequest=0,teamRequest=0,killsPromise=null;
+ let stage=window.CFF_LAFF_EDITION?.split===2?'final':'classificatoria',view='totals',mapFilter='all',statsRequest=0,teamRequest=0,killsPromise=null;
  const routes=[['classificatoria','Tabelas'],['mvp','MVP'],['equipes','Equipes'],['datas','Datas'],['selecoes','Seleções'],['stats','Estatísticas']];
  function header(title,subtitle=''){
   return `<div class="laff-hero"><div class="laff-hero-main"><img src="laff.webp" alt="Logo LAFF"><div><div class="laff-kicker">Liga Ascensão de Free Fire</div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div></div><div class="laff-hero-badges"><span>LAFF 2026 S${window.CFF_LAFF_EDITION?.split||1}</span><span>${window.CFF_LAFF_EDITION?.split===2?"Em andamento":"Torneio encerrado"}</span></div></div><nav class="laff-view-links" aria-label="Páginas da LAFF">${routes.map(([id,label])=>`<a href="#laff-${id}" ${current('laff-'+id)?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`;

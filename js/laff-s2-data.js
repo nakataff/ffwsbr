@@ -29,7 +29,7 @@ const knownAliases=new Map(Object.entries(aliases).map(([name,target])=>[logoKey
 const original=window.cffResolveTeamLogo;
 window.cffResolveTeamLogo=(name,...args)=>localLogos.get(logoKey(name))||snapshot?.teams?.find(t=>logoKey(t.name)===logoKey(name))?.logo||original?.(knownAliases.get(logoKey(name))||name,...args)||'escudo.webp';
 let pending,snapshot;
-const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261219-final1').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
+const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261219-final2').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
 const cache=new Map;
 async function read(path){
  const file=String(path).split('?')[0].split('/').pop();
@@ -57,7 +57,7 @@ function mapStats(d,map){
  for(const day of d.days||[]){const order=day.maps||d.mapSchedule?.find(x=>x.day===day.day)?.maps;if(!Array.isArray(order))continue;for(let i=0;i<order.length;i++){if(map!=="all"&&order[i]!==map)continue;const validRows=day.rows.filter(r=>Array.isArray(r.drops?.[i])&&r.drops[i].length>=2&&r.drops[i].slice(0,2).every(Number.isFinite)&&teams.has(r.teamId));if(!validRows.length)continue;coverage.push({day:day.day,drop:i+1,map:order[i]});for(const r of validRows){const t=teams.get(r.teamId),[placement,k]=r.drops[i],a=rows.get(t.id)||{team:t.name,equipe:t.name,logo:t.logo,quedas:0,kills:0,pontos:0,booyah:0,dano:null,assistencias:null};a.quedas++;a.kills+=k;a.pontos+=placement+k;a.booyah+=Number(placement===12);rows.set(t.id,a)}}}
  const ranked=[...rows.values()].sort((a,b)=>b.pontos-a.pontos||b.booyah-a.booyah||b.kills-a.kills||a.team.localeCompare(b.team,'pt-BR')).map((r,i)=>({...r,rank:i+1}));return {rows:ranked,coverage};
 }
-window.CFF_LAFF_EDITION={split:2,read,load,mapStats,statsNote:()=>'Repescagem e Dia 1 da final incluídos. Individuais da classificatória, dano e assistências até 12/12.'};
+window.CFF_LAFF_EDITION={split:2,read,load,mapStats,statsNote:()=>'Classificatória completa com dano e assistências. Repescagem e final (Dia 1) com abates e quedas.'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=v=>v.split('-').reverse().join('/');
 let chosen=0,drop=0;
