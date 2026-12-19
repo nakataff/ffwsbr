@@ -29,7 +29,7 @@ const knownAliases=new Map(Object.entries(aliases).map(([name,target])=>[logoKey
 const original=window.cffResolveTeamLogo;
 window.cffResolveTeamLogo=(name,...args)=>localLogos.get(logoKey(name))||snapshot?.teams?.find(t=>logoKey(t.name)===logoKey(name))?.logo||original?.(knownAliases.get(logoKey(name))||name,...args)||'escudo.webp';
 let pending,snapshot;
-const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261213-drops36').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
+const load=()=>pending||(pending=fetch('/laff-2026-s2/data.json?v=20261219-final1').then(r=>{if(!r.ok)throw Error('LAFF S2 indisponível');return r.json()}).then(d=>(snapshot=d)).catch(e=>{pending=null;throw e}));
 const cache=new Map;
 async function read(path){
  const file=String(path).split('?')[0].split('/').pop();
@@ -37,10 +37,18 @@ async function read(path){
  const d=await load(),names=new Map(d.teams.map(t=>[t.id,t.name]));
  let result;
  if(file==='times.json')result=d.teams.map(t=>({time:t.name,equipe:t.name,grupo:t.group,origem:t.qualification==='qualified'?'qualificatorio':'convidada'}));
- else if(file==='jogadores.json')result=d.players.map(p=>({jogador:p.name,time:names.get(p.teamId),uid:p.uid}));
+ else if(file==='jogadores.json')result=[...new Map([d,...Object.values(d.stages)].flatMap(s=>s.players.map(p=>[p.teamId+'|'+p.name,p]))).values()].map(p=>({jogador:p.name,time:names.get(p.teamId),uid:p.uid}));
  else if(file==='classificacao.json')result={laffStandings:d.teams.map((t,i)=>({rank:i+1,team:t.name,equipe:t.name,grupo:t.group,pontos:t.points,kills:t.kills,booyah:t.booyahs,quedas:t.matches,dano:t.damage??null,assistencias:t.assists??null}))};
- else if(file==='abates.json'){const rows=d.players.map((p,i)=>({rank:i+1,jogador:p.name,equipe:names.get(p.teamId),abates:p.kills,quedas:p.matches,media:p.kills/p.matches,dano:p.damage??null,assistencias:p.assists??null,fase:'classificatoria',uid:p.uid}));result={fases:{classificatoria:rows,repescagem:[],final:[]},geral:rows,rows};}
- else if(file==='repescagem.json'||file==='final.json')result={rows:[]};
+ else if(file==='abates.json'){
+ const fases={},totals=new Map;
+ for(const [fase,s] of Object.entries({classificatoria:d,...d.stages})){
+ fases[fase]=s.players.map((p,i)=>{
+ const row={rank:i+1,jogador:p.name,equipe:names.get(p.teamId),abates:p.kills,quedas:p.matches,media:p.matches?p.kills/p.matches:0,dano:p.damage??null,assistencias:p.assists??null,fase,uid:p.uid};
+ const k=p.teamId+'|'+p.name,a=totals.get(k)||{...row,fase:'geral',abates:0,quedas:0};
+ a.abates+=p.kills;a.quedas+=p.matches;a.media=a.quedas?a.abates/a.quedas:0;if(fase!=='classificatoria')a.dano=a.assistencias=null;totals.set(k,a);return row});
+ }
+ const geral=[...totals.values()].sort((a,b)=>b.abates-a.abates).map((r,i)=>({...r,rank:i+1}));result={fases,geral,rows:geral};}
+ else if(file==='repescagem.json'||file==='final.json')result={rows:d.stages[file.split('.')[0]].teams.map(t=>({rank:t.rank,team:names.get(t.teamId),equipe:names.get(t.teamId),pontos:t.points,kills:t.kills,booyah:t.booyahs,quedas:t.matches}))};
  else throw Error('Arquivo LAFF não reconhecido: '+file);
  const value=JSON.stringify(result);cache.set(file,value);return value;
 }
@@ -49,7 +57,7 @@ function mapStats(d,map){
  for(const day of d.days||[]){const order=day.maps||d.mapSchedule?.find(x=>x.day===day.day)?.maps;if(!Array.isArray(order))continue;for(let i=0;i<order.length;i++){if(map!=="all"&&order[i]!==map)continue;const validRows=day.rows.filter(r=>Array.isArray(r.drops?.[i])&&r.drops[i].length>=2&&r.drops[i].slice(0,2).every(Number.isFinite)&&teams.has(r.teamId));if(!validRows.length)continue;coverage.push({day:day.day,drop:i+1,map:order[i]});for(const r of validRows){const t=teams.get(r.teamId),[placement,k]=r.drops[i],a=rows.get(t.id)||{team:t.name,equipe:t.name,logo:t.logo,quedas:0,kills:0,pontos:0,booyah:0,dano:null,assistencias:null};a.quedas++;a.kills+=k;a.pontos+=placement+k;a.booyah+=Number(placement===12);rows.set(t.id,a)}}}
  const ranked=[...rows.values()].sort((a,b)=>b.pontos-a.pontos||b.booyah-a.booyah||b.kills-a.kills||a.team.localeCompare(b.team,'pt-BR')).map((r,i)=>({...r,rank:i+1}));return {rows:ranked,coverage};
 }
-window.CFF_LAFF_EDITION={split:2,read,load,mapStats,statsNote:()=>snapshot?.statsCoverage?.days?.length<snapshot?.days?.length?'Dados individuais, dano e assistências até o Dia '+snapshot.statsCoverage.days.length+' (12/12). Resultados coletivos atualizados até o Dia '+snapshot.days.length+'.':''};
+window.CFF_LAFF_EDITION={split:2,read,load,mapStats,statsNote:()=>'Repescagem e Dia 1 da final incluídos. Individuais da classificatória, dano e assistências até 12/12.'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=v=>v.split('-').reverse().join('/');
 let chosen=0,drop=0;

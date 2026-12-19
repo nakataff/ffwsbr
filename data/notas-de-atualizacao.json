@@ -1,7 +1,19 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-19",
   "entries": [
+    {
+      "id": "2026-12-19-laff-final1",
+      "date": "2026-12-19",
+      "category": "LAFF",
+      "kind": "data",
+      "title": "LAFF 2026 S2 · Repescagem e primeiro dia da final",
+      "summary": "Classificação parcial e abates por jogador atualizados.",
+      "items": [
+        "A home mostra as seis primeiras quedas da final.",
+        "Perfis com abates e quedas por fase. Classificatória individual até 12/12."
+      ]
+    },
     {
       "id": "2026-12-14-relative-analysis",
       "date": "2026-12-14",

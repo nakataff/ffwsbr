@@ -10,7 +10,9 @@ function build(first,second,registry,routeMap,aliasData){
   const matches=aliases.filter(p=>norm(p.name)===norm(name)||(allowAliases&&(p.aliases||[]).some(a=>norm(a)===norm(name))));
   const scoped=matches.filter(p=>norm(p.team)===norm(team));return scoped.length===1?scoped[0].id:matches.length===1?matches[0].id:null;
  }
- const entries=second.players.map(p=>{
+ const phases={classificatoria:second,...second.stages};
+ const roster=new Map;for(const s of Object.values(phases))for(const p of s.players){const k=key(p.name,p.teamId);if(!roster.has(k))roster.set(k,p)}
+ const entries=[...roster.values()].map(p=>{
   const t=teams.get(p.teamId);if(!t)return null;
   const link=links.find(l=>l.s2.uid?String(l.s2.uid)===String(p.uid):key(l.s2.name,l.s2.team)===key(p.name,t.name));
   const old=link?s1.find(r=>key(r.jogador,r.equipe)===key(link.s1.name,link.s1.team)):null;
@@ -24,7 +26,13 @@ function build(first,second,registry,routeMap,aliasData){
   const exact=entries.filter(e=>norm(e.p.name)===norm(wanted)||e.old&&norm(e.old.jogador)===norm(wanted));const scoped=team?exact.filter(e=>key(e.p.name,e.t.name)===key(wanted,team)||e.old&&key(e.old.jogador,e.old.equipe)===key(wanted,team)):exact;return scoped.length===1?scoped[0]:null;
  }
  function oldCompetition(e){if(!e.old)return null;const r=e.old,stages={};for(const [phase,rows] of Object.entries(first.fases||{})){const m=rows.filter(x=>key(x.jogador,x.equipe)===key(r.jogador,r.equipe));if(m.length)stages[phase]={kills:m.reduce((n,x)=>n+x.abates,0),matches:m.reduce((n,x)=>n+x.quedas,0),damage:null,assists:null,team:r.equipe}}return {key:'laff-2026-s1',name:'LAFF 2026 S1',team:r.equipe,nick:r.jogador,kills:r.abates,matches:r.quedas,damage:null,assists:null,stages,note:'Edição encerrada · dano e assistências não informados.'}}
- function currentCompetition(e){const p=e.p;return {key:'laff-2026-s2',name:'LAFF 2026 S2',team:e.t.name,nick:p.name,kills:p.kills,matches:p.matches,damage:number(p.damage),assists:number(p.assists),note:'Acumulado da classificatória · atualizado em '+(second.statsCoverage?.updatedAt||second.updatedAt||'data não informada').split('-').reverse().join('/')+'. Sem estatísticas individuais por queda ou mapa.'}}
+ function currentCompetition(e){
+ const stages={};let kills=0,matches=0;
+ for(const [phase,s] of Object.entries(phases)){
+ const p=s.players.find(r=>r.teamId===e.p.teamId&&(r.uid&&e.p.uid?String(r.uid)===String(e.p.uid):norm(r.name)===norm(e.p.name)));if(!p)continue;
+ stages[phase]={team:e.t.name,kills:p.kills,matches:p.matches,damage:number(p.damage),assists:number(p.assists)};kills+=p.kills;matches+=p.matches}
+ const full=!stages.repescagem&&!stages.final;
+ return {key:'laff-2026-s2',name:'LAFF 2026 S2',team:e.t.name,nick:e.p.name,kills,matches,stages,damage:full?number(e.p.damage):null,assists:full?number(e.p.assists):null,note:'Classificatória até 12/12. Repescagem e final (Dia 1) com abates e quedas.'}}
  function create(e){return {id:e.id,name:e.p.name,aliases:[e.p.name],profileType:'basic',country:'br',role:'Jogador',photo:'silhueta.webp',currentTeam:e.t.name,currentTeamLogo:e.t.logo,competitions:[],editions:[],teamHistory:[],allTime:{kills:0,matches:0,avg:0}}}
  function hydrate(p,e,type){
   if(!e)return p;const old=oldCompetition(e),current=currentCompetition(e),comps=[old,current].filter(Boolean);
