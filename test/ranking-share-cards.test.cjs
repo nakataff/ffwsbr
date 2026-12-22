@@ -77,7 +77,7 @@ test('share cancellation is silent and browsers without native sharing download 
 
 test('home cards use the displayed Mundial name, team names and actual stage rather than URL slugs',async()=>{
  const source=fs.readFileSync('index.html','utf8');
- const event=source.match(/data-home-rankings-event="([^"]+)"/)?.[1];assert.equal(event,'FFWS Global Finals 2026');
+ const event='FFWS Global Finals 2026';assert.match(source,/id="home-ranking-teams" data-home-rankings-event="Brasil 2026"/);
  const html=`<aside data-home-rankings-event="${event}">
   <section id="home-ranking-teams" data-home-ranking-stage="Fase 1 · Geral"><h3>🏆 Top 6 · Global Finals</h3><table><tbody><tr>
   <td class="home-rank-pos">1</td><td class="home-rank-media"><img src="/logo.webp"></td><td class="home-rank-main"><a href="/ffws-global-2026/equipe?time=team-flash"><b>Team Flash</b><small>FASE 1 · GERAL</small></a></td><td class="home-rank-number">123</td><td class="home-rank-number">74</td></tr></tbody></table></section>
