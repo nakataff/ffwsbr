@@ -174,3 +174,19 @@ test('unified WILL7 career counts Elite, LAFF and Copa separately without legacy
 });
 
 test('LAFF detailed team drops reconcile all 36 matches with the published standings',()=>{const d=JSON.parse(read('laff-2026-s2/data.json'));assert.equal(d.days.flatMap(day=>day.maps).length,36);for(const day of d.days){assert.equal(day.rows.length,12);for(let i=0;i<6;i++){assert.equal(day.rows.filter(r=>r.drops[i][0]===12).length,1);assert.equal(day.rows.reduce((n,r)=>n+r.drops[i][0],0),57);}}for(const t of d.teams){const drops=d.days.flatMap(day=>day.rows.filter(r=>r.teamId===t.id).flatMap(r=>r.drops));assert.equal(drops.length,t.matches);assert.equal(drops.reduce((n,r)=>n+r[1],0),t.kills);assert.equal(drops.reduce((n,r)=>n+r[0]+r[1],0),t.points);assert.equal(drops.filter(r=>r[0]===12).length,t.booyahs);}const w={};new Function('window','document',read('js/laff-s2-data.js'))(w,{addEventListener(){}});const result=w.CFF_LAFF_EDITION.mapStats(d,'all');assert.equal(result.coverage.length,36);assert.equal(result.rows.reduce((n,r)=>n+r.kills,0),3339);assert.equal(result.rows.reduce((n,r)=>n+r.pontos,0),5391);assert.equal(result.rows.reduce((n,r)=>n+r.booyah,0),36);assert(result.rows.every(r=>r.dano===null&&r.assistencias===null));});
+
+test('LAFF S2 final keeps both days, reconciles player and team kills and crowns the Champion Point winner',async()=>{
+ const d=JSON.parse(read('laff-2026-s2/data.json')),f=d.stages.final;
+ assert.equal(f.complete,true);assert.equal(f.teams.length,12);assert.deepEqual(f.teams.map(t=>t.rank),[1,2,3,4,5,6,7,8,9,10,11,12]);
+ for(const t of f.teams){
+  assert.equal(t.drops.length,12);assert.equal(t.matches,12);
+  assert.equal(t.points,t.drops.reduce((n,x)=>n+x[0]+x[1],0));assert.equal(t.booyahs,t.drops.filter(x=>x[0]===12).length);
+  const ps=f.players.filter(p=>p.teamId===t.teamId);assert.equal(ps.reduce((n,p)=>n+p.kills,0),t.kills);assert.equal(ps.reduce((n,p)=>n+p.matches,0),48);
+ }
+ for(let i=0;i<12;i++){assert.equal(f.teams.filter(t=>t.drops[i][0]===12).length,1);assert.equal(f.teams.reduce((n,t)=>n+t.drops[i][0],0),57)}
+ // Champion Point: first Booyah by a team that started the drop with the required points.
+ const total=new Map(f.teams.map(t=>[t.teamId,0])),winners=[];
+ for(let i=0;i<12;i++){const w=f.teams.find(t=>t.drops[i][0]===12);if(total.get(w.teamId)>=f.championPoint)winners.push([i+1,w.teamId]);for(const t of f.teams)total.set(t.teamId,total.get(t.teamId)+t.drops[i][0]+t.drops[i][1])}
+ assert.deepEqual(winners,[[12,f.championTeamId]]);assert.equal(f.teams[0].teamId,f.championTeamId);
+ const rest=f.teams.slice(1).map(t=>t.points);assert.deepEqual(rest,[...rest].sort((a,b)=>b-a));
+});

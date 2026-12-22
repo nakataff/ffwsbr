@@ -18,6 +18,20 @@
       "linkLabel": "Ver ranking de abates"
     },
     {
+      "id": "2026-12-22-laff-s2-final",
+      "date": "2026-12-22",
+      "category": "LAFF",
+      "kind": "data",
+      "title": "LAFF 2026 S2 · Resultado final",
+      "summary": "Tabela da final completa, com as 12 quedas dos dias 19 e 20/12.",
+      "items": [
+        "LOOPS campeã pelo Champion Point, com PHOENIX HAWK em segundo.",
+        "Abates e quedas da final atualizados no ranking e nos perfis dos jogadores."
+      ],
+      "url": "/laff-2026-s2/#final",
+      "linkLabel": "Ver tabela final"
+    },
+    {
       "id": "2026-12-19-laff-final1",
       "date": "2026-12-19",
       "category": "LAFF",
