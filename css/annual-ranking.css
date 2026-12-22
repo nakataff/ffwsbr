@@ -75,3 +75,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,rgba(0,200,255,.06),tr
  .annual-odd-events .annual-event:nth-last-child(2){grid-column:span 4}
  .annual-footnote{padding:13px 15px;font-size:.65rem}.annual-upcoming{padding:15px;gap:9px}.annual-upcoming>span{width:100%}.annual-upcoming a{margin-left:0}.annual-method>summary{padding:18px 15px;font-size:.83rem}.annual-method>div{padding:0 15px 15px;font-size:.77rem}.annual-dialog{padding:25px 18px}
 }
+
+/* Alternância entre os rankings anuais de times e de abates. */
+.annual-switch{display:flex;gap:8px;margin:0 0 20px}
+.annual-switch a{padding:11px 18px;border:1px solid var(--annual-border);border-radius:9px;background:#101b2b;color:#cfdeef;font-size:.8rem;font-weight:800;text-decoration:none}
+.annual-switch a[aria-current=page]{color:var(--annual-accent);background:rgba(0,200,255,.1);border-color:rgba(0,200,255,.4)}
+.annual-switch a:focus-visible{outline:2px solid var(--annual-accent);outline-offset:3px}
+.annual-more{padding:16px;text-align:center}.annual-more[hidden]{display:none}
+@media(max-width:680px){.annual-kills-total thead th,.annual-kills-total td{padding-left:7px;padding-right:7px}.annual-kills-total .annual-open{display:none}}

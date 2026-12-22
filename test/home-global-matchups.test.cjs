@@ -296,31 +296,31 @@ test('a newly published compact result advances the old calendar without another
  }finally{x.close();}
 });
 
-test('LAFF replaces the World Finals home card and renders correct participants and rankings',async()=>{
- const dom=new JSDOM(read('index.html'),{url:'https://centralfreefire.com.br/',runScripts:'outside-only'});const w=dom.window,d=w.document;
- try{w.matchMedia=()=>({matches:false,addEventListener(){}});let calls=[];w.fetch=async url=>{calls.push(url);return {ok:true,json:async()=>JSON.parse(read('laff-2026-s2/data.json'))}};
- vm.runInContext(read('js/home-laff-s2.js'),dom.getInternalVMContext());await sleep();await sleep();
- assert(!d.getElementById('home-global-classified'));assert(!d.getElementById('home-laff-s2-results'));assert.equal(d.querySelectorAll('#home-laff-panel-teams .home-laff-team').length,24);
- assert.equal(d.querySelectorAll('.home-laff-region.invited .home-laff-team').length,12);assert.equal(d.querySelectorAll('.home-laff-region.qualified .home-laff-team').length,12);
- assert.equal(d.querySelectorAll('#home-laff-panel-groups .home-laff-region').length,4);for(const group of d.querySelectorAll('#home-laff-panel-groups .home-laff-region'))assert.equal(group.querySelectorAll('.home-laff-team').length,6);
- d.querySelector('#home-laff-tab-groups').click();assert(!d.querySelector('#home-laff-panel-groups').hidden);assert(d.querySelector('#home-laff-panel-teams').hidden);
- assert.equal(d.querySelectorAll('#home-tbody-teams tr').length,6);assert.match(d.querySelector('#home-tbody-teams tr').textContent,/LOOPS.*217/);
- assert.equal(d.querySelectorAll('#home-tbody-players tr').length,6);assert.match(d.querySelector('#home-tbody-players tr').textContent,/WILL7.*42/);assert(d.querySelector('#home-ranking-damage').hidden);assert(d.querySelector('#home-ranking-assists').hidden);assert.equal(calls.length,1);
+async function mountSeason({fail=false,wide=true}={}){
+ const dom=new JSDOM(read('index.html'),{url:'https://centralfreefire.com.br/',runScripts:'outside-only'}),w=dom.window,d=w.document,calls=[];
+ w.matchMedia=()=>({matches:wide,addEventListener(){}});
+ w.fetch=async url=>{calls.push(url);return {ok:!fail,json:async()=>JSON.parse(read(String(url).split('?')[0].slice(1)))}};
+ for(const file of ['js/home-season-2026.js','js/home-laff-s2.js'])vm.runInContext(read(file),dom.getInternalVMContext());
+ for(let i=0;i<5;i++)await sleep();
+ return {w,d,calls};
+}
+test('home lists the nine 2026 champions in order, with local crests and valid links',async()=>{
+ const {w,d}=await mountSeason();try{
+  assert(!d.getElementById('home-laff-board'));
+  assert.deepEqual([...d.querySelectorAll('.home-champion')].map(c=>[c.querySelector('.home-champion-event').textContent,c.querySelector('strong').textContent]),[
+   ['Copa FF 2026','FLUXO W7M'],['FFWS BR 2026 S1','LOUD'],['LAFF 2026 S1','CPT VOX'],['FFCM BR 2026 S1','LOUD'],['EWC 2026','LYON'],['FFWS BR 2026 S2','FLUXO W7M'],['FFWS Global Finals 2026','FLUXO W7M'],['FFCM BR 2026 S2','LOS'],['LAFF 2026 S2','LOOPS']]);
+  for(const img of d.querySelectorAll('.home-champion img'))assert(fs.existsSync(img.getAttribute('src').slice(1)));
+  for(const a of d.querySelectorAll('a.home-champion')){const path=new URL(a.href).pathname.slice(1);assert(fs.existsSync(path.endsWith('/')?path+'index.html':path),path)}
  }finally{w.close()}
 });
-
-test('LAFF weekly highlights and broadcast switch at scheduled boundaries',async()=>{
- const dom=new JSDOM(read('index.html'),{url:'https://centralfreefire.com.br/',runScripts:'outside-only'}),w=dom.window,d=w.document;
- try{
-  Object.defineProperty(d,'hidden',{get:()=>false});w.matchMedia=()=>({matches:false,addEventListener(){}});
-  let now=Date.parse('2026-12-11T12:49:59-03:00'),tick;w.Date.now=()=>now;w.setInterval=fn=>{tick=fn;return 1};w.clearInterval=()=>{};
-  w.fetch=async()=>({ok:true,json:async()=>JSON.parse(read('laff-2026-s2/data.json'))});
-  vm.runInContext(read('js/home-laff-s2.js'),dom.getInternalVMContext());await sleep();await sleep();
-  const card=d.getElementById('home-laff-broadcast'),selection=d.getElementById('home-laff-selection');
-  assert.match(selection.textContent,/Seleção da semana/);assert.equal(selection.querySelectorAll('.home-laff-selection-player').length,5);assert.match(selection.textContent,/WILL7/);
-  assert.match(card.textContent,/GRUPO B × GRUPO D/);assert(card.querySelector('.home-laff-clock'));assert(!card.querySelector('.home-laff-watch'));
-  now=Date.parse('2026-12-11T12:50:00-03:00');tick();assert(card.querySelector('.home-laff-watch'));assert(!card.querySelector('.home-laff-clock'));
-  now=Date.parse('2026-12-11T16:05:00-03:00');tick();assert(!card.querySelector('.home-laff-watch'));assert.match(card.textContent,/GRUPO A × GRUPO D/);
-  now=Date.parse('2026-12-13T16:05:00-03:00');tick();assert.match(card.textContent,/Nenhuma próxima rodada/);
+test('home shows the top six of both annual rankings and keeps the LAFF final highlights',async()=>{
+ const {w,d,calls}=await mountSeason();try{
+  const kills=JSON.parse(read('ranking-data/abates-brasil-2026.json')).rows,teams=JSON.parse(read('ranking-data/brasil-2026.json')).rows;
+  const names=id=>[...d.querySelectorAll(id+' tr b')].map(b=>b.textContent);
+  assert.deepEqual(names('#home-annual-kills'),kills.slice(0,6).map(r=>r.name));assert.deepEqual(names('#home-annual-teams'),teams.slice(0,6).map(r=>r.team));
+  assert(d.querySelector('#home-season-side #home-ranking-teams'));assert.equal(d.querySelectorAll('.home-laff-selection-player').length,5);assert.equal(calls.length,3);
  }finally{w.close()}
+ const narrow=await mountSeason({wide:false,fail:true});try{
+  assert.equal(narrow.d.getElementById('home-ranking-kills').nextElementSibling.id,'home-ranking-teams');assert.match(narrow.d.getElementById('home-annual-kills').textContent,/indisponível/);
+ }finally{narrow.w.close()}
 });

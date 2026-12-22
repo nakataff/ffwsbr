@@ -63,7 +63,7 @@ publish(providerFile, read(providerFile).replace(/const STATIC_NEWS = new Set\(\
 
 const tournament = (prefix, pages) => pages.map(page => '/' + prefix + '/' + page + '/');
 const paths = ['/', '/mercado.html', '/ffws-br-s1.html', '/tier-constructor.html', '/camp-ao-vivo.html',
-  '/equipes-historicas.html', '/ranking-anual.html',
+  '/equipes-historicas.html', '/ranking-anual.html', '/ranking-anual-abates.html',
   ...tournament('ffws-global-2026', ['inicio','formato','classificatoria','segunda-fase','last-chance',
     'final','jogadores','mvp','equipes','datas','selecoes','stats','notas','comparar']),
   ...tournament('ffws-br-s2', ['inicio','classificatoria','segunda-fase','final','mvp','equipes','datas','stats','selecoes','notas','comparar']),

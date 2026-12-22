@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-22",
   "entries": [
     {
+      "id": "2026-12-22-campeoes-do-ano",
+      "date": "2026-12-22",
+      "category": "Página inicial",
+      "kind": "feature",
+      "title": "Campeões de 2026 e rankings do ano na home",
+      "summary": "A página inicial destaca os campeões da temporada, com os rankings anuais de abates e de times nas laterais.",
+      "items": [
+        "Nove campeões: Copa FF, FFWS BR, LAFF, FFCM, EWC e Global Finals.",
+        "Top 6 do ano em abates e em pontos por equipe.",
+        "Nova página com o ranking anual de abates completo, com busca e detalhes por competição."
+      ],
+      "url": "/ranking-anual-abates.html",
+      "linkLabel": "Ver ranking de abates"
+    },
+    {
       "id": "2026-12-22-laff-s2-final",
       "date": "2026-12-22",
       "category": "LAFF",

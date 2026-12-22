@@ -618,6 +618,20 @@ privado e chama `build-daily-challenge-photos.cjs` para incluir retratos pequeno
 no Worker. O arquivo versionado `daily-challenges-seed.js` é somente placeholder.
 As questões de foto prontas não consultam o site ou o banco para carregar a imagem.
 
+### Ranking anual de abates e painel de campeões da home
+
+`/ranking-anual-abates.html` (`js/annual-kills.mjs`) lê somente
+`ranking-data/abates-brasil-2026.json`, gerado por `scripts/build-annual-kills.cjs`
+(use `--check` para conferir). Soma Copa FF, WB S1, EWC, WB S2 e Global Finals:
+as mesmas competições do ranking de equipes, sem LAFF e FFCM. Usa as identidades
+do Hall da Fama; estrangeiros da EWC e do Mundial ficam fora. Regenere depois de
+alterar `lbffData.json`, `hall-player-stats.json` ou `hall-extra-events.json`.
+
+Na home, os nove campeões de 2026 estão direto em `index.html`
+(`#home-champions-board`). `js/home-season-2026.js` preenche o top 6 de abates e
+o top 6 de times com os dois JSONs anuais. A FFCM (Free Fire Clash Masters) não
+tem dados no repositório; LOUD (S1) e LOS (S2) foram informadas pelo administrador.
+
 ### Editor de pontuação anual (2025/2026)
 
 Entrada no painel: **Ferramentas da Central → Pontuação do ranking anual**,

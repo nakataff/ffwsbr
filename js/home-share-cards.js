@@ -5,7 +5,7 @@
   const text=node=>String(node?.textContent||'').replace(/\s+/g,' ').trim();
   const value=node=>{const s=text(node);return s&&s!=='—'?Number(s.replace(/\./g,'').replace(',','.')):null;};
   function capture(widget){
-    const meta=targets[widget.id],event=(widget.closest('[data-home-rankings-event]')||document.querySelector('[data-home-rankings-event]'))?.dataset.homeRankingsEvent||'Free Fire';
+    const annual=widget.dataset.homeRankingMode==='annual',meta=annual?{...targets[widget.id],title:'Ranking anual CFF'}:targets[widget.id],event=(widget.closest('[data-home-rankings-event]')||document.querySelector('[data-home-rankings-event]'))?.dataset.homeRankingsEvent||'Free Fire';
     const rows=[...widget.querySelectorAll('tbody tr')].map((tr,i)=>{
       const nums=tr.querySelectorAll('.home-rank-number'),image=tr.querySelector('.home-rank-media img');
       const name=text(tr.querySelector('.home-rank-main b'));
@@ -15,7 +15,7 @@
       if(meta.kind==='teams'){row.kills=value(nums[1]);row.logo=image?.getAttribute('src')||'';}else{row.matches=value(nums[1]);row.photo=image?.getAttribute('src')||'';}
       return row.name?row:null;
     }).filter(Boolean);
-    return {id:widget.id,title:meta.title,event,kind:meta.kind,metric:meta.metric,stage:widget.dataset.homeRankingStage||'',url:'https://centralfreefire.com.br/index.html#home',rows};
+    return {id:widget.id,title:meta.title,event,kind:meta.kind,...(annual?{mode:'annual',annualColumns:[]}:{}),metric:meta.metric,stage:widget.dataset.homeRankingStage||'',url:new URL(widget.dataset.homeRankingUrl||'/index.html#home','https://centralfreefire.com.br').href,rows};
   }
   function boot(){Object.keys(targets).forEach(id=>{
     const widget=document.getElementById(id);if(!widget||widget.querySelector('.cff-ranking-share-trigger'))return;

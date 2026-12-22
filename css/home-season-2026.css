@@ -1,0 +1,33 @@
+/* Home: campeões de 2026 e rankings anuais nas laterais. */
+.home-season-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,270px);gap:20px;align-items:start;margin-bottom:25px}
+.home-season-row>.home-champions-board{margin-bottom:0;height:100%}
+.home-champions-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home-champions-grid>li{display:flex;min-width:0}
+.home-champion{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:12px 8px;border:1px solid #4e4326;border-radius:11px;background:linear-gradient(145deg,#11161a,#080c12);color:#f5f5f1!important;text-align:center;text-decoration:none!important}
+a.home-champion{transition:border-color .15s,background .15s}
+a.home-champion:hover{border-color:#ffe05e;background:#192022}
+a.home-champion:focus-visible{outline:2px solid #fff0a0;outline-offset:3px}
+.home-champion-event{min-height:2.7em;display:flex;align-items:center;color:#c3b891;font-size:11px;font-weight:700;line-height:1.35}
+.home-champion img{width:72px;height:72px;max-width:100%;object-fit:contain;filter:drop-shadow(0 3px 6px #0006)}
+.home-champion strong{font-size:14px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.home-champion.is-world{border-color:var(--global-gold);background:linear-gradient(145deg,#2b2410,#0d0f12)}
+.home-champion.is-world .home-champion-event{color:#ffe795}
+#home .home-rail-ranking>a.home-widget-link-btn{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
+#home .home-annual-team-table th:nth-child(4),#home .home-annual-team-table td:nth-child(4){width:58px}
+@media(max-width:1180px){.home-season-row{display:block}.home-season-side{display:none}}
+@media(max-width:900px){
+ .home-season-row{display:contents}
+ .home-season-row>.home-champions-board{order:1;width:100%;height:auto;box-sizing:border-box}
+ .home-left-rail>#home-community-ranking{grid-column:1/-1}
+}
+@media(max-width:620px){
+ .home-champions-grid{gap:7px}
+ .home-champion{padding:10px 5px;gap:6px}
+ .home-champion-event{font-size:10.5px}
+ .home-champion img{width:52px;height:52px}
+ .home-champion strong{font-size:12px}
+}
+/* A coluna do nome ocupa o espaço que sobra. */
+.home-left-rail #home-ranking-kills .home-rail-rank-table :is(th,td):nth-child(3),
+.home-left-rail #home-ranking-teams .home-rail-rank-table :is(th,td):nth-child(3){width:auto}
+.home-left-rail #home-ranking-kills .home-rail-rank-table :is(th,td):nth-child(4){width:42px}
