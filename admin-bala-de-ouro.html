@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Bala de Ouro | Admin | Central Free Fire</title>
+<link rel="icon" href="central free fire.webp">
+<link rel="stylesheet" href="css/admin.css?v=20260902-live-layout-restore-v28">
+<link rel="stylesheet" href="css/admin-bala-de-ouro.css?v=20261222-v1">
+<script src="js/config.min.js?v=20261020-chat-layout-v1"></script>
+<script type="module" src="js/admin-bala-de-ouro.js?v=20261222-v1"></script>
+</head>
+<body>
+<section id="bo-auth" class="bo-auth"><div class="admin-login-card"><h1>Validando sessão</h1><p id="bo-auth-message">Entre com a conta administrativa para gerenciar o Bala de Ouro.</p><a class="admin-btn" href="admin.html">Abrir painel</a></div></section>
+<main id="bo-app" class="admin-shell" hidden>
+<header class="admin-header"><a class="admin-brand" href="admin.html">CENTRAL FREE FIRE</a><nav class="admin-header-actions" aria-label="Atalhos"><a class="admin-btn admin-btn-ghost" href="admin.html">← Painel</a><a class="admin-btn admin-btn-ghost" href="/bala-de-ouro/" target="_blank" rel="noopener">Ver página</a></nav></header>
+<section class="admin-welcome"><div><h1>Bala de Ouro</h1><p class="admin-muted" id="bo-phase"></p></div></section>
+
+<form id="bo-form">
+<section class="admin-panel"><div class="admin-panel-head"><h2>Votação</h2></div>
+ <div class="bo-settings">
+  <label>Abre em (Brasília)<input type="datetime-local" id="bo-opens"></label>
+  <label>Encerra em (Brasília)<input type="datetime-local" id="bo-closes"></label>
+  <label>Peso do júri (%)<input type="number" id="bo-weight" min="0" max="100" step="1" inputmode="numeric" required></label>
+  <p id="bo-weight-note" class="bo-muted"></p>
+ </div>
+ <label class="bo-check"><input type="checkbox" id="bo-visible"> Mostrar os indicados na página do Bala de Ouro</label>
+</section>
+<section class="admin-panel"><div class="admin-panel-head"><h2>Categorias e indicados</h2></div>
+ <p class="bo-muted">Escolha um nome da lista para preencher time e foto. Você também pode digitar um nome novo e usar uma imagem do site ou um endereço https.</p>
+ <div id="bo-categories"></div>
+ <button type="button" class="admin-btn" id="bo-add-category">Adicionar categoria</button>
+</section>
+<div class="bo-savebar"><p id="bo-save-status" role="status"></p><button class="admin-btn admin-btn-primary" id="bo-save">Salvar alterações</button></div>
+</form>
+
+<section class="admin-panel"><div class="admin-panel-head"><h2>Júri</h2></div>
+ <p class="bo-muted">Cada jurado recebe um link e um código próprios. Quem tiver os dois vota no lugar dele, então envie só para a pessoa.</p>
+ <form id="bo-juror-form" class="bo-inline"><label for="bo-juror-name">Nome do jurado</label><input id="bo-juror-name" maxlength="60" required autocomplete="off"><button class="admin-btn admin-btn-primary">Criar acesso</button></form>
+ <div id="bo-jurors"></div>
+</section>
+<section class="admin-panel"><div class="admin-panel-head"><h2 id="bo-results-title">Parcial</h2><button type="button" class="admin-btn" id="bo-refresh">Atualizar</button></div>
+ <div id="bo-results"></div>
+ <button type="button" class="admin-btn admin-btn-primary" id="bo-publish"></button>
+</section>
+<section class="admin-panel"><div class="admin-panel-head"><h2>Votos suspeitos</h2></div>
+ <p class="bo-muted">Várias contas na mesma rede podem ser fraude ou só uma escola, uma casa ou uma operadora de celular. Olhe os horários antes de anular. Anular pode ser desfeito.</p>
+ <div id="bo-networks"></div>
+ <details><summary>Últimos 200 votantes</summary><div id="bo-voters"></div></details>
+</section>
+<datalist id="bo-people"></datalist>
+</main>
+<div id="bo-toast" class="bo-toast" role="status" hidden></div>
+</body>
+</html>

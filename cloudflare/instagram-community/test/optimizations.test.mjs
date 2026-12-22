@@ -23,7 +23,7 @@ async function workerInternals(cacheBust='') {
   let source=readFileSync(new URL('../worker.js',import.meta.url),'utf8');
   source=source.replace("from './optimizations.js'",`from '${new URL('../optimizations.js',import.meta.url).href}'`);
   source=source.replace("from './global-prediction-identity.js'",`from '${new URL('../global-prediction-identity.js',import.meta.url).href}'`);source=source.replace("from './global-prediction-service.js'",`from '${new URL('../global-prediction-service.js',import.meta.url).href}'`);
-  source=source.replace("from './tier-shares.js'",`from '${new URL('../tier-shares.js',import.meta.url).href}'`);source=source.replace("from './ranking-penalties.js'",`from '${new URL('../ranking-penalties.js',import.meta.url).href}'`);source=source.replace("from './interaction-age-policy.js'",`from '${new URL('../interaction-age-policy.js',import.meta.url).href}'`);
+  source=source.replace("from './bala-de-ouro.js'",`from '${new URL('../bala-de-ouro.js',import.meta.url).href}'`);source=source.replace("from './tier-shares.js'",`from '${new URL('../tier-shares.js',import.meta.url).href}'`);source=source.replace("from './ranking-penalties.js'",`from '${new URL('../ranking-penalties.js',import.meta.url).href}'`);source=source.replace("from './interaction-age-policy.js'",`from '${new URL('../interaction-age-policy.js',import.meta.url).href}'`);
   source=source.replace("from './profile-insights.js'",`from '${new URL('../profile-insights.js',import.meta.url).href}'`).replace("from './story-reviews.js'",`from '${new URL('../story-reviews.js',import.meta.url).href}'`).replace("from './story-previews.js'",`from '${new URL('../story-previews.js',import.meta.url).href}'`);
   // Rewards configuration is external; ledger/settlement tests isolate its unrelated bonus rules.
   source=source.replace('async function evaluateWeeklyBonuses(env, base) {','async function evaluateWeeklyBonuses(env, base) { return;');
@@ -285,5 +285,5 @@ test('an existing deployed schema marker applies the story and tier share migrat
  const cold=await workerInternals('upgrade existing manual review deployment');assert.equal(await cold.ensurePerformanceIndexes({DB:db}),true);
  assert.equal(db.sqlite.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE type='trigger' AND name='cff_story_review_guard_verified_v2'").get().n,0);
  assert.equal(db.sqlite.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE type='trigger' AND name='cff_story_review_guard_auto_v2'").get().n,1);
- assert(db.sqlite.prepare("SELECT version FROM community_period_versions WHERE period_key='schema:20261016-saved-months-v1:20261117-story-auto-v2:story-previews-v1:tier-shares:20261104-short-v1:rank-penalties-v1:20261110-post-age-v1'").get());
+ assert(db.sqlite.prepare("SELECT version FROM community_period_versions WHERE period_key='schema:20261016-saved-months-v1:20261117-story-auto-v2:story-previews-v1:tier-shares:20261104-short-v1:rank-penalties-v1:20261110-post-age-v1:bala:20261222-v1'").get());
 });
