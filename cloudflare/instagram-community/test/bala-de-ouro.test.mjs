@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {BALA_SCHEMA,IP_NEW_VOTERS_PER_DAY,cleanConfig,computeResults,createBalaService,defaultConfig,network} from '../bala-de-ouro.js';
 
@@ -31,7 +32,9 @@ async function ready(){const f=fixture();const r=await f.admin({operation:'save'
 test('o rascunho traz as nove categorias e fica invisível até o admin liberar',async()=>{
  const f=fixture();assert.equal(defaultConfig().categories.length,9);assert.equal(defaultConfig().juryWeight,70);
  assert.deepEqual(await f.call('/api/bala-de-ouro'),{status:200,ok:true,phase:'hidden',edition:'2026'});
- assert.throws(()=>cleanConfig({...defaultConfig(),visible:true,opensAt:1,closesAt:2}),/2 indicados/);
+ const draft=defaultConfig();assert(draft.categories.every(c=>c.nominees.length===5));assert.deepEqual(draft.categories.filter(c=>c.publicOnly).map(c=>c.id),['craque-da-tropa']);
+ assert.deepEqual(cleanConfig(draft),draft);for(const n of draft.categories.flatMap(c=>c.nominees))assert(existsSync(new URL('../../../'+n.image,import.meta.url)),n.image);
+ draft.categories[1].nominees.length=1;assert.throws(()=>cleanConfig({...draft,visible:true,opensAt:1,closesAt:2}),/2 indicados em Melhor Rush/);
  assert.throws(()=>cleanConfig({...config(),categories:[{id:'z',name:'Z',nominees:[{id:'n',name:'N',image:'javascript:alert(1)'}]}]}),/imagem/);
  assert.equal(cleanConfig({...config(),categories:[{id:'z',name:'Z',nominees:[{id:'n',name:'N',image:'A7 2.webp'},{id:'m',name:'M',image:'https://x.com/a.png'}]}]}).categories[0].nominees[0].image,'A7%202.webp');
 });

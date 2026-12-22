@@ -18,11 +18,26 @@ export const BALA_SCHEMA=[
 export const IP_NEW_VOTERS_PER_DAY=40;
 const MAX_FAILURES=6,LOCK_MS=15*60_000,DAY=86_400_000;
 const CODE_ALPHABET='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-const DEFAULT_CATEGORIES=[['melhor-equipe','Melhor Equipe'],['melhor-rush','Melhor Rush'],['melhor-suporte','Melhor Suporte'],
- ['melhor-granadeiro','Melhor Granadeiro'],['melhor-capitao','Melhor Capitão'],['melhor-jogador','Melhor Jogador'],
- ['melhor-coach','Melhor Coach'],['atleta-revelacao','Atleta Revelação'],['craque-da-tropa','Craque da Tropa']];
+// Rascunho inicial: indicados sugeridos pelos dados de 2026 do site. Vale só até o primeiro "Salvar" do admin.
+const DRAFT_PLAYERS={rigby245:['Rigby245','LOS'],butzin:['BuTziN','FLUXO W7M'],nickz:['NICKZ','LOUD SNICKERS'],giuh:['Giuh','FLUXO W7M'],
+ jnmvp7:['JNmvp7','ALPHA7'],yago:['Yago','LOS'],mt7:['MT7','FLUXO W7M'],bzp:['BZP','LOUD SNICKERS'],honeyzl:['honeyzL','INTZ'],
+ kakazk:['KaKaZk','RISE GAMING'],raone7:['Raone7','LOS'],trap:['TRAP','LOUD SNICKERS'],bops:['Bops','FLUXO W7M'],gus:['GUS','INTZ'],
+ vitinxp:['vitinxp','TEAM SOLID'],general:['General!','LOS'],black02:['BLACK02','RUSH GAMING'],pitbull:['Pitbull','TEAM SOLID'],
+ bad9:['bad9','CPT VOX'],igor7:['IGOR7','INFLUENCE RAGE'],sam7:['Sam7','ALPHA7'],nepoign:['nepoIGN','INFLUENCE RAGE']};
+const player=id=>({id,name:DRAFT_PLAYERS[id][0],team:DRAFT_PLAYERS[id][1],image:'player-photos/s2/'+id+'.webp'});
+const other=(id,name,team,image)=>({id,name,team,image});
+const DEFAULT_CATEGORIES=[
+ ['melhor-equipe','Melhor Equipe',[other('fluxo-w7m','FLUXO W7M','','Fluxo%202.webp'),other('loud','LOUD SNICKERS','','loud%202.webp'),other('los','LOS','','Los.webp'),other('rush-gaming','RUSH GAMING','','Rush.webp'),other('team-solid','TEAM SOLID','','Team%20Solid%202.webp')]],
+ ['melhor-rush','Melhor Rush',['rigby245','butzin','nickz','giuh','jnmvp7'].map(player)],
+ ['melhor-suporte','Melhor Suporte',['yago','mt7','bzp','honeyzl','kakazk'].map(player)],
+ ['melhor-granadeiro','Melhor Granadeiro',['raone7','trap','bops','gus','vitinxp'].map(player)],
+ ['melhor-capitao','Melhor Capitão',['bops','trap','general','black02','pitbull'].map(player)],
+ ['melhor-jogador','Melhor Jogador',['yago','mt7','bops','rigby245','trap'].map(player)],
+ ['melhor-coach','Melhor Coach',[other('luuuking','LUUUKING','FLUXO W7M','luuuking.webp'),other('joker','JOKER','LOUD SNICKERS','assets/coaches/joker.webp'),other('lipao','LIPÃO','LOS','assets/coaches/lipao.webp'),other('ribas','Ribas','RUSH GAMING','assets/coaches/ribas.webp'),other('putsgrilo','PUTSGRILO','TEAM SOLID','assets/coaches/putsgrilo.webp')]],
+ ['atleta-revelacao','Atleta Revelação',['jnmvp7','bad9','igor7','sam7','nepoign'].map(player)],
+ ['craque-da-tropa','Craque da Tropa',['mt7','trap','yago','black02','pitbull'].map(player),true]];
 export const defaultConfig=()=>({visible:false,opensAt:0,closesAt:0,juryWeight:70,
- categories:DEFAULT_CATEGORIES.map(([id,name])=>({id,name,publicOnly:false,nominees:[]}))});
+ categories:DEFAULT_CATEGORIES.map(([id,name,nominees,publicOnly=false])=>({id,name,publicOnly,nominees:nominees.map(n=>({...n}))}))});
 
 const fail=(message,status=400)=>Object.assign(Error(message),{status});
 const text=(value,max)=>String(value??'').replace(/\s+/g,' ').trim().slice(0,max);
