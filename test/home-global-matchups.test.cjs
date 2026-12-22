@@ -318,9 +318,9 @@ test('home shows the top six of both annual rankings and keeps the LAFF final hi
   const kills=JSON.parse(read('ranking-data/abates-brasil-2026.json')).rows,teams=JSON.parse(read('ranking-data/brasil-2026.json')).rows;
   const names=id=>[...d.querySelectorAll(id+' tr b')].map(b=>b.textContent);
   assert.deepEqual(names('#home-annual-kills'),kills.slice(0,6).map(r=>r.name));assert.deepEqual(names('#home-annual-teams'),teams.slice(0,6).map(r=>r.team));
-  assert(d.querySelector('#home-season-side #home-ranking-teams'));assert.equal(d.querySelectorAll('.home-laff-selection-player').length,5);assert.equal(calls.length,3);
+  assert.equal(d.getElementById('home-ranking-teams').nextElementSibling.id,'home-ranking-kills');assert(d.querySelector('#home-season-side .home-rail-live'));assert(d.getElementById('home-awards-tabs').hidden);assert.equal(d.querySelectorAll('.home-laff-selection-player').length,5);assert.equal(calls.length,3);
  }finally{w.close()}
  const narrow=await mountSeason({wide:false,fail:true});try{
-  assert.equal(narrow.d.getElementById('home-ranking-kills').nextElementSibling.id,'home-ranking-teams');assert.match(narrow.d.getElementById('home-annual-kills').textContent,/indisponível/);
+  assert.equal(narrow.d.getElementById('home-ranking-teams').nextElementSibling.id,'home-ranking-kills');assert(narrow.d.getElementById('home-ranking-kills').nextElementSibling.matches('.home-rail-live'));assert.match(narrow.d.getElementById('home-annual-kills').textContent,/indisponível/);
  }finally{narrow.w.close()}
 });

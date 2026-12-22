@@ -15,7 +15,7 @@ const percent=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'
 // Brasília não tem horário de verão desde 2019: o deslocamento é sempre -03:00.
 const toInput=stamp=>stamp?new Date(stamp-3*3600_000).toISOString().slice(0,16):'';
 const fromInput=value=>value?Date.parse(value+':00-03:00'):0;
-let view=null,config=null,dirty=false,busy=false,people=new Map(),toastTimer=0,open=new Set();
+let view=null,config=null,dirty=false,busy=false,people=new Map(),rx=new Map(),toastTimer=0,open=new Set();
 
 function toast(text,error=false){const el=$('bo-toast');el.textContent=text;el.className='bo-toast'+(error?' is-error':'');el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,error?9000:4000);}
 async function api(body){
@@ -38,7 +38,7 @@ function setDirty(value){dirty=value;$('bo-save-status').textContent=value?'Há 
 function weightNote(){const w=Number($('bo-weight').value);$('bo-weight-note').textContent=Number.isFinite(w)?'Júri '+w+'% e público '+(100-w)+'%.':'';}
 function nomineeHTML(n){return '<div class="bo-nominee" data-nominee="'+esc(n.id)+'"><img class="bo-thumb" alt="" src="'+esc(n.image?src(n.image):'/silhueta.webp')+'"><input data-field="name" list="bo-people" maxlength="60" placeholder="Nome" aria-label="Nome do indicado" value="'+esc(n.name)+'"><input data-field="team" maxlength="60" placeholder="Time" aria-label="Time" value="'+esc(n.team)+'"><input data-field="image" maxlength="400" placeholder="Imagem" aria-label="Imagem" value="'+esc(n.image)+'"><button type="button" class="admin-btn admin-btn-ghost" data-action="remove-nominee" aria-label="Remover '+esc(n.name||'indicado')+'">Remover</button></div>';}
 function renderCategories(){
- $('bo-categories').innerHTML=config.categories.map(c=>'<details class="bo-category" data-category="'+esc(c.id)+'"'+(open.has(c.id)?' open':'')+'><summary>'+esc(c.name||'Nova categoria')+'<small>'+c.nominees.length+(c.nominees.length===1?' indicado':' indicados')+(c.publicOnly?', só voto popular':'')+'</small></summary><div class="bo-category-body"><div class="bo-category-head"><input data-field="category-name" maxlength="60" aria-label="Nome da categoria" value="'+esc(c.name)+'"><label class="bo-check"><input type="checkbox" data-field="public-only"'+(c.publicOnly?' checked':'')+'> Só voto popular</label><button type="button" class="admin-btn admin-btn-ghost" data-action="remove-category">Excluir categoria</button></div>'+c.nominees.map(nomineeHTML).join('')+'<div><button type="button" class="admin-btn" data-action="add-nominee">Adicionar indicado</button></div></div></details>').join('');
+ $('bo-categories').innerHTML=config.categories.map(c=>'<details class="bo-category" data-category="'+esc(c.id)+'"'+(open.has(c.id)?' open':'')+'><summary>'+esc(c.name||'Nova categoria')+'<small>'+(c.open?'qualquer jogador':c.nominees.length+(c.nominees.length===1?' indicado':' indicados'))+(c.publicOnly?', só voto popular':'')+'</small></summary><div class="bo-category-body"><div class="bo-category-head"><input data-field="category-name" maxlength="60" aria-label="Nome da categoria" value="'+esc(c.name)+'"><label class="bo-check"><input type="checkbox" data-field="public-only"'+(c.publicOnly?' checked':'')+'> Só voto popular</label><label class="bo-check"><input type="checkbox" data-field="open"'+(c.open?' checked':'')+'> Qualquer jogador</label><button type="button" class="admin-btn admin-btn-ghost" data-action="remove-category">Excluir categoria</button></div>'+(c.open?'<p class="bo-muted">O público busca e vota em qualquer jogador brasileiro que jogou as competições de 2026. Não precisa cadastrar indicados.</p>':c.nominees.map(nomineeHTML).join('')+'<div><button type="button" class="admin-btn" data-action="add-nominee">Adicionar indicado</button></div>')+'</div></details>').join('');
 }
 function renderConfig(){$('bo-opens').value=toInput(config.opensAt);$('bo-closes').value=toInput(config.closesAt);$('bo-weight').value=config.juryWeight;$('bo-visible').checked=config.visible;weightNote();renderCategories();}
 function renderLive(){
@@ -51,7 +51,7 @@ function renderLive(){
  $('bo-results-title').textContent=view.published?'Resultado divulgado':view.phase==='closed'?'Resultado para divulgar':'Parcial (só você vê)';
  $('bo-results').innerHTML=view.results.map(c=>{
   const top=c.nominees[0],tied=c.nominees.filter(n=>n.score===top.score&&n.juryVotes===top.juryVotes&&n.publicVotes===top.publicVotes);
-  return '<table class="bo-table"><caption>'+esc(c.name)+'</caption><thead><tr><th scope="col">Indicado</th><th scope="col">Júri</th><th scope="col">Público</th><th scope="col">Nota</th></tr></thead><tbody>'+(c.nominees.map(n=>'<tr'+(c.winner===n.id?' class="is-first"':'')+'><td>'+esc(n.name)+(view.published&&c.winner===n.id?' (vencedor)':'')+'</td><td>'+(c.publicOnly?'não vota':n.juryVotes+' ('+percent(n.juryShare)+')')+'</td><td>'+n.publicVotes+' ('+percent(n.publicShare)+')</td><td>'+percent(n.score)+'</td></tr>').join('')||'<tr><td colspan="4">Sem indicados.</td></tr>')+'</tbody></table>'+
+  return '<table class="bo-table"><caption>'+esc(c.name)+'</caption><thead><tr><th scope="col">Indicado</th><th scope="col">Júri</th><th scope="col">Público</th><th scope="col">Nota</th></tr></thead><tbody>'+(c.nominees.map(n=>'<tr'+(c.winner===n.id?' class="is-first"':'')+'><td>'+esc(n.name)+(view.published&&c.winner===n.id?' (vencedor)':'')+'</td><td>'+(c.publicOnly?'não vota':n.juryVotes+' ('+percent(n.juryShare)+')')+'</td><td>'+n.publicVotes+' ('+percent(n.publicShare)+')</td><td>'+percent(n.score)+'</td></tr>').join('')||'<tr><td colspan="4">Sem indicados.</td></tr>')+'</tbody></table>'+(c.open?'<p class="bo-muted">Mostrando só os primeiros colocados.</p>':'')+
   (view.phase==='closed'&&!c.winner&&top?'<label class="bo-tie">Empate total. Quem vence?<select data-tie="'+esc(c.id)+'"><option value="">Escolha</option>'+tied.map(n=>'<option value="'+esc(n.id)+'">'+esc(n.name)+'</option>').join('')+'</select></label>':'');
  }).join('');
  const publish=$('bo-publish');publish.hidden=!['closed','published'].includes(view.phase);publish.textContent=view.published?'Retirar divulgação':'Divulgar resultado';
@@ -61,11 +61,15 @@ function renderLive(){
 }
 async function loadPeople(){
  const read=async path=>{try{const r=await fetch(path);return r.ok?await r.json():null;}catch{return null;}};
- const [players,teams,photos]=await Promise.all(['/ffws-br-2026-s2/players.json','/ffws-br-2026-s2/teams.json','/player-data/photo-map.json'].map(read));
+ const [players,teams,photos,rxPlayers,rxTeams]=await Promise.all(['/ffws-br-2026-s2/players.json','/ffws-br-2026-s2/teams.json','/player-data/photo-map.json','/player-rx-data/2026/index.json','/team-rx-data/2026/index.json'].map(read));
+ for(const t of rxTeams?.teams||[])for(const name of t.id==='loud-snickers'?[t.name,'LOUD SNICKERS']:[t.name])for(const key of [norm(name),'time '+norm(name)])rx.set(key,'time:'+t.id);
+ for(const p of rxPlayers?.players||[])rx.set(norm(p.name),'jogador:'+p.id);
  for(const t of teams?.teams||[])people.set(norm(t.name),{name:t.name,team:'',image:t.logo||''});
  for(const p of players?.players||[])people.set(norm(p.name),{name:p.name,team:p.team||'',image:photos?.photos?.[norm(p.name).replace(/[^a-z0-9]/g,'')]||''});
  $('bo-people').innerHTML=[...people.values()].map(p=>'<option value="'+esc(p.name)+'">'+esc(p.team||'Equipe')+'</option>').join('');
 }
+// Atleta conhecido abre o próprio Raio-X; coach e equipe abrem o do time.
+const rxOf=n=>rx.get(norm(n.name))||rx.get('time '+norm(n.team))||'';
 const categoryOf=el=>config.categories.find(c=>c.id===el.closest('[data-category]')?.dataset.category);
 const uniqueId=(name,list)=>{const base=slug(name);let id=base;for(let n=2;list.some(x=>x.id===id);n++)id=base+'-'+n;return id;};
 
@@ -77,10 +81,12 @@ $('bo-form').addEventListener('input',event=>{
  else if(el.id==='bo-visible')config.visible=el.checked;
  else if(field==='category-name')category.name=el.value;
  else if(field==='public-only')category.publicOnly=el.checked;
+ else if(field==='open'){category.open=el.checked;renderCategories();document.querySelector('[data-category="'+category.id+'"] [data-field=open]').focus();}
  else if(field){
   const row=el.closest('[data-nominee]'),nominee=category.nominees.find(n=>n.id===row.dataset.nominee);nominee[field]=el.value;
   const known=field==='name'&&people.get(norm(el.value));
   if(known){nominee.team=known.team;nominee.image=known.image;row.querySelector('[data-field=team]').value=known.team;row.querySelector('[data-field=image]').value=known.image;}
+  if(field!=='image')nominee.rx=rxOf(nominee);
   row.querySelector('img').src=nominee.image?src(nominee.image):'/silhueta.webp';
  }
  setDirty(true);
@@ -89,13 +95,13 @@ $('bo-categories').addEventListener('toggle',event=>{const id=event.target.datas
 $('bo-categories').addEventListener('click',event=>{
  const action=event.target.closest('[data-action]')?.dataset.action;if(!action)return;
  const category=categoryOf(event.target);
- if(action==='add-nominee')category.nominees.push({id:uniqueId('i-'+crypto.randomUUID().slice(0,8),category.nominees),name:'',team:'',image:''});
+ if(action==='add-nominee')category.nominees.push({id:uniqueId('i-'+crypto.randomUUID().slice(0,8),category.nominees),name:'',team:'',image:'',rx:''});
  if(action==='remove-nominee'){const id=event.target.closest('[data-nominee]').dataset.nominee;category.nominees=category.nominees.filter(n=>n.id!==id);}
  if(action==='remove-category'){if(category.nominees.length&&!confirm('Excluir a categoria '+category.name+' e seus indicados?'))return;config.categories=config.categories.filter(c=>c!==category);}
  setDirty(true);renderCategories();
  if(action==='add-nominee')document.querySelector('[data-category="'+category.id+'"] .bo-nominee:last-of-type [data-field=name]')?.focus();
 });
-$('bo-add-category').addEventListener('click',()=>{const id=uniqueId('categoria-'+crypto.randomUUID().slice(0,8),config.categories);config.categories.push({id,name:'',publicOnly:false,nominees:[]});open.add(id);setDirty(true);renderCategories();document.querySelector('[data-category="'+id+'"] [data-field=category-name]').focus();});
+$('bo-add-category').addEventListener('click',()=>{const id=uniqueId('categoria-'+crypto.randomUUID().slice(0,8),config.categories);config.categories.push({id,name:'',publicOnly:false,open:false,nominees:[]});open.add(id);setDirty(true);renderCategories();document.querySelector('[data-category="'+id+'"] [data-field=category-name]').focus();});
 $('bo-form').addEventListener('submit',event=>{event.preventDefault();run({operation:'save',revision:view.revision,config},'Alterações salvas.');});
 $('bo-juror-form').addEventListener('submit',async event=>{event.preventDefault();const input=$('bo-juror-name');if(await run({operation:'jurorAdd',name:input.value},'Acesso criado. Copie o convite e envie ao jurado.'))input.value='';});
 $('bo-jurors').addEventListener('click',async event=>{

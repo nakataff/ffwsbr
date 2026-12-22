@@ -3,6 +3,7 @@
  * Totais só saem daqui para o admin, ou para o público depois da divulgação.
  */
 import {verifyToken} from '../camp-notifications/auth.js';
+import {BALA_PLAYERS} from './bala-players.js';
 export const BALA_VERSION='20261222-v1';
 export const BALA_EDITION='2026';
 export const BALA_SCHEMA=[
@@ -21,24 +22,28 @@ const CODE_ALPHABET='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 // Rascunho inicial: indicados sugeridos pelos dados de 2026 do site. Vale só até o primeiro "Salvar" do admin.
 const DRAFT_PLAYERS={rigby245:['Rigby245','LOS'],butzin:['BuTziN','FLUXO W7M'],nickz:['NICKZ','LOUD SNICKERS'],giuh:['Giuh','FLUXO W7M'],
  jnmvp7:['JNmvp7','ALPHA7'],yago:['Yago','LOS'],mt7:['MT7','FLUXO W7M'],bzp:['BZP','LOUD SNICKERS'],honeyzl:['honeyzL','INTZ'],
- kakazk:['KaKaZk','RISE GAMING'],raone7:['Raone7','LOS'],trap:['TRAP','LOUD SNICKERS'],bops:['Bops','FLUXO W7M'],gus:['GUS','INTZ'],
+ kakazk:['KaKaZk','RISE GAMING'],raone7:['Raone7','LOS'],trap:['TRAP','LOUD SNICKERS'],bops:['Bops','FLUXO W7M'],gus:['GUS','INTZ','guszx'],
  vitinxp:['vitinxp','TEAM SOLID'],general:['General!','LOS'],black02:['BLACK02','RUSH GAMING'],pitbull:['Pitbull','TEAM SOLID'],
  bad9:['bad9','CPT VOX'],igor7:['IGOR7','INFLUENCE RAGE'],sam7:['Sam7','ALPHA7'],nepoign:['nepoIGN','INFLUENCE RAGE']};
-const player=id=>({id,name:DRAFT_PLAYERS[id][0],team:DRAFT_PLAYERS[id][1],image:'player-photos/s2/'+id+'.webp'});
-const other=(id,name,team,image)=>({id,name,team,image});
+const player=id=>({id,name:DRAFT_PLAYERS[id][0],team:DRAFT_PLAYERS[id][1],image:'player-photos/s2/'+id+'.webp',rx:'jogador:'+(DRAFT_PLAYERS[id][2]||id)});
+// Coach não tem Raio-X próprio: o link leva ao do time.
+const other=(id,name,team,image,rx)=>({id,name,team,image,rx:'time:'+rx});
 const DEFAULT_CATEGORIES=[
- ['melhor-equipe','Melhor Equipe',[other('fluxo-w7m','FLUXO W7M','','Fluxo%202.webp'),other('loud','LOUD SNICKERS','','loud%202.webp'),other('los','LOS','','Los.webp'),other('rush-gaming','RUSH GAMING','','Rush.webp'),other('team-solid','TEAM SOLID','','Team%20Solid%202.webp')]],
+ ['melhor-equipe','Melhor Equipe',[other('fluxo-w7m','FLUXO W7M','','Fluxo%202.webp','fluxo-w7m'),other('loud','LOUD SNICKERS','','loud%202.webp','loud-snickers'),other('los','LOS','','Los.webp','los'),other('rush-gaming','RUSH GAMING','','Rush.webp','rush-gaming'),other('team-solid','TEAM SOLID','','Team%20Solid%202.webp','team-solid')]],
  ['melhor-rush','Melhor Rush',['rigby245','butzin','nickz','giuh','jnmvp7'].map(player)],
  ['melhor-suporte','Melhor Suporte',['yago','mt7','bzp','honeyzl','kakazk'].map(player)],
  ['melhor-granadeiro','Melhor Granadeiro',['raone7','trap','bops','gus','vitinxp'].map(player)],
  ['melhor-capitao','Melhor Capitão',['bops','trap','general','black02','pitbull'].map(player)],
  ['melhor-jogador','Melhor Jogador',['yago','mt7','bops','rigby245','trap'].map(player)],
- ['melhor-coach','Melhor Coach',[other('luuuking','LUUUKING','FLUXO W7M','luuuking.webp'),other('joker','JOKER','LOUD SNICKERS','assets/coaches/joker.webp'),other('lipao','LIPÃO','LOS','assets/coaches/lipao.webp'),other('ribas','Ribas','RUSH GAMING','assets/coaches/ribas.webp'),other('putsgrilo','PUTSGRILO','TEAM SOLID','assets/coaches/putsgrilo.webp')]],
+ ['melhor-coach','Melhor Coach',[other('luuuking','LUUUKING','FLUXO W7M','luuuking.webp','fluxo-w7m'),other('joker','JOKER','LOUD SNICKERS','assets/coaches/joker.webp','loud-snickers'),other('lipao','LIPÃO','LOS','assets/coaches/lipao.webp','los'),other('ribas','Ribas','RUSH GAMING','assets/coaches/ribas.webp','rush-gaming'),other('putsgrilo','PUTSGRILO','TEAM SOLID','assets/coaches/putsgrilo.webp','team-solid')]],
  ['atleta-revelacao','Atleta Revelação',['jnmvp7','bad9','igor7','sam7','nepoign'].map(player)],
- ['craque-da-tropa','Craque da Tropa',['mt7','trap','yago','black02','pitbull'].map(player),true]];
-export const defaultConfig=()=>({visible:false,opensAt:0,closesAt:0,juryWeight:70,
- categories:DEFAULT_CATEGORIES.map(([id,name,nominees,publicOnly=false])=>({id,name,publicOnly,nominees:nominees.map(n=>({...n}))}))});
+ ['craque-da-tropa','Craque da Tropa',[],{publicOnly:true,open:true}]];
+// Período definido pelo admin, no horário de Brasília. Mostrar os indicados continua sendo decisão dele no painel.
+export const defaultConfig=()=>({visible:false,opensAt:Date.parse('2026-12-28T00:00:00-03:00'),closesAt:Date.parse('2027-01-11T23:59:00-03:00'),juryWeight:70,
+ categories:DEFAULT_CATEGORIES.map(([id,name,nominees,{publicOnly=false,open=false}={}])=>({id,name,publicOnly,open,nominees:nominees.map(n=>({...n}))}))});
 
+// Categoria aberta: em vez de indicados do admin, vale qualquer atleta da lista fechada do site.
+export const nomineesOf=category=>category.open?BALA_PLAYERS:category.nominees;
 const fail=(message,status=400)=>Object.assign(Error(message),{status});
 const text=(value,max)=>String(value??'').replace(/\s+/g,' ').trim().slice(0,max);
 const validId=value=>typeof value==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/.test(value);
@@ -62,6 +67,11 @@ function cleanImage(value){
  if(/^https:\/\//i.test(image)||(/^\/?[^/:][^:]*$/.test(image)&&!image.includes('..')))return image.replace(/ /g,'%20');
  throw fail('Use uma imagem do site ou um endereço https.');
 }
+function cleanRx(value){
+ const rx=String(value??'');
+ if(rx&&!/^(jogador|time):[a-z0-9][a-z0-9-]{0,59}$/.test(rx))throw fail('Raio-X inválido.');
+ return rx;
+}
 export function cleanConfig(input){
  const opensAt=Number(input?.opensAt)||0,closesAt=Number(input?.closesAt)||0,juryWeight=Number(input?.juryWeight);
  if(!Number.isSafeInteger(opensAt)||!Number.isSafeInteger(closesAt)||opensAt<0||closesAt<0)throw fail('Datas inválidas.');
@@ -74,19 +84,19 @@ export function cleanConfig(input){
   if(!validId(category?.id)||seen.has(category.id)||!name)throw fail('Há uma categoria sem nome ou repetida.');
   seen.add(category.id);
   if(!Array.isArray(category.nominees)||category.nominees.length>20)throw fail('Use no máximo 20 indicados em '+name+'.');
-  const ids=new Set();
-  const nominees=category.nominees.map(nominee=>{
+  const ids=new Set(),open=category.open===true;
+  const nominees=(open?[]:category.nominees).map(nominee=>{
    const label=text(nominee?.name,60);
    if(!validId(nominee?.id)||ids.has(nominee.id)||!label)throw fail('Há um indicado sem nome ou repetido em '+name+'.');
    ids.add(nominee.id);
-   return {id:nominee.id,name:label,team:text(nominee.team,60),image:cleanImage(nominee.image)};
+   return {id:nominee.id,name:label,team:text(nominee.team,60),image:cleanImage(nominee.image),rx:cleanRx(nominee.rx)};
   });
-  return {id:category.id,name,publicOnly:category.publicOnly===true,nominees};
+  return {id:category.id,name,publicOnly:category.publicOnly===true,open,nominees};
  });
  const visible=input.visible===true;
  if(visible){
   if(!opensAt||!closesAt)throw fail('Defina a abertura e o encerramento antes de mostrar a página.');
-  const short=categories.find(c=>c.nominees.length<2);
+  const short=categories.find(c=>nomineesOf(c).length<2);
   if(short)throw fail('Coloque pelo menos 2 indicados em '+short.name+' antes de mostrar a página.');
  }
  return {visible,opensAt,closesAt,juryWeight,categories};
@@ -100,18 +110,18 @@ export function phaseOf(config,published,now){
 /* Nota = peso do júri × fatia dos votos do júri + peso do público × fatia dos votos populares. */
 export function computeResults(config,tallies){
  return config.categories.map(category=>{
-  const count=kind=>Object.fromEntries(category.nominees.map(n=>[n.id,Number(tallies?.[kind]?.[category.id]?.[n.id])||0]));
+  const list=nomineesOf(category),count=kind=>Object.fromEntries(list.map(n=>[n.id,Number(tallies?.[kind]?.[category.id]?.[n.id])||0]));
   const pub=count('public'),jury=category.publicOnly?{}:count('jury');
   const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),pubTotal=sum(pub),juryTotal=sum(jury);
   const weight=category.publicOnly?0:config.juryWeight;
-  const nominees=category.nominees.map(n=>{
+  const nominees=list.map(n=>{
    const publicShare=pubTotal?pub[n.id]/pubTotal*100:0,juryShare=juryTotal?(jury[n.id]||0)/juryTotal*100:0;
    return {id:n.id,name:n.name,team:n.team,image:n.image,publicVotes:pub[n.id],juryVotes:jury[n.id]||0,publicShare,juryShare,
     score:Math.round((juryShare*weight+publicShare*(100-weight))*1000)/100000};
   }).sort((a,b)=>b.score-a.score||b.juryVotes-a.juryVotes||b.publicVotes-a.publicVotes);
   const [first,second]=nominees,same=second&&first.score===second.score&&first.juryVotes===second.juryVotes&&first.publicVotes===second.publicVotes;
   const voted=pubTotal+juryTotal>0;
-  return {id:category.id,name:category.name,publicOnly:category.publicOnly,juryWeight:weight,publicTotal:pubTotal,juryTotal,
+  return {id:category.id,name:category.name,publicOnly:category.publicOnly,open:category.open===true,juryWeight:weight,publicTotal:pubTotal,juryTotal,
    winner:voted&&first&&!same?first.id:'',tie:!!(voted&&same),nominees};
  });
 }
@@ -124,16 +134,21 @@ export function createBalaService({json,verifyAdmin,verify=verifyToken,now=()=>D
   if(!row)return {config:defaultConfig(),results:null,salt:'',revision:0};
   return {config:JSON.parse(row.payload),results:row.results?JSON.parse(row.results):null,salt:row.salt,revision:row.revision};
  }
- const publicCategories=config=>config.categories.map(({id,name,publicOnly,nominees})=>({id,name,publicOnly,nominees}));
+ // Na categoria aberta o público vê só o vencedor e os primeiros colocados.
+ const shown=result=>result.open?[...result.nominees].sort((a,b)=>(b.id===result.winner)-(a.id===result.winner)).slice(0,5):result.nominees;
+ const publicCategories=(config,results)=>config.categories.map(category=>{
+  const {id,name,publicOnly,open=false}=category,ids=results&&open&&new Set(shown(results.find(r=>r.id===id)).map(n=>n.id));
+  return {id,name,publicOnly,open,nominees:ids?nomineesOf(category).filter(n=>ids.has(n.id)):nomineesOf(category)};
+ });
  function publicResults(results){
   const round=n=>Math.round(n*10)/10;
-  return results.map(c=>({id:c.id,winner:c.winner,nominees:c.nominees.map(n=>({id:n.id,score:round(n.score),publicShare:round(n.publicShare),juryShare:round(n.juryShare)}))}));
+  return results.map(c=>({id:c.id,winner:c.winner,nominees:shown(c).map(n=>({id:n.id,score:round(n.score),publicShare:round(n.publicShare),juryShare:round(n.juryShare)}))}));
  }
  function view(state){
   const phase=phaseOf(state.config,!!state.results,now());
   if(phase==='hidden')return {ok:true,phase,edition:BALA_EDITION};
   const {opensAt,closesAt,juryWeight}=state.config;
-  return {ok:true,phase,edition:BALA_EDITION,opensAt,closesAt,juryWeight,categories:publicCategories(state.config),
+  return {ok:true,phase,edition:BALA_EDITION,opensAt,closesAt,juryWeight,categories:publicCategories(state.config,phase==='published'&&state.results),
    ...(phase==='published'?{results:publicResults(state.results)}:{})};
  }
  async function voterOf(request,salt){
@@ -151,7 +166,7 @@ export function createBalaService({json,verifyAdmin,verify=verifyToken,now=()=>D
   if(!entries.length||entries.length>30)throw fail('Escolha pelo menos um indicado.');
   for(const [categoryId,nomineeId] of entries){
    const category=config.categories.find(c=>c.id===categoryId);
-   if(!category||kind==='jury'&&category.publicOnly||!category.nominees.some(n=>n.id===nomineeId))
+   if(!category||kind==='jury'&&category.publicOnly||!nomineesOf(category).some(n=>n.id===nomineeId))
     throw fail('Os indicados mudaram. Recarregue a página e confira suas escolhas.',409);
   }
   return entries;
@@ -164,8 +179,11 @@ export function createBalaService({json,verifyAdmin,verify=verifyToken,now=()=>D
  const upsert=(db,kind,voter,entries,at)=>entries.map(([category,nominee])=>db.prepare('INSERT INTO bala_votes(edition,kind,voter,category,nominee,updated_at) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(edition,kind,voter,category) DO UPDATE SET nominee=excluded.nominee,updated_at=excluded.updated_at')
   .bind(BALA_EDITION,kind,voter,category,nominee,at));
 
- async function show(request,env){
-  const state=await load(env.DB),data=view(state);
+ async function show(request,env,summary){
+  const state=await load(env.DB);
+  // Resumo da home: só diz se a aba aparece, sem indicados nem cédula.
+  if(summary){const {phase,opensAt,closesAt}=view(state);return {ok:true,phase,opensAt,closesAt};}
+  const data=view(state);
   if(request.headers.get('Authorization')&&data.phase!=='hidden'){
    const voter=await voterOf(request,state.salt);
    data.votes=await ballot(env.DB,'public',voter.key);
@@ -225,6 +243,8 @@ export function createBalaService({json,verifyAdmin,verify=verifyToken,now=()=>D
   for(const r of rows)(out[r.kind][r.category]??={})[r.nominee]=Number(r.total);
   return out;
  }
+ // Lista aberta tem mais de cem nomes: o painel recebe os 10 primeiros e quem estiver empatado na ponta.
+ const trimmed=results=>results.map(c=>{const top=c.nominees[0];return c.open?{...c,nominees:c.nominees.filter((n,i)=>i<10||n.score===top.score&&n.juryVotes===top.juryVotes&&n.publicVotes===top.publicVotes)}:c;});
  async function adminView(db){
   const state=await load(db);
   const [counts,jurors,totals,voters,networks]=await Promise.all([
@@ -235,7 +255,7 @@ export function createBalaService({json,verifyAdmin,verify=verifyToken,now=()=>D
    all(db,'SELECT ip_hash AS id,substr(ip_hash,1,6) AS network,COUNT(*) AS voters,COUNT(voided_at) AS voided,MIN(created_at) AS firstAt,MAX(created_at) AS lastAt FROM bala_voters WHERE edition=?1 GROUP BY ip_hash HAVING COUNT(*)>=4 ORDER BY COUNT(*) DESC LIMIT 50',BALA_EDITION)
   ]);
   return {ok:true,edition:BALA_EDITION,config:state.config,revision:state.revision,phase:phaseOf(state.config,!!state.results,now()),
-   published:!!state.results,results:state.results||computeResults(state.config,counts),
+   published:!!state.results,results:trimmed(state.results||computeResults(state.config,counts)),
    jurors:jurors.map(j=>({...j,active:!!j.active})),totals:{voters:Number(totals?.voters)||0,voided:Number(totals?.voided)||0},voters,networks};
  }
  const nextRevision=async(db,revision,sql,...args)=>{
@@ -248,7 +268,7 @@ export function createBalaService({json,verifyAdmin,verify=verifyToken,now=()=>D
    const state=await load(db);unpublished(state);
    if(body.revision!==state.revision)throw fail('Outra janela alterou o Bala de Ouro. Recarregue antes de salvar.',409);
    const config=cleanConfig(body.config);
-   const kept=new Set(config.categories.flatMap(c=>c.nominees.map(n=>c.id+'/'+n.id)));
+   const kept=new Set(config.categories.flatMap(c=>nomineesOf(c).map(n=>c.id+'/'+n.id)));
    const used=await all(db,'SELECT DISTINCT category,nominee FROM bala_votes WHERE edition=?1',BALA_EDITION);
    if(used.some(v=>!kept.has(v.category+'/'+v.nominee)))throw fail('Um indicado que já recebeu votos não pode ser removido.',409);
    if(!state.revision){
@@ -314,7 +334,7 @@ export function createBalaService({json,verifyAdmin,verify=verifyToken,now=()=>D
     try{body=JSON.parse(raw);}catch{throw fail('Pedido inválido.');}
     if(!body||typeof body!=='object')throw fail('Pedido inválido.');
    }
-   if(route==='GET /api/bala-de-ouro')return json(await show(request,env),200,request);
+   if(route==='GET /api/bala-de-ouro')return json(await show(request,env,url.searchParams.has('resumo')),200,request);
    if(route==='POST /api/bala-de-ouro/vote')return json(await vote(request,env,body),200,request);
    if(route==='POST /api/bala-de-ouro/jury')return json(await jury(env,body),200,request);
    if(route==='GET /api/admin/bala-de-ouro'||route==='POST /api/admin/bala-de-ouro')return json(await admin(request,env,body),200,request);

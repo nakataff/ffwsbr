@@ -14,6 +14,8 @@ a.home-champion:focus-visible{outline:2px solid #fff0a0;outline-offset:3px}
 .home-champion.is-world .home-champion-event{color:#ffe795}
 #home .home-rail-ranking>a.home-widget-link-btn{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
 #home .home-annual-team-table th:nth-child(4),#home .home-annual-team-table td:nth-child(4){width:58px}
+/* Tela larga: a transmissão cresce até o fim do painel de campeões. */
+@media(min-width:1181px){.home-season-side{display:flex;flex-direction:column;align-self:stretch}.home-season-side>.home-rail-live{flex:1}}
 @media(max-width:1180px){.home-season-row{display:block}.home-season-side{display:none}}
 @media(max-width:900px){
  .home-season-row{display:contents}
@@ -31,3 +33,9 @@ a.home-champion:focus-visible{outline:2px solid #fff0a0;outline-offset:3px}
 .home-left-rail #home-ranking-kills .home-rail-rank-table :is(th,td):nth-child(3),
 .home-left-rail #home-ranking-teams .home-rail-rank-table :is(th,td):nth-child(3){width:auto}
 .home-left-rail #home-ranking-kills .home-rail-rank-table :is(th,td):nth-child(4){width:42px}
+/* Abas do painel: campeões e Bala de Ouro. */
+#home-awards-tabs[hidden]{display:none}
+#home-awards-tabs .home-global-tab img{width:auto;height:26px}
+#home-awards-tabs .home-global-tab span:empty{display:none}
+#home-awards-tabs .home-global-tab span{border-color:#a8761a;color:#ffc548}
+.home-bala-logo{display:block;width:auto;height:170px;margin:0 auto 10px}

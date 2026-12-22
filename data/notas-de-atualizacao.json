@@ -8,10 +8,11 @@
       "category": "Página inicial",
       "kind": "feature",
       "title": "Campeões de 2026 e rankings do ano na home",
-      "summary": "A página inicial destaca os campeões da temporada, com os rankings anuais de abates e de times nas laterais.",
+      "summary": "A página inicial destaca os campeões da temporada, com os rankings anuais de times e de abates na lateral.",
       "items": [
         "Nove campeões: Copa FF, FFWS BR, LAFF, FFCM, EWC e Global Finals.",
         "Top 6 do ano em abates e em pontos por equipe.",
+        "Rankings de times e de abates juntos à esquerda; no computador, transmissões e interações ficam à direita.",
         "Nova página com o ranking anual de abates completo, com busca e detalhes por competição."
       ],
       "url": "/ranking-anual-abates.html",

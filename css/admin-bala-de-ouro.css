@@ -9,7 +9,7 @@
 .bo-check{display:flex;align-items:center;gap:9px;margin-top:14px}.bo-check input{width:18px;height:18px}
 .bo-category{border-top:1px solid #20314b}.bo-category summary{padding:15px 2px;cursor:pointer;font-weight:700}.bo-category summary small{margin-left:8px;color:#8da8c7;font-weight:500}
 .bo-category-body{padding:2px 0 20px;display:grid;gap:10px}
-.bo-category-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center}.bo-category-head .bo-check{margin:0}
+.bo-category-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center}.bo-category-head .bo-check{margin:0}
 .bo-nominee{display:grid;grid-template-columns:46px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:center}
 .bo-thumb{width:46px;height:46px;border-radius:7px;background:#14233a;object-fit:contain}
 .bo-savebar{position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 16px;padding:12px 16px;border:1px solid #2c4767;border-radius:12px;background:#0b1626}.bo-savebar p{margin:0;font-size:13px;color:#b8cce0}

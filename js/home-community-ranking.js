@@ -72,9 +72,9 @@
   }
 
   function mount() {
-    const rail = document.querySelector('.home-left-rail');
-    const live = rail?.querySelector('.home-rail-live');
-    if (!rail || !live) return null;
+    // A transmissão muda de coluna conforme a largura da tela (js/home-season-2026.js).
+    const live = document.querySelector('.home-left-rail .home-rail-live');
+    if (!live) return null;
     let card = document.getElementById('home-community-ranking');
     if (card) return card;
 

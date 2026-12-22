@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
+import {BALA_PLAYERS} from '../bala-players.js';
 import {BALA_SCHEMA,IP_NEW_VOTERS_PER_DAY,cleanConfig,computeResults,createBalaService,defaultConfig,network} from '../bala-de-ouro.js';
 
 const T0=Date.parse('2027-01-10T15:00:00Z'),HOUR=3_600_000;
@@ -32,11 +33,30 @@ async function ready(){const f=fixture();const r=await f.admin({operation:'save'
 test('o rascunho traz as nove categorias e fica invisível até o admin liberar',async()=>{
  const f=fixture();assert.equal(defaultConfig().categories.length,9);assert.equal(defaultConfig().juryWeight,70);
  assert.deepEqual(await f.call('/api/bala-de-ouro'),{status:200,ok:true,phase:'hidden',edition:'2026'});
- const draft=defaultConfig();assert(draft.categories.every(c=>c.nominees.length===5));assert.deepEqual(draft.categories.filter(c=>c.publicOnly).map(c=>c.id),['craque-da-tropa']);
+ const draft=defaultConfig();assert(draft.categories.every(c=>c.nominees.length===(c.open?0:5)));assert.deepEqual(draft.categories.filter(c=>c.open).map(c=>c.id),['craque-da-tropa']);assert.deepEqual(draft.categories.filter(c=>c.publicOnly).map(c=>c.id),['craque-da-tropa']);
  assert.deepEqual(cleanConfig(draft),draft);for(const n of draft.categories.flatMap(c=>c.nominees))assert(existsSync(new URL('../../../'+n.image,import.meta.url)),n.image);
  draft.categories[1].nominees.length=1;assert.throws(()=>cleanConfig({...draft,visible:true,opensAt:1,closesAt:2}),/2 indicados em Melhor Rush/);
  assert.throws(()=>cleanConfig({...config(),categories:[{id:'z',name:'Z',nominees:[{id:'n',name:'N',image:'javascript:alert(1)'}]}]}),/imagem/);
  assert.equal(cleanConfig({...config(),categories:[{id:'z',name:'Z',nominees:[{id:'n',name:'N',image:'A7 2.webp'},{id:'m',name:'M',image:'https://x.com/a.png'}]}]}).categories[0].nominees[0].image,'A7%202.webp');
+});
+test('links de Raio-X apontam para atletas e times que existem',async()=>{
+ const {readFileSync}=await import('node:fs'),read=path=>JSON.parse(readFileSync(new URL('../../../'+path,import.meta.url),'utf8'));
+ const known=new Set([...read('player-rx-data/2026/index.json').players.map(p=>'jogador:'+p.id),...read('team-rx-data/2026/index.json').teams.map(t=>'time:'+t.id)]);
+ for(const n of [...defaultConfig().categories.flatMap(c=>c.nominees),...BALA_PLAYERS.filter(p=>p.rx)])assert(known.has(n.rx),n.id+' '+n.rx);
+ const c=config();c.categories[0].nominees[0].rx='javascript:alert(1)';assert.throws(()=>cleanConfig(c),/Raio-X/);
+});
+test('categoria aberta aceita qualquer jogador da lista, sem indicados cadastrados',async()=>{
+ const f=fixture(),c=config();c.categories[1]={...c.categories[1],open:true,nominees:[]};
+ assert.equal((await f.admin({operation:'save',revision:0,config:c})).status,200);f.clock.at=T0+2*HOUR;
+ const shown=await f.call('/api/bala-de-ouro');assert.equal(shown.categories[1].nominees.length,BALA_PLAYERS.length);
+ assert.deepEqual(await f.call('/api/bala-de-ouro?resumo=1'),{status:200,ok:true,phase:'open',opensAt:c.opensAt,closesAt:c.closesAt});
+ const last=BALA_PLAYERS.at(-1).id;
+ assert.equal((await f.vote('a@gmail.com',{craque:last,equipe:'a'})).status,200);assert.equal((await f.vote('b@gmail.com',{craque:'inventado'})).status,409);
+ let view=await f.admin();assert.equal(view.results[1].nominees[0].id,last);assert.equal(view.results[1].nominees.length,10);
+ const closed=structuredClone(view.config);closed.categories[1].open=false;closed.categories[1].nominees=[{id:'x',name:'X'},{id:'y',name:'Y'}];
+ assert.match((await f.admin({operation:'save',revision:view.revision,config:closed})).error,/já recebeu votos/);
+ f.clock.at=T0+6*HOUR;view=await f.admin({operation:'publish'});assert.equal(view.status,200,view.error);
+ const done=await f.call('/api/bala-de-ouro');assert.equal(done.results[1].winner,last);assert.equal(done.categories[1].nominees.length,5);assert(done.categories[1].nominees.some(n=>n.id===last));
 });
 test('só vota com Google e dentro do prazo',async()=>{
  const f=await ready(),votes={equipe:'a'};
