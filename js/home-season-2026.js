@@ -13,9 +13,10 @@ const number=(v,cls='')=>`<td class="home-rank-number${cls}">${fmt(v)}</td>`;
 const renderKills=d=>{kills.innerHTML=top(d).map(p=>row(p.rank,img(p.photo||p.logo,p.photo?'home-rank-avatar':'home-rank-team-logo'),p.name,p.team,number(p.kills,' home-rank-points')+number(p.matches),'/ranking-anual-abates.html?busca='+encodeURIComponent(p.name))).join('')};
 const renderTeams=d=>{teams.innerHTML=top(d).map(t=>row(t.rank,img(t.logo,'home-rank-team-logo'),t.team,t.results.length+(t.results.length===1?' torneio':' torneios'),number(t.total,' home-rank-points'),'/ranking-anual.html?busca='+encodeURIComponent(t.team))).join('')};
 
-// Tela larga: abates à esquerda, times à direita do painel. Abaixo disso, os dois ficam juntos na lateral.
-const side=document.getElementById('home-season-side'),teamCard=document.getElementById('home-ranking-teams'),killCard=document.getElementById('home-ranking-kills'),wide=window.matchMedia('(min-width: 1181px)');
-function place(){if(wide.matches)side.append(teamCard);else killCard.after(teamCard)}
+// Tela larga: transmissão e interações ocupam a direita do painel. Abaixo disso, ficam na lateral, depois dos rankings.
+const side=document.getElementById('home-season-side'),rail=document.querySelector('.home-left-rail'),live=document.querySelector('.home-rail-live'),wide=window.matchMedia('(min-width: 1181px)');
+// js/home-community-ranking.js põe o cartão de interações logo antes da transmissão, onde ela estiver.
+function place(){const interactions=document.getElementById('home-community-ranking');(wide.matches?side:rail).append(...[interactions,live].filter(Boolean))}
 place();wide.addEventListener?.('change',place);
 
 const done=new Set();let pending=null;

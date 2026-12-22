@@ -40,7 +40,7 @@
 <script>window.__cffGlobalChatBoot = true;</script>
 <script defer src="js/config.min.js?v=20261020-chat-layout-v1"></script>
 <!-- Limpa service workers/caches antigos para evitar site travado no mobile -->
-<script defer src="js/service-worker-register.min.js?v=20261029-interaction-guide-v1"></script>
+<script defer src="js/service-worker-register.min.js?v=20261222-v2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Central Free Fire | Estatísticas Competitivas de Free Fire</title>
@@ -570,7 +570,7 @@
 #home .home-s2-world-confirmed img{object-fit:contain}
 @media(max-width:600px){#home .home-s2-champion-banner{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:18px}#home .home-s2-champion-logo{width:64px;height:64px}#home .home-s2-champion-copy .home-s2-broadcast-kicker{font-size:.64rem;line-height:1.5}#home .home-s2-champion-copy h2{font-size:1.45rem}#home .home-s2-champion-copy p{font-size:.82rem}#home .home-s2-world-confirmed span{gap:5px;padding:7px 8px;font-size:.7rem}#home .home-s2-world-confirmed>div{gap:7px}}
 </style>
-<link rel="stylesheet" href="/css/shared-navigation.css?v=20261202-laff-s2"><link rel="stylesheet" href="css/home-global-finals.css?v=20261202-world-shortcuts-v1"><link rel="stylesheet" href="/css/home-laff-s2.css?v=20261222-campeoes-v1"><link rel="stylesheet" href="/css/home-season-2026.css?v=20261222-v1">
+<link rel="stylesheet" href="/css/shared-navigation.css?v=20261202-laff-s2"><link rel="stylesheet" href="css/home-global-finals.css?v=20261202-world-shortcuts-v1"><link rel="stylesheet" href="/css/home-laff-s2.css?v=20261222-campeoes-v1"><link rel="stylesheet" href="/css/home-season-2026.css?v=20261222-v2">
 <link rel="stylesheet" href="/css/quiz-invite.css?v=20261019-quiz-invite-v2"><script defer src="/js/quiz-invite.js?v=20261019-mixed-challenges-v1"></script><link rel="stylesheet" href="/css/home-live-tournaments.css?v=20261019-tournaments-v1">
 <link rel="stylesheet" href="css/interaction-guide.css?v=20261029-interaction-guide-v1">
 <script defer src="js/interaction-guide.js?v=20261130-instagram-pause"></script>
@@ -686,6 +686,14 @@
 
     <div class="home-main-layout">
         <aside class="home-left-rail" aria-label="Ranking anual, interações e transmissões">
+            <div class="home-widget home-rail-ranking" id="home-ranking-teams" data-home-rankings-event="Brasil 2026" data-home-ranking-stage="Ano encerrado" data-home-ranking-mode="annual" data-home-ranking-url="/ranking-anual.html">
+                <h3>🏆 Times · 2026</h3>
+                <div class="home-widget-body home-rail-table-body">
+                    <table class="home-rail-rank-table home-rail-team-table home-annual-team-table"><thead><tr><th>#</th><th class="home-rank-media-head" aria-label="Logo"></th><th title="Equipe">E</th><th title="Pontos CFF">PTS</th></tr></thead><tbody id="home-annual-teams"><tr><td colspan="4" class="home-weekly-empty">Carregando ranking…</td></tr></tbody></table>
+                </div>
+                <a class="home-widget-link-btn" href="/ranking-anual.html">Ver ranking completo →</a>
+            </div>
+
             <div class="home-widget home-rail-ranking" id="home-ranking-kills" data-home-rankings-event="Brasil 2026" data-home-ranking-stage="Ano completo" data-home-ranking-url="/ranking-anual-abates.html">
                 <h3>🎯 Abates · 2026</h3>
                 <div class="home-widget-body home-rail-table-body">
@@ -742,6 +750,11 @@
         <div class="home-center-column">
 <div class="home-season-row" id="home-season-row">
 <section class="home-global-board home-champions-board" id="home-champions-board" aria-labelledby="home-champions-title">
+<div class="home-global-tabs" id="home-awards-tabs" role="tablist" aria-label="Campeões e Bala de Ouro" hidden>
+<button type="button" class="home-global-tab is-active" role="tab" id="home-champions-tab" aria-controls="home-champions-panel" aria-selected="true">CAMPEÕES DO ANO</button>
+<button type="button" class="home-global-tab" role="tab" id="home-bala-tab" aria-controls="home-bala-panel" aria-selected="false" tabindex="-1"><img src="/assets/bala-de-ouro/faca.webp" alt="" width="7" height="28" loading="lazy">BALA DE OURO <span data-bala-badge></span></button>
+</div>
+<div class="home-global-panel" id="home-champions-panel" role="tabpanel" aria-labelledby="home-champions-tab">
 <header class="home-global-heading"><span>TEMPORADA 2026</span><h2 id="home-champions-title">CAMPEÕES <b>DO ANO</b></h2></header>
 <ol class="home-champions-grid">
     <li><a class="home-champion" href="/index.html?torneio=copa-ff-2026#outros-torneios"><span class="home-champion-event">Copa FF 2026</span><img src="/home-assets/teams/fluxo-w7m.webp" alt="" width="72" height="72" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/escudo.webp'"><strong>FLUXO W7M</strong></a></li>
@@ -754,15 +767,13 @@
     <li><div class="home-champion"><span class="home-champion-event">FFCM BR 2026 S2</span><img src="/home-assets/teams/los.webp" alt="" width="72" height="72" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/escudo.webp'"><strong>LOS</strong></div></li>
     <li><a class="home-champion" href="/laff-2026-s2/#final"><span class="home-champion-event">LAFF 2026 S2</span><img src="/home-assets/teams/loops.webp" alt="" width="72" height="72" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/escudo.webp'"><strong>LOOPS</strong></a></li>
 </ol>
+</div>
+<div class="home-global-panel" id="home-bala-panel" role="tabpanel" aria-labelledby="home-bala-tab" hidden>
+<img class="home-bala-logo" src="/assets/bala-de-ouro/logo.webp" alt="Bala de Ouro" width="546" height="800" loading="lazy" decoding="async">
+<div id="bala-de-ouro" class="bdo bdo-home" data-mode="home"><p>Carregando votação…</p></div>
+</div>
 </section>
 <div class="home-left-rail home-season-side" id="home-season-side">
-            <div class="home-widget home-rail-ranking" id="home-ranking-teams" data-home-rankings-event="Brasil 2026" data-home-ranking-stage="Ano encerrado" data-home-ranking-mode="annual" data-home-ranking-url="/ranking-anual.html">
-                <h3>🏆 Times · 2026</h3>
-                <div class="home-widget-body home-rail-table-body">
-                    <table class="home-rail-rank-table home-rail-team-table home-annual-team-table"><thead><tr><th>#</th><th class="home-rank-media-head" aria-label="Logo"></th><th title="Equipe">E</th><th title="Pontos CFF">PTS</th></tr></thead><tbody id="home-annual-teams"><tr><td colspan="4" class="home-weekly-empty">Carregando ranking…</td></tr></tbody></table>
-                </div>
-                <a class="home-widget-link-btn" href="/ranking-anual.html">Ver ranking completo →</a>
-            </div>
 </div>
 </div>
 <div class="home-live-market-grid" style="margin-bottom: 25px;">
@@ -2079,7 +2090,8 @@
 <script defer src="js/site-analytics.js?v=20260806-admin-v1"></script>
 <script defer src="js/home-mobile-rankings.js?v=20261222-v1"></script>
 <script defer src="/js/home-share-cards.js?v=20261222-v1"></script>
-<script defer src="/js/home-season-2026.js?v=20261222-v1"></script>
+<script defer src="/js/home-season-2026.js?v=20261222-v2"></script>
+<script defer src="/js/home-bala-de-ouro.js?v=20261222-v2"></script>
 <script defer src="/js/home-laff-s2.js?v=20261222-campeoes-v1"></script>
 <script defer src="js/home-year-2026.min.js?v=20261012-global-local-logos-v7"></script>
 </main>

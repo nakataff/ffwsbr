@@ -7,6 +7,7 @@ import { OPTIMIZATION_VERSION, OPTIMIZATION_SCHEMA, cachedPublic, invalidatePubl
 import {createPredictionIdentity} from './global-prediction-identity.js';
 import {createGlobalPredictionService} from './global-prediction-service.js';
 import {TIER_SHARE_VERSION,TIER_SHARE_SCHEMA,createTierShare,getTierShare,purgeExpiredTierShares} from './tier-shares.js';
+import {BALA_VERSION,BALA_SCHEMA,createBalaService} from './bala-de-ouro.js';
 const RULES = Object.freeze({
   storyMentionPoints: 5,
   storyApprovalRequired: false,
@@ -90,6 +91,7 @@ const PERFORMANCE_INDEXES = Object.freeze([
   ...STORY_PREVIEW_SCHEMA,
   ...TIER_SHARE_SCHEMA,
   ...RANKING_PENALTY_SCHEMA,
+  ...BALA_SCHEMA,
   'CREATE TABLE IF NOT EXISTS monthly_ranking_snapshots (month_key TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at INTEGER NOT NULL)',
   'CREATE INDEX IF NOT EXISTS idx_awards_created_at ON awards (created_at DESC)',
   'CREATE INDEX IF NOT EXISTS idx_awards_type_award_key ON awards (type, award_key)',
@@ -107,6 +109,8 @@ const PERFORMANCE_INDEXES = Object.freeze([
 const globalPredictionService=createGlobalPredictionService({fetchJson,json,getCheckinSession,predictionVoteFor,predictionBonus,
  encodeVoteSource,parseVoteSource,awardInteraction,allPredictionVotes,settleOnce,captureOutcomes,
  resolveIdentity:createPredictionIdentity({getCheckinSession,userKey})});
+
+const balaService=createBalaService({json,verifyAdmin:verifyAdminFirebaseToken});
 
 export default {
   async scheduled(controller,env,ctx){ctx.waitUntil((async()=>{if(await ensurePerformanceIndexes(env)){await recoverCurrentWeekStories(env);await purgeExpiredStoryPreviews(env.DB);await purgeExpiredTierShares(env.DB);}})());},
@@ -126,6 +130,7 @@ export default {
       return new Response('Method Not Allowed', { status: 405 });
     }
 
+    if (url.pathname.startsWith('/api/bala-de-ouro') || url.pathname === '/api/admin/bala-de-ouro') return balaService(request,env,url);
     if (url.pathname === '/api/tier-share' && request.method === 'POST') return createTierShare(request,env);
     if (url.pathname.startsWith('/api/tier-share/') && request.method === 'GET') return getTierShare(request,env,url.pathname.slice('/api/tier-share/'.length));
     if (url.pathname === '/api/ranking' && request.method === 'GET') return publicRankingResponse(request, env, url);
@@ -184,7 +189,7 @@ async function ensurePerformanceIndexes(env) {
     performanceIndexesPromise = (async () => {
       // Cold instances only check one durable marker. Apply the additive schema
       // once per release, including its backfill, in a single atomic D1 batch.
-      const schemaKey = 'schema:' + OPTIMIZATION_VERSION + ':' + STORY_REVIEW_VERSION + ':story-previews-v1:tier-shares:' + TIER_SHARE_VERSION + ':rank-penalties-v1:' + AGE_POLICY_VERSION;
+      const schemaKey = 'schema:' + OPTIMIZATION_VERSION + ':' + STORY_REVIEW_VERSION + ':story-previews-v1:tier-shares:' + TIER_SHARE_VERSION + ':rank-penalties-v1:' + AGE_POLICY_VERSION + ':bala:' + BALA_VERSION;
       let applied;
       try {
         applied = await env.DB.prepare('SELECT version FROM community_period_versions WHERE period_key=?1')

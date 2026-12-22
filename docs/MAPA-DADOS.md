@@ -631,6 +631,15 @@ Na home, os nove campeões de 2026 estão direto em `index.html`
 (`#home-champions-board`). `js/home-season-2026.js` preenche o top 6 de abates e
 o top 6 de times com os dois JSONs anuais. A FFCM (Free Fire Clash Masters) não
 tem dados no repositório; LOUD (S1) e LOS (S2) foram informadas pelo administrador.
+Na lateral esquerda ficam Times e Abates; em tela larga, interações e transmissão vão para a direita do painel.
+
+### Bala de Ouro (premiação)
+
+Regras, cédulas e apuração ficam em `cloudflare/instagram-community/bala-de-ouro.js` (tabelas `bala_*` no D1). O admin usa
+`admin-bala-de-ouro.html`; o público vota em `/bala-de-ouro/` ou na aba da home (`js/home-bala-de-ouro.js`, que só aparece
+quando os indicados estão visíveis) e o júri em `/bala-de-ouro/juri/`. As três telas usam `js/bala-de-ouro.js`.
+Categorias "qualquer jogador" usam `bala-players.js`, gerado por `scripts/build-bala-players.cjs` a partir do ranking
+anual de abates. Não regenere com a votação aberta: tirar um atleta da lista tira os votos dele da apuração.
 
 ### Editor de pontuação anual (2025/2026)
 
