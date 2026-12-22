@@ -21,7 +21,7 @@ function reveal({phase,opensAt,closesAt}){
  if(!phase||phase==='hidden')return;
  // O resumo pode ter alguns minutos: a etapa é recalculada pelas datas.
  const now=Date.now(),step=phase==='published'?phase:now<opensAt?'scheduled':now<closesAt?'open':'closed';
- badge.textContent={scheduled:'EM BREVE',open:'VOTE',closed:'ENCERRADA',published:'RESULTADO'}[step];
+ badge.textContent={scheduled:new Date(opensAt).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'}),open:'VOTE',closed:'ENCERRADA',published:'RESULTADO'}[step];
  tabs.hidden=false;
 }
 async function check(){

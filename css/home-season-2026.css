@@ -37,5 +37,5 @@ a.home-champion:focus-visible{outline:2px solid #fff0a0;outline-offset:3px}
 #home-awards-tabs[hidden]{display:none}
 #home-awards-tabs .home-global-tab img{width:auto;height:26px}
 #home-awards-tabs .home-global-tab span:empty{display:none}
-#home-awards-tabs .home-global-tab span{border-color:#a8761a;color:#ffc548}
+#home-awards-tabs .home-global-tab span{white-space:nowrap;border-color:#a8761a;color:#ffc548}
 .home-bala-logo{display:block;width:auto;height:170px;margin:0 auto 10px}
