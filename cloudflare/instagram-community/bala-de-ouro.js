@@ -21,7 +21,7 @@ const MAX_FAILURES=6,LOCK_MS=15*60_000,DAY=86_400_000;
 const CODE_ALPHABET='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 // Rascunho inicial: indicados sugeridos pelos dados de 2026 do site. Vale até o primeiro "Salvar" do admin.
 const DRAFT_PLAYERS={rigby245:['Rigby245','LOS'],butzin:['BuTziN','FLUXO W7M'],nickz:['NICKZ','LOUD SNICKERS'],giuh:['Giuh','FLUXO W7M'],
- jnmvp7:['JNmvp7','ALPHA7'],yago:['Yago','LOS'],mt7:['MT7','FLUXO W7M'],bzp:['BZP','LOUD SNICKERS'],honeyzl:['honeyzL','INTZ'],
+ jnmvp7:['JNmvp7','ALPHA7'],yago:['Yago','LOS'],mt7:['MT7','FLUXO W7M'],guaxa:['GUAXA','LOUD SNICKERS'],honeyzl:['honeyzL','INTZ'],
  kakazk:['KaKaZk','RISE GAMING'],raone7:['Raone7','LOS'],trap:['TRAP','LOUD SNICKERS'],bops:['Bops','FLUXO W7M'],gus:['GUS','INTZ','guszx'],
  vitinxp:['vitinxp','TEAM SOLID'],general:['General!','LOS'],black02:['BLACK02','RUSH GAMING'],pitbull:['Pitbull','TEAM SOLID'],
  bad9:['bad9','CPT VOX'],igor7:['IGOR7','INFLUENCE RAGE'],sam7:['Sam7','ALPHA7'],nepoign:['nepoIGN','INFLUENCE RAGE']};
@@ -31,7 +31,7 @@ const other=(id,name,team,image,rx)=>({id,name,team,image,rx:'time:'+rx});
 const DEFAULT_CATEGORIES=[
  ['melhor-equipe','Melhor Equipe',[other('fluxo-w7m','FLUXO W7M','','Fluxo%202.webp','fluxo-w7m'),other('loud','LOUD SNICKERS','','loud%202.webp','loud-snickers'),other('los','LOS','','Los.webp','los'),other('rush-gaming','RUSH GAMING','','Rush.webp','rush-gaming'),other('team-solid','TEAM SOLID','','Team%20Solid%202.webp','team-solid')]],
  ['melhor-rush','Melhor Rush',['rigby245','butzin','nickz','giuh','jnmvp7'].map(player)],
- ['melhor-suporte','Melhor Suporte',['yago','mt7','bzp','honeyzl','kakazk'].map(player)],
+ ['melhor-suporte','Melhor Suporte',['yago','mt7','guaxa','honeyzl','kakazk'].map(player)],
  ['melhor-granadeiro','Melhor Granadeiro',['raone7','trap','bops','gus','vitinxp'].map(player)],
  ['melhor-capitao','Melhor Capitão',['bops','trap','general','black02','pitbull'].map(player)],
  ['melhor-jogador','Melhor Jogador',['yago','mt7','bops','rigby245','trap'].map(player)],
