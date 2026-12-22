@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-22",
   "entries": [
     {
+      "id": "2026-12-22-bala-de-ouro",
+      "date": "2026-12-22",
+      "category": "Bala de Ouro",
+      "kind": "feature",
+      "title": "Conheça os indicados ao Bala de Ouro 2026",
+      "summary": "A premiação da Central Free Fire terá voto popular e do júri em nove categorias. A votação vai de 28 de dezembro a 11 de janeiro.",
+      "items": [
+        "Vote na página inicial ou na página do Bala de Ouro, com a sua conta Google.",
+        "Veja o Raio-X dos indicados antes de escolher.",
+        "No Craque da Tropa, só o público vota, em qualquer jogador brasileiro do ranking de abates de 2026."
+      ],
+      "url": "/bala-de-ouro/",
+      "linkLabel": "Ver indicados"
+    },
+    {
       "id": "2026-12-22-campeoes-do-ano",
       "date": "2026-12-22",
       "category": "Página inicial",

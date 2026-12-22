@@ -19,7 +19,7 @@ export const BALA_SCHEMA=[
 export const IP_NEW_VOTERS_PER_DAY=40;
 const MAX_FAILURES=6,LOCK_MS=15*60_000,DAY=86_400_000;
 const CODE_ALPHABET='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-// Rascunho inicial: indicados sugeridos pelos dados de 2026 do site. Vale só até o primeiro "Salvar" do admin.
+// Rascunho inicial: indicados sugeridos pelos dados de 2026 do site. Vale até o primeiro "Salvar" do admin.
 const DRAFT_PLAYERS={rigby245:['Rigby245','LOS'],butzin:['BuTziN','FLUXO W7M'],nickz:['NICKZ','LOUD SNICKERS'],giuh:['Giuh','FLUXO W7M'],
  jnmvp7:['JNmvp7','ALPHA7'],yago:['Yago','LOS'],mt7:['MT7','FLUXO W7M'],bzp:['BZP','LOUD SNICKERS'],honeyzl:['honeyzL','INTZ'],
  kakazk:['KaKaZk','RISE GAMING'],raone7:['Raone7','LOS'],trap:['TRAP','LOUD SNICKERS'],bops:['Bops','FLUXO W7M'],gus:['GUS','INTZ','guszx'],
@@ -38,8 +38,8 @@ const DEFAULT_CATEGORIES=[
  ['melhor-coach','Melhor Coach',[other('luuuking','LUUUKING','FLUXO W7M','luuuking.webp','fluxo-w7m'),other('joker','JOKER','LOUD SNICKERS','assets/coaches/joker.webp','loud-snickers'),other('lipao','LIPÃO','LOS','assets/coaches/lipao.webp','los'),other('ribas','Ribas','RUSH GAMING','assets/coaches/ribas.webp','rush-gaming'),other('putsgrilo','PUTSGRILO','TEAM SOLID','assets/coaches/putsgrilo.webp','team-solid')]],
  ['atleta-revelacao','Atleta Revelação',['jnmvp7','bad9','igor7','sam7','nepoign'].map(player)],
  ['craque-da-tropa','Craque da Tropa',[],{publicOnly:true,open:true}]];
-// Período definido pelo admin, no horário de Brasília. Mostrar os indicados continua sendo decisão dele no painel.
-export const defaultConfig=()=>({visible:false,opensAt:Date.parse('2026-12-28T00:00:00-03:00'),closesAt:Date.parse('2027-01-11T23:59:00-03:00'),juryWeight:70,
+// Período definido pelo admin, no horário de Brasília. Os indicados já foram liberados por ele; para ocultar, use o painel.
+export const defaultConfig=()=>({visible:true,opensAt:Date.parse('2026-12-28T00:00:00-03:00'),closesAt:Date.parse('2027-01-11T23:59:00-03:00'),juryWeight:70,
  categories:DEFAULT_CATEGORIES.map(([id,name,nominees,{publicOnly=false,open=false}={}])=>({id,name,publicOnly,open,nominees:nominees.map(n=>({...n}))}))});
 
 // Categoria aberta: em vez de indicados do admin, vale qualquer atleta da lista fechada do site.

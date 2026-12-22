@@ -30,8 +30,12 @@ function config(){
 }
 async function ready(){const f=fixture();const r=await f.admin({operation:'save',revision:0,config:config()});assert.equal(r.status,200,r.error);f.clock.at=T0+2*HOUR;return f;}
 
-test('o rascunho traz as nove categorias e fica invisível até o admin liberar',async()=>{
- const f=fixture();assert.equal(defaultConfig().categories.length,9);assert.equal(defaultConfig().juryWeight,70);
+test('os indicados iniciais aparecem antes da abertura e o admin pode ocultar',async()=>{
+ const f=fixture();f.clock.at=Date.parse('2026-12-27T23:59:00-03:00');assert.equal(defaultConfig().categories.length,9);assert.equal(defaultConfig().juryWeight,70);
+ const early=await f.call('/api/bala-de-ouro');assert.equal(early.phase,'scheduled');assert.equal(early.categories.length,9);
+ assert.equal((await f.vote('a@gmail.com',{'melhor-equipe':'los'})).status,409);
+ for(const [date,phase] of [['2026-12-28T00:00:00-03:00','open'],['2027-01-11T23:58:59-03:00','open'],['2027-01-11T23:59:00-03:00','closed']]){f.clock.at=Date.parse(date);assert.equal((await f.call('/api/bala-de-ouro')).phase,phase,date);}
+ assert.equal((await f.admin({operation:'save',revision:0,config:{...defaultConfig(),visible:false}})).status,200);
  assert.deepEqual(await f.call('/api/bala-de-ouro'),{status:200,ok:true,phase:'hidden',edition:'2026'});
  const draft=defaultConfig();assert(draft.categories.every(c=>c.nominees.length===(c.open?0:5)));assert.deepEqual(draft.categories.filter(c=>c.open).map(c=>c.id),['craque-da-tropa']);assert.deepEqual(draft.categories.filter(c=>c.publicOnly).map(c=>c.id),['craque-da-tropa']);
  assert.deepEqual(cleanConfig(draft),draft);for(const n of draft.categories.flatMap(c=>c.nominees))assert(existsSync(new URL('../../../'+n.image,import.meta.url)),n.image);
