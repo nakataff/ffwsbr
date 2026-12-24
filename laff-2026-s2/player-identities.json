@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-24",
   "links": [
     {
       "s1": {
@@ -548,6 +548,28 @@
       "status": "confirmed",
       "teamByEdition": {
         "LBFF 9": "GOD ESPORTS"
+      }
+    },
+    {
+      "canonicalId": "r7",
+      "redirectIds": [
+        "r7xy"
+      ],
+      "uid": "364062763",
+      "aliases": [
+        "R7xy",
+        "R7"
+      ],
+      "status": "confirmed",
+      "teamByEdition": {
+        "LBFF 3": "VIVO KEYD",
+        "LBFF 4": "B4 ESPORTS",
+        "LBFF 5": "B4 ESPORTS",
+        "LBFF 6": "BONDE",
+        "WB 2024 F1": "ANTISOCIAL TEAM",
+        "WB 2024 F2": "ANTISOCIAL TEAM",
+        "WB 2025 S1": "ALFA 34",
+        "WB 2025 S2": "ALFA 34"
       }
     }
   ]
