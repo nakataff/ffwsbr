@@ -288,3 +288,12 @@ test('possible departures refuse closed passages, other teams and the current te
  const p=s.core.publicRead('person',{id:'p0'}).person;await edit(s,'releasePerson',{tenureIds:[p.current[0].id],departure:{date:'2026-10-14'}});
  await assert.rejects(s.core.admin(admin,{...body,nonce:nonce(),members:[{...body.members[0],revision:p.revision+1}]}),{status:409});assert.equal(s.core.publicRead('market',{}).total,0);
 });
+
+test('possible arrivals mix origins in one card, refuse current members and shrink when someone joins',async()=>{
+ const s=setup();for(const [id,teamName] of [['p0','LOUD'],['p2','Fluxo']])await edit(s,'saveTenure',{personId:id,tenure:tenure({teamId:undefined,teamName})});await edit(s,'saveTenure',{personId:'p4',tenure:tenure({teamId:undefined,teamName:'Alfa'})});
+ const body=ids=>({operation:'marketPossibleArrivals',nonce:nonce(),teamId:'alfa',status:'negociando',publication:'published',members:ids.map(id=>({personId:id,revision:s.core.publicRead('person',{id}).person.revision,role:'player'}))});
+ await assert.rejects(s.core.admin(admin,body(['p4'])),{status:409});const request=body(['p0','p2']),r=await s.core.admin(admin,request);assert.deepEqual(await s.core.admin(admin,request),r);
+ await assert.rejects(s.core.admin(admin,body(['p0'])),{status:409});let card=s.core.publicRead('market',{}).entries[0];assert.deepEqual([card.jogador,card.timeOrigem,card.timeDestino],['Jogador 00, Jogador 02','Várias origens','Alfa']);
+ const p=s.core.publicRead('person',{id:'p0'}).person;await s.core.admin(admin,{operation:'bulkArrivals',nonce:nonce(),teamId:'alfa',date:'2026-10-14',members:[{personId:'p0',revision:p.revision,role:'player'}]});
+ card=s.core.publicRead('market',{}).entries.find(e=>e.status==='negociando');assert.deepEqual([card.jogador,card.timeOrigem],['Jogador 02','Fluxo']);
+});
