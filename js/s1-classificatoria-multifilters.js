@@ -22,6 +22,24 @@
     'RUSH GAMING': 'D',
     'ANGELS OUTPLAY': 'D'
   });
+  const LOGOS = Object.freeze({
+    'ALPHA7': 'A7 2.webp',
+    'AXS FUSION': 'AXS BRANCA.webp',
+    'CIVIS': 'Civis.webp',
+    'E1 SPORTS': 'E1.webp',
+    'FLUXO W7M': 'Fluxo 2.webp',
+    'INFLUENCE RAGE': 'Influence Rage.webp',
+    'INTZ': 'Intz 1.webp',
+    'LOOPS': 'Loops 1.webp',
+    'LOS': 'Los.webp',
+    'LOUD SNICKERS': 'loud 2.webp',
+    'ANGELS OUTPLAY': 'Outplay.webp',
+    'RISE GAMING': 'Rise 1.webp',
+    'RUSH GAMING': 'Rush.webp',
+    'TEAM SOLID': 'Team Solid 2.webp',
+    'VASCO ESPORTS': 'Vasco.webp',
+    'VIRTUS PRO': 'Virtus Pro.webp'
+  });
   const FALLBACK_POINTS = Object.freeze({
     1: 12, 2: 9, 3: 8, 4: 7, 5: 6, 6: 5,
     7: 4, 8: 3, 9: 2, 10: 1, 11: 0, 12: 0,
@@ -222,9 +240,12 @@
 
   function getLogo(team) {
     try {
-      if (typeof window.getTeamLogoSafe === 'function') return window.getTeamLogoSafe(team) || 'escudo.webp';
+      if (typeof window.getTeamLogoSafe === 'function') {
+        const logo = window.getTeamLogoSafe(team);
+        if (logo && logo !== 'escudo.webp') return logo;
+      }
     } catch (_) {}
-    return 'escudo.webp';
+    return LOGOS[team] || 'escudo.webp';
   }
 
   function statusClass(index, fullStage) {
