@@ -3,6 +3,23 @@
   "updatedAt": "2026-12-24",
   "entries": [
     {
+      "id": "2026-12-24-padrao-campeonatos",
+      "date": "2026-12-24",
+      "category": "Campeonatos",
+      "kind": "feature",
+      "title": "Páginas de campeonato com o mesmo padrão",
+      "summary": "LAFF, WB, FFWS Global Finals e EWC agora têm o mesmo topo, as abas na mesma ordem e tabelas no mesmo estilo.",
+      "items": [
+        "Campeão, vice, 3º lugar, datas e número de equipes aparecem no topo de cada campeonato.",
+        "Troque de edição com um toque, da mais nova à mais antiga.",
+        "A LAFF S1 e a S2 ficaram iguais, com Classificatória, Repescagem e Final em abas próprias.",
+        "No celular, as tabelas da LAFF voltaram a mostrar o nome das equipes.",
+        "A WB 2025 S2 abre a classificação e a final completas."
+      ],
+      "url": "/laff-2026-s2/#final",
+      "linkLabel": "Ver LAFF 2026 S2"
+    },
+    {
       "id": "2026-12-24-resultados-equipes",
       "date": "2026-12-24",
       "category": "Equipes",

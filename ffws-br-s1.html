@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/css/ffws-br-season-layout.css?v=20260728-shared-v1">
 <link rel="stylesheet" href="/ffws-br-2026-s2/s2.css?v=20261011-phase-navigation-v2">
 <link rel="stylesheet" href="/css/mvp-ranking.css?v=20261106-shared-mvp-v1">
-<link rel="stylesheet" href="/css/ffws-br-s1-page.css?v=20261105-s1-page-v1">
+<link rel="stylesheet" href="/css/ffws-br-s1-page.css?v=20261224-campeonatos-v1">
 <script>
 window.cffLoadChartJS=window.cffLoadChartJS||function(){
     if(window.Chart)return Promise.resolve(window.Chart);
@@ -38,6 +38,7 @@ window.cffLoadChartJS=window.cffLoadChartJS||function(){
 #stats .filters { overflow: visible !important; }
 #stats .multi-check-menu { z-index: 12000 !important; }
 </style>
+<link rel="stylesheet" href="/css/campeonato-topo.css?v=20261224-campeonatos-v1">
 </head>
 <body data-cff-season="s1">
 <header class="cff-public-topbar">
@@ -55,18 +56,7 @@ window.cffLoadChartJS=window.cffLoadChartJS||function(){
 </header>
 <div class="cff-public-overlay" id="cff-public-overlay"></div><aside class="cff-public-sidebar" id="cff-public-sidebar" aria-label="Menu lateral"><div class="cff-public-sidebar-head"><span>MENU</span><button class="cff-public-sidebar-close" id="cff-public-menu-close" type="button" aria-label="Fechar menu">✕</button></div><nav class="cff-public-sidebar-nav" id="cff-public-sidebar-nav"></nav></aside>
 <main id="main-content" class="cff-s1-page">
-  <div class="cff-s1-heading"><span>TORNEIOS BRASIL</span><h1>FFWS Brasil 2026 S1</h1></div>
-  <nav class="cff-s1-tabs" aria-label="Seções da Season 1">
-<a href="/ffws-br-s1.html#tabela" data-s1-tab="tabela">Classificatória</a>
-<a href="/ffws-br-s1.html#final" data-s1-tab="final">Final</a>
-<a href="/ffws-br-s1.html#mvp" data-s1-tab="mvp">Ranking MVP</a>
-<a href="/ffws-br-s1.html#equipes" data-s1-tab="equipes">Equipes</a>
-<a href="/ffws-br-s1.html#datas" data-s1-tab="datas">Datas</a>
-<a href="/ffws-br-s1.html#selecao-da-semana" data-s1-tab="selecao-da-semana">Seleções</a>
-<a href="/ffws-br-s1.html#stats" data-s1-tab="stats">Estatísticas</a>
-<a href="/ffws-br-s1.html#notas-cff" data-s1-tab="notas-cff">Notas CFF</a>
-<a href="/ffws-br-s1.html#comparar-1v1" data-s1-tab="comparar-1v1">Comparar jogadores</a>
-  </nav>
+  <section data-camp-topo></section>
   <p id="cff-s1-load-status" role="status" hidden></p>
 <div id="tabela" class="page active" data-team-date="2026-03-21">
     <div id="ffws-br-s1-classificatoria-root"></div>
@@ -696,9 +686,9 @@ window.cffLoadChartJS=window.cffLoadChartJS||function(){
 <noscript><p>Ative o JavaScript para carregar as tabelas da temporada.</p></noscript>
 <script defer src="/js/season-routes.js?v=20261026-world-players-v1"></script>
 <script defer src="/js/player-photo-resolver.min.js?v=20261029-laff-photos-v1"></script>
-<script defer src="/js/shared-navigation.js?v=20261203-notas-v1"></script>
+<script defer src="/js/campeonatos-dados.js?v=20261224-campeonatos-v1"></script><script defer src="/js/campeonato-topo.js?v=20261224-campeonatos-v1"></script><script defer src="/js/shared-navigation.js?v=20261224-campeonatos-v1"></script>
 <script defer src="/js/public-shell.min.js?v=20261011-header-actions-v2"></script>
-<script defer src="/js/site-shell-fast.min.js?v=20261223-s1-logos-v1"></script>
+<script defer src="/js/site-shell-fast.min.js?v=20261224-campeonatos-v1"></script>
 <script defer src="/js/site-back-navigation.min.js?v=20261201-historico"></script>
 <script defer src="/js/global-team-logos.js?v=20261104-lyon-gold-v1"></script>
 <script defer src="/js/tournament-logos.js?v=20261021-tournament-assets-v1"></script>

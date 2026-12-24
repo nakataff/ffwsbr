@@ -6,22 +6,20 @@
  const pages=new Map([...root.querySelectorAll('.page')].map(node=>[node.id,node]));
  function show(id){
   pages.forEach((node,key)=>{node.hidden=key!==id;node.classList.toggle('active',key===id)});
-  root.querySelectorAll('.season-tabs a').forEach(a=>{
-   if('laff-'+a.dataset.view===id||(id==='laff-team-profile'&&a.dataset.view==='equipes'))a.setAttribute('aria-current','page');
-   else a.removeAttribute('aria-current');
-  });
+  window.CFFCampeonato?.update(id);
  }
  function read(){
   const team=new URL(location.href).searchParams.get('time');
   let id=location.hash.slice(1);
   const alias={classificacao:'laff-classificatoria',abates:'laff-mvp',mvp:'laff-mvp',equipes:'laff-equipes',datas:'laff-datas',stats:'laff-stats',selecoes:'laff-selecoes',diarias:'laff-classificatoria','laff-diarias':'laff-classificatoria',repescagem:'laff-classificatoria',final:'laff-classificatoria'};
-  if(split===2)id=alias[id]||id;
+  const stage=!id?'final':['repescagem','final'].includes(id)?id:'classificatoria';
+  id=alias[id]||id;
   if(id==='laff-team-profile'&&!team||id==='laff-player-profile')id='laff-equipes';
   if(!pages.has(id)||id==='laff-2026-s1')id=home;
   show(id);
   if(id==='laff-team-profile'&&team){location.replace('/equipe.html?'+new URLSearchParams({time:team}));return;}
   else window.renderLAFFPageIfVisible?.();
-  if(split===2&&['#repescagem','#final'].includes(location.hash))window.cffSetLAFFTablePhase?.(location.hash.slice(1));
+  if(id===home)window.cffSetLAFFTablePhase?.(stage);
  }
  window.navigate=(id,team)=>{
   if(!pages.has(id)){location.href='/index.html#'+encodeURIComponent(id);return;}

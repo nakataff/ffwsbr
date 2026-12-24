@@ -1,0 +1,72 @@
+/* Padrão visual único das páginas de campeonato. Vale só com body.camp-ativo. */
+.camp-topo{--camp-linha:#1c2a42;--camp-painel:#0b1324;--camp-destaque:#00c8ff;box-sizing:border-box;margin:0 0 20px;min-width:0;font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;color:#eaf3ff}
+.camp-topo[hidden]{display:none}
+.camp-topo *{box-sizing:border-box}
+.camp-topo-solto{width:min(100% - 40px,1360px);margin:18px auto 0}
+.camp-topo .camp-cabeca{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;padding:22px 24px;border:1px solid var(--camp-linha);border-radius:16px 16px 0 0;background:linear-gradient(115deg,#0e2740,#0b1528 52%,#080f1d)}
+.camp-topo .camp-identidade{display:flex;align-items:center;gap:18px;min-width:0}
+.camp-topo .camp-logo{width:84px;height:84px;object-fit:contain;flex:none}
+.camp-topo p{margin:0;max-width:none}
+.camp-topo .camp-liga{color:var(--camp-destaque);font-size:.76rem;font-weight:700}
+.camp-topo .camp-titulo{margin:2px 0 7px;color:#fff;font-size:clamp(1.65rem,3.2vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-transform:none}
+.camp-topo .camp-fatos{display:flex;flex-wrap:wrap;gap:3px 16px;color:#a9bdd6;font-size:.88rem;line-height:1.45}
+.camp-topo .camp-podio{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.camp-topo .camp-podio li{--metal:#8fa3bd;display:flex;align-items:center;gap:10px;min-width:0;padding:10px 14px;border-radius:10px;background:#0a1222;border:1px solid var(--camp-linha);border-bottom:3px solid var(--metal)}
+.camp-topo .camp-p1{--metal:#f5c542!important}.camp-topo .camp-p2{--metal:#c3cedb!important}.camp-topo .camp-p3{--metal:#cd8a52!important}
+.camp-topo .camp-podio img{flex:none;object-fit:contain}
+.camp-topo .camp-podio div{min-width:0}
+.camp-topo .camp-podio span{display:block;color:var(--metal);font-size:.74rem;font-weight:700}
+.camp-topo .camp-podio strong{display:block;color:#fff;font-size:.95rem;line-height:1.2;overflow-wrap:anywhere}
+.camp-topo .camp-p1 strong{font-size:1.1rem}
+.camp-topo .camp-nota{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:#a9bdd6;font-size:.86rem}
+.camp-topo .camp-nota b{display:inline-flex;align-items:center;gap:6px;color:#eaf3ff}
+.camp-topo .camp-nota img{object-fit:contain}
+.camp-topo .camp-edicoes{position:relative;grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none;height:auto;min-height:0}
+.camp-topo .camp-edicoes a{flex:none;padding:7px 12px;border:1px solid #2a3d5a;border-radius:7px;color:#b9cce3;font-size:.82rem;font-weight:700;line-height:1.2;letter-spacing:0;text-decoration:none;text-transform:none}
+.camp-topo .camp-edicoes a[aria-current]{background:#e6f7ff;border-color:#e6f7ff;color:#0a1a2c}
+.camp-topo .camp-abas{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;margin:0;padding:0 10px;height:auto;min-height:0;background:var(--camp-painel);border:1px solid var(--camp-linha);border-top:0;border-radius:0 0 16px 16px;box-shadow:none;backdrop-filter:none}
+.camp-topo :is(.camp-abas,.camp-edicoes)::-webkit-scrollbar{display:none}
+.camp-topo .camp-abas a{flex:none;padding:14px 12px 11px;border-bottom:3px solid transparent;color:#a9bdd6;font-size:.88rem;font-weight:700;line-height:1.2;letter-spacing:0;text-decoration:none;text-transform:none;white-space:nowrap}
+.camp-topo .camp-abas a[aria-current]{color:#fff;border-bottom-color:var(--camp-destaque)}
+.camp-topo a:hover{color:#fff}
+.camp-topo .camp-edicoes a[aria-current]:hover{color:#0a1a2c}
+.camp-topo a:focus-visible{outline:2px solid var(--camp-destaque);outline-offset:-3px}
+
+/* O link com # não pode rolar a página e esconder o topo. */
+body.camp-ativo .page{scroll-margin-top:4000px}
+
+/* O nome do torneio já está no topo: cada seção mostra só o próprio título. */
+body.camp-ativo :is(.ffws-s2-hero,.ffws-global-hero,.ewc-hero,.season-selection-hero,.gp-hero,.laff-hero,.final-hero-panel,.s1fix-hero){display:block;min-height:0;margin:0 0 14px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:left!important}
+body.camp-ativo :is(.ffws-s2-hero,.ffws-global-hero,.ewc-hero,.season-selection-hero,.gp-hero,.laff-hero,.final-hero-panel,.s1fix-hero):before,
+body.camp-ativo :is(.ffws-s2-hero,.ffws-global-hero,.ewc-hero,.season-selection-hero,.gp-hero,.laff-hero,.final-hero-panel,.s1fix-hero):after,
+body.camp-ativo :is(.ffws-s2-hero,.ffws-global-hero,.ewc-hero,.season-selection-hero,.gp-hero,.laff-hero,.final-hero-panel,.s1fix-hero) :is(.ffws-s2-kicker,.ffws-global-brand,.ffws-global-kicker,.ffws-global-event-meta,.ewc-hero-icon,.ewc-hero-kicker,.ewc-kicker,.ewc-hero-badges,.season-selection-kicker,.section-kicker,.laff-kicker,.s1fix-kicker,.s1fix-champion,.laff-hero-badges,.laff-hero-main>img){display:none}
+body.camp-ativo :is(.ffws-s2-hero,.ffws-global-hero,.ewc-hero,.season-selection-hero,.gp-hero,.laff-hero,.final-hero-panel,.s1fix-hero) h1{margin:0!important;color:#fff;font-size:1.4rem!important;font-weight:800;line-height:1.25;letter-spacing:0;text-transform:none!important}
+body.camp-ativo :is(.ffws-s2-hero,.ffws-global-hero,.ewc-hero,.gp-hero,.laff-hero,.s1fix-hero) p{margin:4px 0 0;color:#a9bdd6;font-size:.92rem;font-weight:400;line-height:1.5}
+body.camp-ativo .laff-hero-main{display:block}
+body.camp-ativo .final-hero-panel>:not(h1){margin-top:12px}
+body.camp-ativo :is(.s2-start-hero,.global-start-hero,.laff-view-links,.ffws-s2-phase-navigation,.ffws-global-phase-navigation,.gp-breadcrumb,.gteams-links,.final-groups-table-btn,.s2-start-shortcuts,#ot-details-header,#ot-details-tabs){display:none}
+body.camp-ativo #laff-classificatoria :is(.laff-phase-tabs,.laff-hero){display:none}
+body.camp-ativo[data-cff-season="s1"] .page .btn-back{display:none}
+body.camp-ativo #ot-details-view>.btn-back{margin-bottom:14px}
+body.camp-ativo .ffws-season-centered>h2{text-align:left;color:#fff;font-size:1.4rem;font-weight:800;letter-spacing:0;text-transform:none}
+
+body.camp-ativo .laff-section-head h2,body.camp-ativo .ewc-panel h2,body.camp-ativo .s1fix-panel h2,body.camp-ativo .ot-section-head :is(h2,h3){color:#fff;font-size:1.2rem;font-weight:800;letter-spacing:0;text-transform:none}
+body.camp-ativo .laff-updated{color:#7fbfff;font-weight:800}
+body.camp-ativo .ewc-rank{color:#00c8ff!important}
+/* Tabelas: mesmo cabeçalho, linha e destaque dos pontos. */
+body.camp-ativo :is(.ffws-s2-table,.ffws-global-table,.s1fix-table,.ewc-table,.ot-final-table,.laff-table,.ffws-season-classification-page table) thead th{background:#0b1324;color:#7fbfff;font-size:.76rem;font-weight:800;letter-spacing:.05em}
+body.camp-ativo :is(.ffws-s2-table,.ffws-global-table,.s1fix-table,.ewc-table,.ot-final-table,.laff-table,.ffws-season-classification-page table) tbody td{border-bottom:1px solid #18233a;font-size:.94rem}
+body.camp-ativo :is(.ffws-s2-points-col,.ffws-global-points-col,.s2-start-points,.global-start-points,.ot-total-cell,.season-points):is(td),body.camp-ativo .ewc-table .ewc-points{color:#00c8ff;font-weight:800}
+body.camp-ativo :is(.laff-classificacao-table,.laff-kills-table) :is(th,td):nth-child(2),body.camp-ativo .ot-final-table :is(th,td):nth-child(2),body.camp-ativo .ewc-table:not(.ewc-player-table) th:nth-child(2){text-align:left!important}
+
+body.camp-ativo .ffws-global-stats-intro{display:flex!important;flex-direction:column-reverse}
+@media(max-width:980px){.camp-topo .camp-cabeca{grid-template-columns:minmax(0,1fr)}.camp-topo .camp-podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+ .camp-topo{margin-bottom:16px}.camp-topo-solto{width:calc(100% - 24px)}
+ .camp-topo .camp-cabeca{gap:14px;padding:16px 14px}
+ .camp-topo .camp-identidade{gap:12px}.camp-topo .camp-logo{width:58px;height:58px}
+ .camp-topo .camp-podio{gap:6px}.camp-topo .camp-podio li{flex-direction:column;align-items:flex-start;gap:6px;padding:9px}
+ .camp-topo .camp-podio img{width:30px;height:30px}.camp-topo .camp-podio strong,.camp-topo .camp-p1 strong{font-size:.84rem}
+ .camp-topo .camp-abas{padding:0 4px}.camp-topo .camp-abas a{padding:13px 11px 10px}
+ .camp-topo .camp-podio li{padding:8px 7px}.camp-topo .camp-podio strong,.camp-topo .camp-p1 strong{font-size:.76rem}
+}
