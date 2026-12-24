@@ -1,7 +1,22 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "entries": [
+    {
+      "id": "2026-12-24-resultados-equipes",
+      "date": "2026-12-24",
+      "category": "Equipes",
+      "kind": "fix",
+      "title": "Resultados e títulos de 2026 completos nas equipes",
+      "summary": "As páginas das equipes agora mostram a campanha inteira da LAFF 2026 S2 e os títulos que faltavam.",
+      "items": [
+        "LOOPS aparece como campeã da LAFF 2026 S2, com classificatória e final na página da equipe.",
+        "As 24 equipes da LAFF S2 têm a colocação final, com repescagem e quedas da final.",
+        "Títulos da FFCM BR 2026 S1 (LOUD) e S2 (LOS) e colocações da Copa FF 2026 incluídos."
+      ],
+      "url": "/equipe/loops",
+      "linkLabel": "Ver página da LOOPS"
+    },
     {
       "id": "2026-12-23-ffws-s1-logos",
       "date": "2026-12-23",

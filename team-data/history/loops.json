@@ -233,8 +233,29 @@
       }
     ]
   },
-  "titles": [],
+  "titles": [
+    {
+      "event": "LAFF 2026 S2",
+      "type": "Campeão",
+      "date": "2026-12-20",
+      "source": "laff-2026-s2/data.json"
+    }
+  ],
   "results": [
+    {
+      "torneio": "LAFF 2026 S2",
+      "data": "2026-12-20",
+      "place": "1º",
+      "source": "laff-2026-s2/data.json",
+      "url": "/laff-2026-s2/"
+    },
+    {
+      "torneio": "Copa FF 2026",
+      "data": "2026-02-22",
+      "place": "13º",
+      "source": "ranking-data/brasil-2026-source.json",
+      "url": "/index.html?torneio=copa-ff-2026#outros-torneios"
+    },
     {
       "torneio": "FFWS BR 2025 S2",
       "data": "2025-10-05",

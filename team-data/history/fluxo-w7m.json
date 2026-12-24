@@ -362,6 +362,12 @@
   },
   "titles": [
     {
+      "event": "FFWS Global Finals 2026",
+      "type": "Campeão",
+      "date": "2026-11-28",
+      "source": "ffws-global-2026/stages.json"
+    },
+    {
       "event": "FFWS BR 2026 S2",
       "type": "Campeão",
       "date": "2026-10-11",
@@ -394,6 +400,12 @@
       "date": "2026-03-03",
       "tier": "D-Tier",
       "logo": "trofeu.webp"
+    },
+    {
+      "event": "Copa FF 2026",
+      "type": "Campeão",
+      "date": "2026-02-22",
+      "source": "ranking-data/brasil-2026-source.json"
     },
     {
       "event": "Showmatch Yuta 2026",
@@ -538,6 +550,13 @@
   ],
   "results": [
     {
+      "torneio": "FFWS Global Finals 2026",
+      "data": "2026-11-28",
+      "place": "1º",
+      "source": "ffws-global-2026/stages.json",
+      "url": "/ffws-global-2026/final/"
+    },
+    {
       "torneio": "FFWS BR 2026 S2",
       "data": "2026-10-11",
       "place": "1º",
@@ -584,6 +603,13 @@
       "tier": "D-Tier",
       "place": "1st",
       "torneio": "Copa GWL Mobile 2026 Stage 1"
+    },
+    {
+      "torneio": "Copa FF 2026",
+      "data": "2026-02-22",
+      "place": "1º",
+      "source": "ranking-data/brasil-2026-source.json",
+      "url": "/index.html?torneio=copa-ff-2026#outros-torneios"
     },
     {
       "data": "2026-02-18",

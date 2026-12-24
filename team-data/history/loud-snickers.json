@@ -477,6 +477,12 @@
       "logo": "trofeu.webp"
     },
     {
+      "event": "FFCM BR 2026 S1",
+      "type": "Campeão",
+      "date": "2026",
+      "source": "career-data/events/ffcm-2026-s1.json"
+    },
+    {
       "event": "Liga Do Rei Copa Mobile BoostZone",
       "type": "Campeão",
       "source": "resultados.json",
@@ -615,6 +621,13 @@
   ],
   "results": [
     {
+      "torneio": "FFWS Global Finals 2026",
+      "data": "2026-11-28",
+      "place": "3º",
+      "source": "ffws-global-2026/stages.json",
+      "url": "/ffws-global-2026/final/"
+    },
+    {
       "torneio": "FFWS BR 2026 S2",
       "data": "2026-10-11",
       "place": "2º",
@@ -663,6 +676,13 @@
       "torneio": "Copa GWL Mobile 2026 Stage 1"
     },
     {
+      "torneio": "Copa FF 2026",
+      "data": "2026-02-22",
+      "place": "4º",
+      "source": "ranking-data/brasil-2026-source.json",
+      "url": "/index.html?torneio=copa-ff-2026#outros-torneios"
+    },
+    {
       "data": "2026-02-18",
       "tier": "D-Tier",
       "place": "1st",
@@ -691,6 +711,12 @@
       "tier": "D-Tier",
       "place": "5th",
       "torneio": "Showmatch Yuta 2026"
+    },
+    {
+      "torneio": "FFCM BR 2026 S1",
+      "data": "2026",
+      "place": "1º",
+      "source": "career-data/events/ffcm-2026-s1.json"
     },
     {
       "torneio": "FFWS BR 2025 S2",

@@ -13,6 +13,9 @@ def key(value): return re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', str(
 def packed(value): return json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
 def number(value): return value if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0 else None
 
+# Registered names in LAFF S2 that belong to an organization already on the site.
+LAFF_NAMES = {'teamantisocial':'ANTISOCIAL TEAM','mazegg':'MAZE','kbmfds':'KABUM! FDS','outplay':'ANGELS OUTPLAY','civissports':'CIVIS'}
+
 def staff_role(value):
     s=key(value)
     if 'assistant' in s:return 'assistant_coach'
@@ -176,6 +179,36 @@ def build():
     for pos,row in enumerate(read('laff-2025-s1-finals.json')['teams'],1):
         entry=edition(row['team'],'laff2025s1','LAFF 2025 S1','LAFF',2025,'laff-2025-s1-finals.json')
         entry['stages']=[dict(id='final',label='Grande final',position=pos,points=row['points'],kills=row['kills'],booyahs=row['booyah'],matches=row['matches'],finished=True,isFinal=True,champion=pos==1)]
+    # The S2 page and every team profile share this file; Champion Point ranks are already official there.
+    laff=read('laff-2026-s2/data.json');laff_ids={t['id']:LAFF_NAMES.get(key(t['name']),t['name']) for t in laff['teams']}
+    laff_stages=[('groups','Classificatória',[dict(t,teamId=t['id'],rank=i) for i,t in enumerate(laff['teams'],1)],laff['players'],laff['qualifierFinished'])]
+    for sid,label,field in [('last-chance','Repescagem','repescagem'),('final','Grande final','final')]:
+        if laff['stages'].get(field):laff_stages.append((sid,label,laff['stages'][field]['teams'],laff['stages'][field]['players'],laff['stages'][field]['complete']))
+    laff_final=laff['stages'].get('final',{})
+    for sid,label,rows,players,finished in laff_stages:
+        for row in rows:
+            entry=edition(laff_ids[row['teamId']],'laff2026s2','LAFF 2026 S2','LAFF',2026,'laff-2026-s2/data.json',detailHref='/laff-2026-s2/')
+            if laff_final.get('complete'):entry.update(startDate=laff['days'][0]['date'],endDate=laff_final['date'],finalDate=laff_final['date'])
+            entry['stages'].append(dict(id=sid,label=label,position=row['rank'],finished=finished,isFinal=sid=='final',
+                champion=sid=='final' and finished and laff_final.get('championTeamId')==row['teamId'],
+                points=row['points'],kills=row['kills'],booyahs=row['booyahs'],matches=row['matches']))
+            listed={p['name'] for p in entry['players']}
+            entry['players']+=[dict(name=p['name'],role='player') for p in players if p['teamId']==row['teamId'] and p['name'] not in listed]
+    # The annual ranking already holds the reviewed Copa FF placements.
+    copa=read('ranking-data/brasil-2026-source.json')['copa'];copa_date=read('novos-torneios/copa-ff-2026.json')['date']
+    for row in copa['standings']:
+        entry=edition(row['team'],'copaff2026','Copa FF 2026','OUTROS',2026,'ranking-data/brasil-2026-source.json',endDate=copa_date,finalDate=copa_date,
+            detailHref='/index.html?torneio=copa-ff-2026#outros-torneios')
+        entry['stages']=[dict(id='overall',label='Classificação final',position=row['position'],finished=copa['finished'],isFinal=True,champion=copa['finished'] and row['position']==1)]
+    world=read('ffws-global-2026/stages.json');world_teams={t['id']:t['name'] for t in read('ffws-global-2026/teams.json')['teams']}
+    for sid,label,field in [('groups','Fase 1','classificatoria'),('last-chance','Repescagem','lastChance'),('final','Grande final','final')]:
+        for row in world[field]['rows']:
+            entry=edition(row['team'],'ffwsglobalfinals2026','FFWS Global Finals 2026','MUNDIAL',2026,'ffws-global-2026/stages.json',
+                startDate=world['event']['startDate'],endDate=world['event']['endDate'],finalDate=world['event']['endDate'],detailHref='/ffws-global-2026/final/')
+            stage={k:row[k] for k in ['position','points','kills','booyahs','matches'] if number(row.get(k)) is not None}
+            stage.update(id=sid,label=label,finished=world[field]['finished'],isFinal=sid=='final',
+                champion=sid=='final' and world[field]['finished'] and key(row['team'])==key(world_teams[world['final']['championTeamId']]))
+            entry['stages'].append(stage)
     # Extension point for reviewed future ZIP imports: normalize once before publishing.
     # No raw HTML, nickname guessing, or archive parsing is performed by the visitor.
     for path in sorted((ROOT/'career-data/events').glob('*.json')):
@@ -183,7 +216,7 @@ def build():
         assert re.fullmatch(r'[a-z0-9]+',data['id']) and data['family'] in ['MUNDIAL','FFWS_BR','LAFF','LBFF','EWC','OUTROS']
         for team in data['teams']:
             entry=edition(team['name'],data['id'],data['name'],data['family'],data['year'],str(path.relative_to(ROOT)))
-            for field in ['startDate','endDate','finalDate','updatedAt']:
+            for field in ['startDate','endDate','finalDate','updatedAt','detailHref']:
                 if data.get(field):entry[field]=data[field]
             entry['stages']=team.get('stages',[])
             for stage in entry['stages']:

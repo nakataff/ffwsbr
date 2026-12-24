@@ -1,0 +1,22 @@
+{
+  "id": "ffcmbr2026s1",
+  "name": "FFCM BR 2026 S1",
+  "family": "OUTROS",
+  "year": 2026,
+  "note": "Campeã informada pelo administrador do site. Classificação completa ainda não cadastrada.",
+  "teams": [
+    {
+      "name": "LOUD SNICKERS",
+      "stages": [
+        {
+          "id": "final",
+          "label": "Grande final",
+          "position": 1,
+          "finished": true,
+          "isFinal": true,
+          "champion": true
+        }
+      ]
+    }
+  ]
+}

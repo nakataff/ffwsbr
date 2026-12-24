@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "year": 2026,
+  "note": "Ordem do painel de campeões da home. A campeã nunca é escrita aqui: vem de career-data/results, gerado das fontes de cada torneio.",
+  "names": {
+    "LOUD SNICKERS": "LOUD"
+  },
+  "logos": {
+    "FLUXO W7M": "/home-assets/teams/fluxo-w7m.webp",
+    "LOUD SNICKERS": "/home-assets/teams/loud-snickers.webp",
+    "CPT VOX": "/home-assets/teams/cpt-vox.webp",
+    "LYON": "/home-assets/teams/global/lyon-gold.webp",
+    "LOS": "/home-assets/teams/los.webp",
+    "LOOPS": "/home-assets/teams/loops.webp"
+  },
+  "tournaments": [
+    {
+      "id": "copaff2026",
+      "label": "Copa FF 2026",
+      "href": "/index.html?torneio=copa-ff-2026#outros-torneios"
+    },
+    {
+      "id": "ffwsbr2026s1",
+      "label": "FFWS BR 2026 S1",
+      "href": "/ffws-br-s1.html#final"
+    },
+    {
+      "id": "laff2026s1",
+      "label": "LAFF 2026 S1",
+      "href": "/laff-2026-s1/"
+    },
+    {
+      "id": "ffcmbr2026s1",
+      "label": "FFCM BR 2026 S1"
+    },
+    {
+      "id": "ewc2026",
+      "label": "EWC 2026",
+      "href": "/index.html#ewc-final"
+    },
+    {
+      "id": "ffwsbr2026s2",
+      "label": "FFWS BR 2026 S2",
+      "href": "/ffws-br-s2/final/"
+    },
+    {
+      "id": "ffwsglobalfinals2026",
+      "label": "FFWS Global Finals 2026",
+      "href": "/ffws-global-2026/final/",
+      "world": true
+    },
+    {
+      "id": "ffcmbr2026s2",
+      "label": "FFCM BR 2026 S2"
+    },
+    {
+      "id": "laff2026s2",
+      "label": "LAFF 2026 S2",
+      "href": "/laff-2026-s2/#final"
+    }
+  ]
+}
