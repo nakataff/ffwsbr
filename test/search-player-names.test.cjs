@@ -91,3 +91,26 @@ test('INTZ belongs to Soaress, not to SOARES, who is a different player',()=>{
  const intz=JSON.parse(read('team-data/history/intz.json')).history.players;
  assert(!intz.some(x=>x.id==='soares'));assert.equal(intz.find(x=>x.id==='soaress').kills,8);
 });
+
+test('every LAFF 2026 S2 player is in the search index with the id his page uses',()=>{
+ const {update,current}=require('../scripts/build-search-laff.cjs'),laff=current();
+ const bare=v=>v.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+ assert(laff.entries.length>=116);
+ for(const e of laff.entries){
+  const item=players.find(x=>x.id===e.id);assert(item,e.p.name);
+  assert([item.title,...item.aliases].some(a=>bare(a)===bare(e.p.name)),e.p.name);
+  assert.equal(laff.lookup(new URLSearchParams({id:item.id})),e);
+ }
+ assert.equal(new Set(players.map(x=>x.id)).size,players.length);
+ assert.deepEqual(update(index,laff),index,'rode node scripts/build-search-laff.cjs');
+});
+
+test('both searches find Vtega, who only played the LAFF, without the live answer',async()=>{
+ const id='laff2-uid-198288938',home=open(homeHtml,'js/search-fast.min.js'),other=open('<input id="cff-public-search-input"><div id="cff-public-search-results"></div>','js/public-shell.min.js');
+ try{
+  type(home,'global-search-desktop','vtega');type(other,'cff-public-search-input','vtega');await sleep(450);
+  const row=home.document.querySelector('#search-results-desktop [data-fast-id]');
+  assert.equal(row?.dataset.fastId,id);assert.match(row.textContent,/LAFF 2026 S2 · LOOPS/);
+  assert.equal(other.document.querySelector('#cff-public-search-results a')?.getAttribute('href'),'jogador.html?id='+id);
+ }finally{home.close();other.close();}
+});
