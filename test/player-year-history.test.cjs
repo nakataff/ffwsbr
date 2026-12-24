@@ -65,7 +65,8 @@ test('real Rigby profile uses exactly the WB S2 stat grid for Global, Copa and W
   const root=w.document.getElementById('player-root'),panel=()=>root.querySelector('#player-season-panel');
   assert(root.querySelector('.profile-year')===null);
   assert(root.querySelector('[data-player-year-history]'));
-  assert.equal(root.querySelector('[data-player-year-history]').previousElementSibling?.classList.contains('profile-history-details'),true);
+  assert.equal(root.querySelector('[data-player-year-history]').open,false,'Detalhes começam fechados');
+  assert(root.querySelector('.perfil-resumo [data-title-collective]'),'Resumo fica no topo');
   assert(root.querySelector('[data-global-2026-summary] .current-grid'));
   assert.equal(panel().querySelectorAll('.current-grid .stat-card').length,4,'Global only shows its four registered metrics');
   assert.match(panel().querySelector('.player-season-head h3').textContent,/Rigby245/i);

@@ -31,10 +31,10 @@
 .perfil-topo .perfil-acoes :is(a,button):hover{border-color:var(--perfil-destaque);color:#fff}
 
 /* Abas coladas no topo */
-.cff-profile-nav.perfil-abas{display:flex;gap:2px;margin:0 0 24px;padding:0 10px;border:1px solid var(--perfil-linha);border-top:0;border-radius:0 0 16px 16px;background:var(--perfil-painel);overflow-x:auto;scrollbar-width:none}
-.cff-profile-nav.perfil-abas a{flex:none;padding:14px 12px 11px;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--perfil-texto);font-size:.88rem;font-weight:700;text-decoration:none;white-space:nowrap}
-.cff-profile-nav.perfil-abas a:hover{color:#fff}
-.cff-profile-nav.perfil-abas a[aria-current]{background:none;color:#fff;border-bottom-color:var(--perfil-destaque)}
+:is(.cff-profile-nav,.pi-profile-nav).perfil-abas{display:flex;gap:2px;margin:0 0 24px;padding:0 10px;border:1px solid var(--perfil-linha);border-top:0;border-radius:0 0 16px 16px;background:var(--perfil-painel);overflow-x:auto;scrollbar-width:none}
+:is(.cff-profile-nav,.pi-profile-nav).perfil-abas a{flex:none;padding:14px 12px 11px;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--perfil-texto);font-size:.88rem;font-weight:700;text-decoration:none;white-space:nowrap}
+:is(.cff-profile-nav,.pi-profile-nav).perfil-abas a:hover{color:#fff}
+:is(.cff-profile-nav,.pi-profile-nav).perfil-abas a[aria-current]{background:none;color:#fff;border-bottom-color:var(--perfil-destaque)}
 .perfil-abas a:focus-visible,.perfil-acoes :is(a,button):focus-visible,.perfil-tabela a:focus-visible,.perfil-ver:focus-visible{outline:2px solid var(--perfil-destaque);outline-offset:-2px}
 
 /* Títulos de seção */
@@ -121,6 +121,72 @@
 .cff-team-page .cff-title-card strong{color:#f5c542;text-transform:none;letter-spacing:0}
 .cff-team-page .cff-title-card span{color:#fff}
 
+/* ---- Jogador ---- */
+.player-page{width:min(1360px,calc(100% - 52px));padding:18px 0 60px}
+.perfil-topo-jogador{grid-template-columns:auto minmax(0,1fr) minmax(300px,390px);padding-top:0;padding-bottom:0}
+.perfil-topo-jogador .profile-photo-wrap{align-self:end;width:210px;height:236px}
+.perfil-topo-jogador .profile-photo{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.perfil-topo-jogador:not(:has(+.perfil-abas)){border-radius:16px}
+.perfil-topo-jogador .profile-identity{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:22px 0}
+/* A equipe atual vem logo abaixo do nome; o resto segue na ordem. */
+.perfil-topo-jogador .profile-identity>:is(.profile-meta,.profile-badges){order:2}
+.perfil-topo-jogador .profile-identity>.career-profile-socials{order:3}
+.perfil-topo-jogador .career-inline-current{margin:0;padding:0;font-family:inherit}
+.perfil-topo .profile-kicker{color:var(--perfil-destaque);font-size:.8rem;font-weight:700}
+.perfil-clube,.perfil-topo .career-inline-current{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:#eaf3ff;font-size:1.02rem;font-weight:700}
+.perfil-clube img{width:30px;height:30px;object-fit:contain}
+.perfil-topo :is(.profile-team,.career-inline-current a){color:#fff;font-weight:700;text-decoration:none}
+.perfil-topo :is(.profile-team,.career-inline-current a):hover{color:#7fdcff}
+.perfil-topo .career-current-role{color:var(--perfil-texto)}
+.perfil-topo .profile-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:5px;color:var(--perfil-texto);font-size:.9rem}
+.perfil-topo .profile-meta strong{color:#eaf3ff;font-weight:700}
+.perfil-topo .profile-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.perfil-topo .profile-badges:empty{display:none}
+.perfil-topo .profile-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #2a3d5a;border-radius:7px;color:#cfe0f3;font-size:.8rem;font-weight:700;text-decoration:none}
+.perfil-topo .profile-badge.gold,.perfil-topo .pi-champion{border-color:#6d5a24;color:#f5c542}
+.perfil-topo .profile-badge img{width:18px;height:18px;object-fit:contain}
+.perfil-topo .career-profile-socials.career-profile-socials{margin:10px 0 0;padding:0}
+.perfil-topo [data-career-hidden]{display:none!important}
+.perfil-resumo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:22px 0}
+#player-root .perfil-resumo .stat-card{min-height:0;padding:11px 14px;border:1px solid var(--perfil-linha);border-radius:10px;background:#0a1222}
+#player-root .perfil-resumo .stat-card:before{display:none}
+#player-root .perfil-resumo .stat-card small{color:var(--perfil-texto);font-size:.78rem;font-weight:600;letter-spacing:0;text-transform:none}
+#player-root .perfil-resumo .stat-card strong{display:block;margin:2px 0 0;color:#fff;font:800 1.55rem/1.15 "Segoe UI",Tahoma,sans-serif}
+#player-root .perfil-resumo .stat-card span{margin:2px 0 0;color:#8299b5;font-size:.76rem}
+#player-root .perfil-resumo [data-title-collective]{border-bottom:3px solid #f5c542}
+.perfil-topo-jogador .perfil-acoes{margin:0;padding:0 0 18px;grid-column:2/-1}
+.perfil-topo-jogador{row-gap:0}
+.perfil-topo-jogador .profile-photo-wrap{grid-row:1/3}
+.pi-profile-nav.perfil-abas{position:sticky;top:var(--cff-profile-nav-top,64px);z-index:18}
+#player-root .profile-section{margin-top:32px}
+#player-root .perfil-abas+.profile-section{margin-top:0}
+#player-root .profile-section-head{margin-bottom:12px;padding:0;border:0}
+#player-root#player-root .profile-section-head h2{color:#fff;font:800 1.3rem/1.25 "Segoe UI",Tahoma,sans-serif;letter-spacing:0;text-transform:none}
+#player-root .profile-section-head p{color:var(--perfil-texto);font-size:.9rem}
+.perfil-detalhes{margin-top:36px}
+.perfil-equipe{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;color:#cfe0f3;text-decoration:none}
+.perfil-equipe:hover{color:#7fdcff}
+.perfil-equipe img{object-fit:contain}
+.perfil-carreira .num{width:88px}
+.perfil-carreira .perfil-data{width:70px}
+.perfil-fase{display:block;margin-top:3px;color:#8299b5;font-size:.76rem;line-height:1.2}
+.perfil-equipe-curta{display:none!important}
+/* Números do campeonato escolhido */
+#player-root .player-season-panel .stat-card,#player-root .pi-body .stat-card{min-height:0;padding:13px 16px;border-color:var(--perfil-linha);background:#090f1c}
+#player-root :is(.player-season-panel,.pi-body) .stat-card:before{display:none}
+#player-root :is(.player-season-panel,.pi-body) .stat-card small{color:var(--perfil-texto);font-size:.8rem;font-weight:600;letter-spacing:0;text-transform:none}
+#player-root :is(.player-season-panel,.pi-body) .stat-card strong{font:800 1.45rem/1.2 "Segoe UI",Tahoma,sans-serif}
+/* Listas fechadas, todas iguais */
+#player-root :is(.pi-panel,.player-year-history-details,.profile-teammates){width:auto;max-width:none;margin:8px 0 0;border:1px solid var(--perfil-linha);border-radius:10px;background:#090f1c}
+#player-root :is(.pi-panel>summary,.player-year-history-details>summary,.profile-teammates>summary){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#fff;font:700 1rem/1.3 "Segoe UI",Tahoma,sans-serif;letter-spacing:0;text-transform:none}
+#player-root .pi-panel>summary:hover{background:#0e1a2f}
+#player-root :is(.player-year-history-details>summary h2,.profile-teammates-title){margin:0;color:#fff;font:inherit;letter-spacing:0;text-transform:none}
+#player-root .pi-body>.profile-section{margin-top:0}
+#player-root .pi-body .profile-section-head{display:none}
+#player-root .player-season-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:0;border:0;border-radius:0;background:none}
+#player-root .player-season-tabs button{flex:none;width:auto;min-width:0;padding:9px 13px;border:1px solid #2a3d5a;border-radius:7px;background:none;color:#b9cce3;font-size:.84rem;font-weight:700;letter-spacing:0;text-transform:none}
+#player-root .player-season-tabs button.is-active{background:#e6f7ff;border-color:#e6f7ff;color:#0a1a2c;box-shadow:none}
+
 @media(max-width:980px){
  .perfil-topo,.cff-team-hero.perfil-topo{grid-template-columns:minmax(0,1fr)}
  .perfil-trofeus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -136,8 +202,8 @@
  .perfil-trofeus img{width:28px;height:28px}
  .perfil-trofeus strong{font-size:.78rem}
  .perfil-acoes :is(a,button){flex:1 1 auto}
- .cff-profile-nav.perfil-abas{padding:0 4px;margin-bottom:18px}
- .cff-profile-nav.perfil-abas a{padding:13px 11px 10px;font-size:.86rem}
+ :is(.cff-profile-nav,.pi-profile-nav).perfil-abas{padding:0 4px;margin-bottom:18px}
+ :is(.cff-profile-nav,.pi-profile-nav).perfil-abas a{padding:13px 11px 10px;font-size:.86rem}
  .cff-team-page .cff-team-section{margin-top:28px}
  .cff-team-page .cff-team-section-head{flex-wrap:wrap}
  .perfil-tabela{font-size:.88rem}
@@ -154,4 +220,25 @@
  .cff-team-page .cff-player-stat{width:62px}
  .cff-team-page .cff-player-realname{flex-basis:100%;white-space:normal}
  .cff-team-page .cff-player-stat:is(:nth-child(2),:nth-child(3),:nth-child(5)){display:none}
+}
+@media(max-width:980px){
+ .perfil-topo-jogador{grid-template-columns:auto minmax(0,1fr)}
+ .perfil-topo-jogador .profile-photo-wrap{grid-row:auto;width:170px;height:200px}
+ .perfil-topo-jogador .perfil-resumo{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 0}
+ .perfil-topo-jogador .perfil-acoes{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .player-page{width:calc(100% - 24px);padding-top:12px}
+ .perfil-topo-jogador{gap:0 12px;padding:0 14px}
+ .perfil-topo-jogador .profile-photo-wrap{width:112px;height:150px}
+ .perfil-topo-jogador .profile-identity{padding:16px 0 12px}
+ .perfil-topo .profile-meta{font-size:.84rem}
+ .perfil-topo-jogador .perfil-resumo{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #player-root .perfil-resumo .stat-card{padding:9px 12px}
+ #player-root .perfil-resumo .stat-card strong{font-size:1.3rem}
+ .perfil-topo .profile-badge{padding:4px 8px;font-size:.76rem}
+ .perfil-carreira :is(th,td):is(:nth-child(1),:nth-child(3),:nth-child(6),:nth-child(8)){display:none}
+ .perfil-carreira .num{width:62px}
+ .perfil-carreira :is(th,td):nth-child(2){padding-left:11px}
+ .perfil-equipe-curta{display:block!important}
 }

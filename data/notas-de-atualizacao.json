@@ -3,6 +3,22 @@
   "updatedAt": "2026-12-24",
   "entries": [
     {
+      "id": "2026-12-24-pagina-do-jogador",
+      "date": "2026-12-24",
+      "category": "Jogadores",
+      "kind": "feature",
+      "title": "Página do jogador de cara nova",
+      "summary": "A página do jogador ficou no mesmo visual da equipe, com o resumo no topo e a carreira inteira em uma tabela só.",
+      "items": [
+        "Títulos, prêmios, abates e média aparecem logo no topo, ao lado da foto e da equipe.",
+        "A carreira virou uma tabela única, do campeonato mais recente ao mais antigo, com colocação e link de cada um.",
+        "Os números da WB 2026 S2 agora somam todas as fases; antes contavam só a classificatória.",
+        "A LAFF 2026 S2 mostra a colocação final das equipes.",
+        "Cada campeonato tem o mesmo nome em todo o perfil.",
+        "Totais, abates por equipe, passagens, análises e comparação ficam em Mais detalhes, fechados."
+      ]
+    },
+    {
       "id": "2026-12-24-pagina-da-equipe",
       "date": "2026-12-24",
       "category": "Equipes",
