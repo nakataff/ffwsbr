@@ -1,0 +1,78 @@
+'use strict';
+// Amateur tournaments: one small row each, outside official titles, results and rankings.
+module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson}){
+ const LIMIT=500;let cached;
+ const all=()=>rows('SELECT data FROM career_amateurs').map(r=>JSON.parse(r.data)).filter(e=>!e.deletedAt);
+ const newest=(a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt;
+ const list=()=>({ok:true,entries:all().sort(newest).map(({updatedBy,...e})=>e)});
+ function publicRead(){
+  if(cached&&now()-cached.at<60000)return cached.value;
+  const entries=all().sort(newest),teams={};
+  for(const t of entries.flatMap(e=>e.teams))if(t.teamId&&!teams[t.teamId]){
+   const saved=findTeam(t.teamId);
+   // Every known name of the organization, so its page finds the result after a rename.
+   teams[t.teamId]={name:saved?.name||t.name,pageName:saved?.pageName||saved?.name||t.name,keys:rows('SELECT alias FROM career_team_aliases WHERE team=?',t.teamId).map(r=>r.alias)};
+  }
+  const value={ok:true,version:rows("SELECT value FROM career_meta WHERE id='amateurs'")[0]?.value||0,teams,
+   entries:entries.map(({id,name,date,organizer,link,teams})=>({id,name,date,organizer,link,teams}))};
+  cached={at:now(),value};return value;
+ }
+ // Typed nicks against the names and "outros nicks" already kept in each person's record.
+ function matchPlayers(b){
+  if(!Array.isArray(b.names)||!b.names.length||b.names.length>30)throw fail(400,'Confira os nicks informados.');
+  return {ok:true,players:b.names.map(raw=>{
+   const name=text(raw,60),q=key(name),ids=q?rows('SELECT DISTINCT person AS id FROM career_aliases WHERE alias=? LIMIT 6',q).map(r=>canonicalPerson(r.id)):[];
+   return {name,matches:[...new Set(ids)].map(person).map(p=>({id:p.id,name:p.name,current:p.current.map(t=>({id:t.teamId,name:t.teamName}))}))};
+  })};
+ }
+ function cleanTeam(raw){
+  const name=text(raw?.name,100);if(!key(name))throw fail(400,'Informe o nome da equipe.');
+  let saved=null;
+  if(raw.teamId){saved=findTeam(text(raw.teamId,100));if(!saved)throw fail(404,'Equipe não encontrada: '+name+'.');}
+  else saved=findTeam(name);
+  const place=raw.place===null||raw.place===undefined||raw.place===''?null:Number(raw.place);
+  if(place!==null&&(!Number.isInteger(place)||place<1||place>99))throw fail(400,'Confira a colocação de '+name+'.');
+  if(!Array.isArray(raw.players)||raw.players.length>15)throw fail(400,'Use até 15 jogadores por equipe.');
+  const players=raw.players.map(p=>{
+   const nick=text(p?.name,60);if(!nick)throw fail(400,'Há um jogador sem nome em '+name+'.');
+   if(!p.id)return {id:'',name:nick};
+   const id=canonicalPerson(text(p.id,100)),person=rows('SELECT name FROM career_people WHERE id=?',id)[0];
+   if(!person)throw fail(404,'Jogador não encontrado: '+nick+'.');
+   return {id,name:person.name};
+  });
+  return {teamId:saved?.id||'',name:saved?.name||name,place,players};
+ }
+ function save(identity,b){
+  const id=text(b.id,120),row=id?rows('SELECT data FROM career_amateurs WHERE id=?',id)[0]:null,old=row&&JSON.parse(row.data);
+  if(id&&(!old||old.deletedAt))throw fail(404,'Torneio não encontrado. Reabra a lista.');
+  if(old&&b.revision!==old.revision)throw fail(409,'Este torneio foi alterado em outra janela. Reabra antes de salvar.');
+  const name=text(b.name,100);if(key(name).length<2)throw fail(400,'Informe o nome do torneio.');
+  const date=boundary({date:b.date}).date;if(!date)throw fail(400,'Informe a data ou pelo menos o ano.');
+  if(!Array.isArray(b.teams)||!b.teams.length||b.teams.length>20)throw fail(400,'Registre de 1 a 20 equipes.');
+  const teams=b.teams.map(cleanTeam).sort((x,y)=>(x.place??100)-(y.place??100));
+  if(new Set(teams.map(t=>t.teamId||key(t.name))).size!==teams.length)throw fail(400,'A mesma equipe aparece duas vezes.');
+  const people=teams.flatMap(t=>t.players.map(p=>p.id||'nick:'+p.name.toLowerCase()));
+  if(new Set(people).size!==people.length)throw fail(400,'O mesmo jogador aparece duas vezes.');
+  const link=text(b.link,1500);
+  if(link){let u;try{u=new URL(link);}catch{}if(u?.protocol!=='https:'||u.username||u.password)throw fail(400,'O link precisa começar com https://.');}
+  if(!old&&rows('SELECT COUNT(*) AS n FROM career_amateurs')[0].n>=LIMIT)throw fail(400,'O limite é de '+LIMIT+' torneios amadores.');
+  const next={id:old?.id||freeId(name,date),name,date,organizer:text(b.organizer,80),link,teams,revision:(old?.revision||0)+1,createdAt:old?.createdAt||now(),updatedAt:now(),updatedBy:identity.uid};
+  store(next);const {updatedBy,...entry}=next;return {ok:true,entry};
+ }
+ function freeId(name,date){
+  const slug=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'torneio',base=slug.includes(date.slice(0,4))?slug:slug+'-'+date.slice(0,4);
+  for(let n=1;;n++){const id=n===1?base:base+'-'+n;if(!rows('SELECT id FROM career_amateurs WHERE id=?',id).length)return id;}
+ }
+ // Deleting only hides the row, so a mistake can still be recovered from the database.
+ function remove(identity,b){
+  const row=rows('SELECT data FROM career_amateurs WHERE id=?',text(b.id,120))[0],old=row&&JSON.parse(row.data);
+  if(!old||old.deletedAt)throw fail(404,'Torneio não encontrado. Reabra a lista.');
+  if(b.revision!==old.revision)throw fail(409,'Este torneio foi alterado em outra janela. Reabra antes de excluir.');
+  store({...old,revision:old.revision+1,deletedAt:now(),updatedBy:identity.uid});return {ok:true,id:old.id};
+ }
+ function store(entry){
+  sql.exec('INSERT OR REPLACE INTO career_amateurs VALUES(?,?)',entry.id,JSON.stringify(entry));
+  sql.exec("INSERT INTO career_meta VALUES('amateurs',1) ON CONFLICT(id) DO UPDATE SET value=value+1");cached=null;
+ }
+ return {list,matchPlayers,publicRead,save,remove};
+};

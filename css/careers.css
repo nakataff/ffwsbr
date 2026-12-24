@@ -301,3 +301,32 @@
 #career-release-candidates{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;align-items:start}#career-release-candidates>p{grid-column:1/-1}.career-release-person{margin:0;padding:12px 14px}.career-release-person-head{margin-bottom:4px}.career-admin .career-release-choice{padding:6px 0}
 @media(max-width:900px){.career-person-heading:has(.career-person-photo){flex-direction:row;flex-wrap:wrap;align-items:center}.career-person-heading:has(.career-person-photo)>.career-toolbar{width:100%}}
 @media(max-width:650px){.career-release-person-head{flex-direction:row}}
+
+/* Torneios amadores (admin) */
+.career-quick .is-amateur{--kind:#6fb4ff}
+.career-quick:has(.is-amateur){grid-template-columns:repeat(4,minmax(0,1fr))}
+.career-amateurs [data-amateur-form]{display:grid;gap:14px}
+.career-amateurs h3{margin:0;font-size:16px}
+.amateur-team{display:grid;gap:10px;min-width:0;margin:0 0 12px;padding:14px;border:1px solid #2d4964;border-radius:12px;background:#0b1829}
+.amateur-team-head{display:grid;grid-template-columns:170px minmax(0,1fr) auto;align-items:end;gap:12px}
+.amateur-team .career-hint{margin:0}.amateur-team .career-hint:empty{display:none}
+.career-amateurs .amateur-remove{width:44px;height:44px;border:1px solid #37536d;border-radius:9px;background:#12243a;color:#d8e9f6;font-size:20px}
+.amateur-player-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.career-amateurs .amateur-player-entry input{margin:0}
+.amateur-chips{display:flex;flex-wrap:wrap;gap:8px}.amateur-chips:empty{display:none}
+.amateur-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:6px 6px 6px 12px;border:1px solid #3a4c62;border-radius:9px;background:#152335}
+.amateur-chip.is-linked{border-color:#2f7d62;background:#10291f}
+.amateur-chip strong,.amateur-chip small,.amateur-suggestions strong,.amateur-suggestions small{display:block;line-height:1.3;overflow-wrap:anywhere}
+.amateur-chip strong{font-size:14px}.amateur-chip small,.amateur-suggestions small{color:#9bb6cc;font-size:12px}
+.career-amateurs .amateur-chip button{min-width:32px;min-height:32px;padding:4px 8px;border:0;border-radius:6px;background:#ffffff14;color:#eaf5ff;font-size:12px}
+.amateur-suggestions{display:flex;flex-wrap:wrap;gap:8px}.amateur-suggestions[hidden]{display:none}
+.career-amateurs .amateur-suggestions button{padding:8px 12px;border:1px solid #37536d;border-radius:9px;background:#12243a;color:#eaf5ff;text-align:left}
+.career-amateurs .amateur-suggestions button:hover{border-color:#08c7ff}
+.amateur-extra summary{cursor:pointer;color:#9fdcff;font-size:14px;font-weight:700}.amateur-extra .career-form-grid{margin-top:12px}
+.amateur-message{margin:0;min-height:20px;color:#7de2bc;font-size:14px}.amateur-message.is-error{color:#ffb0ac}
+.amateur-saved{margin-top:24px;padding-top:18px;border-top:1px solid #28435a}
+.amateur-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #1f3549}
+.amateur-row>div:first-child{min-width:0}.amateur-row>div:last-child{display:flex;gap:8px}
+.amateur-row strong,.amateur-row small{display:block;overflow-wrap:anywhere}.amateur-row small{margin-top:3px;color:#9bb6cc;font-size:13px}
+@media(max-width:900px){.career-quick:has(.is-amateur){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.career-quick:has(.is-amateur){grid-template-columns:1fr}.amateur-team-head{grid-template-columns:minmax(0,1fr) auto}.amateur-team-head label:nth-child(2){grid-column:1/-1;grid-row:2}.amateur-player-entry{grid-template-columns:1fr}.amateur-row{flex-wrap:wrap}}

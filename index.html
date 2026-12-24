@@ -1156,6 +1156,7 @@
             <button type="button" class="ot-global-view-tab" data-ot-main-view="tournaments" onclick="setOtMainView('tournaments')">ARQUIVO DETALHES</button>
             <button type="button" class="ot-global-view-tab" data-ot-main-view="radar" onclick="setOtMainView('radar')">RADAR ESTATÍSTICO</button>
             <button type="button" class="ot-global-view-tab active" data-ot-main-view="year2026" onclick="setOtMainView('year2026')">TORNEIOS 2026</button>
+            <button type="button" class="ot-global-view-tab" data-ot-main-view="amateur" onclick="setOtMainView('amateur')">AMADORES</button>
         </div>
 
         <div id="ot-year2026-panel">
@@ -1185,6 +1186,8 @@
 
             <div class="ot-cards-grid" id="ot-grid-torneios"></div>
         </div>
+
+        <div id="ot-amateur-panel" hidden></div>
 
         <div id="ot-radar-panel" hidden>
             <div id="ot-radar-content"><p class="ot-empty">Carregando Radar Estatístico...</p></div>
@@ -2078,7 +2081,7 @@
 <script defer src="js/player-photo-resolver.min.js?v=20261029-laff-photos-v1"></script>
 <script defer src="/js/campeonatos-dados.js?v=20261224-campeonatos-v1"></script><script defer src="/js/campeonato-topo.js?v=20261224-wb-lbff-v2"></script><script defer src="/js/shared-navigation.js?v=20261224-campeonatos-v1"></script>
 <script defer src="/js/hall-card-studio.js?v=20261215-team-inline-v1"></script>
-<script defer src="js/site-shell-fast.min.js?v=20261224-nomes-v3"></script>
+<script defer src="js/site-shell-fast.min.js?v=20261224-amadores-v1"></script>
 <script defer src="js/site-back-navigation.min.js?v=20261201-historico"></script>
 <script defer src="js/search-fast.min.js?v=20261224-nome-parecido"></script>
 <script defer src="js/home-ffws-s2.min.js?v=20261011-season-closed-v36"></script>
@@ -2106,7 +2109,7 @@
 <script type="module" src="js/home-promos-public.mjs?v=20261123-admin-v1"></script>
 <script defer src="js/home-support.js?v=20261123-publi-v1"></script>
 <button id="home-chat-launch" type="button" aria-label="Abrir chat global" hidden>Chat global</button>
-<script type="module" src="/js/home-chat-launch.mjs?v=20261111-home-v1"></script><script type="module" src="/js/career-public.js?v=20261021-tournament-assets-v1"></script>
+<script type="module" src="/js/home-chat-launch.mjs?v=20261111-home-v1"></script><script type="module" src="/js/career-public.js?v=20261224-amadores-v1"></script>
 </body>
 </html>
 
