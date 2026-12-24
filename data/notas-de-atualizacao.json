@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-24",
   "entries": [
     {
+      "id": "2026-12-24-busca-nomes",
+      "date": "2026-12-24",
+      "category": "Jogadores",
+      "kind": "feature",
+      "title": "Busca encontra o jogador por qualquer nome",
+      "summary": "A barra de pesquisa agora leva à página do jogador pelo nome atual ou por outro nome que ele já usou.",
+      "items": [
+        "Buscar BuTton mostra o BuTziN.",
+        "Vale para todos os jogadores com mais de um nome cadastrado, com letras maiúsculas ou minúsculas."
+      ],
+      "url": "/jogador/butzin",
+      "linkLabel": "Ver página do BuTziN"
+    },
+    {
       "id": "2026-12-24-padrao-campeonatos",
       "date": "2026-12-24",
       "category": "Campeonatos",
