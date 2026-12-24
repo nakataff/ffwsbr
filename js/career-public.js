@@ -87,8 +87,13 @@ function attachCoachResults(root,p,standalone){
 const verifiedCareerCache=new WeakMap();
 function correctedPublicCareer(p){
  const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
- if(key(p.name)!=='proxx7')return p;
  if(verifiedCareerCache.has(p))return verifiedCareerCache.get(p);
+ // The imported INTZ row belongs to Soaress (LBFF 1), a different player. A dated row is a real edit and stays.
+ if(p.id==='soares'){
+  const corrected={...p,tenures:(p.tenures||[]).filter(t=>!(key(t.teamName)==='intz'&&t.status==='unverified'&&!t.start?.date))};
+  verifiedCareerCache.set(p,corrected);return corrected;
+ }
+ if(key(p.name)!=='proxx7')return p;
  const known=[
   ['stars-horizon','Stars Horizon','2022-02-08','2022-06-18',/starshorizon/],
   ['b4-esports','B4 eSports','2022-06-18','2022-11-10',/^b4/],

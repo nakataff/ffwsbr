@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-24",
   "entries": [
     {
+      "id": "2026-12-24-soares-soaress",
+      "date": "2026-12-24",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "INTZ saiu do histórico do SOARES",
+      "summary": "SOARES e Soaress são jogadores diferentes. A passagem pela INTZ agora aparece na página do Soaress, que disputou a LBFF 1 pela equipe.",
+      "items": [
+        "O histórico do SOARES ficou com AXS FUSION e CIVIS.",
+        "A página da INTZ também passou a mostrar o Soaress na lista de jogadores."
+      ],
+      "url": "/jogador/soaress",
+      "linkLabel": "Ver página do Soaress"
+    },
+    {
       "id": "2026-12-24-r7xy-perfil-unico",
       "date": "2026-12-24",
       "category": "Jogadores",
