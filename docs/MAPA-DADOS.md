@@ -627,10 +627,14 @@ as mesmas competições do ranking de equipes, sem LAFF e FFCM. Usa as identidad
 do Hall da Fama; estrangeiros da EWC e do Mundial ficam fora. Regenere depois de
 alterar `lbffData.json`, `hall-player-stats.json` ou `hall-extra-events.json`.
 
-Na home, os nove campeões de 2026 estão direto em `index.html`
-(`#home-champions-board`). `js/home-season-2026.js` preenche o top 6 de abates e
-o top 6 de times com os dois JSONs anuais. A FFCM (Free Fire Clash Masters) não
-tem dados no repositório; LOUD (S1) e LOS (S2) foram informadas pelo administrador.
+**Um resultado, todos os lugares.** Edite só o arquivo do campeonato e rode `sh scripts/atualizar-resultados.sh`
+(com `--check` para conferir). Ele regenera `career-data/results`, os resultados e títulos das equipes em `team-data/`
+e os campeões da home. `data/campeonatos-2026.json` guarda a ordem, os links e os logos do painel; a campeã nunca é
+escrita à mão, nem em `index.html` (`#home-champions-board`). Entram LBFF, FFWS BR, LAFF, EWC, Copa FF e Mundial 2026.
+Campeonato sem página própria entra em `career-data/events/*.json`. A FFCM (Free Fire Clash Masters) está assim:
+LOUD (S1) e LOS (S2) foram informadas pelo administrador, sem datas e sem a classificação completa.
+A LAFF S2 na página da equipe vem direto de `laff-2026-s2/data.json`, por `js/laff-team-profile-bridge.js`.
+`js/home-season-2026.js` preenche o top 6 de abates e o top 6 de times com os dois JSONs anuais.
 Na lateral esquerda ficam Times e Abates; em tela larga, interações e transmissão vão para a direita do painel.
 
 ### Bala de Ouro (premiação)

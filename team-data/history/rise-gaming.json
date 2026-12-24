@@ -145,6 +145,13 @@
       "data": "2026-05-31",
       "place": "7º",
       "source": "team-results-2026.json"
+    },
+    {
+      "torneio": "Copa FF 2026",
+      "data": "2026-02-22",
+      "place": "18º",
+      "source": "ranking-data/brasil-2026-source.json",
+      "url": "/index.html?torneio=copa-ff-2026#outros-torneios"
     }
   ]
 }

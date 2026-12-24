@@ -611,6 +611,12 @@
       "logo": "trofeu.webp"
     },
     {
+      "event": "FFCM BR 2026 S2",
+      "type": "Campeão",
+      "date": "2026",
+      "source": "career-data/events/ffcm-2026-s2.json"
+    },
+    {
       "event": "Maranhao Gamer Challenge 2025",
       "type": "Campeão",
       "source": "resultados.json",
@@ -731,6 +737,13 @@
       "torneio": "Copa GWL Mobile 2026 Stage 1"
     },
     {
+      "torneio": "Copa FF 2026",
+      "data": "2026-02-22",
+      "place": "11º",
+      "source": "ranking-data/brasil-2026-source.json",
+      "url": "/index.html?torneio=copa-ff-2026#outros-torneios"
+    },
+    {
       "data": "2026-02-18",
       "tier": "D-Tier",
       "place": "5th",
@@ -759,6 +772,12 @@
       "tier": "D-Tier",
       "place": "2nd",
       "torneio": "Showmatch Yuta 2026"
+    },
+    {
+      "torneio": "FFCM BR 2026 S2",
+      "data": "2026",
+      "place": "1º",
+      "source": "career-data/events/ffcm-2026-s2.json"
     },
     {
       "torneio": "FFWS BR 2025 S2",
