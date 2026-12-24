@@ -179,6 +179,8 @@ Os lotes de chegadas cadastrados na versão anterior, que geravam um card por pe
 ## Saídas, possíveis saídas e envio ao Mercado (24/12/2026)
 
 - **Registrar saída** (topo, equipe ou pessoa) encerra o vínculo e, por padrão, publica no Mercado. `releasePerson` aceita `publishMarket`, como `bulkDeparture`. No editor de passagem, mudar um vínculo aberto para Encerrado também marca a publicação.
+- **Rumor** (topo ou equipe) tem as abas Possível chegada e Possível saída, nas mesmas janelas de chegada e saída.
+- **Possível chegada** usa `marketPossibleArrivals`: até 30 pessoas de qualquer origem em um card (`groupType: possible-arrival`) para a equipe escolhida. A pessoa sai do card quando ganha vínculo aberto nessa equipe. **Confirmar chegada** abre o registro com os nomes preenchidos.
 - **Possível saída** usa `marketPossibleDepartures`: até 30 pessoas do elenco em um card (`groupType: possible-departure`), com status Rumor, Negociando ou Falta anunciar e destino opcional. Não altera carreira nem elenco. Quando a passagem é encerrada por qualquer caminho, a pessoa sai do card; sem ninguém, o card é excluído. **Confirmar saída** no card abre a saída da equipe com os nomes marcados.
 - A aba Mercado lista as saídas manuais dos últimos 60 dias sem card (`marketPendingDepartures`) e publica as escolhidas (`marketPublishPending`). Na pessoa, cada passagem encerrada mostra a situação no Mercado (`marketExits`, só no admin) ou o botão **Enviar ao Mercado**.
 - Notas e fontes automáticas da importação não vão para os cards de saída.

@@ -383,7 +383,7 @@ test('player visual cache is isolated by id, expires after 24h and excludes hist
 test('possible departures publish one rumor card from the roster and a single exit reaches the Mercado by default',async()=>{
  const f=await fixture();try{
   for(const id of ['p0','p1']){const p=f.core.publicRead('person',{id}).person;await f.core.admin({uid:'admin',admin:true},{operation:'saveTenure',personId:id,revision:p.revision,nonce:crypto.randomUUID(),tenure:{teamName:'LOUD',role:'player',status:'active',start:{date:'2021-01-19'},end:{}}});}
-  f.$('#career-possible-departure').click();assert(!f.$('[data-release-possible]').hidden);assert(f.$('[data-release-confirmed]').hidden);
+  f.$('#career-rumor').click();assert.equal(f.$('#career-arrivals-title').textContent,'Rumor');f.$('[data-rumor-departure]').click();assert(!f.$('#career-release-kind').hidden);assert(!f.$('[data-release-possible]').hidden);assert(f.$('[data-release-confirmed]').hidden);
   f.$('#career-release-team-input').value='LOUD';f.$('#career-release-load').click();await waitFor(()=>f.$('[data-release-person="p1"]'));f.$('[data-release-person="p0"]').click();f.$('[data-release-person="p1"]').click();
   const form=f.$('#career-release-form'),submit=()=>form.dispatchEvent(new f.w.SubmitEvent('submit',{bubbles:true,cancelable:true}));submit();await waitFor(()=>f.$('[data-market-confirm]'));
   assert.equal(f.core.publicRead('market',{}).entries[0].jogador,'Jogador 00, Jogador 01');assert.equal(f.core.publicRead('person',{id:'p0'}).person.current.length,1);
@@ -391,5 +391,17 @@ test('possible departures publish one rumor card from the roster and a single ex
   f.$('[data-career-section="players"]').click();await waitFor(()=>f.$('[data-career-person="p0"]'));f.$('[data-career-person="p0"]').click();await waitFor(()=>f.$('[data-career-release]'));f.$('[data-career-release]').click();submit();
   await waitFor(()=>/publicada no Mercado/.test(f.$('#career-detail-message')?.textContent||''));assert.match(f.$('.career-timeline').textContent,/Mercado: publicado/);
   assert.deepEqual(f.core.publicRead('market',{}).entries.map(e=>[e.jogador,e.status]).sort(),[['Jogador 00','fechado'],['Jogador 01','rumor']]);
+ }finally{f.close();}
+});
+
+test('the rumor window publishes a possible arrival and confirming it registers the player and clears the rumor',async()=>{
+ const f=await fixture();try{
+  f.$('#career-rumor').click();const form=f.$('#career-arrivals-form'),type=(name,value)=>{form.elements[name].value=value;form.elements[name].dispatchEvent(new f.w.Event('input',{bubbles:true}));};
+  assert(f.$('label[data-arrival-confirmed]').hidden);type('team','LOUD');type('query','Jogador 03');await waitFor(()=>[...f.w.document.querySelectorAll('.career-arrival-search-person button')].some(b=>b.textContent==='Adicionar'));f.$('.career-arrival-search-person button').click();
+  const confirm=async()=>{f.$('[data-arrival-next]').click();await waitFor(()=>!f.$('[data-arrival-submit]').hidden);form.elements.confirm.checked=true;form.dispatchEvent(new f.w.SubmitEvent('submit',{bubbles:true,cancelable:true}));};
+  await confirm();await waitFor(()=>f.$('[data-market-confirm]'));assert.match(f.$('[data-market-message]').textContent,/possível chegada publicado: Jogador 03/);
+  const card=f.core.publicRead('market',{}).entries[0];assert.deepEqual([card.jogador,card.status,card.timeOrigem,card.timeDestino,card.role],['Jogador 03','rumor','','LOUD','Possível chegada']);assert.equal(f.core.publicRead('person',{id:'p3'}).person.current.length,0);
+  assert.equal(f.$('[data-market-confirm]').textContent,'Confirmar chegada');f.$('[data-market-confirm]').click();await waitFor(()=>f.$('.career-arrival-person'));assert(!f.$('label[data-arrival-confirmed]').hidden);
+  await confirm();await waitFor(()=>f.core.publicRead('person',{id:'p3'}).person.current.length===1);assert.deepEqual(f.core.publicRead('market',{}).entries.map(e=>e.status),['fechado']);
  }finally{f.close();}
 });

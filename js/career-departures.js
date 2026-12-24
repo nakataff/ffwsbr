@@ -1,7 +1,7 @@
 import {esc,ROLES,STATUSES,periodLabel} from './career-client.mjs?v=20261018-career-chronology-v2';
 
 // This editor keeps only the requested team page and explicit selections in memory.
-export function initCareerDepartures({call,getSelected,canOpen,onBusy,onSaved}){
+export function initCareerDepartures({call,getSelected,canOpen,onBusy,onSaved,openArrivalRumor=()=>{}}){
  const $=s=>document.querySelector(s),dialog=$('#career-release'),form=$('#career-release-form'),choices=new Map();
  let mode='team',possible=false,wanted=[],person=null,team=null,page=null,offset=0,request=0,suggestion=0,timer,busy=false,nonce;
  const today=()=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['day','month','year'].map(k=>parts.find(p=>p.type===k).value).join('/');};
@@ -16,12 +16,11 @@ export function initCareerDepartures({call,getSelected,canOpen,onBusy,onSaved}){
  }
  // The two kinds share the member list; only a confirmed departure touches careers.
  function syncKind(){
-  possible=mode==='team'&&form.elements.kind.value==='possible';
-  $('#career-release-kind').hidden=mode==='person';
+  $('#career-release-kind').hidden=!possible;
   form.querySelector('[data-release-possible]').hidden=!possible;
   form.querySelectorAll('[data-release-confirmed]').forEach(el=>el.hidden=possible);
   $('#career-release-market-option').hidden=possible;$('#career-release-import-note').hidden=!$('#career-release-unverified').checked;
-  $('#career-release-title').textContent=mode==='person'?'Registrar saída de '+person.name:possible?'Possível saída':'Registrar saída';
+  $('#career-release-title').textContent=mode==='person'?'Registrar saída de '+person.name:possible?'Rumor':'Registrar saída';
   $('#career-release-list-title').textContent=mode==='person'?'Confira os vínculos que serão encerrados':possible?'Quem pode sair?':'Quem vai sair?';
   $('#career-release-reason-label').textContent=possible?'Observação pública (opcional)':'Motivo público';
   $('#career-release-effect').textContent=possible?'Todos entram em um card só. Carreira e elenco ficam como estão. Quando a saída for confirmada, o nome sai deste card automaticamente.':'Os vínculos selecionados serão encerrados nessa data e as pessoas ficarão Sem equipe / F/A. O histórico permanece. Para corrigir, use a aba Alterações de cada pessoa.';
@@ -39,7 +38,7 @@ export function initCareerDepartures({call,getSelected,canOpen,onBusy,onSaved}){
  function invalidate(){request++;team=null;page=null;offset=0;choices.clear();nonce=crypto.randomUUID();$('#career-release-candidates').innerHTML='<p class="career-hint">Busque os integrantes para conferir a seleção.</p>';$('#career-release-selection-tools').hidden=true;$('#career-release-pagination').hidden=true;message('');review();}
  function open(single,options={}){
   if(!canOpen())return;request++;mode=single?'person':'team';person=single?getSelected():null;if(single&&!person?.id)return;
-  team=null;page=null;offset=0;choices.clear();form.reset();nonce=crypto.randomUUID();form.elements.date.value=today();message('');$('#career-release-team').hidden=single;wanted=options.people||[];form.elements.kind.value=options.possible?'possible':'confirmed';syncKind();
+  team=null;page=null;offset=0;choices.clear();form.reset();nonce=crypto.randomUUID();form.elements.date.value=today();message('');$('#career-release-team').hidden=single;wanted=options.people||[];possible=!single&&!!options.possible;syncKind();
   if(single){choices.set(person.id,{personId:person.id,name:person.name,revision:person.revision,tenureIds:person.tenures.filter(ongoing).map(t=>t.id)});renderPage();}
   else{invalidate();$('#career-release-team-options').innerHTML='';}
   if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
@@ -68,7 +67,7 @@ export function initCareerDepartures({call,getSelected,canOpen,onBusy,onSaved}){
  $('#career-release-team-input').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();offset=0;load();}});
  let destinationTimer,destinationSeq=0;
  form.elements.toName.addEventListener('input',()=>{clearTimeout(destinationTimer);const seq=++destinationSeq,query=form.elements.toName.value;destinationTimer=setTimeout(async()=>{try{const r=await call('teams',{query});if(seq===destinationSeq&&dialog.open)$('#career-release-destinations').innerHTML=r.entries.map(t=>`<option value="${esc(t.name)}"></option>`).join('');}catch{}},300);});
- form.addEventListener('change',event=>{if(busy)return;if(event.target.name==='kind'){syncKind();if(!possible)for(const p of page?.entries||[])if(p.otherTeams.length)choices.delete(p.personId);nonce=crypto.randomUUID();if(page)renderPage();else review();}if(event.target.name==='publication')review();});
+ form.addEventListener('change',event=>{if(busy)return;if(event.target.name==='publication')review();});
  form.addEventListener('input',event=>{if(!event.target.matches('[data-release-tenure],#career-release-team-input'))nonce=crypto.randomUUID();});
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(busy||!form.reportValidity())return;const members=[...choices.values()].filter(p=>p.tenureIds.length).map(({personId,revision,tenureIds})=>({personId,revision,tenureIds}));
@@ -80,7 +79,9 @@ export function initCareerDepartures({call,getSelected,canOpen,onBusy,onSaved}){
   catch(error){message(error.message+' Se houve falha de conexão, tente novamente sem mudar os dados: o mesmo pedido não é aplicado duas vezes.');}
   finally{busy=false;onBusy(false);controls.forEach((el,i)=>el.disabled=disabled[i]);review();}
  });
- document.querySelectorAll('[data-release-close]').forEach(button=>button.addEventListener('click',()=>{if(!busy){request++;dialog.close?.();dialog.removeAttribute('open');}}));
+ const close=()=>{request++;dialog.close?.();dialog.removeAttribute('open');};
+ $('[data-rumor-arrival]').addEventListener('click',()=>{if(busy)return;const name=$('#career-release-team-input').value.trim();close();openArrivalRumor(name);});
+ document.querySelectorAll('[data-release-close]').forEach(button=>button.addEventListener('click',()=>{if(!busy)close();}));
  dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();else request++;});
  return {openPerson:()=>open(true),openTeam:(name,options)=>{open(false,options);if(typeof name==='string'&&dialog.open){$('#career-release-team-input').value=name;load();}},reset(){request++;suggestion++;clearTimeout(timer);choices.clear();dialog.close?.();dialog.removeAttribute('open');}};
 }

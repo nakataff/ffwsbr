@@ -346,14 +346,30 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
    const p=typeof m?.personId==='string'&&rows('SELECT * FROM career_people WHERE id=?',m.personId)[0];if(!p)throw fail(404,'Pessoa não encontrada.');
    if(p.revision!==m.revision)throw fail(409,'O cadastro de '+p.name+' mudou. Recarregue a lista; nada foi publicado.');
    const tenure=records(p.id).find(x=>x.id===m.tenureIds?.[0]);if(!tenure||tenure.deleted||tenure.teamId!==t.id||!(ongoing(tenure)||tenure.status==='unverified'))throw fail(409,p.name+' não tem vínculo aberto nesta equipe. Recarregue a lista.');
-   if(market.openPossible(p.id).some(e=>e.fromId===t.id))throw fail(409,p.name+' já está em um card de possível saída. Edite esse card na aba Mercado da Bala.');
+   if(market.openPossible(p.id).some(e=>e.groupType==='possible-departure'&&e.fromId===t.id))throw fail(409,p.name+' já está em um card de possível saída. Edite esse card na aba Mercado da Bala.');
    return {personId:p.id,currentTenureId:tenure.id,name:p.name,photo:JSON.parse(p.data).photo||'',role:tenure.role};
   });
   const first=members[0],sameRole=members.every(m=>m.role===first.role);
-  const r=market.save(identity,{entry:{personId:members.length===1?first.personId:'',name:members.map(m=>m.name).join(', '),members,fromId:t.id,fromName:t.name,toId:to?.id||'',toName:to?.name||destination,role:sameRole?first.role:'other',roleLabel:'Possível saída',date:day(now()),status:b.status,publication:b.publication,source:b.source,sourceUrl:b.sourceUrl,notes:b.reason}},{possible:true});
+  const r=market.save(identity,{entry:{personId:members.length===1?first.personId:'',name:members.map(m=>m.name).join(', '),members,fromId:t.id,fromName:t.name,toId:to?.id||'',toName:to?.name||destination,role:sameRole?first.role:'other',roleLabel:'Possível saída',date:day(now()),status:b.status,publication:b.publication,source:b.source,sourceUrl:b.sourceUrl,notes:b.reason}},{possible:'possible-departure'});
   return {ok:true,entry:r.entry,team:{id:t.id,name:t.name},affected:members.map(m=>({id:m.personId,name:m.name}))};
  }
- const settlePossible=(identity,ids)=>{for(const id of ids)market.settlePossible(identity,id,tenureId=>{const t=records(id).find(t=>t.id===tenureId);return !t||t.deleted||t.status==='ended';});};
+ function possibleArrivals(identity,b){
+  const t=findTeam(b.teamId);if(!t)throw fail(404,'Equipe não encontrada.');const items=b.members;
+  if(!['rumor','negociando','falta-anunciar'].includes(b.status)||!['draft','published'].includes(b.publication))throw fail(400,'Confira status e publicação.');
+  if(!Array.isArray(items)||!items.length||items.length>30||new Set(items.map(m=>m?.personId)).size!==items.length||items.some(m=>!Object.hasOwn(ROLES,m?.role)))throw fail(400,'Selecione de 1 a 30 pessoas, com cargo e sem repetições.');
+  const members=items.map(m=>{
+   const p=typeof m.personId==='string'&&rows('SELECT * FROM career_people WHERE id=?',m.personId)[0];if(!p)throw fail(404,'Pessoa não encontrada.');
+   if(p.revision!==m.revision)throw fail(409,'O cadastro de '+p.name+' mudou. Busque o nome de novo; nada foi publicado.');
+   const open=records(p.id).filter(ongoing);if(open.some(x=>x.teamId===t.id))throw fail(409,p.name+' já está nesta equipe.');
+   if(market.openPossible(p.id).some(e=>e.groupType==='possible-arrival'&&e.toId===t.id))throw fail(409,p.name+' já está em um card de possível chegada nesta equipe. Edite esse card na aba Mercado da Bala.');
+   const origin=open.length===1?findTeam(open[0].teamId):null;
+   return {personId:p.id,name:p.name,photo:JSON.parse(p.data).photo||'',role:m.role,fromId:origin?.id||'',fromName:origin?.name||(open.length>1?'Várias origens':'Sem equipe / F/A')};
+  });
+  const first=members[0],sameRole=members.every(m=>m.role===first.role);
+  const r=market.save(identity,{entry:{personId:members.length===1?first.personId:'',name:members.map(m=>m.name).join(', '),members,...market.possibleOrigin(members),toId:t.id,toName:t.name,role:sameRole?first.role:'other',roleLabel:'Possível chegada',date:day(now()),status:b.status,publication:b.publication,source:b.source,sourceUrl:b.sourceUrl,notes:b.notes}},{possible:'possible-arrival'});
+  return {ok:true,entry:r.entry,team:{id:t.id,name:t.name},affected:members.map(m=>({id:m.personId,name:m.name}))};
+ }
+ const settlePossible=(identity,ids)=>{for(const id of ids)market.settlePossible(identity,id,{closed:tenureId=>{const t=records(id).find(t=>t.id===tenureId);return !t||t.deleted||t.status==='ended';},joined:teamId=>records(id).some(t=>t.teamId===teamId&&ongoing(t))});};
  // The admin editor shows which closed passages already have a Mercado card.
  const adminPerson=id=>{const p=person(id);return {...p,marketExits:Object.fromEntries(p.tenures.filter(t=>t.status==='ended').map(t=>[t.id,priorMarketExit(id,t)]).filter(([,e])=>e).map(([tenure,e])=>[tenure,{id:e.id,publication:e.publication}]))};};
 
@@ -469,7 +485,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
   if(op==='departureCandidates')return departureCandidates(b);
   if(op==='history')return {ok:true,entries:rows("SELECT id,at,actor,kind,after_revision AS revision,CASE WHEN LENGTH(before_data)=4 OR kind IN ('identitySplit','identitySplitManual') THEN 0 ELSE 1 END AS canUndo FROM career_changes WHERE person=? ORDER BY at DESC,rowid DESC LIMIT 20",text(b.personId,100))};
   if(op==='summary')return {ok:true,people:rows('SELECT COUNT(*) AS n FROM career_people')[0].n,teams:rows('SELECT COUNT(*) AS n FROM career_teams')[0].n,tenures:rows("SELECT COUNT(*) AS n FROM career_tenures WHERE COALESCE(json_extract(data,'$.deleted'),0)=0")[0].n,version:revision()};
-  if(!['supporterSave','saveTournamentAsset','competitionCreate','createPeople','savePerson','saveTenure','archiveTenure','transfer','undo','releasePerson','bulkDeparture','bulkArrivals','saveTeam','marketSave','marketDelete','marketExportDepartures','marketPublishPending','marketPossibleDepartures'].includes(op))throw fail(400,'Operação desconhecida.');
+  if(!['supporterSave','saveTournamentAsset','competitionCreate','createPeople','savePerson','saveTenure','archiveTenure','transfer','undo','releasePerson','bulkDeparture','bulkArrivals','saveTeam','marketSave','marketDelete','marketExportDepartures','marketPublishPending','marketPossibleDepartures','marketPossibleArrivals'].includes(op))throw fail(400,'Operação desconhecida.');
   if(!/^[a-f0-9-]{36}$/i.test(b.nonce||''))throw fail(400,'Reabra o formulário para preparar a alteração.');
   return transaction(()=>{
    const body=JSON.stringify(b),prior=rows('SELECT * FROM career_requests WHERE nonce=?',b.nonce)[0];if(prior){if(prior.actor!==identity.uid||prior.body!==body)throw fail(409,'Este pedido já foi usado em outra alteração.');return JSON.parse(prior.response);}
@@ -478,7 +494,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
    if(op==='competitionCreate'){const result=competitions.create(b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='createPeople'){const result=createPeople(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='marketExportDepartures'){const result=exportMarketDepartures(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
-   if(op==='marketPublishPending'||op==='marketPossibleDepartures'){const result=op==='marketPublishPending'?publishPending(identity,b):possibleDepartures(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
+   if(['marketPublishPending','marketPossibleDepartures','marketPossibleArrivals'].includes(op)){const result=(op==='marketPublishPending'?publishPending:op==='marketPossibleArrivals'?possibleArrivals:possibleDepartures)(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='marketSave'||op==='marketDelete'){const result=op==='marketDelete'?market.remove(identity,b):market.save(identity,b);if(op==='marketSave'&&b.applyCareer===true&&result.entry.personId)settlePossible(identity,[result.entry.personId]);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='saveTeam'){const result=directory.saveTeamProfile(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='bulkArrivals'){
