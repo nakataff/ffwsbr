@@ -2,7 +2,7 @@
 // Data is requested at most once, when the picker is opened or an extra is selected.
 (()=>{
 'use strict';
-const VERSION='20261202-hall-world-v1';
+const VERSION='20261224-nomes-v3';
 let data=null,pending=null,error=false;
 const families=new Set(['league']);
 const labels={league:'LBFF / FFWS Brasil',copa:'Copa FF',ewc:'EWC',global:'FFWS Global Finals'};
