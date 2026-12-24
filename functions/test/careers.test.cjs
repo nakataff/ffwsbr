@@ -254,3 +254,37 @@ test('existing LUUUKING profile gets its real portrait once without changing cus
  assert.equal(repaired.core.publicRead('person',{id:'luuuking'}).person.revision,result.revision);
  assert.equal(setup(seed('https://example.com/coaches/custom.webp')).core.publicRead('person',{id:'luuuking'}).person.photo,'https://example.com/coaches/custom.webp');
 });
+
+const possible=(s,ids,extra={})=>({operation:'marketPossibleDepartures',nonce:nonce(),teamId:'loud',status:'rumor',publication:'published',members:ids.map(id=>{const p=s.core.publicRead('person',{id}).person;return {personId:id,revision:p.revision,tenureIds:[p.current[0].id]};}),...extra});
+test('an individual departure can publish its Mercado card in the same request',async()=>{
+ const s=setup();let p=(await edit(s,'saveTenure',{tenure:tenure()})).person;
+ const r=await edit(s,'releasePerson',{tenureIds:p.current.map(t=>t.id),departure:{date:'2026-10-14'},publishMarket:true});
+ assert.equal(r.market.exported.length,1);assert.equal(r.person.marketExits[p.current[0].id].publication,'published');
+ const feed=s.core.publicRead('market',{});assert.equal(feed.total,1);assert.equal(feed.entries[0].jogador,'Jogador 00');assert.equal(feed.entries[0].status,'fechado');
+ assert.equal(s.core.publicRead('person',{id:'p0'}).person.marketExits,undefined);
+});
+test('recent departures without a card are listed once, publish together and leave the list',async()=>{
+ const s=setup();for(const id of ['p0','p2']){const p=(await edit(s,'saveTenure',{personId:id,tenure:tenure()})).person;await edit(s,'releasePerson',{personId:id,tenureIds:p.current.map(t=>t.id),departure:{date:'2026-10-14'}});}
+ await edit(s,'saveTenure',{personId:'p4',tenure:tenure({status:'ended',end:{date:'2022-05-01'}})});
+ const list=await s.core.admin(admin,{operation:'marketPendingDepartures'});assert.deepEqual(list.entries.map(e=>e.personId).sort(),['p0','p2']);
+ const body={operation:'marketPublishPending',nonce:nonce(),publication:'published',members:list.entries.map(p=>({personId:p.personId,tenureId:p.tenureId,revision:p.revision}))};
+ const r=await s.core.admin(admin,body);assert.equal(r.exported.length,1);assert.equal(r.memberCount,2);assert.deepEqual(await s.core.admin(admin,body),r);
+ assert.equal((await s.core.admin(admin,{operation:'marketPendingDepartures'})).entries.length,0);assert.equal(s.core.publicRead('market',{}).total,1);
+});
+test('possible departures share one card, keep the roster and shrink as each exit is confirmed',async()=>{
+ const s=setup();for(const id of ['p0','p2'])await edit(s,'saveTenure',{personId:id,tenure:tenure()});
+ const body=possible(s,['p0','p2']),r=await s.core.admin(admin,body);assert.deepEqual(await s.core.admin(admin,body),r);
+ let feed=s.core.publicRead('market',{});assert.equal(feed.total,1);assert.equal(feed.entries[0].jogador,'Jogador 00, Jogador 02');assert.equal(feed.entries[0].status,'rumor');assert.equal(feed.entries[0].role,'Possível saída');assert.equal(feed.entries[0].timeOrigem,'LOUD');
+ assert.equal(s.core.publicRead('team',{name:'LOUD',scope:'current'}).total,2);assert.equal(s.core.publicRead('person',{id:'p0'}).person.revision,2);
+ await assert.rejects(s.core.admin(admin,possible(s,['p0'])),{status:409});await assert.rejects(s.core.admin({uid:'x'},possible(s,['p0'])),{status:403});
+ let p=s.core.publicRead('person',{id:'p0'}).person;await edit(s,'releasePerson',{tenureIds:[p.current[0].id],departure:{date:'2026-10-14'},publishMarket:true});
+ feed=s.core.publicRead('market',{});assert.deepEqual(feed.entries.map(e=>[e.jogador,e.status]).sort(),[['Jogador 00','fechado'],['Jogador 02','rumor']]);
+ p=s.core.publicRead('person',{id:'p2'}).person;await s.core.admin(admin,{operation:'bulkDeparture',nonce:nonce(),teamId:'loud',departure:{date:'2026-10-14'},publishMarket:true,members:[{personId:'p2',revision:p.revision,tenureIds:[p.current[0].id]}]});
+ assert(s.core.publicRead('market',{}).entries.every(e=>e.status==='fechado'));
+});
+test('possible departures refuse closed passages, other teams and the current team as destination',async()=>{
+ const s=setup();await edit(s,'saveTenure',{tenure:tenure()});const body=possible(s,['p0']);
+ await assert.rejects(s.core.admin(admin,{...body,nonce:nonce(),toName:'LOUD'}),{status:400});await assert.rejects(s.core.admin(admin,{...body,nonce:nonce(),status:'fechado'}),{status:400});
+ const p=s.core.publicRead('person',{id:'p0'}).person;await edit(s,'releasePerson',{tenureIds:[p.current[0].id],departure:{date:'2026-10-14'}});
+ await assert.rejects(s.core.admin(admin,{...body,nonce:nonce(),members:[{...body.members[0],revision:p.revision+1}]}),{status:409});assert.equal(s.core.publicRead('market',{}).total,0);
+});

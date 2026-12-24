@@ -18,6 +18,8 @@ const createCompetitions=require('./career-competitions');
 const COMPETITIONS_SEED=require('./career-competitions-seed.json');
 const ROLES={player:'Jogador',head_coach:'Head coach',coach:'Coach',assistant_coach:'Assistant coach',analyst:'Analista',manager:'Manager',other:'Comissão / cargo não informado'};
 const STATUS={unverified:'A revisar',active:'Ativo',ended:'Encerrado',loan:'Empréstimo',substitute:'Substituto'};
+// Catalogue bookkeeping, meaningless on a public Mercado card.
+const IMPORT_NOTE=/^(Importado\.|Equipe observada na competição|Equipe técnica registrada|Inscrição de comissão)/,IMPORT_SOURCE=/^(Planilha de passagens|Registro de participação|Inscrição )/;
 const fail=(status,message)=>Object.assign(Error(message),{status});
 const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const text=(v,max=100)=>String(v??'').trim().slice(0,max);
@@ -309,11 +311,51 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
    if(group.length===1&&existing.length){skipped.push(existing[0].id);continue;}
    for(const old of existing){const links=old.members?.length?old.members.map(m=>m.tenureId):[old.careerExitTenureId];if(links.some(id=>!selectedIds.has(id)||!groupIds.has(id)))throw fail(409,'Selecione todos os integrantes do card já agrupado antes de reagrupar.');for(const x of group.filter(x=>x.preview.alreadyExported?.id===old.id)){const item=items.find(m=>m.tenureId===x.t.id);if(item.marketRevision!==old.revision)throw fail(409,'Uma movimentação já publicada mudou. Atualize a prévia antes de agrupar.');}}
    for(const old of existing){market.remove(identity,{entryId:old.id,revision:old.revision});replaced.push(old.id);}
-   const {p,t,preview}=group[0],multiple=group.length>1,period=[t.end?.precision==='day'?'':t.end?.date,t.end?.edition,group.some(x=>x.t.end?.certainty==='estimated')?'Informação estimada':''].filter(Boolean).join(' · '),notes=[...new Set(group.map(x=>x.t.departure?.reason||x.t.notes).filter(Boolean)),period?'Saída: '+period:''].filter(Boolean).join(' · '),sameRole=group.every(x=>x.t.role===t.role),source=[...new Set(group.map(x=>x.t.departure?.source||x.t.source||''))],sourceUrls=[...new Set(group.map(x=>x.t.departure?.sourceUrl||x.t.sourceUrl||''))];
+   const {p,t,preview}=group[0],multiple=group.length>1,period=[t.end?.precision==='day'?'':t.end?.date,t.end?.edition,group.some(x=>x.t.end?.certainty==='estimated')?'Informação estimada':''].filter(Boolean).join(' · '),notes=[...new Set(group.map(x=>x.t.departure?.reason||(IMPORT_NOTE.test(x.t.notes||'')?'':x.t.notes)).filter(Boolean)),period?'Saída: '+period:''].filter(Boolean).join(' · '),sameRole=group.every(x=>x.t.role===t.role),source=[...new Set(group.map(x=>x.t.departure?.source||(IMPORT_SOURCE.test(x.t.source||'')?'':x.t.source)||''))],sourceUrls=[...new Set(group.map(x=>x.t.departure?.sourceUrl||x.t.sourceUrl||''))];
    const r=market.save(identity,{entry:{id:multiple?'career-group-'+crypto.randomUUID():'career-exit-'+crypto.randomUUID(),personId:multiple?'':p.id,name:p.name,fromId:team.id,fromName:team.name,toId:preview.toId,toName:preview.toName,role:sameRole?t.role:'other',roleLabel:sameRole?'':'Jogadores e staff',date:t.end?.precision==='day'?t.end.date:'',status:'fechado',publication:b.publication==='draft'?'draft':'published',source:source.length===1?source[0]:'',sourceUrl:sourceUrls.length===1?sourceUrls[0]:'',notes,careerTenureId:multiple?'':t.id,careerExitTenureId:multiple?'':t.id,careerRevision:multiple?0:p.revision,members:group.map(x=>({personId:x.p.id,tenureId:x.t.id,name:x.p.name,photo:JSON.parse(x.p.data).photo||'',role:x.t.role}))}},{fromCareer:true});exported.push(r.entry.id);
   }
   return {ok:true,exported,skipped,replaced,memberCount:prepared.length-skipped.length,team:{id:team.id,name:team.name}};
  }
+
+ // Closed passages exported in one request, one team at a time.
+ function exportPassages(identity,items,publication='published'){
+  const teams=new Map(),result={exported:[],skipped:[],memberCount:0};
+  for(const {personId,tenureId} of items){const t=records(personId).find(t=>t.id===tenureId);if(!t)throw fail(404,'Passagem não encontrada.');if(!teams.has(t.teamId))teams.set(t.teamId,[]);teams.get(t.teamId).push({personId,tenureId,revision:rows('SELECT revision FROM career_people WHERE id=?',personId)[0].revision});}
+  for(const [teamId,members] of teams){const r=exportMarketDepartures(identity,{teamId,members,publication});result.exported.push(...r.exported);result.skipped.push(...r.skipped);result.memberCount+=r.memberCount;}
+  return result;
+ }
+ // Recent manual departures that never reached the Mercado, across all teams.
+ function marketPendingDepartures(){
+  const since=now()-60*86400000,cutoff=day(since);
+  const found=rows("SELECT p.id,p.name,p.data,p.revision,t.data AS tenure FROM career_people p JOIN career_tenures t ON t.person=p.id WHERE p.revision>1 AND json_extract(t.data,'$.status')='ended' AND COALESCE(json_extract(t.data,'$.deleted'),0)=0 AND t.ord=(SELECT MAX(x.ord) FROM career_tenures x WHERE x.person=p.id AND COALESCE(json_extract(x.data,'$.deleted'),0)=0) AND ((json_extract(p.data,'$.affiliationSource')='manual' AND json_extract(p.data,'$.affiliationChangedAt')>=?) OR (COALESCE(json_extract(t.data,'$.end.date'),'')<>'' AND json_extract(t.data,'$.end.date')>=substr(?,1,length(json_extract(t.data,'$.end.date'))))) ORDER BY p.updated_at DESC,p.id LIMIT 100",since,cutoff);
+  const entries=[];for(const p of found){const e=departurePreview(p,JSON.parse(p.tenure));if(!e.alreadyExported)entries.push(e);if(entries.length===50)break;}
+  return {ok:true,entries,days:60};
+ }
+ function publishPending(identity,b){
+  const items=b.members;if(!Array.isArray(items)||!items.length||items.length>50||new Set(items.map(m=>m?.tenureId)).size!==items.length)throw fail(400,'Selecione de 1 a 50 saídas, sem repetições.');
+  if(!['draft','published'].includes(b.publication))throw fail(400,'Escolha Rascunho ou Publicado.');
+  for(const m of items){const p=typeof m?.personId==='string'&&rows('SELECT name,revision FROM career_people WHERE id=?',m.personId)[0];if(!p)throw fail(404,'Pessoa não encontrada.');if(p.revision!==m.revision)throw fail(409,'O cadastro de '+p.name+' mudou. Atualize a lista; nenhuma saída foi publicada.');}
+  return {ok:true,...exportPassages(identity,items,b.publication)};
+ }
+ function possibleDepartures(identity,b){
+  const t=findTeam(b.teamId);if(!t)throw fail(404,'Equipe não encontrada.');const items=b.members;
+  if(!['rumor','negociando','falta-anunciar'].includes(b.status)||!['draft','published'].includes(b.publication))throw fail(400,'Confira status e publicação.');
+  if(!Array.isArray(items)||!items.length||items.length>30||new Set(items.map(m=>m?.personId)).size!==items.length)throw fail(400,'Selecione de 1 a 30 pessoas, sem repetições.');
+  const destination=text(b.toName,100),to=destination?findTeam(destination):null;if(to?.id===t.id)throw fail(400,'O destino precisa ser diferente da equipe atual.');
+  const members=items.map(m=>{
+   const p=typeof m?.personId==='string'&&rows('SELECT * FROM career_people WHERE id=?',m.personId)[0];if(!p)throw fail(404,'Pessoa não encontrada.');
+   if(p.revision!==m.revision)throw fail(409,'O cadastro de '+p.name+' mudou. Recarregue a lista; nada foi publicado.');
+   const tenure=records(p.id).find(x=>x.id===m.tenureIds?.[0]);if(!tenure||tenure.deleted||tenure.teamId!==t.id||!(ongoing(tenure)||tenure.status==='unverified'))throw fail(409,p.name+' não tem vínculo aberto nesta equipe. Recarregue a lista.');
+   if(market.openPossible(p.id).some(e=>e.fromId===t.id))throw fail(409,p.name+' já está em um card de possível saída. Edite esse card na aba Mercado da Bala.');
+   return {personId:p.id,currentTenureId:tenure.id,name:p.name,photo:JSON.parse(p.data).photo||'',role:tenure.role};
+  });
+  const first=members[0],sameRole=members.every(m=>m.role===first.role);
+  const r=market.save(identity,{entry:{personId:members.length===1?first.personId:'',name:members.map(m=>m.name).join(', '),members,fromId:t.id,fromName:t.name,toId:to?.id||'',toName:to?.name||destination,role:sameRole?first.role:'other',roleLabel:'Possível saída',date:day(now()),status:b.status,publication:b.publication,source:b.source,sourceUrl:b.sourceUrl,notes:b.reason}},{possible:true});
+  return {ok:true,entry:r.entry,team:{id:t.id,name:t.name},affected:members.map(m=>({id:m.personId,name:m.name}))};
+ }
+ const settlePossible=(identity,ids)=>{for(const id of ids)market.settlePossible(identity,id,tenureId=>{const t=records(id).find(t=>t.id===tenureId);return !t||t.deleted||t.status==='ended';});};
+ // The admin editor shows which closed passages already have a Mercado card.
+ const adminPerson=id=>{const p=person(id);return {...p,marketExits:Object.fromEntries(p.tenures.filter(t=>t.status==='ended').map(t=>[t.id,priorMarketExit(id,t)]).filter(([,e])=>e).map(([tenure,e])=>[tenure,{id:e.id,publication:e.publication}]))};};
 
  // A mass arrival creates ONE Mercado card. The careers remain individual.
  function saveBulkArrivalCard(identity,{nonce,target,arrivals,publication,date,source='',sourceUrl='',notes='',sortAt=0}){
@@ -414,6 +456,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
   if(op==='tournamentAssets')return tournamentAssets.publicRead();
   if(op==='competitionOptions')return competitions.options(b);
   if(op==='marketDepartureCandidates')return marketDepartureCandidates(b);
+  if(op==='marketPendingDepartures')return marketPendingDepartures();
   if(op==='marketList')return market.list(b);
   if(op==='marketHistory')return market.history(b.entryId);
   if(op==='search')return directory.search(b);
@@ -422,11 +465,11 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
   if(op==='resolveTeam')return directory.resolve(b);
   if(op==='reviewSummary')return {ok:true,...directory.reviewSummary()};
   if(op==='teamHistory')return directory.teamHistory(b);
-  if(op==='person')return {ok:true,person:person(text(b.personId,100)),roles:ROLES,statuses:STATUS};
+  if(op==='person')return {ok:true,person:adminPerson(text(b.personId,100)),roles:ROLES,statuses:STATUS};
   if(op==='departureCandidates')return departureCandidates(b);
   if(op==='history')return {ok:true,entries:rows("SELECT id,at,actor,kind,after_revision AS revision,CASE WHEN LENGTH(before_data)=4 OR kind IN ('identitySplit','identitySplitManual') THEN 0 ELSE 1 END AS canUndo FROM career_changes WHERE person=? ORDER BY at DESC,rowid DESC LIMIT 20",text(b.personId,100))};
   if(op==='summary')return {ok:true,people:rows('SELECT COUNT(*) AS n FROM career_people')[0].n,teams:rows('SELECT COUNT(*) AS n FROM career_teams')[0].n,tenures:rows("SELECT COUNT(*) AS n FROM career_tenures WHERE COALESCE(json_extract(data,'$.deleted'),0)=0")[0].n,version:revision()};
-  if(!['supporterSave','saveTournamentAsset','competitionCreate','createPeople','savePerson','saveTenure','archiveTenure','transfer','undo','releasePerson','bulkDeparture','bulkArrivals','saveTeam','marketSave','marketDelete','marketExportDepartures'].includes(op))throw fail(400,'Operação desconhecida.');
+  if(!['supporterSave','saveTournamentAsset','competitionCreate','createPeople','savePerson','saveTenure','archiveTenure','transfer','undo','releasePerson','bulkDeparture','bulkArrivals','saveTeam','marketSave','marketDelete','marketExportDepartures','marketPublishPending','marketPossibleDepartures'].includes(op))throw fail(400,'Operação desconhecida.');
   if(!/^[a-f0-9-]{36}$/i.test(b.nonce||''))throw fail(400,'Reabra o formulário para preparar a alteração.');
   return transaction(()=>{
    const body=JSON.stringify(b),prior=rows('SELECT * FROM career_requests WHERE nonce=?',b.nonce)[0];if(prior){if(prior.actor!==identity.uid||prior.body!==body)throw fail(409,'Este pedido já foi usado em outra alteração.');return JSON.parse(prior.response);}
@@ -435,7 +478,8 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
    if(op==='competitionCreate'){const result=competitions.create(b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='createPeople'){const result=createPeople(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='marketExportDepartures'){const result=exportMarketDepartures(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
-   if(op==='marketSave'||op==='marketDelete'){const result=op==='marketDelete'?market.remove(identity,b):market.save(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
+   if(op==='marketPublishPending'||op==='marketPossibleDepartures'){const result=op==='marketPublishPending'?publishPending(identity,b):possibleDepartures(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
+   if(op==='marketSave'||op==='marketDelete'){const result=op==='marketDelete'?market.remove(identity,b):market.save(identity,b);if(op==='marketSave'&&b.applyCareer===true&&result.entry.personId)settlePossible(identity,[result.entry.personId]);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='saveTeam'){const result=directory.saveTeamProfile(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='bulkArrivals'){
     // Uma transação para atualizar carreira, equipe e Mercado da Bala em conjunto.
@@ -473,6 +517,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
       tenureId:career.tenureId,exitTenureId:open[0]?.id||'',revision:career.revision});
     }
     const entry=saveBulkArrivalCard(identity,{nonce:b.nonce,target,arrivals,publication,date,source,sourceUrl,notes});
+    settlePossible(identity,members.map(m=>m.personId));
     const result={ok:true,team:{id:target.id,name:target.name},affected,
       market:[{id:entry.id,name:entry.name,publication:entry.publication}],
       publication,version:revision()};
@@ -484,7 +529,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
     if(!Array.isArray(members)||!members.length||members.length>100||members.some(p=>!p||typeof p.personId!=='string'||!Number.isSafeInteger(p.revision))||new Set(members.map(p=>p.personId)).size!==members.length)throw fail(400,'Selecione de 1 a 100 pessoas, sem repetições.');
     const info=departureInfo(b),affected=[];
     for(const member of members){const id=text(member.personId,100),before=snapshot(id);if(!before)throw fail(404,'Pessoa não encontrada.');if(before.person.revision!==member.revision)throw fail(409,'O cadastro de '+before.person.name+' mudou. Recarregue a lista; nenhuma saída foi aplicada.');release(id,member.tenureIds,info,t.id);audit(id,identity,'bulkDeparture',before);affected.push({id,name:before.person.name,revision:before.person.revision+1});}
-    const result={ok:true,team:{id:t.id,name:t.name},affected,departure:info.end};if(b.publishMarket===true){const selections=members.flatMap(m=>m.tenureIds.map(tenureId=>({personId:m.personId,tenureId,revision:affected.find(p=>p.id===m.personId).revision})));result.market=exportMarketDepartures(identity,{teamId:t.id,publication:'published',members:selections,grouped:true});}sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;
+    const result={ok:true,team:{id:t.id,name:t.name},affected,departure:info.end};if(b.publishMarket===true){const selections=members.flatMap(m=>m.tenureIds.map(tenureId=>({personId:m.personId,tenureId,revision:affected.find(p=>p.id===m.personId).revision})));result.market=exportMarketDepartures(identity,{teamId:t.id,publication:'published',members:selections,grouped:true});}settlePossible(identity,members.map(m=>m.personId));sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;
    }
    const id=text(b.personId,100)||'person-'+crypto.randomUUID(),before=snapshot(id);if(before&&before.person.revision!==b.revision)throw fail(409,'Este cadastro foi alterado em outra janela. Atualize antes de salvar.');if(!before&&op!=='savePerson')throw fail(404,'Pessoa não encontrada.');
    if(op==='savePerson'){
@@ -531,6 +576,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
    }else if(op==='archiveTenure'){const row=rows('SELECT data FROM career_tenures WHERE id=? AND person=?',text(b.tenureId,150),id)[0];if(!row)throw fail(404,'Passagem não encontrada.');const t=JSON.parse(row.data);t.deleted=true;sql.exec('UPDATE career_tenures SET data=? WHERE id=?',JSON.stringify(t),t.id);
    }else if(op==='undo'){const change=rows('SELECT * FROM career_changes WHERE id=? AND person=?',text(b.changeId,100),id)[0];if(!change||change.after_revision!==before.person.revision)throw fail(409,'Só é possível desfazer a última alteração deste cadastro.');if(['identitySplit','identitySplitManual'].includes(change.kind))throw fail(400,'A separação de identidades não pode ser desfeita. Edite o cadastro correto de cada pessoa.');const original=JSON.parse(change.before_data);if(!original)throw fail(400,'Para preservar o histórico, um cadastro novo não é removido por esta ação.');restore(original,id);sql.exec('UPDATE career_people SET revision=? WHERE id=?',before.person.revision,id);}
    audit(id,identity,op,before);const result={ok:true,person:person(id)};
+   if(op==='releasePerson'&&b.publishMarket===true&&b.tenureIds?.length)result.market=exportPassages(identity,b.tenureIds.map(tenureId=>({personId:id,tenureId})));
    if(b.publishMarket===true&&['transfer','saveTenure'].includes(op)){
     const t=result.person.tenures.find(t=>t.id===b.tenure?.id)||result.person.tenures.find(t=>!before.tenures.some(old=>old.id===t.id));
     if(!t||!['active','loan','substitute','ended'].includes(t.status))throw fail(400,'Para publicar, escolha uma passagem ativa ou Encerrado para uma saída.');
@@ -539,7 +585,9 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
     result.market=market.save(identity,{entry:{id:'career-'+t.id,personId:id,role:t.role,status:'fechado',publication:'published',name:result.person.name,fromId:previous?.teamId||'',fromName:previous?.teamName||'',toId:t.teamId,toName:t.teamName,date:t.start.precision==='day'?t.start.date:'',source:t.source,sourceUrl:t.sourceUrl,notes:t.notes,careerTenureId:t.id,careerExitTenureId:previous?.id||'',careerRevision:result.person.revision}},{fromCareer:true}).entry;
     }
    }
-sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;
+   if(['releasePerson','saveTenure','transfer','archiveTenure'].includes(op))settlePossible(identity,[id]);
+   result.person=adminPerson(id);
+   sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;
   });
  }
  function publicRead(kind,query){ensure();if(kind==='supporters')return supporters.publicRead();if(kind==='tournaments')return tournamentAssets.publicRead();if(kind==='search')return directory.publicSearch(query);if(kind==='market'){const result=market.list(query,true);return {...result,version:result.version+'-'+revision()};}if(kind!=='person')return team(query);const p=findPerson(query),entries=p.current.length?team({id:p.current[0].teamId,scope:'current',limit:20}).entries:[];p.teammates=entries.filter(t=>t.personId!==p.id).filter((t,i,a)=>a.findIndex(x=>x.personId===t.personId)===i).map(t=>({id:t.personId,name:t.name,photo:t.photo,role:t.role,teamId:t.teamId,teamName:t.teamName}));return {ok:true,person:p};}
