@@ -51,3 +51,22 @@ test('search on the other pages opens Butzin by any of his names',async()=>{
   assert.equal(w.document.querySelector('#cff-public-search-results a')?.getAttribute('href'),'jogador.html?id=butzin',q);
  }}finally{w.close();}
 });
+
+test('R7 and R7xy are one player and the old address opens the merged profile',()=>{
+ const {build}=require('../js/laff-career-bridge.js'),json=p=>JSON.parse(read(p));
+ const laff=build(...['dados laff/abates.json','laff-2026-s2/data.json','laff-2026-s2/player-identities.json','player-data/routes.json','player-data/aliases.json'].map(json));
+ assert.equal(laff.redirects.get('r7xy'),'r7');
+ const entry=laff.lookup(new URLSearchParams({id:'r7xy'}));assert.equal(entry.existingId,'r7');assert.equal(entry.old.jogador,'R7xy');
+ const p=laff.hydrate(json('player-data/historical.json').players.r7,entry,'historical');
+ assert.equal(p.name,'R7xy');assert.equal(p.editions.length,13);for(const edition of ['LBFF 3','LBFF 6','WB 2025 S2','LAFF 2026 S2'])assert(p.editions.find(e=>e.edition===edition).team,edition);
+ assert.equal(json('copa-ff-2026/player-data/r7.json').generalId,'r7');
+ assert.deepEqual(players.filter(x=>x.aliases.some(a=>['r7','r7xy'].includes(low(a)))).map(x=>x.id),['r7']);
+});
+
+test('different players with similar names stay separate',()=>{
+ const ids=name=>players.filter(x=>[x.title,...x.aliases].some(a=>low(a)===name)).map(x=>x.id);
+ assert.deepEqual(ids('pedro7'),['pedro7']);assert(!known['PEDRO.RS'].includes('Pedro7'));
+ // Both played the EWC 2026: NICKZ for LOUD (br) and Nickz7 for Mia Corp (ve).
+ const ewc=JSON.parse(read('player-data/ewc-2026-profile-stats.json')).players;
+ assert.equal(ewc.nickz.team,'LOUD');assert.equal(ewc.nickz7.team,'Mia Corp');
+});

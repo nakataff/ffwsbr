@@ -62,7 +62,7 @@
 
   async function getAliasResolver() {
     if (!aliasResolverPromise) {
-      aliasResolverPromise = nativeFetch('player-aliases.json?v=20260907-hall-alias-v1', { cache: 'default' })
+      aliasResolverPromise = nativeFetch('player-aliases.json?v=20261224-nomes-v2', { cache: 'default' })
         .then(response => response.ok ? response.json() : {})
         .then(buildResolver)
         .catch(() => name => ({ key: norm(name), name: String(name || '') }));

@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-24",
   "entries": [
     {
+      "id": "2026-12-24-r7xy-perfil-unico",
+      "date": "2026-12-24",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "R7xy com a carreira inteira em uma página",
+      "summary": "Os registros de R7 e R7xy agora aparecem juntos, da LBFF 3 à LAFF 2026 S2.",
+      "items": [
+        "Buscar R7 ou R7xy leva à mesma página, e o endereço antigo continua funcionando.",
+        "Pedro7 e PEDRO.RS deixaram de ser tratados como o mesmo jogador na busca e no Hall da Fama."
+      ],
+      "url": "/jogador/r7",
+      "linkLabel": "Ver página do R7xy"
+    },
+    {
       "id": "2026-12-24-pagina-do-jogador",
       "date": "2026-12-24",
       "category": "Jogadores",
