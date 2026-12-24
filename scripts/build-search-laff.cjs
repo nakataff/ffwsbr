@@ -19,7 +19,7 @@ function update(index,laff){
   let item=byId.get(e.id);
   if(!item){item={type:'player',id:e.id,title:e.p.name,sub:e.t.name,image:'silhueta.webp',aliases:[],event:EVENT};items.push(item);byId.set(e.id,item);}
   else if(item.event===EVENT)Object.assign(item,{title:e.p.name,sub:e.t.name});
-  const names=[e.p.name,e.old?.jogador].filter(Boolean);
+  const names=[e.p.name,e.old?.jogador,...(e.confirmed?.aliases||[])].filter(Boolean);
   // "wlz.r7" também precisa ser achado por "wlzr7".
   for(const name of [...names,...names.map(n=>norm(n).replace(/ /g,''))]){
    if(![item.title,...(item.aliases||[])].some(a=>norm(a)===norm(name)))item.aliases=[...(item.aliases||[]),name];
