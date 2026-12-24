@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-24",
   "entries": [
     {
+      "id": "2026-12-24-busca-laff-s2",
+      "date": "2026-12-24",
+      "category": "Busca",
+      "kind": "fix",
+      "title": "Todos os jogadores da LAFF 2026 S2 na busca",
+      "summary": "A barra de pesquisa agora encontra todos os jogadores que disputaram a LAFF 2026 S2, como Vtega, Cachorin7 e ThK1ng7.",
+      "items": [
+        "56 jogadores que tinham página, mas faltavam na lista da pesquisa, foram incluídos.",
+        "Funciona na página inicial e nas outras páginas do site."
+      ],
+      "url": "/jogador.html?id=laff2-uid-198288938",
+      "linkLabel": "Ver página do Vtega"
+    },
+    {
       "id": "2026-12-24-soares-soaress",
       "date": "2026-12-24",
       "category": "Jogadores",
