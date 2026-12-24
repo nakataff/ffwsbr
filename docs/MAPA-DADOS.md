@@ -970,4 +970,6 @@ O editor carrega `js/studio-mask-ui.js` após o script da página. O painel perm
 
 O clique na composição alterna entre camadas visíveis sobrepostas, considerando transparência e máscaras por meio de um raster reduzido de seleção. O arraste preserva a camada escolhida. `js/studio-layers.js` contém a geometria da seleção e da rotação. Os controles de girar/excluir e as guias centrais aparecem somente na prévia; Shift encaixa a rotação em 15°, Alt desativa o encaixe de posição.
 
+**Nomes alternativos na busca do topo:** `search-index-lite.json` guarda em `aliases` todos os nomes de cada jogador. Ao acrescentar um nome em `player-aliases.json`, inclua-o também no item do jogador nesse índice e troque a versão usada em `js/search-fast.min.js` (Home) e `js/public-shell.min.js` (demais páginas). `test/search-player-names.test.cjs` confere as duas buscas.
+
 **Perfis de equipe e jogador:** `css/perfil-topo.css` guarda o topo, as abas, as tabelas e as listas dos dois perfis, no mesmo desenho de `css/campeonato-topo.css`. `js/perfil-competicoes.js` dá a cada campeonato um só nome, link, tier e data; use-o em vez de escrever nomes à mão. Os abates da tabela de resultados vêm de `team-data/history/*.json` (`kills`, soma da campanha) e só aparecem quando todas as fases têm abates registrados.
