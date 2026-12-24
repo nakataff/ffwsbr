@@ -114,3 +114,25 @@ test('both searches find Vtega, who only played the LAFF, without the live answe
   assert.equal(other.document.querySelector('#cff-public-search-results a')?.getAttribute('href'),'jogador.html?id='+id);
  }finally{home.close();other.close();}
 });
+
+const shellHtml='<input id="cff-public-search-input"><div id="cff-public-search-results"></div>';
+const bars=entries=>[
+ [open(homeHtml,'js/search-fast.min.js',entries),'global-search-desktop','#search-results-desktop'],
+ [open(shellHtml,'js/public-shell.min.js',entries),'cff-public-search-input','#cff-public-search-results']];
+const found=(w,box)=>[...w.document.querySelectorAll(box+' [data-fast-id],'+box+' a')].map(n=>n.dataset.fastId||new URL(n.href).searchParams.get('id'));
+
+test('both searches accept Vtrlq and a misspelled name for Vtega',async()=>{
+ const all=bars();
+ try{for(const [w,input,box] of all)for(const q of ['VTEGA','Vtrlq','vtga','vtgea','vtegaa','v7ega']){
+  type(w,input,q);await sleep(420);assert.equal(found(w,box)[0],'laff2-uid-198288938',q);
+  assert.equal(/Você quis dizer/.test(w.document.querySelector(box).textContent),!['VTEGA','Vtrlq'].includes(q),q);
+ }for(const [w,input,box] of all){type(w,input,'brotta');await sleep(420);assert.equal(found(w,box)[0],'brota10');}}finally{all.forEach(([w])=>w.close());}
+});
+
+test('both searches show who the server found by a name saved only in the careers admin',async()=>{
+ const all=bars(q=>q==='nomeantigo'?[{id:'mt7',name:'MT7',kind:'player',team:'FLUXO W7M',status:'active'}]:[]);
+ try{for(const [w,input,box] of all){
+  type(w,input,'nomeantigo');await sleep(500);assert.deepEqual(found(w,box),['mt7']);
+  type(w,input,'xqzwkjhp');await sleep(500);assert.deepEqual(found(w,box),[]);
+ }}finally{all.forEach(([w])=>w.close());}
+});

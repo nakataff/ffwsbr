@@ -17,6 +17,20 @@
       "linkLabel": "Ver Outros torneios"
     },
     {
+      "id": "2026-12-24-busca-nome-parecido",
+      "date": "2026-12-24",
+      "category": "Busca",
+      "kind": "improvement",
+      "title": "Pesquisa entende nomes parecidos",
+      "summary": "Se você errar uma letra do nick, a pesquisa sugere os nomes mais próximos. Ela também encontra o jogador pelos outros nicks que ele usa, como Vtrlq para o Vtega.",
+      "items": [
+        "Sem resultado exato, a barra mostra \"Você quis dizer\" com até seis sugestões.",
+        "Os outros nicks do cadastro de carreiras agora funcionam na pesquisa de todas as páginas."
+      ],
+      "url": "/jogador.html?id=laff2-uid-198288938",
+      "linkLabel": "Ver página do Vtega"
+    },
+    {
       "id": "2026-12-24-busca-laff-s2",
       "date": "2026-12-24",
       "category": "Busca",
