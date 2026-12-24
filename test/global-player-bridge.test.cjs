@@ -10,8 +10,8 @@ async function realProfile(id,failed=false){const w=ui(),calls=[];w.history.repl
 test('competition tabs start with Global, follow newest-first order and switch without new reads or a duplicate banner',async()=>{
  for(const id of ['trap','haax']){const {w,calls}=await realProfile(id);try{
   const root=w.document.getElementById('player-root'),tabs=[...root.querySelectorAll('.player-season-tabs button')],world=tabs[0],other=tabs[1];
-  assert.equal(world.textContent,'GLOBAL SERIES 2026');assert(other);assert(world.classList.contains('is-active'));
-  if(id==='trap')assert.deepEqual(tabs.map(b=>b.textContent),['GLOBAL SERIES 2026','WB 2026 S2','EWC 2026','WB 2026 S1']);
+  assert.equal(world.textContent,'FFWS Global Finals 2026');assert(other);assert(world.classList.contains('is-active'));
+  if(id==='trap')assert.deepEqual(tabs.map(b=>b.textContent),['FFWS Global Finals 2026','WB 2026 S2','EWC 2026','WB 2026 S1']);
   assert(root.querySelector('.profile-hero').nextElementSibling.classList.contains('player-performance-section'));
   assert.equal(root.querySelectorAll('[data-global-2026-summary]').length,1);assert(root.querySelector('#player-season-panel [data-global-2026-summary]'));
   const before=calls.length;other.click();await settle();assert(!root.querySelector('[data-global-2026-summary]'));world.click();await settle();assert(world.classList.contains('is-active'));
@@ -19,6 +19,6 @@ test('competition tabs start with Global, follow newest-first order and switch w
   assert.equal(calls.length,before);assert.equal(calls.filter(p=>p.startsWith('ffws-global-2026/player-data/')).length,1);
  }finally{w.close()}}
 });
-test('unavailable world data leaves other competition tabs usable',async()=>{const {w}=await realProfile('trap',true);try{const tabs=[...w.document.querySelectorAll('.player-season-tabs button')];tabs.find(b=>b.textContent==='GLOBAL SERIES 2026').click();assert(w.document.querySelector('#player-season-panel').textContent.includes('temporariamente indisponível'));tabs.find(b=>b.textContent!=='GLOBAL SERIES 2026').click();await settle();assert(!w.document.querySelector('[data-global-2026-summary]'));assert(w.document.querySelector('#player-season-panel').textContent.includes('Abates'))}finally{w.close()}});
+test('unavailable world data leaves other competition tabs usable',async()=>{const {w}=await realProfile('trap',true);try{const tabs=[...w.document.querySelectorAll('.player-season-tabs button')];tabs.find(b=>b.textContent==='FFWS Global Finals 2026').click();assert(w.document.querySelector('#player-season-panel').textContent.includes('temporariamente indisponível'));tabs.find(b=>b.textContent!=='FFWS Global Finals 2026').click();await settle();assert(!w.document.querySelector('[data-global-2026-summary]'));assert(w.document.querySelector('#player-season-panel').textContent.includes('Abates'))}finally{w.close()}});
 
 test('a slow failed competition request cannot overwrite the newly selected Mundial tab',async()=>{const {w}=await realProfile('trap');try{let reject;w.fetch=()=>new Promise((resolve,fail)=>{reject=fail});w.document.querySelector('[data-player-season="s1"]').click();await settle();assert(reject);w.document.querySelector('[data-player-season="global2026"]').click();reject(Error('Offline'));await settle();assert(w.document.querySelector('#player-season-panel [data-global-2026-summary]'));assert(w.document.querySelector('[data-player-season="global2026"]').classList.contains('is-active'))}finally{w.close()}});

@@ -107,9 +107,7 @@ function teamColor(name){
 function cover(parent,p){
  const hero=parent.querySelector('.profile-hero'),photo=hero?.querySelector('.profile-photo');
  if(!hero)return;
- hero.style.setProperty('--club',teamColor(p.currentTeam||p.lastTeam));
- const logo=hero.querySelector('.profile-team-logo');
- if(logo){const mark=document.createElement('img');mark.className='pi-watermark';mark.alt='';mark.src=logo.src;hero.prepend(mark);}
+
  if(photo&&p.global2026?.photoLarge)photo.src='/'+p.global2026.photoLarge;
  if(p.global2026?.result?.champion)hero.querySelector('.profile-badges')?.insertAdjacentHTML('afterbegin','<a class="profile-badge pi-champion" href="/ffws-global-2026/inicio"><img alt="" src="/ffws-global-2026/Free_Fire_World_Series_2021_icon_allmode.png">Campeão mundial 2026</a>');
 }
@@ -124,15 +122,23 @@ function registerTimelineResults(wb,copa,qual,rep,final,laff){
  if(wb?.final?.finished){const finalists=wb.final.rows||[],names=new Set(finalists.map(r=>clubKey(r.team)));add('WB 2026 S1',finalists);add('WB 2026 S1',(wb.classificatoria?.rows||[]).filter(r=>!names.has(clubKey(r.team))&&r.position>finalists.length),' lugar (classificatória)')}
  add('Copa FF 2026',copa?.copa?.standings);
  const q=qual?.laffStandings||qual?.rows||[],r=Array.isArray(rep)?rep:[],f=Array.isArray(final)?final:[];if(f.length===12){const names=new Set(f.map(x=>clubKey(x.team||x.equipe)));add('LAFF 2026 S1',f);add('LAFF 2026 S1',r.filter(x=>!names.has(clubKey(x.team||x.equipe))).map(x=>({...x,rank:x.rank+6})),' lugar (repescagem)');add('LAFF 2026 S1',q.filter(x=>x.rank>18),' lugar (classificatória)',false)}else{add('LAFF 2026 S1',q,' na classificatória',false)}
- if(laff?.teams?.length){add('LAFF 2026 S2',laff.teams.filter(t=>t.matches>0).map(t=>({...t,position:laff.teams.indexOf(t)+1})),laff.qualifierFinished?' lugar (classificatória)':' na classificação atual');for(const t of laff.teams)if(t.logo)timelineLogos.set(clubKey(t.name),t.logo)}
+ const last=laff?.stages?.final;
+ if(last?.complete){
+  // Final encerrada: finalistas, depois a repescagem e por fim quem caiu na classificatória.
+  const name=id=>laff.teams.find(t=>t.id===id)?.name,finalists=new Set(last.teams.map(t=>t.teamId)),second=laff.stages.repescagem?.teams||[],direct=last.teams.length-last.teams.filter(t=>second.some(x=>x.teamId===t.teamId)).length;
+  add('LAFF 2026 S2',last.teams.map(t=>({team:name(t.teamId),position:t.rank})));
+  add('LAFF 2026 S2',second.filter(t=>!finalists.has(t.teamId)).map(t=>({team:name(t.teamId),position:direct+t.rank})),' lugar (repescagem)');
+  add('LAFF 2026 S2',laff.teams.map((t,i)=>({team:t.name,position:i+1})),' lugar (classificatória)',false);
+  for(const t of laff.teams)if(t.logo)timelineLogos.set(clubKey(t.name),t.logo);
+ }else if(laff?.teams?.length){add('LAFF 2026 S2',laff.teams.filter(t=>t.matches>0).map(t=>({...t,position:laff.teams.indexOf(t)+1})),laff.qualifierFinished?' lugar (classificatória)':' na classificação atual');for(const t of laff.teams)if(t.logo)timelineLogos.set(clubKey(t.name),t.logo)}
 }
 
 let seasonPlayers={},timelineLoad;
 async function loadTimeline(){
  if(timelineLoad)return timelineLoad;
  async function json(path){const r=await fetch('/'+path);if(!r.ok)throw Error();return r.json();}
- timelineLoad=Promise.allSettled(['team-aliases.json','ranking-data/hall-edition-placements.json?v=20261214-data-audit-v1','ffws-br-2026-s2/career-summary.json','ffws-br-2026-s2/hall-player-stats.json','ffws-br-2026-s1/stages.json','ranking-data/brasil-2026-source.json','dados%20laff/classificacao.json','dados%20laff/repescagem.json','dados%20laff/final.json','laff-2026-s2/data.json'].map(json)).then(results=>{
-  const [teams,hall,s2,stats,wb,copa,qual,rep,final,laff]=results.map(r=>r.value);
+ timelineLoad=Promise.allSettled(['team-aliases.json','ranking-data/hall-edition-placements.json?v=20261214-data-audit-v1','ffws-br-2026-s2/career-summary.json','ffws-br-2026-s2/hall-player-stats.json','ffws-br-2026-s1/stages.json','ranking-data/brasil-2026-source.json','dados%20laff/classificacao.json','dados%20laff/repescagem.json','dados%20laff/final.json','laff-2026-s2/data.json','team-results-2026.json'].map(json)).then(results=>{
+  const [teams,hall,s2,stats,wb,copa,qual,rep,final,laff,teamResults]=results.map(r=>r.value);
   for(const [canonical,list] of Object.entries(teams||{})){
    for(const name of [canonical,...list])aliases.set(teamKey(name),clubKey(canonical));
   }
@@ -148,6 +154,9 @@ async function loadTimeline(){
    placements.set('WB 2026 S2',positions);
   }
   registerTimelineResults(wb,copa,qual,rep,final,laff);
+  const ewc=new Map(),ewcLabels=new Map();
+  for(const t of teamResults?.teams||[]){const last=t.tournaments?.find(x=>x.id==='ewc-2026')?.stages.at(-1);if(!last?.position)continue;const key=clubKey(t.canonical);ewc.set(key,last.position);if(last.id!=='final')ewcLabels.set(key,last.id==='survival'?' lugar (repescagem)':' lugar (fase de grupos)');}
+  if(ewc.size){placements.set('EWC 2026',ewc);placementLabels.set('EWC 2026',ewcLabels);}
   seasonPlayers=stats?.players||{};
   if(results.some(r=>r.status==='rejected'))timelineLoad=null;
   updateTimeline();
@@ -169,6 +178,37 @@ function timelinePlacement(row){
  if(archived&&Number(archived[1])>0)return {position:Number(archived[1]),label:' lugar'};
  return {position:null,label:''};
 }
+/* Tabela única da carreira: uma linha por campeonato, do mais novo ao mais antigo. */
+const eventName=name=>window.CFF_PERFIL?.eventName(name)||name;
+function careerRows(p){
+ const rows=yearRows(p),current=seasonPlayers[p.id]||seasonPlayers[teamKey(p.name).toLowerCase()];
+ if(current?.matches>0){
+  const index=rows.findIndex(r=>r.name==='WB 2026 S2'),row={...rows[index],...current,name:'WB 2026 S2',year:2026};
+  if(index<0)rows.push(row);else rows[index]=row;
+ }
+ return rows;
+}
+/* Colocação e, quando a equipe não chegou à final, a fase em que parou. */
+function careerPlacement(p,row){
+ const known=timelinePlacement(row),world=p.global2026?.result;
+ if(known.position){const note=known.label.replace(/^ lugar/,'').replace(/[()]/g,'').trim();return {place:known.position+'º',note:note==='na final'?'':note.replace(/^na /,'')};}
+ if(/Global Finals 2026/.test(row.name)&&world){const stage={lastChance:'repescagem',classificatoria:'fase 1',segundaFase:'fase 2'}[world.stage];return world.champion?{place:'1º'}:world.position?{place:world.position+'º',note:world.stage==='final'?'':stage||''}:{place:'—',note:world.label};}
+ return {place:'—'};
+}
+function careerTable(p,rows,teamHref){
+ const P=window.CFF_PERFIL;if(!P||!rows.length)return '';
+ const clubs=new Map();const known=v=>Number.isFinite(v)&&v>=0?number(v):'—',when=r=>P.sortDate(r.name,'')||String(r.year||'');
+ return '<div class="perfil-tabela-caixa"><table class="perfil-tabela perfil-carreira"><thead><tr><th>Ano</th><th>Campeonato</th><th>Equipe</th><th class="num">Colocação</th><th class="num">Abates</th><th class="num">Quedas</th><th class="num">Média</th><th class="num">Dano</th></tr></thead><tbody>'+
+  [...rows].sort((a,b)=>when(b).localeCompare(when(a)))  .map(r=>{
+   // Um só jeito de escrever cada equipe: o da passagem mais recente.
+   const key=clubKey(r.team);if(r.team&&!clubs.has(key))clubs.set(key,r.team);r={...r,team:clubs.get(key)||r.team};
+   const href=P.eventHref(r.name),name=safe(P.eventName(r.name)),{place,note}=careerPlacement(p,r),average=Number.isFinite(r.kills)&&r.matches>0?(r.kills/r.matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+   const logo=window.cffResolveTournamentLogo?.(r.name,'trofeu.webp')||'trofeu.webp',club=r.team&&(window.cffResolveTeamLogo?.(r.team,timelineLogos.get(clubKey(r.team)))||'/escudo.webp');
+   return '<tr><td class="perfil-data">'+safe(r.year||'—')+'</td><td><span class="perfil-camp"><img data-tournament-name="'+safe(r.name)+'" src="'+safe(logo)+'" width="28" height="28" alt="" loading="lazy"><span>'+(href?'<a href="'+safe(href)+'">'+name+'</a>':'<strong>'+name+'</strong>')+(r.team?'<small class="perfil-equipe-curta">'+safe(r.team)+'</small>':'')+'</span></span></td><td>'+
+    (r.team?'<a class="perfil-equipe" href="'+safe(teamHref(r.team))+'"><img data-team-logo="'+safe(r.team)+'" src="'+safe(club)+'" width="24" height="24" alt="" loading="lazy">'+safe(r.team)+'</a>':'—')+
+    '</td><td class="num"><b class="perfil-lugar'+(note?'':P.medal(place))+'">'+safe(place)+'</b>'+(note?'<small class="perfil-fase">'+safe(note)+'</small>':'')+'</td><td class="num">'+known(r.kills)+'</td><td class="num">'+known(r.matches)+'</td><td class="num">'+average+'</td><td class="num">'+known(r.damage)+'</td></tr>';
+  }).join('')+'</tbody></table></div>';
+}
 function timelineTable(rows,team){
  if(!rows.length)return '';
  const metric=v=>Number.isFinite(v)&&v>=0?v:null;
@@ -179,12 +219,13 @@ function timelineTable(rows,team){
   const {position,label}=timelinePlacement(row);
   const placement=position?'<strong>'+position+'º</strong>'+safe(label):'—';
   const cell=(label,value,unknown=false)=>'<td data-label="'+label+'"'+(unknown?' class="pi-tl-unknown"':'')+'><span>'+value+'</span></td>';
-  return '<tr><th scope="row">'+safe(row.name)+'</th>'+cell('Abates',format(kills),kills===null)+cell('Quedas',format(matches),matches===null)+cell('Média',average,average==='—')+cell('Colocação',placement,!position)+'</tr>';
+  return '<tr><th scope="row">'+safe(eventName(row.name))+'</th>'+cell('Abates',format(kills),kills===null)+cell('Quedas',format(matches),matches===null)+cell('Média',average,average==='—')+cell('Colocação',placement,!position)+'</tr>';
  }).join('')+'</tbody></table>';
 }
 function updateTimeline(){
  if(!active)return;
- const {p,parent,teamHref}=active,box=parent.querySelector('[data-pi-time]');
+ const {p,parent,teamHref}=active,box=parent.querySelector('[data-pi-time]'),table=parent.querySelector('[data-pi-career]');
+ if(table){const html=careerTable(p,careerRows(p),teamHref);if(table.dataset.last!==html){table.dataset.last=html;table.innerHTML=html;}table.closest('.profile-section').hidden=!html;}
  if(!box)return;
  const rows=yearRows(p).filter(r=>leagueOrder(r.name)&&r.team);
  const current=seasonPlayers[p.id]||seasonPlayers[teamKey(p.name).toLowerCase()];
@@ -227,12 +268,12 @@ function updateTimeline(){
  }).join('');
  const titles=latestTitles.map(t=>{
   const slug=(t.source||'').match(/^([\w-]+)\.json$/)?.[1],href=t.event==='FFWS Global Finals 2026'?'/ffws-global-2026/inicio':t.event==='WB 2026 S2'?'/ffws-br-s2/final':slug?'/index.html?torneio='+encodeURIComponent(slug)+'#outros-torneios':'';
-  const label=safe([t.type,t.event,t.team].filter(Boolean).join(' · '));
+  const label=safe([t.type,eventName(t.event),t.team].filter(Boolean).join(' · '));
   return '<li>'+(href?'<a href="'+safe(href)+'">'+label+'</a>':label)+(t.date?' · '+safe(date(t.date)):'')+'</li>';
  }).join('');
  const content=html+(titles?'<li class="pi-stop"><strong>Conquistas</strong><ul class="pi-honours">'+titles+'</ul></li>':'');
  if(box.dataset.last!==content){box.dataset.last=content;box.innerHTML=content;}
- box.closest('details').hidden=!content;
+ box.hidden=!content;
 }
 const CARD_METRICS=[
  ['kills','Abates'],['matches','Quedas'],['avg','Abates / queda'],['individual','Títulos individuais'],['selections','Seleções LBFF / WB'],['collective','Títulos coletivos'],['worlds','Mundiais disputados'],['worldWins','Mundiais conquistados'],['editions','Edições disputadas'],['elite','Competições de elite'],['eliteWins','Títulos de elite'],['mvp','Prêmios MVP'],['revelation','Jogador Revelação'],['absurdo','Player Absurdo'],['damage','Dano'],['assists','Assistências'],['teams','Equipes registradas'],['bestEdition','Melhor edição em abates'],['bestAverage','Melhor média por edição'],['bestDay','Melhor dia registrado'],['bestDrop','Melhor queda registrada'],['runnersUp','Vice-campeonatos'],['podiums','Pódios registrados'],['finals','Finais registradas (elite / Mundiais)'],['seasons','Temporadas disputadas'],['debut','Ano de estreia registrado'],['historicalRank','Ranking de abates LBFF / WB'],['editionRankKills','Posição em abates na edição'],['editionRankMatches','Posição em quedas na edição'],['editionRankAvg','Posição em média na edição'],['teamPlacement','Colocação da equipe na edição'],['custom','Destaque personalizado']
@@ -693,52 +734,42 @@ function share(parent,p,{standalone=false}={}){
  if(active)active.refreshCard=()=>{if(panel.open)schedule();else refresh()};
  modelsUI();refresh();
  if(standalone){panel.open=true;return panel;}
- const shortcut=document.createElement('button');shortcut.type='button';shortcut.className='pi-card-shortcut';shortcut.textContent='Ver card do jogador';shortcut.onclick=()=>{panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});preview.focus({preventScroll:true})};parent.querySelector('.profile-identity')?.append(shortcut);
+ const shortcut=document.createElement('button');shortcut.type='button';shortcut.textContent='Ver card do jogador';shortcut.onclick=()=>{panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});preview.focus({preventScroll:true})};(parent.querySelector('[data-perfil-acoes]')||parent.querySelector('.profile-identity'))?.append(shortcut);
 }
 function profileNavigation(parent){
  const hero=parent.querySelector('.profile-hero');if(!hero)return;
  const candidates=[
+ ['Carreira','[data-pi-career]','player-career'],
  ['Desempenho','.player-performance-section','player-performance'],
- ['Carreira','.historical-grid','player-career'],
- ['Histórico por ano','[data-player-year-history]','player-annual'],
- ['Equipes','#profile-team-history','player-teams'],
  ['Títulos','#profile-trophies-section','profile-trophies-section'],
- ['Linha do tempo','[data-pi-time]','player-timeline'],
+ ['Equipes','#profile-team-history','player-teams'],
+ ['Por ano','[data-player-year-history]','player-annual'],
  ['Card','[data-card-preview]','player-card']
  ];
- const nav=document.createElement('nav');nav.className='pi-profile-nav';nav.setAttribute('aria-label','Seções do jogador');
+ const nav=document.createElement('nav');nav.className='pi-profile-nav perfil-abas';nav.setAttribute('aria-label','Seções do jogador');
  for(const [label,selector,id] of candidates){
   const node=parent.querySelector(selector),section=node?.closest('.profile-section');if(!section)continue;
-  if(!section.id)section.id=id;
+  if(!section.id)section.id=id;if(section.hidden&&label!=='Títulos')continue;
   const a=document.createElement('a');a.href=location.pathname+location.search+'#'+section.id;a.textContent=label;if(section.hidden&&label==='Títulos')a.dataset.piTitlesLink='1';a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(section.hidden)return;if(section.tagName==='DETAILS')section.open=true;section.scrollIntoView({block:'start',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(history.state,'',location.pathname+location.search+'#'+section.id);nav.querySelectorAll('a').forEach(link=>link.removeAttribute('aria-current'));a.setAttribute('aria-current','location')});nav.append(a);
  }
- hero.after(nav);
+ nav.querySelector('a')?.setAttribute('aria-current','location');hero.after(nav);
  const target=Array.from(parent.querySelectorAll('.profile-section[id]')).find(s=>'#'+s.id===location.hash);
  if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'});}
 }
 function mount(parent,p,teamHref){
- cover(parent,p);const rxIdentity=parent.querySelector('.profile-identity');if(rxIdentity&&p.id){const a=document.createElement('a');a.href='/raio-x-jogador/?jogador='+encodeURIComponent(p.id);a.className='pi-card-shortcut';a.textContent='Raio-X do jogador';rxIdentity.append(a)}career=null;latestTitles=[];active={parent,p,teamHref};
- parent.insertAdjacentHTML('beforeend',section('Linha do tempo','<ol class="pi-time" data-pi-time></ol>'));
- const timeline=parent.lastElementChild;
- timeline.open=true;
- updateTimeline();
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();loadTimeline();}},{rootMargin:'320px'});
-  observer.observe(timeline);
- }else loadTimeline();
- timeline.addEventListener('toggle',()=>{if(timeline.open&&timeline.matches(':focus-within'))loadTimeline();});
+ cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};
+ const actions=parent.querySelector('[data-perfil-acoes]');
+ if(actions&&p.id){const a=document.createElement('a');a.href='/raio-x-jogador/?jogador='+encodeURIComponent(p.id);a.textContent='Raio-X do jogador';actions.append(a);}
+ parent.querySelector('.profile-hero')?.insertAdjacentHTML('afterend','<section class="profile-section" id="player-career"><div class="profile-section-head"><h2>Carreira</h2><p>Do campeonato mais recente ao mais antigo</p></div><div data-pi-career></div></section>');
+ const teams=parent.querySelector('[data-pi-teams] .pi-body');
+ if(teams)teams.insertAdjacentHTML('beforeend','<ol class="pi-time" data-pi-time></ol>');
+ else parent.insertAdjacentHTML('beforeend',section('Passagens por equipes','<ol class="pi-time" data-pi-time></ol>'));
+ updateTimeline();loadTimeline();
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
 function mountCard(parent,p,teamHref){cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};return share(parent,p,{standalone:true});}
 window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardTeamNames,recordedCareerTeams,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,buildCardRanks,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(placementKey(edition,team)),label:placementLabels.get(edition)?.get(placementKey(edition,team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();active.refreshCard?.();
- const hero=active.parent.querySelector('.profile-hero');let mark=hero?.querySelector('.pi-watermark');
- const team=person.managed?person.current?.[0]:null;
- if(person.managed){
-  hero?.style.setProperty('--club',teamColor(team?.teamName));
-  if(team&&hero&&!mark){mark=document.createElement('img');mark.className='pi-watermark';mark.alt='';hero.prepend(mark);}
-  if(mark){mark.hidden=!team;if(team)mark.src=window.cffResolveTeamLogo?.(team.teamName,team.logo)||team.logo||'/escudo.webp';}
- }else if(hero){hero.style.setProperty('--club',teamColor(active.p.currentTeam||active.p.lastTeam));if(mark){const logo=hero.querySelector('.profile-team-logo');mark.hidden=!logo;if(logo)mark.src=logo.src;}}
 }};
 })();

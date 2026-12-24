@@ -12,6 +12,10 @@ on:
       - 'test/player-year-history.test.cjs'
       - 'test/player-archive-participations.test.cjs'
       - 'js/player-profile-insights.js'
+      - 'css/perfil-topo.css'
+      - 'js/perfil-competicoes.js'
+      - 'ffws-br-2026-s2/player-totals.json'
+      - 'test/player-career-table.test.cjs'
       - 'player-data/edition-teams.json'
       - 'player-data/archive-participations.json'
       - '.github/workflows/test-player-year-history.yml'
@@ -33,4 +37,4 @@ jobs:
       - name: Verify player UI and historic totals
         env:
           NODE_PATH: /tmp/cff-player-tests/node_modules
-        run: node --test test/player-archive-participations.test.cjs test/player-year-history.test.cjs test/global-player-bridge.test.cjs test/copa-player-profile.test.cjs
+        run: node --test test/player-archive-participations.test.cjs test/player-year-history.test.cjs test/global-player-bridge.test.cjs test/copa-player-profile.test.cjs test/player-career-table.test.cjs

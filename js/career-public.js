@@ -187,7 +187,7 @@ function applyPerson(root,p,{standalone=false}={}){
  if(!current)return;
  let teammates=root.querySelector('[data-career-teammates]');const peers=p.current.length?(p.teammates||[]):[];
  if(!peers.length){teammates?.remove();return;}
- if(!teammates){teammates=document.createElement('details');teammates.className='profile-teammates career-teammates';teammates.dataset.careerTeammates='1';(root.querySelector('[data-career-socials]')||current).after(teammates);}
+ if(!teammates){teammates=document.createElement('details');teammates.className='profile-teammates career-teammates';teammates.dataset.careerTeammates='1';const slot=root.querySelector('[data-perfil-elenco]');if(slot)slot.append(teammates);else (root.querySelector('[data-career-socials]')||current).after(teammates);}
  setHtml(teammates,`<summary><span class="profile-teammates-title">Companheiros atuais</span><small>${peers.length} integrante(s)</small><span class="profile-teammates-toggle"><span class="when-closed">Ver elenco</span><span class="when-open">Recolher</span></span></summary><div class="profile-teammates-grid">${peers.map(t=>`<a class="profile-teammate-card" href="/jogador.html?id=${encodeURIComponent(t.id)}"><img src="${esc(t.photo||'silhueta.webp')}" alt="" loading="lazy" decoding="async"><span><strong>${esc(t.name)}</strong><small>${ROLES[t.role]||esc(t.role)}</small></span></a>`).join('')}</div>`);
 }
 export async function mountPersonCareer(root,query,{standalone=false,prefetched,cachedVisual=false}={}){
