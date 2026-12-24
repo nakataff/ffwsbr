@@ -278,6 +278,7 @@ aba está em `js/site-shell-fast.min.js` e usa arquivos estáticos.
 | `players.json` na raiz | Arquivo legado de jogadores. Não é o arquivo da S2 por estar na raiz |
 | `dados.json` na raiz | Dados legados `dbQuedas` e `dbJogadoresQuedas`; conferir a edição antes de reutilizar |
 | `ffws-br-2025-s2/` | Dados e interface próprios da WB 2025 S2 |
+| `GET /careers/amateurs` (Worker) | Torneios amadores registrados em admin-carreiras; não entram em títulos nem rankings. Ver `docs/careers.md` |
 | `novos-torneios/index.json` | Índice de “Outros torneios”; indica os arquivos de cada edição |
 | `novos-torneios/lbff-*.json`, `wb-*.json` e `ffws-*.json` | Torneios históricos de LBFF/WB e Mundiais. Consultar o índice para os nomes exatos |
 | `imports/liquipedia-worlds/` e `scripts/import-liquipedia-worlds.py` | Fontes e importador dos Mundiais, com documentação própria |

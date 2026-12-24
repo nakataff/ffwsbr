@@ -186,3 +186,11 @@ Os lotes de chegadas cadastrados na versão anterior, que geravam um card por pe
 - Notas e fontes automáticas da importação não vão para os cards de saída.
 - As buscas mostram primeiro o nome exato, depois os que começam com o texto.
 - Ao mudar `team-data/logo-map.json` ou os escudos, rode `python3 scripts/build-career-team-catalog.py` e `node scripts/build-team-logo-catalog.cjs`. Com esses arquivos desatualizados, o deploy do Worker para antes de publicar.
+
+## Torneios amadores (24/12/2026)
+
+- **Torneio amador** no topo do painel (ou `/admin-carreiras.html?sec=amadores`) registra nome, data e só as equipes desejadas, com colocação e jogadores. Uma equipe basta. Organizador e link são opcionais.
+- `functions/career-amateurs.js` guarda cada torneio em uma linha de `career_amateurs`, separado de resultados, títulos e rankings. Operações: `amateurList`, `amateurPlayers`, `amateurSave`, `amateurDelete` (revisão e nonce como no restante). Excluir só oculta a linha.
+- Equipe ou jogador sem cadastro é aceito pelo nome, sem criar ficha. `amateurPlayers` liga o nick digitado ao perfil pelos nomes e "Outros nicks" do próprio cadastro (`career_aliases`); homônimos ficam sem ligação até a escolha manual.
+- `GET /careers/amateurs` devolve a lista inteira com cache de 60 s na borda. `js/amateur-tournaments.mjs` a lê uma vez por página e monta a seção nos perfis e a aba **Amadores** de Outros torneios (`/index.html?amador=ID#outros-torneios`).
+- Testes: `functions/test/career-amateurs.test.cjs` e `test/amateur-tournaments.test.cjs`.

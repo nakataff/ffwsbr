@@ -196,7 +196,7 @@ function applyPerson(root,p,{standalone=false}={}){
  setHtml(teammates,`<summary><span class="profile-teammates-title">Companheiros atuais</span><small>${peers.length} integrante(s)</small><span class="profile-teammates-toggle"><span class="when-closed">Ver elenco</span><span class="when-open">Recolher</span></span></summary><div class="profile-teammates-grid">${peers.map(t=>`<a class="profile-teammate-card" href="/jogador.html?id=${encodeURIComponent(t.id)}"><img src="${esc(t.photo||'silhueta.webp')}" alt="" loading="lazy" decoding="async"><span><strong>${esc(t.name)}</strong><small>${ROLES[t.role]||esc(t.role)}</small></span></a>`).join('')}</div>`);
 }
 export async function mountPersonCareer(root,query,{standalone=false,prefetched,cachedVisual=false}={}){
- const marker=JSON.stringify(query),last=loaded.get(root);if(last?.key===marker){if(last.person&&root.isConnected)applyPerson(root,last.person,{standalone});return;}
+ const marker=JSON.stringify(query),last=loaded.get(root);if(last?.key===marker){if(last.person&&root.isConnected){applyPerson(root,last.person,{standalone});amateurs().then(m=>loaded.get(root)===last&&m?.mountPerson(root,last.person,{standalone}));}return;}
  const entry={key:marker};loaded.set(root,entry);
  if(!cachedVisual){root.querySelectorAll('[data-career-hidden]').forEach(node=>{node.hidden=false;node.removeAttribute('data-career-hidden');});root.querySelectorAll('[data-career-current],[data-career-teammates],[data-career-socials]').forEach(node=>node.remove());delete root.dataset.careerManaged;}
  try{
@@ -204,7 +204,7 @@ export async function mountPersonCareer(root,query,{standalone=false,prefetched,
   const result=prefetched?.person?prefetched:prefetched?await prefetched:(await Promise.all([readCareer('person',query),window.cffLoadTeamLogoMap?.().catch(()=>null)]))[0];
   if(loaded.get(root)!==entry||!root.isConnected)return;style();entry.person=result.person;
   if(cachedVisual){root.querySelectorAll('[data-career-hidden]').forEach(node=>{node.hidden=false;node.removeAttribute('data-career-hidden');});delete root.dataset.careerManaged;}
-  applyPerson(root,result.person,{standalone});
+  applyPerson(root,result.person,{standalone});amateurs().then(m=>loaded.get(root)===entry&&m?.mountPerson(root,result.person,{standalone}));
  }
  catch(error){if(standalone&&loaded.get(root)===entry)root.innerHTML=`<section class="career-empty"><h1>Histórico indisponível</h1><p>${esc(error.message)}</p><button type="button" data-career-retry>Tentar novamente</button></section>`;root.querySelector('[data-career-retry]')?.addEventListener('click',()=>{loaded.delete(root);mountPersonCareer(root,query,{standalone});});}
 }
@@ -237,6 +237,7 @@ export function mountTeamCareer(root,name,{standalone=false}={}){
  const rosterHeading=root.querySelector('#cff-current-roster h2');if(rosterHeading&&rosterHeading.textContent==='Elenco atual')rosterHeading.textContent='Elenco da WB 2026 S2';
  if(standalone){root.innerHTML=`<h1>${esc(name)}</h1><section class="career-panel career-public" data-career-team></section>`;panel=root.querySelector('[data-career-team]');}
  else{panel=root.querySelector('[data-career-team]');if(!panel){panel=document.createElement('section');panel.className='career-panel career-public';panel.dataset.careerTeam='1';const anchor=root.querySelector('#cff-current-roster')||root.querySelector('#tp-players-cards-container');if(anchor)anchor.after(panel);else root.append(panel);}}
+ if(!standalone)amateurs().then(m=>loaded.get(root)===entry&&m?.mountTeam(root,name));
  panel.innerHTML='<h2>Jogadores e comissão</h2><p class="career-hint">Carregando o cadastro da equipe…</p>';
  async function load(){const request=++entry.request;panel.setAttribute('aria-busy','true');try{const data=await readCareer('team',{name,scope:entry.scope,offset:String(entry.offset)});if(loaded.get(root)!==entry||request!==entry.request||!root.isConnected)return;panel.innerHTML=`<div class="career-roster-heading"><div><h2>Jogadores e comissão</h2><p class="career-public-subtitle">${entry.scope==='current'?'Quem está na equipe segundo o cadastro central.':'Entradas e saídas registradas nesta organização.'}</p></div><span class="career-roster-total">${data.total} ${entry.scope==='current'?'vínculos':'passagens'}</span></div><div class="career-scope-buttons" role="group" aria-label="Período do elenco"><button type="button" data-career-scope="current" aria-pressed="${entry.scope==='current'}">Na equipe</button><button type="button" data-career-scope="all" aria-pressed="${entry.scope==='all'}">Todas as passagens</button></div>${teamMemberGroups(data.entries)||'<p class="career-roster-empty">Nenhum integrante confirmado neste filtro. Consulte Todas as passagens para ver os registros anteriores.</p>'}<div class="career-pagination"${data.total<=20?' hidden':''}><button type="button" data-career-page="previous"${data.offset?'':' disabled'}>Anterior</button><span>${data.total?data.offset+1:0}–${data.offset+data.entries.length} de ${data.total}</span><button type="button" data-career-page="next"${data.hasMore?'':' disabled'}>Próxima</button></div>`;
  }catch(error){const roster=root.dataset.laffTeamProfile==='1'?'':await staffRosterFallback(name);if(loaded.get(root)===entry&&request===entry.request)panel.innerHTML=`<h2>Jogadores e comissão</h2><p class="career-hint">Consulta de carreiras temporariamente indisponível.</p>${roster}<button type="button" data-career-team-retry>Tentar novamente</button>`;}finally{if(request===entry.request)panel.removeAttribute('aria-busy');}}
@@ -244,6 +245,7 @@ export function mountTeamCareer(root,name,{standalone=false}={}){
  if(standalone||!('IntersectionObserver' in window))load();else{const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load();}},{rootMargin:'200px'});observer.observe(panel);}
 }
 
+const amateurs=()=>import('./amateur-tournaments.mjs?v=20261224-amadores-v1').catch(()=>null);
 function setup(){
  const standalone=document.querySelector('#career-public-root');if(standalone){const params=new URLSearchParams(location.search);if(params.get('team'))location.replace(teamHref(params.get('team')));else if(params.get('id'))mountPersonCareer(standalone,{id:params.get('id')},{standalone:true});else if(params.get('name'))mountPersonCareer(standalone,{name:params.get('name')},{standalone:true});else standalone.textContent='Abra uma pessoa ou equipe para consultar o histórico.';return;}
  const specs=[['#player-root','.profile-name','person'],['#player-profile','#pp-name,.cff-player-hero-content h2','person'],['#historical-team-profile','.historical-team-name','team'],['#team-page-root','.cff-team-hero h1','team'],['#team-profile','#tp-name','team']];

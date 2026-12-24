@@ -1,0 +1,30 @@
+/* Torneios amadores: perfis e aba em Outros torneios. */
+.amador-secao{scroll-margin-top:140px}
+.amador-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.amador-item{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:14px 16px;border:1px solid #1c2a42;border-radius:12px;background:#090f1c;color:#eaf3ff;text-align:left}
+.amador-item>div{min-width:0}
+.amador-nome{color:#fff;font-size:.98rem;font-weight:700;line-height:1.3;text-decoration:none;overflow-wrap:anywhere}
+.amador-nome:hover{color:#7fdcff}
+.amador-item small,.amador-card small{display:block;margin-top:3px;color:#8fa6c2;font-size:.82rem}
+.amador-lugar{flex:none;min-width:74px;padding:5px 9px;border-radius:6px;background:#131f35;color:#cfe0f3;font-size:.8rem;font-weight:800;line-height:1.3;text-align:center}
+.amador-lugar.is-p1{background:#f5c542;color:#241a00}
+.amador-lugar.is-p2{background:#c3cedb;color:#141c27}
+.amador-lugar.is-p3{background:#cd8a52;color:#221104}
+.amador-elenco{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;color:#a9bdd6;font-size:.86rem;line-height:1.5}
+.amador-elenco a{color:#9fdcff;font-weight:600;text-decoration:none}
+.amador-elenco a:hover{color:#fff}
+.amador-com{color:#8fa6c2}
+.amador-busca{box-sizing:border-box;width:min(100%,420px);min-height:44px;margin:0 0 16px;padding:10px 14px;border:1px solid #2a3d5a;border-radius:9px;background:#0a1222;color:#eaf3ff;font:600 16px/1.3 inherit;font-family:inherit}
+.amador-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start;gap:14px;text-align:left}
+.amador-card{min-width:0;padding:18px;border:1px solid #1c2a42;border-radius:14px;background:#0b1324;color:#eaf3ff;scroll-margin-top:140px}
+.amador-card.is-selected{border-color:#00c8ff}
+.amador-card h3{margin:0;font-size:1.1rem;line-height:1.3;overflow-wrap:anywhere}
+.amador-card h3 a,.amador-equipe-topo a{color:#fff;text-decoration:none}
+.amador-card h3 a:hover,.amador-equipe-topo a:hover{color:#7fdcff}
+.amador-card small a{color:#9fdcff}
+.amador-equipe{display:flex;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #1c2a42}
+.amador-equipe>img{flex:none;object-fit:contain}
+.amador-equipe>div{flex:1;min-width:0}
+.amador-equipe-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;font-weight:700;overflow-wrap:anywhere}
+.amador-equipe .amador-elenco{margin-top:4px}
+:is(.amador-secao,.amador-card) a:focus-visible,.amador-busca:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}

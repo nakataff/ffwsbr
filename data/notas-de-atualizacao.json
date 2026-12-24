@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-24",
   "entries": [
     {
+      "id": "2026-12-24-torneios-amadores",
+      "date": "2026-12-24",
+      "category": "Torneios",
+      "kind": "new",
+      "title": "Torneios amadores nos perfis",
+      "summary": "Campeonatos menores agora têm espaço próprio na página da equipe e do jogador, separados dos títulos oficiais.",
+      "items": [
+        "A seção mostra a colocação, a data e quem jogou junto.",
+        "Em Outros torneios, a aba Amadores reúne os campeonatos registrados, com busca por torneio, equipe ou jogador."
+      ],
+      "url": "/index.html#outros-torneios",
+      "linkLabel": "Ver Outros torneios"
+    },
+    {
       "id": "2026-12-24-soares-soaress",
       "date": "2026-12-24",
       "category": "Jogadores",
