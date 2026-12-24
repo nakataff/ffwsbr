@@ -247,7 +247,8 @@
       "data": "2026-12-20",
       "place": "1º",
       "source": "laff-2026-s2/data.json",
-      "url": "/laff-2026-s2/"
+      "url": "/laff-2026-s2/",
+      "kills": 358
     },
     {
       "torneio": "Copa FF 2026",

@@ -692,19 +692,22 @@
       "torneio": "FFWS BR 2026 S2",
       "data": "2026-10-11",
       "place": "6º",
-      "source": "ffws-br-2026-s2/career-summary.json"
+      "source": "ffws-br-2026-s2/career-summary.json",
+      "kills": 1056
     },
     {
       "torneio": "EWC 2026",
       "data": "2026-07-18",
       "place": "8º",
-      "source": "team-results-2026.json"
+      "source": "team-results-2026.json",
+      "kills": 148
     },
     {
       "torneio": "FFWS BR 2026 S1",
       "data": "2026-05-31",
       "place": "2º",
-      "source": "team-results-2026.json"
+      "source": "team-results-2026.json",
+      "kills": 837
     },
     {
       "data": "2026-04-09",
@@ -793,25 +796,25 @@
     },
     {
       "torneio": "LBFF 8",
-      "data": "",
+      "data": "2022",
       "place": "6º",
       "source": "novos-torneios/lbff-8.json"
     },
     {
       "torneio": "LBFF 7",
-      "data": "",
+      "data": "2022",
       "place": "4º",
       "source": "novos-torneios/lbff-7.json"
     },
     {
       "torneio": "LBFF 6",
-      "data": "",
+      "data": "2021-10-30",
       "place": "7º",
       "source": "novos-torneios/lbff-6.json"
     },
     {
       "torneio": "LBFF 5",
-      "data": "",
+      "data": "2021",
       "place": "11º",
       "source": "novos-torneios/lbff-5.json"
     }

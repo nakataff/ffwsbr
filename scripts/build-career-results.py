@@ -201,6 +201,7 @@ def build():
             detailHref='/index.html?torneio=copa-ff-2026#outros-torneios')
         entry['stages']=[dict(id='overall',label='Classificação final',position=row['position'],finished=copa['finished'],isFinal=True,champion=copa['finished'] and row['position']==1)]
     world=read('ffws-global-2026/stages.json');world_teams={t['id']:t['name'] for t in read('ffws-global-2026/teams.json')['teams']}
+    world_totals={key(t['name']):t['statsByStage'] for t in read('ffws-global-2026/equipes-resumo.json')['teams']}
     for sid,label,field in [('groups','Fase 1','classificatoria'),('last-chance','Repescagem','lastChance'),('final','Grande final','final')]:
         for row in world[field]['rows']:
             entry=edition(row['team'],'ffwsglobalfinals2026','FFWS Global Finals 2026','MUNDIAL',2026,'ffws-global-2026/stages.json',
@@ -209,6 +210,10 @@ def build():
             stage.update(id=sid,label=label,finished=world[field]['finished'],isFinal=sid=='final',
                 champion=sid=='final' and world[field]['finished'] and key(row['team'])==key(world_teams[world['final']['championTeamId']]))
             entry['stages'].append(stage)
+            # Fase 2 has no table of its own, only each team's totals.
+            second=world_totals.get(key(row['team']),{}).get('segundaFase') if sid=='groups' else None
+            if second and world['segundaFase']['finished']:
+                entry['stages'].append(dict({k:second[k] for k in ['points','kills','booyahs','matches']},id='second-phase',label='Fase 2',finished=True,isFinal=False,champion=False))
     # Extension point for reviewed future ZIP imports: normalize once before publishing.
     # No raw HTML, nickname guessing, or archive parsing is performed by the visitor.
     for path in sorted((ROOT/'career-data/events').glob('*.json')):

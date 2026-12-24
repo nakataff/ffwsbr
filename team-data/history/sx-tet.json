@@ -142,7 +142,8 @@
       "torneio": "FFWS BR 2026 S2",
       "data": "2026-10-11",
       "place": "9º",
-      "source": "ffws-br-2026-s2/career-summary.json"
+      "source": "ffws-br-2026-s2/career-summary.json",
+      "kills": 632
     },
     {
       "torneio": "LAFF 2026 S1 (como SX GG)",

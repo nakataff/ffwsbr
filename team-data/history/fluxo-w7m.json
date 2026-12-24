@@ -526,6 +526,12 @@
       "logo": "/ffws-global-2026/Free_Fire_World_Series_2021_icon_allmode.png"
     },
     {
+      "event": "FFWS BR 2024",
+      "type": "Campeão",
+      "source": "novos-torneios/wb-2024.json",
+      "date": "2024"
+    },
+    {
       "event": "Copa GWL Mobile 2023 Stage 3",
       "type": "Campeão",
       "source": "resultados.json",
@@ -540,12 +546,6 @@
       "date": "2021-03-20",
       "tier": "A-Tier",
       "logo": "trofeu.webp"
-    },
-    {
-      "event": "FFWS BR 2024",
-      "type": "Campeão",
-      "source": "novos-torneios/wb-2024.json",
-      "date": ""
     }
   ],
   "results": [
@@ -554,25 +554,29 @@
       "data": "2026-11-28",
       "place": "1º",
       "source": "ffws-global-2026/stages.json",
-      "url": "/ffws-global-2026/final/"
+      "url": "/ffws-global-2026/final/",
+      "kills": 587
     },
     {
       "torneio": "FFWS BR 2026 S2",
       "data": "2026-10-11",
       "place": "1º",
-      "source": "ffws-br-2026-s2/career-summary.json"
+      "source": "ffws-br-2026-s2/career-summary.json",
+      "kills": 962
     },
     {
       "torneio": "EWC 2026",
       "data": "2026-07-18",
       "place": "5º",
-      "source": "team-results-2026.json"
+      "source": "team-results-2026.json",
+      "kills": 159
     },
     {
       "torneio": "FFWS BR 2026 S1",
       "data": "2026-05-31",
       "place": "4º",
-      "source": "team-results-2026.json"
+      "source": "team-results-2026.json",
+      "kills": 859
     },
     {
       "data": "2026-04-09",
@@ -646,7 +650,8 @@
       "data": "2025-11-15",
       "place": "2º",
       "source": "novos-torneios/ffws-2025.json",
-      "url": "/index.html?torneio=ffws-2025#outros-torneios"
+      "url": "/index.html?torneio=ffws-2025#outros-torneios",
+      "kills": 346
     },
     {
       "torneio": "FFWS BR 2025 S2",
@@ -665,56 +670,58 @@
       "data": "2024-11-24",
       "place": "1º",
       "source": "novos-torneios/ffws-2024.json",
-      "url": "/index.html?torneio=ffws-2024#outros-torneios"
+      "url": "/index.html?torneio=ffws-2024#outros-torneios",
+      "kills": 273
+    },
+    {
+      "torneio": "FFWS BR 2024",
+      "data": "2024",
+      "place": "1º",
+      "source": "novos-torneios/wb-2024.json"
+    },
+    {
+      "torneio": "LBFF 9",
+      "data": "2023",
+      "place": "4º",
+      "source": "novos-torneios/lbff-9.json"
+    },
+    {
+      "torneio": "LBFF 8",
+      "data": "2022",
+      "place": "5º",
+      "source": "novos-torneios/lbff-8.json"
+    },
+    {
+      "torneio": "LBFF 7",
+      "data": "2022",
+      "place": "5º",
+      "source": "novos-torneios/lbff-7.json"
+    },
+    {
+      "torneio": "LBFF 6",
+      "data": "2021-10-30",
+      "place": "3º",
+      "source": "novos-torneios/lbff-6.json"
     },
     {
       "torneio": "FFWS 2021 Singapura",
       "data": "2021-05-30",
       "place": "4º",
       "source": "novos-torneios/ffws-2021-singapore.json",
-      "url": "/index.html?torneio=ffws-2021-singapore#outros-torneios"
-    },
-    {
-      "torneio": "LBFF 9",
-      "data": "",
-      "place": "4º",
-      "source": "novos-torneios/lbff-9.json"
-    },
-    {
-      "torneio": "LBFF 8",
-      "data": "",
-      "place": "5º",
-      "source": "novos-torneios/lbff-8.json"
-    },
-    {
-      "torneio": "LBFF 7",
-      "data": "",
-      "place": "5º",
-      "source": "novos-torneios/lbff-7.json"
-    },
-    {
-      "torneio": "LBFF 6",
-      "data": "",
-      "place": "3º",
-      "source": "novos-torneios/lbff-6.json"
-    },
-    {
-      "torneio": "LBFF 5",
-      "data": "",
-      "place": "3º",
-      "source": "novos-torneios/lbff-5.json"
+      "url": "/index.html?torneio=ffws-2021-singapore#outros-torneios",
+      "kills": 30
     },
     {
       "torneio": "LBFF 4",
-      "data": "",
+      "data": "2021-03-20",
       "place": "1º",
       "source": "novos-torneios/lbff-4.json"
     },
     {
-      "torneio": "FFWS BR 2024",
-      "data": "",
-      "place": "1º",
-      "source": "novos-torneios/wb-2024.json"
+      "torneio": "LBFF 5",
+      "data": "2021",
+      "place": "3º",
+      "source": "novos-torneios/lbff-5.json"
     }
   ]
 }

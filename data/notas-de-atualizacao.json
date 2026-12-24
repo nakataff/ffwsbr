@@ -3,6 +3,22 @@
   "updatedAt": "2026-12-24",
   "entries": [
     {
+      "id": "2026-12-24-pagina-da-equipe",
+      "date": "2026-12-24",
+      "category": "Equipes",
+      "kind": "feature",
+      "title": "Página da equipe de cara nova",
+      "summary": "A página da equipe ganhou o mesmo visual das páginas de campeonato e abre direto nos resultados.",
+      "items": [
+        "Resultados logo no começo, do mais recente para o mais antigo, com colocação, abates e link do campeonato.",
+        "1º, 2º e 3º lugar aparecem em ouro, prata e bronze.",
+        "O topo mostra a quantidade de títulos e os três maiores.",
+        "As campanhas abrem no campeonato mais recente da equipe.",
+        "O elenco ficou com um jogador por linha e a comissão técnica aparece uma vez só.",
+        "Os títulos grandes vêm primeiro; os menores ficam em Ver todos."
+      ]
+    },
+    {
       "id": "2026-12-24-padrao-campeonatos",
       "date": "2026-12-24",
       "category": "Campeonatos",
