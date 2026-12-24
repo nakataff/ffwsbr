@@ -42,13 +42,14 @@ test('the champion home renders the actual lineup, MVP, final shortcut and no co
  for(const mobile of [false,true]){
   const w=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://centralfreefire.com.br/',runScripts:'outside-only'}).window;
   try{
+   w.document.querySelector('.home-center-column').insertAdjacentHTML('afterbegin',fs.readFileSync('test/fixtures/home-global-board.html','utf8'));
    const requests=[];w.Date.now=()=>Date.parse('2026-11-28T17:00:00-03:00');w.matchMedia=()=>({matches:mobile,addEventListener(){}});w.setInterval=()=>0;w.setTimeout=()=>0;
    w.fetch=async url=>{requests.push(url);return {ok:true,json:async()=>read('inicio-resumo')}};
    w.eval(fs.readFileSync('js/home-global-finals.js','utf8'));await settle();
    const d=w.document;assert.match(d.querySelector('#home-global-title').textContent,/FLUXO.*CAMPEÃO/);
    assert.equal(d.querySelectorAll('.home-world-athlete').length,4);assert.equal(d.querySelectorAll('.home-world-athlete.is-mvp').length,1);
    assert.match(d.querySelector('.home-world-mvp').textContent,/Bops.*23 abates.*14.889/);
-   assert.equal(d.querySelector('.home-global-final-cta').getAttribute('href'),'/ffws-global-2026/final');
+   assert.equal(d.querySelector('.home-global-shortcut').getAttribute('href'),'/ffws-global-2026/final/');
    assert.equal(d.querySelector('.home-global-countdown').hidden,true);assert.equal(d.querySelector('.home-global-predictions-link'),null);
    assert.equal(requests.length,1);
    assert.equal(d.querySelector('#home-global-classified').parentElement.className.includes(mobile?'home-left-rail':'home-center-column'),true);
@@ -58,6 +59,7 @@ test('the champion home renders the actual lineup, MVP, final shortcut and no co
 test('sidebar uses the Champion Rush official result and keeps final scores separate from earlier phases',async()=>{
  const w=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://centralfreefire.com.br/',runScripts:'outside-only'}).window;
  try{
+  for(const id of ['home-ranking-teams','home-ranking-kills'])w.document.getElementById(id).remove();w.document.querySelector('.home-left-rail').insertAdjacentHTML('afterbegin',fs.readFileSync('test/fixtures/home-global-rankings.html','utf8'));
   Object.defineProperty(w.document,'hidden',{get:()=>false});w.document.querySelector('#home').classList.add('active');w.setInterval=()=>0;
   w.fetch=async()=>({ok:true,json:async()=>read('home-resumo')});w.eval(fs.readFileSync('js/home-global-results.js','utf8'));w.document.dispatchEvent(new w.Event('DOMContentLoaded'));await settle();
   const rows=w.document.querySelectorAll('#home-tbody-teams tr');assert.equal(rows.length,6);
