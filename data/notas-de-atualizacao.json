@@ -7,10 +7,11 @@
       "date": "2026-12-24",
       "category": "Jogadores",
       "kind": "fix",
-      "title": "R7xy com a carreira inteira em uma página",
-      "summary": "Os registros de R7 e R7xy agora aparecem juntos, da LBFF 3 à LAFF 2026 S2.",
+      "title": "Seis jogadores com a carreira inteira em uma página",
+      "summary": "R7xy, xGuto7, Pollux23, GUIFOX7, SOCA e BIELGOD tinham duas páginas cada. Agora a carreira de cada um aparece junta.",
       "items": [
-        "Buscar R7 ou R7xy leva à mesma página, e o endereço antigo continua funcionando.",
+        "Buscar pelo nome antigo ou atual leva à mesma página, e os endereços antigos continuam funcionando.",
+        "A LAFF 2026 S1 do BIELGOD agora mostra a campanha dele pela HAWK GAMING.",
         "Pedro7 e PEDRO.RS deixaram de ser tratados como o mesmo jogador na busca e no Hall da Fama."
       ],
       "url": "/jogador/r7",

@@ -8,7 +8,9 @@ def packed(d):return json.dumps(d,ensure_ascii=False,separators=(',',':'))+'\n'
 def norm(s):return ''.join(c for c in unicodedata.normalize('NFD',s).upper().replace('0','O') if c.isascii() and c.isalnum())
 TEAM={'ALFA34':'ALFA 34','ANTISOCIAL':'ANTISOCIAL TEAM','MG7 E-SPORTS':'MG7 ESPORTS','OUTPLAY':'ANGELS OUTPLAY','VASCO E-SPORTS':'VASCO ESPORTS'}
 # Explicit, edition-scoped corrections: never use fuzzy nickname matching.
-PLAYER={'Yago.exe':'Yago','EricKinng':'Ericking','BYTE33':'BYTE333'}
+PLAYER={'Yago.exe':'Yago','EricKinng':'Ericking','BYTE33':'BYTE333',
+        # Same person under a new nickname, confirmed by the site owner.
+        'xGuto7':'xGUTO','Pollux23':'Pollux7','R7xy':'R7'}
 COLS=['pos','player','team','kills','matches','avgKills','damage','assists','mvps']
 FIELDS=['Jogador','Equipe','Abates','Dano','Assists','Quedas','MVP']
 METRICS=['Abates','Quedas','Dano','Assists','MVP']

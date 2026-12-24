@@ -70,3 +70,17 @@ test('different players with similar names stay separate',()=>{
  const ewc=JSON.parse(read('player-data/ewc-2026-profile-stats.json')).players;
  assert.equal(ewc.nickz.team,'LOUD');assert.equal(ewc.nickz7.team,'Mia Corp');
 });
+
+test('confirmed pairs share one profile and the old address still opens it',()=>{
+ const {build}=require('../js/laff-career-bridge.js'),json=p=>JSON.parse(read(p));
+ const laff=build(...['dados laff/abates.json','laff-2026-s2/data.json','laff-2026-s2/player-identities.json','player-data/routes.json','player-data/aliases.json'].map(json));
+ const pairs={xguto7:['xguto',78],pollux23:['pollux7',79],guifox7:['guifox',53],socax7:['soca',38],bielgod7:['bielgod',34]};
+ for(const [old,[id,kills]] of Object.entries(pairs)){
+  assert.equal(laff.redirects.get(old),id);
+  assert(!players.some(x=>x.id===old),old);
+  assert.deepEqual(players.filter(x=>x.aliases.some(a=>low(a)===old)).map(x=>x.id),[id]);
+  assert.equal(laff.firstById.get(id).abates,kills,old);
+ }
+ // Never merged: confirmed as different people.
+ assert(players.some(x=>x.id==='lobato')&&players.some(x=>x.id==='lobatozk'));
+});

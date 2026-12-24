@@ -571,6 +571,64 @@
         "WB 2025 S1": "ALFA 34",
         "WB 2025 S2": "ALFA 34"
       }
+    },
+    {
+      "canonicalId": "xguto",
+      "redirectIds": [
+        "xguto7"
+      ],
+      "uid": "627599785",
+      "aliases": [
+        "xGuto7",
+        "xGUTO"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "canonicalId": "pollux7",
+      "redirectIds": [
+        "pollux23"
+      ],
+      "uid": "495954970",
+      "aliases": [
+        "Pollux23",
+        "Pollux7"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "canonicalId": "guifox",
+      "redirectIds": [
+        "guifox7"
+      ],
+      "uid": "149569059",
+      "aliases": [
+        "GUIFOX7",
+        "Guifox"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "canonicalId": "soca",
+      "redirectIds": [
+        "socax7"
+      ],
+      "aliases": [
+        "SOCA",
+        "socax7"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "canonicalId": "bielgod",
+      "redirectIds": [
+        "bielgod7"
+      ],
+      "aliases": [
+        "BIELGOD",
+        "BIELGOD7"
+      ],
+      "status": "confirmed"
     }
   ]
 }

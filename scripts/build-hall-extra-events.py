@@ -4,6 +4,8 @@ import argparse,json,unicodedata
 ROOT=Path(__file__).resolve().parents[1]
 def read(p):return json.loads((ROOT/p).read_text())
 def norm(s):return ''.join(c for c in unicodedata.normalize('NFD',s).upper().replace('0','O') if c.isascii() and c.isalnum())
+# Confirmed renames: joined by the old key, shown with the current nickname.
+RENAMED={'xGuto7','Pollux23','R7xy'}
 def build():
     copa=read('novos-torneios/copa-ff-2026.json');ranking=copa['playerRanking'];at={k:i for i,k in enumerate(ranking['cols'])}
     historic=read('lbffData.json');known={norm(n):n for n in historic}
@@ -15,7 +17,7 @@ def build():
         # New participants stay scoped to this event rather than fuzzy-matching an older nickname.
         if key not in known:key='copa2026:'+key
         assert key not in keys,('Ambiguous identity',name);keys.add(key)
-        rows.append([key,known.get(norm(canonical),canonical),r[at['team']],r[at['kills']],r[at['matches']]])
+        rows.append([key,name if name in RENAMED else known.get(norm(canonical),canonical),r[at['team']],r[at['kills']],r[at['matches']]])
     events=[dict(id='copa-ff-2026',family='copa',name='Copa FF 2026',year=2026,coverage=ranking['coverage'],note=ranking['note'],url='index.html?torneio=copa-ff-2026#outros-torneios',rows=rows)]
     # Confirmed Brazilian players/teams in the EWC roster; international homonyms stay separate.
     links={('Trap','LOUD'):'TRAP',('Rigby245','MIBR LOS'):'Rigby245',('MT7','Fluxo w7m'):'MT7',('Yago','MIBR LOS'):'Yago',('Butzin','Fluxo w7m'):'BuTziN',('bzp10','LOUD'):'BZP',('Giuh','Fluxo w7m'):'Giuh',('Nickz7','LOUD'):'NICKZ',('GUAXA7','LOUD'):'GUAXA',('Raone7','MIBR LOS'):'Raone7',('Bops','Fluxo w7m'):'Bops',('General','MIBR LOS'):'General',('mtsexy','MIBR LOS'):'mtsexy'}
