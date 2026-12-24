@@ -533,13 +533,15 @@
       "torneio": "FFWS BR 2026 S2",
       "data": "2026-10-11",
       "place": "11º",
-      "source": "ffws-br-2026-s2/career-summary.json"
+      "source": "ffws-br-2026-s2/career-summary.json",
+      "kills": 967
     },
     {
       "torneio": "FFWS BR 2026 S1",
       "data": "2026-05-31",
       "place": "6º",
-      "source": "team-results-2026.json"
+      "source": "team-results-2026.json",
+      "kills": 687
     },
     {
       "torneio": "Copa FF 2026",
@@ -550,7 +552,7 @@
     },
     {
       "torneio": "LBFF 1",
-      "data": "",
+      "data": "2020",
       "place": "5º",
       "source": "novos-torneios/lbff-1.json"
     }

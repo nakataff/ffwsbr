@@ -13,6 +13,14 @@ def event_id(s):
       'ligabrasileiradefreefire2020seriesastage1':'lbff1','ligabrasileiradefreefire2020seriesastage3':'lbff3'}
     return aliases.get(key(s),key(s))
 
+def edition_date(e,known=''):
+    # Only the year when the day was never confirmed.
+    return e.get('endDate') or known or e.get('finalDate') or str(e.get('year') or '')
+def edition_kills(e):
+    # Whole campaign; a phase without recorded kills would make the total misleading.
+    kills=[s.get('kills') for s in e['stages']]
+    return sum(kills) if kills and all(k is not None for k in kills) else None
+
 def build():
     original=read('team-data/historical-teams.json');manifest=read('career-data/results/manifest.json')
     # New historical world teams are materialized here; no catalogue scan in public pages.
@@ -65,10 +73,9 @@ def build():
             eid=e['id']
             if not stage or not stage.get('finished'):continue
             old=participations.get(eid,{})
-            # Reviewed events may only have the year confirmed; never invent the day.
-            known_date=e.get('endDate') or old.get('date','') or (str(e['year']) if e['source'].startswith('career-data/events/') else '')
+            known_date=edition_date(e,old.get('date',''));kills=edition_kills(e)
             row={'event':e['name'],'year':e['year'],'position':stage.get('position'),'status':'Campeão' if stage.get('champion') else stage['label'],
-                 'date':known_date,'source':e['source'],**({'url':e['detailHref']} if e.get('detailHref') else {})}
+                 'date':known_date,'source':e['source'],**({'url':e['detailHref']} if e.get('detailHref') else {}),**({'kills':kills} if kills is not None else {})}
             participations[eid]=row
             if stage.get('champion'):
                 titles[eid]={**titles.get(eid,{}),'event':e['name'],'type':'Campeão','date':row['date'] or titles.get(eid,{}).get('date',''),'source':e['source']}
@@ -84,7 +91,7 @@ def build():
             for eid,e in events.items():
                 stage=next((s for s in e['stages'] if s.get('isFinal') or s.get('id')=='overall'),None)
                 if stage and stage.get('finished') and stage.get('position'):
-                    results[eid]={'torneio':e['name'],'data':e.get('endDate') or results.get(eid,{}).get('data','') or (str(e['year']) if e['source'].startswith('career-data/events/') else ''),'place':str(stage['position'])+'º','source':e['source'],**({'url':e['detailHref']} if e.get('detailHref') else {})}
+                    results[eid]={'torneio':e['name'],'data':edition_date(e,results.get(eid,{}).get('data','')),'place':str(stage['position'])+'º','source':e['source'],**({'url':e['detailHref']} if e.get('detailHref') else {}),**({'kills':edition_kills(e)} if edition_kills(e) is not None else {})}
             normal['results']=sorted(results.values(),key=lambda r:(r.get('data',''),r.get('torneio','')),reverse=True)
             out[normal_path]=json.dumps(normal,ensure_ascii=False,indent=2)+'\n'
         content=packed(team);file=slug+'-'+hashlib.sha256(content.encode()).hexdigest()[:12]+'.json'

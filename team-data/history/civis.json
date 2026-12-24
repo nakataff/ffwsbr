@@ -198,7 +198,7 @@
     {
       "event": "LAFF 2025 S1",
       "type": "Campeão",
-      "date": "",
+      "date": "2025",
       "source": "laff-2025-s1-finals.json"
     }
   ],
@@ -212,9 +212,10 @@
     },
     {
       "torneio": "LAFF 2025 S1",
-      "data": "",
+      "data": "2025",
       "place": "1º",
-      "source": "laff-2025-s1-finals.json"
+      "source": "laff-2025-s1-finals.json",
+      "kills": 84
     }
   ]
 }

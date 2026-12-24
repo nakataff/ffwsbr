@@ -116,13 +116,15 @@
       "torneio": "FFWS BR 2026 S2",
       "data": "2026-10-11",
       "place": "12º",
-      "source": "ffws-br-2026-s2/career-summary.json"
+      "source": "ffws-br-2026-s2/career-summary.json",
+      "kills": 591
     },
     {
       "torneio": "LAFF 2026 S1",
       "data": "2026",
       "place": "5º",
-      "source": "dados laff/classificacao.json"
+      "source": "dados laff/classificacao.json",
+      "kills": 272
     }
   ]
 }
