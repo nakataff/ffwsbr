@@ -379,3 +379,17 @@ test('player visual cache is isolated by id, expires after 24h and excludes hist
  const dom=new JSDOM('<body></body>',{url:'https://centralfreefire.com.br/jogador/fac',runScripts:'outside-only'}),w=dom.window;
  try{w.eval(fs.readFileSync(require.resolve('../js/career-public.js'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,''));const now=1700000000000,p={id:'fac',name:'Fac',photo:'/fac.webp',managed:true,playerRetired:true,current:[],social:{instagram:'https://instagram.com/example'},tenures:[{secret:'not visual'}],kills:331};w.savePlayerHeroCache('fac',p,now);const cached=w.readPlayerHeroCache('fac',now+1000);assert.equal(cached.photo,'/fac.webp');assert.equal(cached.playerRetired,true);assert.equal(cached.tenures,undefined);assert.equal(cached.kills,undefined);assert.equal(w.readPlayerHeroCache('other',now),null);assert.equal(w.readPlayerHeroCache('fac',now+86400000),null);w.savePlayerHeroCache('fac',{...p,photo:'/new.webp'},now+2000);assert.equal(w.readPlayerHeroCache('fac',now+3000).photo,'/new.webp');for(let i=0;i<50;i++)w.savePlayerHeroCache('p'+i,{...p,id:'p'+i},now+4000+i);assert.equal(Object.keys(JSON.parse(w.localStorage.getItem('cff:player-hero:v1'))).length,40);}finally{w.close();}
 });
+
+test('possible departures publish one rumor card from the roster and a single exit reaches the Mercado by default',async()=>{
+ const f=await fixture();try{
+  for(const id of ['p0','p1']){const p=f.core.publicRead('person',{id}).person;await f.core.admin({uid:'admin',admin:true},{operation:'saveTenure',personId:id,revision:p.revision,nonce:crypto.randomUUID(),tenure:{teamName:'LOUD',role:'player',status:'active',start:{date:'2021-01-19'},end:{}}});}
+  f.$('#career-possible-departure').click();assert(!f.$('[data-release-possible]').hidden);assert(f.$('[data-release-confirmed]').hidden);
+  f.$('#career-release-team-input').value='LOUD';f.$('#career-release-load').click();await waitFor(()=>f.$('[data-release-person="p1"]'));f.$('[data-release-person="p0"]').click();f.$('[data-release-person="p1"]').click();
+  const form=f.$('#career-release-form'),submit=()=>form.dispatchEvent(new f.w.SubmitEvent('submit',{bubbles:true,cancelable:true}));submit();await waitFor(()=>f.$('[data-market-confirm]'));
+  assert.equal(f.core.publicRead('market',{}).entries[0].jogador,'Jogador 00, Jogador 01');assert.equal(f.core.publicRead('person',{id:'p0'}).person.current.length,1);
+  f.$('[data-market-confirm]').click();await waitFor(()=>f.w.document.querySelectorAll('[data-release-tenure]:checked').length===2);f.$('[data-release-close]').click();
+  f.$('[data-career-section="players"]').click();await waitFor(()=>f.$('[data-career-person="p0"]'));f.$('[data-career-person="p0"]').click();await waitFor(()=>f.$('[data-career-release]'));f.$('[data-career-release]').click();submit();
+  await waitFor(()=>/publicada no Mercado/.test(f.$('#career-detail-message')?.textContent||''));assert.match(f.$('.career-timeline').textContent,/Mercado: publicado/);
+  assert.deepEqual(f.core.publicRead('market',{}).entries.map(e=>[e.jogador,e.status]).sort(),[['Jogador 00','fechado'],['Jogador 01','rumor']]);
+ }finally{f.close();}
+});

@@ -175,3 +175,12 @@ Na página admin-carreiras.html, os botões **Chegadas em massa** e **Saídas em
 Testes: functions/test/career-bulk-arrivals.test.cjs e test/career-interfaces.test.cjs. Ambos são executados no workflow de deploy do Worker.
 
 Os lotes de chegadas cadastrados na versão anterior, que geravam um card por pessoa, são agrupados automaticamente por identificador da operação (nonce) na primeira leitura após a atualização do Worker. Os cards individuais anteriores ficam arquivados como excluídos do feed, mas preservados no histórico. Publicações editadas manualmente não são modificadas automaticamente.
+
+## Saídas, possíveis saídas e envio ao Mercado (24/12/2026)
+
+- **Registrar saída** (topo, equipe ou pessoa) encerra o vínculo e, por padrão, publica no Mercado. `releasePerson` aceita `publishMarket`, como `bulkDeparture`. No editor de passagem, mudar um vínculo aberto para Encerrado também marca a publicação.
+- **Possível saída** usa `marketPossibleDepartures`: até 30 pessoas do elenco em um card (`groupType: possible-departure`), com status Rumor, Negociando ou Falta anunciar e destino opcional. Não altera carreira nem elenco. Quando a passagem é encerrada por qualquer caminho, a pessoa sai do card; sem ninguém, o card é excluído. **Confirmar saída** no card abre a saída da equipe com os nomes marcados.
+- A aba Mercado lista as saídas manuais dos últimos 60 dias sem card (`marketPendingDepartures`) e publica as escolhidas (`marketPublishPending`). Na pessoa, cada passagem encerrada mostra a situação no Mercado (`marketExits`, só no admin) ou o botão **Enviar ao Mercado**.
+- Notas e fontes automáticas da importação não vão para os cards de saída.
+- As buscas mostram primeiro o nome exato, depois os que começam com o texto.
+- Ao mudar `team-data/logo-map.json` ou os escudos, rode `python3 scripts/build-career-team-catalog.py` e `node scripts/build-team-logo-catalog.cjs`. Com esses arquivos desatualizados, o deploy do Worker para antes de publicar.

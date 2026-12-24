@@ -18,7 +18,7 @@ module.exports=function directory({rows,sql,pagination,key,text,fail,day,now,fin
   else if(b.availability==='unknown')where.push("COALESCE(json_extract(p.data,'$.availability'),'unknown') NOT IN ('free_agent','retired') AND NOT "+exists(live()));
   if(checks()[b.review])where.push(checks()[b.review]);
   const filter=where.join(' AND '),total=rows('SELECT COUNT(*) AS n FROM career_people p WHERE '+filter,...args)[0].n;
-  const entries=rows('SELECT p.* FROM career_people p WHERE '+filter+' ORDER BY p.norm,p.id LIMIT ? OFFSET ?',...args,limit,offset).map(p=>{const entry=personSummary(p);if(b.review)entry.issues=Object.entries(checks()).filter(([,check])=>rows('SELECT 1 FROM career_people p WHERE p.id=? AND '+check,p.id).length).map(([id])=>id);return entry;});
+  const entries=rows('SELECT p.* FROM career_people p WHERE '+filter+' ORDER BY CASE WHEN p.norm=? THEN 0 WHEN p.norm LIKE ? THEN 1 ELSE 2 END,p.norm,p.id LIMIT ? OFFSET ?',...args,key(text(b.query,100)),key(text(b.query,100))+'%',limit,offset).map(p=>{const entry=personSummary(p);if(b.review)entry.issues=Object.entries(checks()).filter(([,check])=>rows('SELECT 1 FROM career_people p WHERE p.id=? AND '+check,p.id).length).map(([id])=>id);return entry;});
   return {ok:true,entries,total,limit,offset,hasMore:offset+limit<total};
  }
  // Public bounded name/alias search backed by current saved career passages.
@@ -48,7 +48,7 @@ module.exports=function directory({rows,sql,pagination,key,text,fail,day,now,fin
   if(b.roster==='with'||b.roster==='empty')where.push((b.roster==='empty'?'NOT ':'')+`EXISTS(SELECT 1 FROM career_tenures t JOIN career_people p ON p.id=t.person WHERE t.team=tm.id AND ${live()})`);
   if(b.duplicates===true)where.push(duplicate);
   const filter=where.join(' AND '),total=rows('SELECT COUNT(*) AS n FROM career_teams tm WHERE '+filter,...args)[0].n;
-  return {ok:true,entries:rows('SELECT tm.* FROM career_teams tm WHERE '+filter+' ORDER BY tm.norm,tm.id LIMIT ? OFFSET ?',...args,limit,offset).map(row=>({...teamSummary(row),...(b.duplicates===true?{conflicts:conflicts(row.id)}:{})})),total,limit,offset,hasMore:offset+limit<total};
+  return {ok:true,entries:rows('SELECT tm.* FROM career_teams tm WHERE '+filter+' ORDER BY CASE WHEN tm.norm=? THEN 0 WHEN tm.norm LIKE ? THEN 1 ELSE 2 END,tm.norm,tm.id LIMIT ? OFFSET ?',...args,q,q+'%',limit,offset).map(row=>({...teamSummary(row),...(b.duplicates===true?{conflicts:conflicts(row.id)}:{})})),total,limit,offset,hasMore:offset+limit<total};
  }
  function resolve(b){const name=text(b.name,100),team=findTeam(name),normalized=key(name),stem=key(name.replace(/\b(esports?|gaming|team)\b/ig,''));return {ok:true,team:team?{...team,revision:team.revision||1}:null,similar:team?[]:rows('SELECT id,name FROM career_teams WHERE norm LIKE ? OR ? LIKE \'%\'||norm||\'%\' ORDER BY norm LIMIT 5','%'+(stem||normalized)+'%',normalized)};}
  function teamDetail(b){const row=rows('SELECT * FROM career_teams WHERE id=?',findTeam(b.teamId||b.teamName)?.id||'')[0];if(!row)throw fail(404,'Equipe não encontrada.');const team={...teamSummary(row),conflicts:conflicts(row.id)},{limit,offset}=pagination(b),scope=['current','past','moves'].includes(b.scope)?b.scope:'current';

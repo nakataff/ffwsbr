@@ -282,3 +282,23 @@
 .career-profile-socials img{width:29px;height:29px;object-fit:contain;transition:opacity .15s}
 .career-profile-socials a:hover img{opacity:.75}
 @media(max-width:640px){.career-profile-socials{gap:8px;margin:0 0 3px}.career-profile-socials a,.career-profile-socials a:hover,.career-profile-socials a:focus-visible{flex-basis:34px;width:34px;height:34px}.career-profile-socials img{width:25px;height:25px}}
+
+/* Admin de carreiras: ações principais, filtros recolhidos e saídas para o Mercado. */
+.career-admin .career-summary{padding:0;border:0;background:none;margin:6px 0 0}
+.career-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 4px}
+.career-quick button{display:grid;gap:5px;align-content:start;text-align:left;padding:15px 17px;border:1px solid #2c465e;border-left:4px solid var(--kind);border-radius:12px;background:#0f1e30;color:#e8f1fa;font-family:inherit}
+.career-quick button:hover{background:#152a40;border-color:var(--kind)}
+.career-quick .is-out{--kind:#ff7d8c}.career-quick .is-rumor{--kind:#f2c25c}.career-quick .is-in{--kind:#55d79c}
+.career-quick strong{font-size:15px}.career-quick small{font-size:12px;line-height:1.5;color:#9bb6cc}
+.career-filters{margin:0 0 14px;border:1px solid #263f55;border-radius:9px;padding:0 12px}.career-filters>summary{cursor:pointer;padding:11px 0;font-size:13px;font-weight:600;color:#b9d3e6}.career-filters[open]{padding-bottom:14px}.career-filters #career-filter-count{color:#5be1ff;font-weight:600}
+.career-person-heading .career-person-photo{width:64px;height:64px;flex:none;object-fit:cover;object-position:top;border-radius:12px;border:1px solid #2a4158;background:#102033}.career-person-heading .career-person-photo+div{flex:1;min-width:0}
+.career-admin .career-tenure{padding:15px 17px}.career-admin .career-dates{padding:12px 0 2px}.career-admin .career-row-actions{margin-top:12px;padding-top:12px}.career-admin .career-tenure-head>div{flex:1;min-width:0}
+.career-row-actions .career-send-market{border-color:#1b7f9c;background:#0b4256;color:#c8f4ff}
+.career-release-kind{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:14px 0 18px}.career-release-kind legend{padding:0;margin-bottom:8px;font-size:12px;color:#b4c9dc}
+.career-admin .career-release-kind label{display:flex;gap:10px;align-items:flex-start;padding:13px;border:1px solid #2c465e;border-radius:10px;background:#101f30;cursor:pointer}.career-release-kind label:has(input:checked){border-color:#5be1ff;background:#143146}.career-release-kind input{flex:none;margin:2px 0 0;width:17px;height:17px;min-height:0;accent-color:#60c9df}.career-release-kind span{display:grid;gap:4px}.career-release-kind strong{font-size:14px;color:#e4f1fa}.career-release-kind small{font-size:12px;color:#9bb6cc}
+#career-release [data-release-possible]{margin-bottom:17px}
+.market-pending{margin:18px 0;padding:16px 18px;border:1px solid #6a5930;border-radius:12px;background:#241f14}.market-pending h3{margin:0;color:#f4d68d;font-size:16px}.market-pending-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:12px 0 14px;max-height:300px;overflow:auto}.career-admin .market-pending .career-check{padding:10px 12px;border:1px solid #4d4329;border-radius:9px;background:#1a1811}.market-pending span{display:grid;gap:3px}.market-pending strong{color:#f1e8d3;font-size:14px}.market-pending small{color:#bdae8a;font-size:12px}
+@media(max-width:650px){.career-quick{grid-template-columns:1fr;gap:8px}.career-quick button{padding:12px 14px}.career-release-kind{grid-template-columns:1fr}.career-admin .admin-welcome .career-toolbar{width:100%}.career-admin .admin-welcome .career-toolbar .admin-btn{flex:1}.career-market-row{flex-direction:column}.career-main-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.career-main-tabs button{flex:none}.career-admin .career-catalog{max-height:none}.career-admin #career-person-list{max-height:340px;overflow:auto}.career-admin input:not([type=checkbox]):not([type=radio]),.career-admin select,.career-admin textarea{font-size:16px}.career-detail{scroll-margin-top:10px}}
+#career-release-candidates{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;align-items:start}#career-release-candidates>p{grid-column:1/-1}.career-release-person{margin:0;padding:12px 14px}.career-release-person-head{margin-bottom:4px}.career-admin .career-release-choice{padding:6px 0}
+@media(max-width:900px){.career-person-heading:has(.career-person-photo){flex-direction:row;flex-wrap:wrap;align-items:center}.career-person-heading:has(.career-person-photo)>.career-toolbar{width:100%}}
+@media(max-width:650px){.career-release-person-head{flex-direction:row}}
