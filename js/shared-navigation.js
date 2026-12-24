@@ -3,14 +3,15 @@
   'use strict';
   const routes = (prefix, entries) => entries.map(([label, suffix]) => [label, prefix + suffix]);
   const season = [['Classificatória','classificatoria'],['Segunda fase','segunda-fase'],['Final','final'],['Ranking MVP','mvp'],['Equipes','equipes'],['Datas','datas'],['Seleções da season','selecoes'],['Estatísticas gerais','stats'],['Notas CFF','notas'],['Comparar jogadores','comparar']];
+  const laffSeason = [['Classificatória','classificacao'],['Repescagem','repescagem'],['Final','final'],['Ranking MVP','laff-mvp'],['Equipes','laff-equipes'],['Datas','laff-datas'],['Seleções','laff-selecoes'],['Estatísticas gerais','laff-stats']];
   const worldPages = routes('ffws-global-2026-',[['Início','inicio'],['Formato','formato'],['Knockout • Fase 1','classificatoria'],['Knockout • Fase 2','segunda-fase'],['Repescagem','last-chance'],['Grande Final','final'],['Jogadores','jogadores'],...season.slice(3)]);
   const groups = [
     ['brasil','Torneios Brasil',[
       ['s2','WB 2026 S2',[['Início','ffws-br-s2-inicio'],...routes('ffws-br-s2-',season),['Raio-X da S2','/ffws-br-s2/stats/raio-x/']]],
       ['s1','WB 2026 S1',routes('/ffws-br-s1.html#',[['Classificatória','tabela'],['Final','final'],['Ranking MVP','mvp'],['Equipes','equipes'],['Datas','datas'],['Seleções da season','selecao-da-semana'],['Estatísticas gerais','stats'],['Notas CFF','notas-cff'],['Comparar jogadores','comparar-1v1']])],
-      ['laff-s2','LAFF 2026 S2',routes('/laff-2026-s2/#',[['Classificatória','classificacao'],['Ranking MVP','abates'],['Equipes','equipes'],['Datas','datas'],['Seleções','selecoes'],['Estatísticas gerais','stats']])],
-      ['laff','LAFF 2026 S1',routes('/laff-2026-s1/#laff-',season.filter(([,key]) => !['segunda-fase','final','notas','comparar'].includes(key)))],
-      ['s25','WB 2025 S2',routes('ffws-br-2025-s2-',season.filter(([,key]) => key !== 'segunda-fase').concat([['Contra Squad','contra-squad']]))]
+      ['laff-s2','LAFF 2026 S2',routes('/laff-2026-s2/#',laffSeason)],
+      ['laff','LAFF 2026 S1',routes('/laff-2026-s1/#',laffSeason)],
+      ['s25','WB 2025 S2',[...routes('/index.html?torneio=wb-2025-s2&aba=',[['Classificatória','standings#outros-torneios'],['Contra Squad','clash#outros-torneios'],['Final','final#outros-torneios']]),...routes('ffws-br-2025-s2-',season.slice(3))]]
     ]],
     ['internacional','Torneios internacionais',[
       ['global26','FFWS Global Finals 2026',worldPages],
@@ -173,6 +174,7 @@
   }
   function setActive(page) {
     showTrail(page);
+    window.CFFCampeonato?.update(page);
     document.querySelectorAll('.cff-unified-menu').forEach(root => {
       root.querySelectorAll('[data-cff-route]').forEach(a => {
         const route=a.dataset.cffRoute,isWorld=route.startsWith('ffws-global-2026-');

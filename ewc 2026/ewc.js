@@ -536,7 +536,7 @@
           <td class="ewc-rank">${Number(row.position) || '—'}</td>
           ${teamCell(row.team)}
           ${settings.origin ? `<td class="ewc-hide-mobile">Grupo ${escapeHtml(row.group || '—')}</td>` : ''}
-          <td>${metric(row.points, hasMatches)}</td><td>${metric(row.booyahs, hasMatches)}</td><td>${metric(row.kills, hasMatches)}</td>
+          <td class="ewc-points">${metric(row.points, hasMatches)}</td><td>${metric(row.booyahs, hasMatches)}</td><td>${metric(row.kills, hasMatches)}</td>
           <td class="ewc-hide-mobile">${metric(row.placementPoints, hasMatches)}</td><td class="ewc-hide-mobile">${metric(row.matches, hasMatches)}</td>
           ${settings.status ? `<td>${tableStatus(row)}</td>` : ''}
         </tr>`;

@@ -286,6 +286,17 @@ aba está em `js/site-shell-fast.min.js` e usa arquivos estáticos.
 | `ewc 2026/` | EWC 2026: tabelas, abates, equipes, calendário e perfis. O diretório tem espaço no nome |
 | `dados laff/` | Dados das competições LAFF; conferir a edição no próprio arquivo |
 
+### Topo único das páginas de campeonato
+
+`js/campeonato-topo.js` e `css/campeonato-topo.css` montam o mesmo topo em LAFF, WB,
+FFWS Global Finals, EWC e nos arquivos de LBFF e Copa FF: edições, datas, pódio e abas
+na mesma ordem. As abas e a ordem das edições ficam no início do JS; para uma edição
+nova, inclua o id em `families` e as seções em `pages`. Datas e pódio vêm de
+`js/campeonatos-dados.js`, gerado por `node scripts/build-campeonatos.cjs` a partir
+dos resultados de cada torneio (roda também em `scripts/atualizar-resultados.sh`).
+`shared-navigation.js` avisa a troca de página. Os títulos antigos de cada seção são
+apenas compactados por CSS quando `body.camp-ativo` está presente.
+
 ### Páginas das edições LAFF 2026
 As páginas públicas são `/laff-2026-s1/` e `/laff-2026-s2/`. Elas compartilham a apresentação em `css/laff-season.css`. A S1 usa o acervo de `dados laff/` e preserva os links antigos da home. A S2 lê exclusivamente `laff-2026-s2/data.json`.
 
