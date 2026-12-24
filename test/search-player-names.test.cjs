@@ -84,3 +84,10 @@ test('confirmed pairs share one profile and the old address still opens it',()=>
  // Never merged: confirmed as different people.
  assert(players.some(x=>x.id==='lobato')&&players.some(x=>x.id==='lobatozk'));
 });
+
+test('INTZ belongs to Soaress, not to SOARES, who is a different player',()=>{
+ const people=JSON.parse(read('player-data/passagens.json')).players,teams=id=>people[id].history.map(x=>x.team);
+ assert.deepEqual(teams('soares'),['AXS FUSION','CIVIS']);assert.deepEqual(teams('soaress'),['INTZ']);
+ const intz=JSON.parse(read('team-data/history/intz.json')).history.players;
+ assert(!intz.some(x=>x.id==='soares'));assert.equal(intz.find(x=>x.id==='soaress').kills,8);
+});

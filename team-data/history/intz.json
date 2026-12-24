@@ -418,20 +418,18 @@
         "passageOrder": 1
       },
       {
-        "id": "soares",
-        "name": "SOARES",
-        "photo": "soares.webp",
-        "currentTeam": "CIVIS",
+        "id": "soaress",
+        "name": "Soaress",
+        "photo": "silhueta.webp",
+        "currentTeam": "INTZ",
         "isCurrent": false,
         "hasProfile": true,
         "cargo": "Jogador",
-        "kills": 272,
-        "matches": 256,
-        "avg": 1.06,
+        "kills": 8,
+        "matches": 12,
+        "avg": 0.67,
         "editions": [
-          "WB 2025 S2",
-          "WB 2026 S1",
-          "WB 2026 S2"
+          "LBFF 1"
         ],
         "passageOrder": 1
       },
