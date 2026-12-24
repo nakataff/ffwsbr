@@ -23,7 +23,7 @@ test('all 24 canonical assets exist, have WebP signatures and stay under 250 KB 
  const teams=JSON.parse(fs.readFileSync('ffws-global-2026/teams.json')).teams;assert.equal(teams.length,24);let total=0;const paths=new Set();
  for(const t of teams){assert.equal(t.logoPending,false);assert(t.logo.startsWith('home-assets/teams/global/'));paths.add(t.logo);const data=fs.readFileSync(t.logo);assert.equal(data.toString('ascii',8,12),'WEBP');total+=data.length}
  assert.equal(paths.size,24);assert(total<250000);
- const html=fs.readFileSync('index.html','utf8');assert(!html.includes('Logo pendente'));assert.equal((html.match(/data-cff-global-team-logo=/g)||[]).length,24);
+ const html=fs.readFileSync('test/fixtures/home-global-board.html','utf8');assert(!html.includes('Logo pendente'));assert.equal((html.match(/data-cff-global-team-logo=/g)||[]).length,24);
 });
 test('Mundial render ignores stale pending flags and never selects the player photo',()=>{
  const roots=new Map(),doc={readyState:'loading',addEventListener(){},getElementById(id){if(!roots.has(id))roots.set(id,{innerHTML:'',dataset:{},classList:{contains(){return false}},querySelector(){return null},querySelectorAll(){return []}});return roots.get(id)},querySelector(){return null},querySelectorAll(){return []}};

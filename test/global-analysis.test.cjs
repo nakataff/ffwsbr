@@ -2,13 +2,21 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {test}=require('node:test');
+const {registerHooks}=require('node:module');
+const {pathToFileURL}=require('node:url');
 const {JSDOM}=require('jsdom');
+
+// The browser resolves "/js/..." from the site root; Node needs the repository root.
+const root=pathToFileURL(process.cwd()+'/');
+registerHooks({resolve:(specifier,context,next)=>next(specifier.startsWith('/js/')?new URL('.'+specifier,root).href:specifier,context)});
 
 const base='../ffws-global-2026/stats/raio-x/';
 const summary=require(base+'resumo.json');
 const page=new URL(base,'file://'+__filename);
 const script=fs.readFileSync(new URL('raio-x.mjs',page),'utf8');
 const html=fs.readFileSync(new URL('index.html',page),'utf8');
+const staticImport=/^import (\{[^}]+\}) from '([^']+)';$/gm;
+const staticModules=()=>Promise.all([...script.matchAll(staticImport)].map(async([,,path])=>[path,await import(path.startsWith('/')?path:base+path.slice(2))])).then(Object.fromEntries);
 
 test('record cohorts require complete rounds with the same number of drops and do not treat missing data as zero',async()=>{
  const {comparison}=await import(base+'raio-x.mjs');
@@ -30,17 +38,18 @@ async function openPage(t,search=''){
  const dom=new JSDOM(html,{url:'https://centralfreefire.com.br/ffws-global-2026/stats/raio-x/'+search,runScripts:'outside-only'});
  t.after(()=>dom.window.close());
  const {window}=dom,{document}=window;
- window.fetch=async url=>({ok:true,json:async()=>String(url).includes('/inicio-resumo.json')?require('../ffws-global-2026/inicio-resumo.json'):String(url).includes('projecao.json')?require(base+'projecao.json'):summary});
+ window.fetch=async url=>({ok:true,json:async()=>String(url).includes('/inicio-resumo.json')?require('../ffws-global-2026/inicio-resumo.json'):String(url).includes('projecao.json')?require(base+'projecao.json'):structuredClone(summary)}); // The page adds its overall phase in place.
  window.loadProjectionModule=()=>import(base+'projecao.mjs');
  window.loadBetweenModule=()=>import(base+'entre-fases.mjs');
  window.loadPanoramaModule=()=>import(base+'panorama.mjs');
- window.eval(script.replace('export function comparison','function comparison').replaceAll('import.meta.url','location.href').replace("import('./projecao.mjs?v=5')",'window.loadProjectionModule()').replace("import('./entre-fases.mjs?v=3')",'window.loadBetweenModule()').replace("import('./panorama.mjs?v=20261129-rxpanorama-v1')",'window.loadPanoramaModule()'));
+ window.staticModules=await staticModules();
+ window.eval(script.replace(staticImport,"const $1=window.staticModules['$2'];").replace('export function comparison','function comparison').replaceAll('import.meta.url','location.href').replace("import('./projecao.mjs?v=5')",'window.loadProjectionModule()').replace("import('./entre-fases.mjs?v=3')",'window.loadBetweenModule()').replace("import('./panorama.mjs?v=20261129-rxpanorama-v1')",'window.loadPanoramaModule()'));
  await new Promise(resolve=>setImmediate(resolve));
  return {window,document};
 }
 
-test('Raio-X opens in Campanha and keeps player or team when moving between the three views',async t=>{
- const {window,document}=await openPage(t);
+test('Campanha link keeps player or team when moving between the three views',async t=>{
+ const {window,document}=await openPage(t,'?visao=media&fase=classificatoria');
  const headline=()=>document.querySelector('h1').textContent;
  const param=key=>new URLSearchParams(window.location.search).get(key);
  const metric=()=>document.getElementById('rx-metric');
@@ -75,11 +84,15 @@ test('Raio-X opens in Campanha and keeps player or team when moving between the 
  assert.match(document.querySelector('.rx-evolution p').textContent,/Assistências por queda/);
 
  type('los');
+ assert.equal(document.querySelector('[role="option"]'),null); // Search follows the selected participant type.
+ const kind=document.querySelector('select[name="tipo"]');
+ select(kind,'teams');
+ type('los');
  assert.match(document.querySelector('[role="option"]').textContent,/LOSEquipe/);
  keyboard(search,'ArrowDown');
  assert.equal(search.getAttribute('aria-activedescendant'),'rx-search-results-0');
  keyboard(search,'Enter');
- assert.equal(param('tipo'),'teams');
+ assert.equal(param('tipo'),'equipes');
  assert.equal(param('id'),'los');
  assert.equal(param('visao'),'evolucao');
  assert.equal(search.getAttribute('aria-expanded'),'false');
@@ -88,12 +101,13 @@ test('Raio-X opens in Campanha and keeps player or team when moving between the 
  assert.match(headline(),/LOS fez 135 pontos em 6 quedas/);
  assert.equal(param('rodada'),'5');
  assert.match(document.querySelector('#rx-detail-title').textContent,/Queda a queda/);
+ select(kind,'players');
  type('RÍGBY');
  const result=document.querySelector('[role="option"]');
  assert.match(result.textContent,/RIGBY/);
  result.click();
  assert.match(headline(),/RIGBY fez 30 abates em 6 quedas/);
- assert.equal(param('tipo'),'players');
+ assert.equal(param('tipo'),null); // Players are the default and stay out of the URL.
  document.querySelectorAll('.rx-ranking button')[2].click();
  assert.match(window.location.search,/rodada=\d+/);
  assert.equal(document.activeElement.dataset.row,param('id'));
@@ -113,7 +127,7 @@ test('Raio-X opens in Campanha and keeps player or team when moving between the 
   assert.match(document.querySelector('.rx-empty').textContent,/ainda não tem dados/);
   type('Rigby');
   keyboard(search,'Enter');
-  assert.equal(param('fase'),'classificatoria');
+  assert.equal(param('fase'),'f1');
   assert.equal(param('id'),'los-rigby');
  }
  toggle.click();
@@ -125,7 +139,7 @@ test('Raio-X opens in Campanha and keeps player or team when moving between the 
 });
 
 test('Evolução searches and compares up to four participants round by round',async t=>{
- const {window,document}=await openPage(t,'?visao=evolucao&id=loud-trap');
+ const {window,document}=await openPage(t,'?visao=evolucao&fase=classificatoria&id=loud-trap');
  const get=id=>document.getElementById(id);
  const select=(id,value)=>{
   get(id).value=value;
@@ -176,7 +190,7 @@ test('Evolução searches and compares up to four participants round by round',a
  assert.equal(get('rx-compare').disabled,false);
  assert.equal(document.activeElement,get('rx-compare'));
 
- const teams=await openPage(t,'?visao=evolucao&tipo=teams&id=loud&comparar=los');
+ const teams=await openPage(t,'?visao=evolucao&fase=classificatoria&tipo=teams&id=loud&comparar=los');
  assert.match(teams.document.querySelector('.rx-legend-phase').textContent,/12,33 por queda/);
  assert.ok(teams.document.querySelector('[data-remove-compare="los"]'));
  assert.match(teams.document.querySelector('.rx-legend-other').textContent,/LOS · média de 17,67 por queda/);
@@ -324,19 +338,19 @@ test('published forecasts are immutable; review identifies every pick and trajec
 });
 
 test('Entre fases deep link reuses the existing summary, switches teams and keeps a shareable URL',async t=>{
- const {window,document}=await openPage(t,'?visao=fases&id=los');
+ const {window,document}=await openPage(t,'?visao=fases&tipo=equipes&id=los');
  for(let i=0;i<30&&!document.querySelector('#rx-between-team');i++)await new Promise(resolve=>setTimeout(resolve,10));
  assert.equal(document.querySelector('[data-view="fases"]').getAttribute('aria-selected'),'true');
  assert.equal(document.querySelector('#rx-between-team').value,'los');
- assert(document.querySelector('.rx-search').hidden);assert.match(document.querySelector('h2').textContent,/LOS/);
+ assert(document.querySelector('.rx-search').hidden);assert.match(document.querySelector('.rx-between-team').textContent,/LOS/);
  const select=document.querySelector('#rx-between-team');select.value='gundynasty';select.dispatchEvent(new window.Event('change'));
  assert.equal(new URL(window.location.href).searchParams.get('id'),'gundynasty');
- assert.equal(document.activeElement.id,'rx-between-team');assert.match(document.querySelector('h2').textContent,/GunDynasty/);
+ assert.equal(document.activeElement.id,'rx-between-team');assert.match(document.querySelector('.rx-between-team').textContent,/GunDynasty/);
  document.querySelector('[data-view="media"]').click();assert.equal(document.querySelector('.rx-search').hidden,false);
 });
 
 test('Entre fases shares the day cut and normalizes it when a team did not play that day',async t=>{
- const {window,document}=await openPage(t,'?visao=fases&id=fx&dia=2');
+ const {window,document}=await openPage(t,'?visao=fases&tipo=equipes&id=fx&dia=2');
  for(let i=0;i<30&&!document.querySelector('#rx-between-day');i++)await new Promise(resolve=>setTimeout(resolve,10));
  assert.equal(document.querySelector('#rx-between-day').value,'2');assert.match(document.querySelector('.rx-between-team').textContent,/106 pontos/);
  const day=document.querySelector('#rx-between-day');day.value='1';day.dispatchEvent(new window.Event('change'));
@@ -396,7 +410,10 @@ test('Last Chance freezes its pre-start forecast, waits for ten drops and review
  assert.equal(container.querySelectorAll('tr.is-finalist').length,4);
  const retrospective=build({data,overview,analysis,previous:{...published,lastChance:null}});
  assert.equal(retrospective.lastChance.basis,'retrospective');
- assert.deepEqual(retrospective.lastChance.forecast,published.lastChance.forecast); // Future Last Chance scores cannot enter training.
+ // Later scores cannot enter training. Compare with the same inputs before those phases,
+ // because individual corrections made after publication may move a rebuilt forecast.
+ const before=structuredClone(summary);before.phases.lastChance.rounds=[];before.phases.final.rounds=[];
+ assert.deepEqual(retrospective.lastChance.forecast,build({data,overview,analysis:before,previous:{...published,lastChance:null}}).lastChance.forecast);
 });
 
 test('Projections opens Last Chance, shares its URL and preserves old Phase 2 links and keyboard focus',async t=>{
@@ -415,7 +432,7 @@ test('Projections opens Last Chance, shares its URL and preserves old Phase 2 li
  assert.equal(document.querySelectorAll('.rx-projection-days').length,0);
  assert.equal(document.querySelector('.rx-projection-method').open,false);
  document.querySelector('[data-projection-stage="segundaFase"]').click();
- assert.equal(params().get('etapa'),'segundaFase');assert.equal(params().get('dia'),'4');
+ assert.equal(params().get('etapa'),null);assert.equal(params().get('dia'),'4'); // Phase 2 is the default stage.
  assert.equal(document.activeElement.dataset.projectionDay,'4');
  document.querySelector('[data-projection-day="2"]').click();
  assert.equal(document.activeElement.dataset.projectionDay,'2');assert.equal(params().get('dia'),'2');
@@ -450,10 +467,11 @@ test('Panorama shows the official champion, full final race, recovered damage an
  const record=document.querySelector('.rx-pan-record [data-pan-go="rodada"]');
  assert(record);
  record.click();
- assert.equal(new URLSearchParams(window.location.search).get('visao'),'rodada');
+ assert.equal(new URLSearchParams(window.location.search).get('visao'),'recordes');
  assert.equal(document.querySelector('[data-view="rodada"]').getAttribute('aria-selected'),'true');
  const banner=document.getElementById('rx-open-panorama');
  banner.click();
- assert.equal(new URLSearchParams(window.location.search).get('visao'),'panorama');
- assert.equal(document.querySelectorAll('.rx-pan-leader-list li').length,6);
+ assert.equal(new URLSearchParams(window.location.search).get('visao'),null); // The banner returns to the default overview.
+ assert.equal(document.querySelector('[data-view="tour-overview"]').getAttribute('aria-selected'),'true');
+ assert.equal(document.activeElement.id,'rx-tab-tour-overview');
 });

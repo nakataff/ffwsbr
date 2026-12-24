@@ -76,7 +76,7 @@ for(const [key,base] of Object.entries(editions)){
    const sort=key=>root.querySelector(`[data-mvp-column="${key}"]`).click();
    const first=()=>root.querySelector('tbody tr');
    const columns=row=>[...row.cells].filter(cell=>!cell.classList.contains('cff-mvp-role-col'));
-   const n=(row,column)=>Number(columns(row)[column].textContent.replace(/\./g,''));
+   const n=(row,column)=>{const [,value,thousands]=columns(row)[column].textContent.trim().match(/^([\d.]+)(k?)$/);return Number(value.replace(/\./g,''))*(thousands?1000:1);};
    const pick=(kind,...values)=>{
     root.querySelector(`[data-mvp-filter="${kind}"]`).click();
     const dialog=root.querySelector('dialog');assert(dialog.open);

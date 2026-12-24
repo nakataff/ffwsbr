@@ -29,6 +29,7 @@ test('the promo strip stays below news and outside both Mundial columns on deskt
     let mobile=false,change;
     x.w.matchMedia=()=>({get matches(){return mobile;},addEventListener:(_,fn)=>change=fn});
     x.w.setInterval=()=>1;x.w.clearInterval=()=>{};
+    x.w.document.querySelector('.home-center-column').insertAdjacentHTML('afterbegin',fs.readFileSync('test/fixtures/home-global-board.html','utf8'));
     vm.runInContext(fs.readFileSync('js/home-global-finals.js','utf8'),x.dom.getInternalVMContext());
     const strip=x.w.document.getElementById('home-promos'),board=x.w.document.getElementById('home-global-classified');
     for(const value of [false,true,false]){
