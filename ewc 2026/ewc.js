@@ -119,8 +119,9 @@
     return `<span class="ewc-flag" role="img" aria-label="${escapeHtml(title)}" title="${escapeHtml(title)}">${emoji}</span>`;
   }
 
-  function roleMarkup(person) {
-    return `<span class="ewc-role"><span class="ewc-role-full">${escapeHtml(person.role || 'JOGADOR')}</span><span class="ewc-role-short">${escapeHtml(person.roleShort || person.role || 'JOG')}</span></span>`;
+  function flagSource(code) {
+    const clean = String(code || '').toLowerCase();
+    return /^[a-z]{2}$/.test(clean) ? `/flag/${clean}.webp` : '';
   }
 
   function teamAliases(team) {
@@ -891,32 +892,31 @@
     </div>`;
   }
 
-  function personButton(person, teamName) {
-    const click = person.staff ? '' : `onclick="openEWCPlayerProfile(${jsString(person.name)}, ${jsString(teamName)})"`;
-    return `<button type="button" class="ewc-person${person.staff ? ' staff' : ''}" ${click}>${flagMarkup(person.country)}<span class="ewc-person-name">${escapeHtml(person.name)}</span>${roleMarkup(person)}</button>`;
+  function participantStats(person, team) {
+    const same = kills.filter(entry => normalize(entry.name) === normalize(person.name));
+    return same.find(entry => teamByName(entry.team) === team) || null;
   }
 
-  function participantCard(team) {
-    const players = (team.players || []).filter(person => !person.staff);
-    const staff = (team.players || []).filter(person => person.staff);
-    const countryFlag = team.countryFlag ? `${BASE}${team.countryFlag}` : '';
-    return `<article class="ewc-participant-card">
-      <button type="button" class="ewc-participant-head" onclick="openEWCTeamProfile(${jsString(team.name)})">
-        <span class="ewc-participant-logo"><img data-team-logo="${escapeHtml(team.name)}" data-team-date="2026-07-15" src="${escapeHtml(resolveLogo(team.name))}" alt="${escapeHtml(team.name)}" onerror="this.onerror=null;this.src='escudo.webp'"></span>
-        <span class="ewc-participant-title"><strong>${escapeHtml(team.name)}</strong><small>${countryFlag ? `<img class="ewc-card-country" src="${escapeHtml(countryFlag)}" alt="">` : ''}${escapeHtml(`${team.countryName ? `${team.countryName} • ` : ''}${team.group ? `Grupo ${team.group} • ` : ''}${team.qualification || 'A confirmar'}`)}</small></span>
-        <span class="ewc-participant-count">${players.length} J</span>
-      </button>
-      <div class="ewc-participant-roster">
-        <div class="ewc-subhead"><span>Jogadores</span><small>${players.length}</small></div>
-        <div class="ewc-people">${players.map(person => personButton(person, team.name)).join('')}</div>
-        ${staff.length ? `<div class="ewc-subhead staff"><span>Staff</span><small>${staff.length}</small></div><div class="ewc-people">${staff.map(person => personButton(person, team.name)).join('')}</div>` : ''}
-      </div>
-    </article>`;
+  function participantTeam(team) {
+    const people = team.players || [];
+    return {
+      name: team.name,
+      logo: resolveLogo(team.name),
+      date: '2026-07-15',
+      sub: [team.countryName, team.group ? `Grupo ${team.group}` : '', team.qualification || 'A confirmar'].filter(Boolean).join(' • '),
+      players: people.filter(person => !person.staff).map(person => {
+        const stats = participantStats(person, team);
+        return { name: person.name, country: person.country, flag: flagSource(person.country), role: person.role, kills: Number(stats?.kills) || 0, matches: Number(stats?.matches) || 0 };
+      }),
+      staff: people.filter(person => person.staff).map(person => ({ name: person.name, role: person.role }))
+    };
   }
 
   function renderTeams() {
     const root = document.getElementById('ewc-equipes-content');
     if (!root) return;
+    window.CFFElencos.on('ewc', { team: openTeamProfile, player: openPlayerProfile });
+    if (!killsLoaded) loadKillsData().then(renderTeams).catch(() => {});
     const currentValue = document.getElementById('ewc-team-search')?.value || '';
     const query = normalize(currentValue);
     const filtered = teams.filter(team => {
@@ -930,7 +930,7 @@
       <section class="ewc-panel"><div class="ewc-panel-inner">
         <div class="ewc-section-head"><div><h2>Equipes participantes</h2><p>Elencos, bandeiras, posições e origem da classificação.</p></div><span class="ewc-updated">${teams.length} equipes</span></div>
         <div class="ewc-tools"><input id="ewc-team-search" class="ewc-search" type="search" placeholder="Buscar time ou jogador..." value="${escapeHtml(currentValue)}" oninput="renderEWCTeams()"></div>
-        ${filtered.length ? `<div class="ewc-participants-grid">${filtered.map(participantCard).join('')}</div>` : '<div class="ewc-empty">Nenhuma equipe encontrada.</div>'}
+        ${filtered.length ? window.CFFElencos.grid(filtered.map(participantTeam), { ctx: 'ewc' }) : '<div class="ewc-empty">Nenhuma equipe encontrada.</div>'}
       </div></section>
     </div>`;
   }

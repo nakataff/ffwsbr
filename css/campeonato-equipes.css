@@ -1,0 +1,37 @@
+/* Quadro de equipes dos campeonatos (js/campeonato-equipes.js). */
+.elenco-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.elenco-card{min-width:0;overflow:hidden;border:1px solid var(--border,#20324a);border-radius:16px;background:rgba(255,255,255,.025);text-align:left}
+.elenco-time{display:flex;align-items:center;gap:13px;width:100%;margin:0;padding:14px;border:0;border-bottom:1px solid var(--border,#20324a);border-radius:0;background:rgba(0,200,255,.025);color:inherit;font-family:inherit;font-size:1rem;text-align:left;text-decoration:none;cursor:pointer}
+.elenco-time>img{flex:0 0 48px;width:48px;height:48px;object-fit:contain}
+.elenco-time>span,.elenco-nome{min-width:0;flex:1}
+.elenco-time strong,.elenco-nome strong{display:block;overflow:hidden;color:#fff;text-overflow:ellipsis;white-space:nowrap}
+.elenco-time small{display:block;margin-top:3px;color:var(--text-muted,#8fa3bd);font-size:.78rem;font-weight:400}
+.elenco-jogador{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:9px 13px;border:0;border-bottom:1px solid rgba(127,153,190,.13);border-radius:0;background:transparent;color:inherit;font-family:inherit;font-size:.95rem;text-align:left;text-decoration:none;cursor:pointer}
+.elenco-jogador:last-child{border-bottom:0}
+.elenco-jogador.reserva{background:rgba(255,255,255,.015)}
+.elenco-jogador.reserva .elenco-nome{opacity:.72}
+.elenco-foto{flex:0 0 42px;width:42px;height:42px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:#080d17;object-fit:cover;object-position:center top}
+.elenco-nome small{display:flex;align-items:center;gap:6px;margin-top:3px;color:#8499b7;font-size:.75rem;font-weight:400}
+.elenco-bandeira{width:18px;height:12px;border-radius:2px;object-fit:cover}
+.elenco-destaque{flex:0 0 auto;padding:4px 8px;border:1px solid rgba(74,168,255,.3);border-radius:999px;background:rgba(74,168,255,.09);color:#7fc8ff;font-size:.62rem;font-weight:900;letter-spacing:.3px;text-transform:uppercase}
+.elenco-comissao{border-top:1px solid var(--border,#20324a);color:#9fb2ca;font-size:.8rem}
+.elenco-comissao summary{padding:11px 14px;cursor:pointer}
+.elenco-comissao p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:8px 14px;border-top:1px solid rgba(127,153,190,.13)}
+.elenco-comissao strong,.elenco-comissao a{color:#e1edf7}
+.elenco-comissao span{text-align:right}
+.elenco-vazio{margin:0;padding:18px;color:var(--text-muted,#8fa3bd);text-align:center}
+.elenco-time:focus-visible,.elenco-jogador:focus-visible{outline:2px solid var(--accent,#00c8ff);outline-offset:-3px}
+@media(hover:hover){.elenco-time:hover,.elenco-jogador:hover{background:rgba(0,200,255,.06)}}
+@media(max-width:900px){.elenco-grade{grid-template-columns:minmax(0,1fr)}}
+/* Mundial 2026: mesmo quadro, com abas de elenco e comissão. */
+.gteams .gteam-card-roster li{gap:12px}
+.gteams .gteam-initial{flex:0 0 42px;width:42px;height:42px;border-radius:10px}
+.gteams .gteam-card-roster li.reserva .elenco-nome{opacity:.72}
+@media(min-width:901px){.gteams .gteams-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gteams .gteam-card-roster .elenco-nome .gteam-flag{margin-right:6px}
+/* Ranking de abates no celular: só o nome curto da equipe, sem repetir. */
+@media(max-width:768px){
+.ot-player-ranking-table tr>:nth-child(3){width:84px!important;min-width:84px!important;max-width:84px!important}
+.ot-player-ranking-table tr>td .ot-team-full{display:none!important}
+.ot-player-ranking-table tr>td .ot-team-short{max-width:80px}
+}
