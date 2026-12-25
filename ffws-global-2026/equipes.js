@@ -34,7 +34,14 @@
   },{once:true}));window.cffRefreshGlobalTeamLogos?.();}
   function rosterLines(t,kind){
     const members=t.players.filter(p=>(p.type==='staff')===(kind==='staff'));
-    return members.length?`<ul class="gteam-card-roster">${members.map(p=>`<li>${flag(p)}<span>${p.id?`<a class="gteam-world-player" href="/ffws-global-2026/jogador?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a>`:esc(p.name)}${kind==='staff'&&p.role?`<small>${esc(p.role)}</small>`:''}</span></li>`).join('')}</ul>`:`<p class="gteam-card-pending">${kind==='staff'?'Comissão técnica a confirmar.':'Elenco a confirmar.'}</p>`;
+    if(!members.length)return `<p class="gteam-card-pending">${kind==='staff'?'Comissão técnica a confirmar.':'Elenco a confirmar.'}</p>`;
+    const name=p=>p.id?`<a class="gteam-world-player" href="/ffws-global-2026/jogador?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a>`:esc(p.name);
+    if(kind==='staff')return `<ul class="gteam-card-roster">${members.map(p=>`<li>${flag(p)}<span>${name(p)}${p.role?`<small>${esc(p.role)}</small>`:''}</span></li>`).join('')}</ul>`;
+    const ranked=window.CFFElencos.rank(members.map(p=>({...p,kills:p.statsByStage?.geral?.kills||0,matches:p.statsByStage?.geral?.matches||0})));
+    return `<ul class="gteam-card-roster">${ranked.map(p=>{
+      const line=[window.CFFElencos.role(p.role)||p.role,p.starter===true?'Titular':p.starter===false?'Reserva':'',p.matches?p.kills+(p.kills===1?' abate':' abates'):''].filter(Boolean).join(' • ');
+      return `<li class="${p.starter===false?'reserva':''}">${portrait(p)}<span class="elenco-nome"><strong>${name(p)}</strong><small>${flag(p)}${esc(line)}</small></span>${p.highlight?'<b class="elenco-destaque">Destaque</b>':''}</li>`;
+    }).join('')}</ul>`;
   }
   function cardTab(card,t,kind){
     cardTabs.set(t.id,kind);

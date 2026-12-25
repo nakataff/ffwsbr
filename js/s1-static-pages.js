@@ -31,7 +31,8 @@
     state.loading = Promise.all([
       getJson('ffws-br-2026-s1/teams.json'),
       getJson('ffws-br-2026-s1/player-meta.json'),
-      getJson('ffws-br-2026-s1/player-stats.json')
+      getJson('ffws-br-2026-s1/player-stats.json'),
+      Promise.resolve(window.cffLoadPlayerPhotoMap?.()).catch(() => null)
     ]).then(([teamsPayload, metaPayload, statsPayload]) => {
       state.teams = Array.isArray(teamsPayload?.teams) ? teamsPayload.teams : [];
       const meta = metaPayload?.players || {};
@@ -72,7 +73,7 @@
   function playerPhoto(player) {
     try {
       const found = window.cffResolvePlayerPhoto?.(player?.name || '', '');
-      if (found) return found;
+      if (found && found !== 'silhueta.webp') return found;
     } catch (_) {}
     const known = {
       BIELGOD:'bielgod.webp',Cauan7:'cauan7.webp',WHISKYx:'whisky.webp',Rojão:'silhueta.webp',Mts007:'mts007.webp',Yann7awp:'yan7.webp',Theus:'theus.webp',wLiu:'wliu.webp',ITAL0$$:'italo.webp',IguiNmvp:'iguin.webp',Lost21:'lost21.webp','Keven7!':'keven.webp','DRADE.11':'drade.webp','SEU PAI':'seu pai.webp',YOKO7:'yoko.webp'
@@ -117,7 +118,7 @@
       await loadData();
       const totalPlayers = new Set(state.teams.flatMap(team => (team.players || []).map(norm))).size;
       const rookies = state.players.filter(player => player.rookie && state.teams.some(team => (team.players || []).some(name => norm(name) === norm(player.name) || player.aliases.some(alias => norm(alias) === norm(name))))).length;
-      root.innerHTML = `<div class="ffws-s2-shell" data-s1-static="equipes"><section class="ffws-s2-hero"><div class="ffws-s2-kicker">WB 2026 S1 • ARQUIVO</div><h1>Equipes</h1><p>As 16 organizações e os elencos finais registrados na temporada.</p></section><section class="ffws-s2-panel"><div class="ffws-s2-panel-inner"><div class="ffws-s2-panel-head"><div><h2>Diretório de Equipes</h2><p>Mesmo visual da WB 2026 S2, com funções, estreantes e jogadores mais utilizados.</p></div><span class="ffws-s2-badge">${totalPlayers} jogadores • ${rookies} estreantes</span></div><div class="ffws-s2-teams-grid ffws-s2-rosters-grid">${state.teams.map(team => {
+      root.innerHTML = `<div class="ffws-s2-shell" data-s1-static="equipes"><section class="ffws-s2-hero"><div class="ffws-s2-kicker">WB 2026 S1 • ARQUIVO</div><h1>Equipes</h1><p>As 16 organizações e os elencos finais registrados na temporada.</p></section><section class="ffws-s2-panel"><div class="ffws-s2-panel-inner"><div class="ffws-s2-panel-head"><div><h2>Diretório de Equipes</h2><p>Confira os elencos, funções e estreantes da temporada.</p></div><span class="ffws-s2-badge">${totalPlayers} jogadores • ${rookies} estreantes</span></div><div class="ffws-s2-teams-grid ffws-s2-rosters-grid">${state.teams.map(team => {
         const roster = rosterFor(team);
         const starters = roster.filter(player => player.starter).length;
         return `<article class="ffws-s2-team-card ffws-s2-team-roster-card" role="button" tabindex="0" data-s1-open-team="${esc(team.name)}"><header class="ffws-s2-team-roster-head"><img loading="lazy" decoding="async" src="${esc(teamLogo(team.name))}" alt="${esc(team.name)}" onerror="this.onerror=null;this.src='escudo.webp'"><div><strong>${esc(team.name)}</strong><small>${esc(team.abbreviation || team.name)} • Brasil • Grupo ${esc(team.group || '—')}</small><small>${starters} titulares • ${Math.max(0,roster.length-starters)} reservas</small></div></header><div class="ffws-s2-roster-list">${roster.map(player => `<button type="button" class="ffws-s2-roster-player${player.starter ? '' : ' reserve'}" data-s1-open-player="${esc(player.id)}"><img class="ffws-s2-roster-player-avatar" loading="lazy" decoding="async" src="${esc(playerPhoto(player))}" alt="${esc(player.name)}" onerror="this.onerror=null;this.src='silhueta.webp'"><span class="ffws-s2-roster-player-main"><strong>${esc(player.name)}</strong><small>${esc(roleLabel(player.role))} • ${player.starter ? 'Titular' : 'Reserva'}</small></span><span class="ffws-s2-roster-badges">${player.rookie ? '<span class="ffws-s2-roster-badge rookie">Estreante</span>' : ''}${player.highlight ? '<span class="ffws-s2-roster-badge highlight">Destaque</span>' : ''}</span></button>`).join('')}</div></article>`;

@@ -298,6 +298,16 @@ dos resultados de cada torneio (roda também em `scripts/atualizar-resultados.sh
 `shared-navigation.js` avisa a troca de página. Os títulos antigos de cada seção são
 apenas compactados por CSS quando `body.camp-ativo` está presente.
 
+`js/campeonato-equipes.js` e `css/campeonato-equipes.css` montam o quadro de equipes (escudo, foto,
+função, titular/reserva, abates e destaque) dos arquivos em Outros torneios, da LAFF e da EWC; o Mundial
+2026 reaproveita as regras dentro dos próprios cartões. A foto vem da edição, depois do mapa por nick e,
+para estrangeiros, de `player-data/fotos-mundial.json` (`node scripts/build-fotos-mundial.cjs [--check]`),
+somente se país ou equipe conferem. Nicks repetidos na edição e os listados em `NOT_THIS_PERSON` ficam sem foto.
+
+`novos-torneios/abates/{edição}.json` guarda o ranking de abates de cada WB/LBFF arquivada, já ligado ao elenco.
+É gerado de `lbffData.json` com `node scripts/build-abates-edicoes.cjs [--check|--verbose]`; rode ao corrigir
+`lbffData.json`, elencos ou aliases. `--verbose` lista quem ficou sem equipe ou sem número; não ligar por palpite.
+
 ### Páginas das edições LAFF 2026
 As páginas públicas são `/laff-2026-s1/` e `/laff-2026-s2/`. Elas compartilham a apresentação em `css/laff-season.css`. A S1 usa o acervo de `dados laff/` e preserva os links antigos da home. A S2 lê exclusivamente `laff-2026-s2/data.json`.
 

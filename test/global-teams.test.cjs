@@ -8,7 +8,7 @@ async function ui({search='',page='equipes',fail=false,snapshot}={}){
  const dom=new JSDOM(['equipes','equipe'].map(p=>`<div class="page ${p===page?'active':''}" id="ffws-global-2026-${p}"><div id="ffws-global-2026-${p}-content"></div></div>`).join(''),{url:'https://centralfreefire.com.br/ffws-global-2026/'+page+search,runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window,calls=[];
  w.navigate=id=>{w.document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));w.history.replaceState(null,'','/ffws-global-2026/'+id.replace('ffws-global-2026-','')+w.location.search);w.CFFGlobalTeams?.boot();};
  w.fetch=async url=>{calls.push(url);return {ok:!fail||calls.length>1,json:async()=>snapshot||read(base+'equipes-resumo.json')};};
- w.eval(fs.readFileSync(base+'equipes.js','utf8'));await settle();
+ w.eval(fs.readFileSync('js/campeonato-equipes.js','utf8'));w.eval(fs.readFileSync(base+'equipes.js','utf8'));await settle();
  return {w,calls,$:s=>w.document.querySelector(s),all:s=>[...w.document.querySelectorAll(s)],click:async s=>{w.document.querySelector(s).click();await settle();},change:async(s,v,event='change')=>{const e=w.document.querySelector(s);e.value=v;e.dispatchEvent(new w.Event(event,{bubbles:true}));await settle();},visit:async id=>{w.history.replaceState(null,'','/ffws-global-2026/equipe?time='+id);w.navigate('ffws-global-2026-equipe');await settle();},close:()=>w.close()};
 }
 test('supplied rosters cover all 24 teams and 120 players without guessed staff or statistics',()=>{

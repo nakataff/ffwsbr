@@ -1,7 +1,22 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "entries": [
+    {
+      "id": "2026-12-25-quadro-de-equipes",
+      "date": "2026-12-25",
+      "category": "Campeonatos",
+      "kind": "improvement",
+      "title": "Equipes com fotos e ranking de abates em todas as edições",
+      "summary": "A aba Equipes agora tem o mesmo quadro em WB, LBFF, LAFF, FFWS Global Finals, EWC e Copa FF, com a foto de cada jogador. O ranking de abates da WB e da LBFF voltou a aparecer.",
+      "items": [
+        "A foto acompanha o jogador, mesmo que ele não esteja mais naquela equipe.",
+        "Onde há números da edição, o quadro mostra abates, titulares, reservas e o destaque de cada equipe.",
+        "As fotos da WB 2026 S1, que apareciam só como silhueta, foram corrigidas."
+      ],
+      "url": "/index.html?torneio=wb-2025-s1#outros-torneios",
+      "linkLabel": "Ver WB 2025 S1"
+    },
     {
       "id": "2026-12-24-torneios-amadores",
       "date": "2026-12-24",

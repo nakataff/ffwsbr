@@ -17,8 +17,8 @@ async function editor({fail=false,failKills=false,shell=false,page="classificato
    if(!['js/team-logo-resolver.min.js','js/player-photo-resolver.min.js','js/laff-pages.js','js/laff.min.js'].includes(path)){node.onerror?.();return result;}
    w.eval(read(path));node.onload?.();
   }return result;};
-  w.eval(read('js/site-shell-fast.min.js'));await w.cffEnsureRoute('laff-'+page);
- }else{w.eval(read('js/player-photo-resolver.min.js'));w.eval(read('js/team-logo-resolver.min.js'));w.eval(read('js/laff-pages.js'));w.eval(read('js/laff.min.js'));}
+  w.eval(read('js/campeonato-equipes.js'));w.eval(read('js/site-shell-fast.min.js'));await w.cffEnsureRoute('laff-'+page);
+ }else{w.eval(read('js/player-photo-resolver.min.js'));w.eval(read('js/campeonato-equipes.js'));w.eval(read('js/team-logo-resolver.min.js'));w.eval(read('js/laff-pages.js'));w.eval(read('js/laff.min.js'));}
  return {w,calls,scripts,errors,online:()=>{offline=false;killsOffline=false},close:()=>w.close()};
 }
 test('LAFF loads lazily after DOM ready, with official standings and no legacy/Sheets/market dependency',async()=>{
@@ -118,7 +118,7 @@ test('S2 reuses S1 views with isolated data, logos and all subpages',async()=>{
  const w=dom.window,calls=[];try{
  w.alert=()=>{};w.scrollTo=()=>{};w.fetch=async url=>{const p=decodeURI(new URL(String(url),w.document.baseURI).pathname).slice(1);calls.push(p);assert(!p.startsWith('dados laff/'),'S1 data leaked into S2 standings');const text=read(p);return {ok:true,text:async()=>text,json:async()=>JSON.parse(text)}};
  await wait(0);
- for(const p of ['js/team-logo-resolver.min.js','js/player-photo-resolver.min.js','js/laff-classificatoria.js','js/laff-s2-data.js','js/laff-season-router.js','js/laff-pages.js','js/laff.min.js'])w.eval(read(p));
+ for(const p of ['js/team-logo-resolver.min.js','js/player-photo-resolver.min.js','js/campeonato-equipes.js','js/laff-classificatoria.js','js/laff-s2-data.js','js/laff-season-router.js','js/laff-pages.js','js/laff.min.js'])w.eval(read(p));
  await w.loadLAFFData();await wait(300);
  const d=w.document,go=async hash=>{w.location.hash=hash;await wait(350)};
  assert.equal(d.querySelectorAll('.laff-participant-card').length,24);
