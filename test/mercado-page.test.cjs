@@ -43,7 +43,7 @@ test('fresh cache avoids a second feed request from the home, and older movement
 });
 test('legacy index links redirect cleanly, hash changes remain compatible and unrelated pages are untouched',()=>{
  for(const pathname of ['/','/index.html']){
-  let destination='',handler;const c={window:{addEventListener:(name,fn)=>handler=fn},location:{pathname,search:'?time=btr',hash:'#mercado',replace:x=>destination=x}};vm.runInNewContext(read('js/root-page-redirects.js'),c);assert.equal(destination,'/mercado.html');assert.equal(c.window.cffRootPageUrl('mercado'),'/mercado.html');destination='';c.location.hash='#hall-da-fama';handler();assert.equal(destination,'');c.location.hash='#mercado';handler();assert.equal(destination,'/mercado.html');
+  let destination='',handler;const c={window:{addEventListener:(name,fn)=>handler=fn},location:{pathname,search:'?time=btr',hash:'#mercado',replace:x=>destination=x}};c.URLSearchParams=URLSearchParams;vm.runInNewContext(read('js/root-page-redirects.js'),c);assert.equal(destination,'/mercado.html');assert.equal(c.window.cffRootPageUrl('mercado'),'/mercado.html');destination='';c.location.hash='#hall-da-fama';handler();assert.equal(destination,'');c.location.hash='#mercado';handler();assert.equal(destination,'/mercado.html');
  }
  const source=read('js/site-shell-fast.min.js');assert(source.includes("if(page==='mercado'){location.href='/mercado.html';return page;}"));assert(source.includes("if(location.hash==='#mercado'){location.replace('/mercado.html');return;}"));
 });

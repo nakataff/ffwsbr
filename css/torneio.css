@@ -1,0 +1,126 @@
+/* Páginas próprias dos torneios (js/torneio.js), no mesmo desenho da WB 2026 S1. */
+.s1fix-shell{display:grid;gap:18px;max-width:1400px;margin:0 auto;padding:4px 0 28px}
+.s1fix-hero{position:relative;overflow:hidden;border:1px solid rgba(0,200,255,.22);border-radius:18px;background:linear-gradient(135deg,rgba(0,200,255,.12),rgba(7,13,24,.92) 45%,rgba(255,255,255,.02));padding:24px}
+.s1fix-hero::after{content:"";position:absolute;right:-90px;top:-130px;width:290px;height:290px;border-radius:50%;background:rgba(0,200,255,.08);filter:blur(2px);pointer-events:none}
+.s1fix-kicker{color:var(--accent,#00c8ff);font-size:.76rem;font-weight:1000;letter-spacing:1.7px;text-transform:uppercase}
+.s1fix-hero h1{position:relative;z-index:1;margin:7px 0 8px;color:#fff;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1;font-weight:1000;text-transform:uppercase}
+.s1fix-hero p{position:relative;z-index:1;margin:0;color:#9eb5ce;font-weight:750;line-height:1.5}
+.s1fix-champion{display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:8px 12px;border:1px solid rgba(255,215,0,.32);border-radius:999px;background:rgba(255,215,0,.08);color:#ffd700;font-weight:1000;font-size:.8rem;text-transform:uppercase}
+.s1fix-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.s1fix-metric{min-width:0;padding:14px;border:1px solid var(--border,rgba(255,255,255,.1));border-radius:13px;background:var(--panel-bg,#0d1420)}
+.s1fix-metric small{display:block;color:#7f93aa;font-size:.67rem;font-weight:950;letter-spacing:1px;text-transform:uppercase}
+.s1fix-metric strong{display:block;margin-top:5px;color:#fff;font-size:1.28rem;font-weight:1000}
+.s1fix-panel{border:1px solid var(--border,rgba(255,255,255,.1));border-radius:16px;background:var(--panel-bg,#0d1420);overflow:hidden}
+.s1fix-panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:18px 18px 12px;border-bottom:1px solid var(--border,rgba(255,255,255,.1))}
+.s1fix-panel-head h2{margin:0;color:#fff;font-size:1.05rem;text-transform:uppercase}
+.s1fix-panel-head span{color:#7f93aa;font-size:.75rem;font-weight:800}
+.s1fix-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 18px;border-bottom:1px solid var(--border,rgba(255,255,255,.1));background:rgba(255,255,255,.018)}
+.s1fix-filter{display:grid;gap:6px;min-width:0}
+.s1fix-filter label{color:#91a7be;font-size:.68rem;font-weight:950;text-transform:uppercase;letter-spacing:.8px}
+.s1fix-filter select{width:100%;min-width:0;height:40px;padding:0 10px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:9px;background:#09111d;color:#fff;font-weight:800;outline:none}
+.s1fix-filter select:focus{border-color:var(--accent,#00c8ff)}
+.s1fix-table-wrap{width:100%;overflow-x:auto}
+.s1fix-table{width:100%;min-width:700px;border-collapse:collapse}
+.s1fix-table th{padding:11px 12px;background:#09111d;color:#76ace0;font-size:.72rem;font-weight:1000;letter-spacing:.6px;text-transform:uppercase;text-align:center;white-space:nowrap}
+.s1fix-table td{padding:11px 12px;border-top:1px solid var(--border,rgba(255,255,255,.08));color:#eef6ff;font-weight:750;text-align:center;white-space:nowrap}
+.s1fix-table tbody tr:hover{background:rgba(0,200,255,.035)}
+.s1fix-rank{width:46px;font-weight:1000!important;color:#8a9eb5!important}
+.s1fix-rank.top{color:var(--accent,#00c8ff)!important}
+.s1fix-team{text-align:left!important}
+.s1fix-team-btn{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;color:#fff;font:inherit;font-weight:950;cursor:pointer;padding:0}
+.s1fix-team-btn:hover{color:var(--accent,#00c8ff)}
+.s1fix-team-btn img{width:28px;height:28px;object-fit:contain;flex:0 0 28px}
+.s1fix-points{color:var(--accent,#00c8ff)!important;font-weight:1000!important}
+.s1fix-status-ewc{box-shadow:inset 4px 0 #3da7ff}.s1fix-status-final{box-shadow:inset 4px 0 #2de879}.s1fix-status-out{box-shadow:inset 4px 0 #ffab40}.s1fix-status-down{box-shadow:inset 4px 0 #ff4c65}
+.s1fix-champion-row{background:linear-gradient(90deg,rgba(255,215,0,.10),rgba(255,215,0,.015))!important;box-shadow:inset 4px 0 #ffd700}
+.s1fix-champion-row .s1fix-rank,.s1fix-champion-row .s1fix-team-btn{color:#ffd700!important}
+.s1fix-badge{display:inline-flex;margin-left:7px;padding:3px 6px;border-radius:999px;font-size:.59rem;font-weight:1000;vertical-align:middle}
+.s1fix-badge.gold{color:#ffd700;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.25)}
+.s1fix-legend{display:flex;flex-wrap:wrap;gap:9px;padding:12px 18px;border-top:1px solid var(--border,rgba(255,255,255,.08));color:#8ea4ba;font-size:.7rem;font-weight:850}
+.s1fix-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}.s1fix-dot.blue{background:#3da7ff}.s1fix-dot.green{background:#2de879}.s1fix-dot.orange{background:#ffab40}.s1fix-dot.red{background:#ff4c65}
+.s1fix-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.s1fix-group{padding:13px;border:1px solid var(--border,rgba(255,255,255,.1));border-radius:12px;background:var(--panel-bg,#0d1420)}
+.s1fix-group h3{margin:0 0 9px;color:var(--accent,#00c8ff);font-size:.8rem;text-transform:uppercase}
+.s1fix-group div{display:grid;gap:5px;color:#dbe9f7;font-size:.78rem;font-weight:800}
+.s1fix-empty{padding:28px;text-align:center;color:#8ea4ba;font-weight:850}
+.s1fix-error{padding:24px;border:1px solid rgba(255,76,101,.3);border-radius:14px;background:rgba(255,76,101,.06);color:#ff97a5;text-align:center;font-weight:850}
+.s1fix-retry{margin-top:12px;padding:8px 12px;border:1px solid rgba(0,200,255,.35);border-radius:8px;background:rgba(0,200,255,.08);color:#fff;font-weight:900;cursor:pointer}
+@media(max-width:800px){.s1fix-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.s1fix-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.s1fix-filters{grid-template-columns:1fr}.s1fix-panel-head{align-items:flex-start;flex-direction:column}.s1fix-table{min-width:560px}.s1fix-table th,.s1fix-table td{padding:9px 8px}.s1fix-hero{padding:19px}}
+@media(max-width:500px){.s1fix-shell{gap:13px}.s1fix-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.s1fix-metric{padding:11px}.s1fix-metric strong{font-size:1.08rem}.s1fix-groups{grid-template-columns:1fr 1fr}.s1fix-group{padding:10px}.s1fix-table{min-width:510px}.s1fix-team-btn img{width:24px;height:24px;flex-basis:24px}.s1fix-team-btn{gap:7px}}
+.tn-pagina{max-width:1360px;margin:0 auto}
+.tn-pagina .s1fix-shell{grid-template-columns:minmax(0,1fr)}
+.tn-pagina .s1fix-team-btn,.tn-pagina .s1fix-group span,.tn-pagina .ffws-s2-team-name{text-transform:uppercase}
+.tn-pagina .s1fix-team-btn{text-decoration:none;text-align:left}
+.tn-pagina .s1fix-panel+.s1fix-panel{margin-top:0}
+.tn-pagina .s1fix-filters{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.tn-pagina .s1fix-table td small{color:#8ea4ba;font-weight:600}
+.tn-rodada{color:#b9cce3!important;font-weight:600!important;font-variant-numeric:tabular-nums}
+.tn-muitas .s1fix-table :is(th,td){padding-inline:8px}
+.tn-muitas .s1fix-table :is(th,td):nth-child(-n+2){position:sticky;z-index:1;background:#0b1220}
+.tn-muitas .s1fix-table :is(th,td):first-child{left:0;width:46px;min-width:46px;box-sizing:border-box}
+.tn-muitas .s1fix-table :is(th,td):nth-child(2){left:46px}
+.tn-muitas .s1fix-table tr>td:first-child{box-shadow:inherit}
+.tn-muitas .s1fix-champion-row>td:nth-child(-n+2){background:#241f14}
+.tn-status-champion{box-shadow:inset 4px 0 #ffd700}
+.s1fix-dot.gold{background:#ffd700}
+.tn-fases{display:flex;flex-wrap:wrap;gap:8px}
+.tn-fases button{padding:9px 14px;border:1px solid #2a3d5a;border-radius:8px;background:#0b1426;color:#b9cce3;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
+.tn-fases button[aria-pressed=true]{border-color:#e6f7ff;background:#e6f7ff;color:#0a1a2c}
+.tn-fases button:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}
+.tn-link{color:#7edfff;font-weight:800;text-decoration:none}.tn-link:hover{text-decoration:underline}
+.tn-premios{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;padding:16px 18px}
+.tn-premio{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border:1px solid #1c2a42;border-radius:12px;background:#0b1324;color:inherit;text-decoration:none}
+a.tn-premio:hover{border-color:#00c8ff}
+.tn-premio>img{flex:none;width:56px;height:56px;border-radius:10px;background:#080d17;object-fit:cover;object-position:center top}
+.tn-premio>img.tn-escudo{object-fit:contain}
+.tn-premio div{min-width:0}
+.tn-premio small{display:block;color:#7fbfff;font-size:.74rem;font-weight:800}
+.tn-premio strong{display:block;margin:2px 0;color:#fff;font-size:1rem;overflow-wrap:anywhere}
+.tn-premio span{display:flex;align-items:center;gap:6px;color:#a9bdd6;font-size:.78rem}
+.tn-premio span img{width:18px;height:18px;object-fit:contain}
+.tn-premio em{display:block;margin-top:3px;color:#8ea4ba;font-size:.74rem;font-style:normal}
+.tn-fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;margin:0}
+.tn-fatos div{padding:14px 18px;border-bottom:1px solid #18233a}
+.tn-fatos dt{color:#8ea4ba;font-size:.76rem;font-weight:700}.tn-fatos dd{margin:4px 0 0;color:#fff;font-weight:700;line-height:1.4}
+.tn-regras{padding:16px 18px;color:#cfdeee;font-size:.95rem;line-height:1.6}
+.tn-regras p{max-width:80ch;margin:0 0 8px}.tn-regras h3{margin:18px 0 6px;color:#fff;font-size:1rem}
+.tn-regras h3:first-child{margin-top:0}
+.tn-notas{margin:0;padding:12px 18px;border-top:1px solid #18233a;color:#8ea4ba;font-size:.84rem;line-height:1.5}
+.tn-notas summary{cursor:pointer;color:#a9bdd6;font-weight:700}
+.tn-dia{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 18px;border-top:1px solid #18233a;color:#dbe9f7;font-size:.92rem}
+.tn-dia time{min-width:3em;color:#00c8ff;font-weight:800}
+.tn-dia>span{min-width:150px}
+.tn-quedas{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.tn-quedas :is(a,b){padding:5px 9px;border:1px solid #2a3d5a;border-radius:7px;color:#b9cce3;font-size:.76rem;font-weight:700;text-decoration:none}
+.tn-quedas a:hover{border-color:#00c8ff;color:#fff}
+.tn-series{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;padding:16px 18px}
+.tn-serie{padding:12px;border:1px solid #1c2a42;border-radius:12px;background:#0b1324}
+.tn-serie p{display:flex;align-items:center;gap:9px;margin:0 0 7px;color:#a9bdd6;font-weight:700}
+.tn-serie p img{width:24px;height:24px;object-fit:contain}.tn-serie p b{margin-left:auto;font-size:1.05rem}
+.tn-serie p.venceu{color:#fff}.tn-serie p.venceu b{color:#00c8ff}
+.tn-serie small{display:block;color:#8ea4ba;font-size:.75rem;line-height:1.5}
+.tn-aviso{margin:0;color:#8ea4ba}
+.tn-subtitulo{margin:22px 0 12px;color:#fff;font-size:1.1rem;font-weight:800}
+.tn-pagina abbr{text-decoration:none;cursor:help}
+.tn-pagina .cff-mvp-filters{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.tn-pagina .elenco-time strong{text-transform:uppercase}
+/* Atalhos das estatísticas completas (WB 2025 S2). */
+[data-cff-torneio] .cff-stats-sticky-row button{flex:none;padding:6px 11px;border:1px solid #2a3d5a;border-radius:999px;background:#0b1426;color:#b9cce3;font:inherit;font-size:.7rem;font-weight:800;cursor:pointer}
+[data-cff-torneio] .cff-stats-sticky-row button:hover{border-color:#00c8ff;color:#fff}
+/* Ranking sem dano nem assistências: cinco colunas de números cabem no celular. */
+.cff-mvp-enxuta .ffws-s2-team-cell{justify-content:flex-start}
+@media(max-width:760px){
+ [data-cff-torneio] main.cff-s1-page{width:100%}
+ .tn-pagina table.s1fix-table{table-layout:auto!important;width:100%;min-width:0!important}
+ .tn-pagina table.s1fix-table :is(th,td){width:auto!important;padding:10px 6px!important}
+ .tn-pagina .s1fix-team{white-space:normal}
+ .tn-pagina .s1fix-team-btn{font-size:.8rem;line-height:1.25}
+ .tn-pagina .s1fix-badge{margin-left:2px}
+ .tn-pagina .s1fix-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tn-pagina .cff-mvp-filters{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+ .tn-muitas .s1fix-team{min-width:118px;max-width:132px}
+ .tn-muitas .s1fix-table :is(th,td):first-child{width:34px!important;min-width:34px}
+ .tn-muitas .s1fix-table :is(th,td):nth-child(2){left:34px}
+ .tn-dia>span{min-width:0}
+}
+.cff-mvp-filters~[hidden]{display:none!important}

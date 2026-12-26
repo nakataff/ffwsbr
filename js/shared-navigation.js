@@ -11,11 +11,11 @@
       ['s1','WB 2026 S1',routes('/ffws-br-s1.html#',[['Classificatória','tabela'],['Final','final'],['Ranking MVP','mvp'],['Equipes','equipes'],['Datas','datas'],['Seleções da season','selecao-da-semana'],['Estatísticas gerais','stats'],['Notas CFF','notas-cff'],['Comparar jogadores','comparar-1v1']])],
       ['laff-s2','LAFF 2026 S2',routes('/laff-2026-s2/#',laffSeason)],
       ['laff','LAFF 2026 S1',routes('/laff-2026-s1/#',laffSeason)],
-      ['s25','WB 2025 S2',[...routes('/index.html?torneio=wb-2025-s2&aba=',[['Classificatória','standings#outros-torneios'],['Contra Squad','clash#outros-torneios'],['Final','final#outros-torneios']]),...routes('ffws-br-2025-s2-',season.slice(3))]]
+      ['s25','WB 2025 S2',routes('/wb-2025-s2/#',[['Classificatória','classificacao'],['Contra Squad','contra-squad'],['Final','final'],...season.slice(3).filter(([,key])=>key!=='selecoes')])]
     ]],
     ['internacional','Torneios internacionais',[
       ['global26','FFWS Global Finals 2026',worldPages],
-      ['ewc','EWC 2026',routes('ewc-',[['Fase de grupos','grupos'],['Repescagem','repescagem'],['Final','final'],['Ranking MVP','mvp'],['Equipes','equipes'],['Estatísticas gerais','stats']])],
+      ['ewc','EWC 2026',routes('/ewc-2026/#',[['Fase de grupos','grupos'],['Repescagem','repescagem'],['Final','final'],['Ranking MVP','mvp'],['Equipes','equipes'],['Estatísticas gerais','stats']])],
       ['sea','FFWS SEA 2026 S1',[['Visão geral','ffws-sea-2026-s1']]],
       ['latam','FFWS LATAM S1',[['Visão geral','ffws-latam-s1']]]
     ]]

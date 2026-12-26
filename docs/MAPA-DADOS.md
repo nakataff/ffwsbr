@@ -298,6 +298,20 @@ dos resultados de cada torneio (roda também em `scripts/atualizar-resultados.sh
 `shared-navigation.js` avisa a troca de página. Os títulos antigos de cada seção são
 apenas compactados por CSS quando `body.camp-ativo` está presente.
 
+### Uma página por torneio
+
+Cada torneio encerrado tem página própria em `/{id}/` (`/lbff-9/`, `/wb-2025-s1/`, `/ffws-2024/`,
+`/copa-ff-2026/`, `/ewc-2026/`...). Todas saem de um só modelo, no desenho da WB 2026 S1:
+`node scripts/build-paginas-torneios.cjs [--check]` gera os HTMLs, `js/torneio.js` desenha as abas lendo
+`novos-torneios/{id}.json` e `css/torneio.css` guarda o visual. Não edite os HTMLs à mão. Para um torneio
+novo: cadastre o JSON e o índice, inclua o id em `families` de `js/campeonato-topo.js`, rode
+`build-campeonatos.cjs` (que decide as abas pelo que o JSON informa) e depois `build-paginas-torneios.cjs`.
+O Ranking MVP usa `js/mvp-ranking.js`, o mesmo das edições de 2026, e esconde colunas e filtros sem dados.
+A WB 2025 S2 e a EWC 2026 acrescentam os próprios módulos (`ffws-br-2025-s2/`, `ewc 2026/`) à mesma página;
+o ranking da WB 2025 S2 usa os abates da temporada inteira, porque o módulo só tem 36 quedas detalhadas.
+Links antigos (`/index.html?torneio=ID&aba=...`, `#ewc-*`, `#ffws-br-2025-s2-*`) são levados à página nova por
+`js/root-page-redirects.js`.
+
 `js/campeonato-equipes.js` e `css/campeonato-equipes.css` montam o quadro de equipes (escudo, foto,
 função, titular/reserva, abates e destaque) dos arquivos em Outros torneios, da LAFF e da EWC; o Mundial
 2026 reaproveita as regras dentro dos próprios cartões. A foto vem da edição, depois do mapa por nick e,

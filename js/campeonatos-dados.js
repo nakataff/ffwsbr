@@ -149,6 +149,28 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "LOUD",
     "logo": "loud 2.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "lbff-3": {
@@ -167,6 +189,36 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "TEAM LIQUID",
     "logo": "tl.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "lbff-4": {
@@ -185,6 +237,36 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "CRUZEIRO ESPORTS",
     "logo": "https://i.postimg.cc/k4P3NFw4/cruzeiro.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "lbff-5": {
@@ -203,6 +285,32 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "FLUXO W7M",
     "logo": "Fluxo 2.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "lbff-6": {
@@ -221,6 +329,36 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "FLUXO W7M",
     "logo": "Fluxo 2.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "lbff-7": {
@@ -239,6 +377,32 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "MAGIC SQUAD",
     "logo": "magic squad.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "lbff-8": {
@@ -257,6 +421,32 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "TSM",
     "logo": "tsm.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "lbff-9": {
@@ -274,6 +464,32 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "KEYD STARS",
     "logo": "keyd.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "wb-2024": {
@@ -292,6 +508,32 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "CORINTHIANS",
     "logo": "sccp.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "wb-2025-s1": {
@@ -312,6 +554,36 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "ALFA 34",
     "logo": "a34.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "wb-2025-s2": {
@@ -332,6 +604,152 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "E1 SPORTS",
     "logo": "E1.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Contra Squad",
+    "contra-squad"
+   ],
+   [
+    "Point Rush",
+    "point-rush"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "showmatch-klaus-2026": {
+  "start": "2026-01-08",
+  "end": "2026-01-08",
+  "year": 2026,
+  "teams": 12,
+  "podium": [
+   {
+    "name": "LOUD",
+    "logo": "loud 2.webp"
+   },
+   {
+    "name": "FLUXO W7M",
+    "logo": "Fluxo 2.webp"
+   },
+   {
+    "name": "SEKWY M"
+   }
+  ],
+  "tabs": [
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ]
+  ]
+ },
+ "showmatch-yuta-2026": {
+  "start": "2026-01-16",
+  "end": "2026-01-16",
+  "year": 2026,
+  "teams": 12,
+  "podium": [
+   {
+    "name": "FLUXO W7M",
+    "logo": "Fluxo 2.webp"
+   },
+   {
+    "name": "LOS",
+    "logo": "Los.webp"
+   },
+   {
+    "name": "E1 SPORTS",
+    "logo": "E1.webp"
+   }
+  ],
+  "tabs": [
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "showmatch-amoras-2026": {
+  "start": "2026-01-21",
+  "end": "2026-01-21",
+  "year": 2026,
+  "teams": 12,
+  "podium": [
+   {
+    "name": "LOS",
+    "logo": "Los.webp"
+   },
+   {
+    "name": "LOUD",
+    "logo": "loud 2.webp"
+   },
+   {
+    "name": "FAZE CLAN"
+   }
+  ],
+  "tabs": [
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "ffws-2019": {
@@ -351,6 +769,28 @@ window.CFF_CAMPEONATOS_DADOS={
    {
     "name": "Illuminate Slow TwoK"
    }
+  ],
+  "tabs": [
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "ffws-2021-singapore": {
@@ -370,6 +810,32 @@ window.CFF_CAMPEONATOS_DADOS={
    {
     "name": "Silence"
    }
+  ],
+  "tabs": [
+   [
+    "Play-ins",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "ffws-2022-sentosa": {
@@ -388,6 +854,32 @@ window.CFF_CAMPEONATOS_DADOS={
    {
     "name": "Vasto Mundo"
    }
+  ],
+  "tabs": [
+   [
+    "Play-ins",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "ffws-2022-bangkok": {
@@ -407,6 +899,32 @@ window.CFF_CAMPEONATOS_DADOS={
    {
     "name": "Nigma Galaxy"
    }
+  ],
+  "tabs": [
+   [
+    "Play-ins",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "ffws-2023": {
@@ -427,6 +945,36 @@ window.CFF_CAMPEONATOS_DADOS={
    {
     "name": "CGGG"
    }
+  ],
+  "tabs": [
+   [
+    "Knockout",
+    "classificacao"
+   ],
+   [
+    "Point Rush",
+    "point-rush"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "ffws-2024": {
@@ -447,6 +995,36 @@ window.CFF_CAMPEONATOS_DADOS={
    {
     "name": "Buriram United"
    }
+  ],
+  "tabs": [
+   [
+    "Knockout",
+    "classificacao"
+   ],
+   [
+    "Point Rush",
+    "point-rush"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "ffws-2025": {
@@ -468,6 +1046,36 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "All Gamers Global",
     "logo": "home-assets/teams/global/ag-al.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Knockout",
+    "classificacao"
+   ],
+   [
+    "Contra Squad",
+    "contra-squad"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "copa-ff-2020": {
@@ -489,6 +1097,32 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "RED CANIDS",
     "logo": "red.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "copa-ff-2022": {
@@ -509,6 +1143,32 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "TEAM LIQUID",
     "logo": "tl.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "copa-ff-2023": {
@@ -530,6 +1190,36 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "KEYD STARS",
     "logo": "keyd.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  },
  "copa-ff-2026": {
@@ -549,6 +1239,24 @@ window.CFF_CAMPEONATOS_DADOS={
     "name": "TEAM SOLID",
     "logo": "Team Solid 2.webp"
    }
+  ],
+  "tabs": [
+   [
+    "Ranking MVP",
+    "mvp"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
   ]
  }
 };
