@@ -29,7 +29,8 @@ test('edits, deletion, retries and conflicts',async()=>{
  const edited=await f.save({id,revision:1,name:'Outro nome'});assert.equal(edited.entry.id,id);assert.equal(f.core.publicRead('amateurs',{}).entries[0].name,'Outro nome');
  await assert.rejects(f.save({id,revision:1}),{status:409});await assert.rejects(f.run('amateurDelete',{id,revision:1}),{status:409});
  const version=f.core.publicRead('amateurs',{}).version;
- await f.run('amateurDelete',{id,revision:2});assert.equal(f.core.publicRead('amateurs',{}).entries.length,0);assert(f.core.publicRead('amateurs',{}).version>version);
+ await f.run('amateurDelete',{id,revision:2});assert.equal(f.core.publicRead('amateurs',{}).entries.length,0);assert.notEqual(f.core.publicRead('amateurs',{}).version,version);
+ await assert.rejects(f.save({id,revision:3}),{status:404});await f.run('amateurRestore',{id});assert.equal(f.core.publicRead('amateurs',{}).entries[0].name,'Outro nome');await assert.rejects(f.run('amateurRestore',{id}),{status:404});await f.run('amateurDelete',{id,revision:4});
  assert.equal((await f.save()).entry.id,id+'-2');
 });
 test('invalid records are refused and never written',async()=>{
@@ -43,4 +44,15 @@ test('typed nicks reach the same profile by any saved name, without case or acce
  const f=fixture(),{players}=await f.run('amateurPlayers',{names:['VTEGA','vtrlq','ninguém']});
  assert.deepEqual(players.map(p=>p.matches.map(m=>m.id)),[['vtega'],['vtega'],[]]);assert.equal(players[1].matches[0].name,'Vtega');
  await assert.rejects(f.run('amateurPlayers',{names:[]}),{status:400});
+});
+test('MVP, prize and logo are kept; the MVP must be one of the players',async()=>{
+ const f=fixture(),png='data:image/png;base64,iVBORw0KGgo=',{entry}=await f.save({prize:'R$ 500',logo:png,mvp:{id:'vtega',name:'qualquer'}});
+ assert.deepEqual(entry.mvp,{id:'vtega',name:'Vtega'});assert.equal(entry.prize,'R$ 500');assert.match(entry.logo,/\/careers\/logo\/[a-f0-9-]{36}$/);
+ assert.equal((await f.save({mvp:{id:'',name:'sem perfil'}})).entry.mvp.name,'Sem Perfil');
+ for(const bad of [{mvp:{id:'nick2',name:'Nick2'}},{logo:'javascript:alert(1)'}])await assert.rejects(f.save(bad),{status:400});
+});
+test('the public list is rebuilt only after a change and follows a new nick',async()=>{
+ const f=fixture();await f.save();const first=f.core.publicRead('amateurs',{});assert.equal(f.core.publicRead('amateurs',{}),first);
+ const {person:p}=await f.run('person',{personId:'vtega'});await f.run('savePerson',{personId:p.id,revision:p.revision,name:'Vtega Novo',kind:p.kind,availability:p.availability,aliases:[]});
+ const next=f.core.publicRead('amateurs',{});assert.notEqual(next.version,first.version);assert.equal(next.entries[0].teams[0].players[0].name,'Vtega Novo');
 });

@@ -25,3 +25,9 @@ test('directory searches players and keeps the shared tournament highlighted',as
  await m.mountDirectory(host,{selected:'copa-2026'});assert(host.querySelector('.amador-card.is-selected'));
  const input=host.querySelector('input');input.value='ninguém';input.dispatchEvent(new doc.defaultView.Event('input'));assert.equal(host.querySelectorAll('.amador-card').length,0);
 });
+test('open pages follow a new result without reloading',async()=>{
+ const m=await load(),doc=dom('<main id="player-root"><section id="profile-trophies-section"></section></main>'),root=doc.querySelector('main');
+ await m.mountPerson(root,{id:'novo'});assert.equal(root.querySelector('#player-amateur'),null);
+ const next=structuredClone(DATA);next.version=2;next.entries[0].mvp={id:'novo',name:'Novo'};next.entries[0].teams[0].players.push({id:'novo',name:'Novo'});globalThis.fetch=async()=>({ok:true,json:async()=>next});
+ await m.refresh(true);await new Promise(r=>setTimeout(r,5));assert.match(root.querySelector('#player-amateur').textContent,/MVP do torneio/);
+});

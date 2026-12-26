@@ -245,7 +245,7 @@ export function mountTeamCareer(root,name,{standalone=false}={}){
  if(standalone||!('IntersectionObserver' in window))load();else{const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load();}},{rootMargin:'200px'});observer.observe(panel);}
 }
 
-const amateurs=()=>import('./amateur-tournaments.mjs?v=20261224-amadores-v1').catch(()=>null);
+const amateurs=()=>import('./amateur-tournaments.mjs?v=20261226-amadores-v2').catch(()=>null);
 function setup(){
  const standalone=document.querySelector('#career-public-root');if(standalone){const params=new URLSearchParams(location.search);if(params.get('team'))location.replace(teamHref(params.get('team')));else if(params.get('id'))mountPersonCareer(standalone,{id:params.get('id')},{standalone:true});else if(params.get('name'))mountPersonCareer(standalone,{name:params.get('name')},{standalone:true});else standalone.textContent='Abra uma pessoa ou equipe para consultar o histórico.';return;}
  const specs=[['#player-root','.profile-name','person'],['#player-profile','#pp-name,.cff-player-hero-content h2','person'],['#historical-team-profile','.historical-team-name','team'],['#team-page-root','.cff-team-hero h1','team'],['#team-profile','#tp-name','team']];

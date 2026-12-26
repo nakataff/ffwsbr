@@ -82,14 +82,14 @@ module.exports=function directory({rows,sql,pagination,key,text,fail,day,now,fin
   const priorKeys=new Set([old?.id,old?.name,...old?.aliases||[]].filter(Boolean).map(key));
   for(const alias of [name,...aliasesList]){if(priorKeys.has(key(alias)))continue;if(rows('SELECT team FROM career_team_aliases WHERE alias=? AND team<>? LIMIT 1',key(alias),id).length)throw fail(409,'O nome “'+alias+'” já pertence a outra equipe. Confira os nomes alternativos.');}
   if(!validLogo(logo))throw fail(400,'Use uma imagem PNG/WebP, um caminho do site ou um link HTTPS válido para o escudo.');
-  const storeLogo=value=>{if(!validLogo(value))throw fail(400,'Confira os escudos dos períodos. Use PNG/JPG/WebP, caminho local ou link HTTPS.');if(!value.startsWith('data:'))return value;const imageId=crypto.randomUUID();sql.exec('INSERT INTO career_team_logos VALUES(?,?)',imageId,value);return 'https://cff-camp-notifications.nakataffb4.workers.dev/careers/logo/'+imageId;};
   history=history.map(p=>({...p,logo:storeLogo(p.logo)}));logo=history.length?Identity.select({identityHistory:history},day(now())).logo:storeLogo(logo);
   const next={...(old||{}),id,name,short,state:b.state,logo,identityHistory:history,aliases:aliasesList,pageName:old?.pageName||old?.name||name,metadataManaged:true,revision:(old?(old.revision||1):0)+1,updatedAt:now()};
   sql.exec('INSERT OR REPLACE INTO career_teams VALUES(?,?,?,?)',id,name,key(name),JSON.stringify(next));sql.exec('DELETE FROM career_team_aliases WHERE team=?',id);for(const alias of new Set([id,...aliasesList].map(key).filter(Boolean)))sql.exec('INSERT INTO career_team_aliases VALUES(?,?)',alias,id);
   sql.exec('INSERT INTO career_team_changes VALUES(?,?,?,?,?,?)',crypto.randomUUID(),id,now(),identity.uid,old?JSON.stringify(old):'null',next.revision);sql.exec("UPDATE career_meta SET value=value+1 WHERE id='version'");
   return {ok:true,team:next};
  }
+ function storeLogo(value){if(!validLogo(value))throw fail(400,'Confira os escudos. Use PNG/JPG/WebP, caminho local ou link HTTPS.');if(!value.startsWith('data:'))return value;const imageId=crypto.randomUUID();sql.exec('INSERT INTO career_team_logos VALUES(?,?)',imageId,value);return 'https://cff-camp-notifications.nakataffb4.workers.dev/careers/logo/'+imageId;}
  function validLogo(value){if(value.length>94000)return false;if(/^data:image\/(webp|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(value))return true;if(/^https:\/\//i.test(value)){try{const u=new URL(value);return !!u.hostname&&!u.username&&!u.password;}catch{return false;}}return /^\/?[A-Za-z0-9_ %().\/-]+\.(webp|png|jpe?g)(?:\?[A-Za-z0-9_=&%.-]+)?$/i.test(value)&&!value.startsWith('//')&&!value.split('/').includes('..');}
  function teamHistory(b){const id=findTeam(b.teamId)?.id;if(!id)throw fail(404,'Equipe não encontrada.');return {ok:true,entries:rows('SELECT id,at,after_revision AS revision FROM career_team_changes WHERE team=? ORDER BY at DESC,rowid DESC LIMIT 20',id)};}
- return {search,publicSearch,teams,resolve,teamDetail,reviewSummary,saveTeamProfile,teamHistory,source};
+ return {search,publicSearch,teams,resolve,teamDetail,reviewSummary,saveTeamProfile,storeLogo,teamHistory,source};
 };
