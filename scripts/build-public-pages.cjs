@@ -67,6 +67,9 @@ const paths = ['/', '/mercado.html', '/ffws-br-s1.html', '/tier-constructor.html
   ...tournament('ffws-global-2026', ['inicio','formato','classificatoria','segunda-fase','last-chance',
     'final','jogadores','mvp','equipes','datas','selecoes','stats','notas','comparar']),
   ...tournament('ffws-br-s2', ['inicio','classificatoria','segunda-fase','final','mvp','equipes','datas','stats','selecoes','notas','comparar']),
+  // Páginas próprias dos torneios, geradas por scripts/build-paginas-torneios.cjs.
+  ...fs.readdirSync(root).filter(id => /^(?:wb|lbff|ffws|copa-ff|showmatch|ewc)-/.test(id) && fs.existsSync(path.join(root, id, 'index.html')) &&
+    fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').includes('data-cff-torneio')).sort().map(id => '/' + id + '/'),
   ...fs.readdirSync(path.join(root, 'noticias')).sort().map(id => '/noticias/' + id + '/')
 ];
 for (const route of paths) {

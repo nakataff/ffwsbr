@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-26",
   "entries": [
     {
+      "id": "2026-12-26-pagina-por-torneio",
+      "date": "2026-12-26",
+      "category": "Campeonatos",
+      "kind": "new",
+      "title": "Cada torneio agora tem a própria página",
+      "summary": "WB, LBFF, FFWS, Copa FF, EWC e showmatches antigos ganharam página própria, todas no visual da WB 2026 S1. Os links antigos continuam funcionando.",
+      "items": [
+        "O Ranking MVP mostra o escudo da equipe, ordena pelas colunas e filtra por equipe.",
+        "Classificatória e Final têm filtros por dia, semana, mapa ou queda, conforme os dados de cada edição.",
+        "A aba Premiação reúne os prêmios das equipes e dos jogadores, e a aba Datas traz os dias, os mapas e as transmissões."
+      ],
+      "url": "/lbff-9/#mvp",
+      "linkLabel": "Ver o ranking da LBFF 9"
+    },
+    {
       "id": "2026-12-26-notas-cff-mapa",
       "date": "2026-12-26",
       "category": "Notas CFF",
@@ -27,7 +42,7 @@
         "Onde há números da edição, o quadro mostra abates, titulares, reservas e o destaque de cada equipe.",
         "As fotos da WB 2026 S1, que apareciam só como silhueta, foram corrigidas."
       ],
-      "url": "/index.html?torneio=wb-2025-s1#outros-torneios",
+      "url": "/wb-2025-s1/",
       "linkLabel": "Ver WB 2025 S1"
     },
     {

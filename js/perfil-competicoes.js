@@ -25,9 +25,9 @@ function eventName(value){
  if(p[0]==='copa')return 'Copa FF '+p[2];
  return p[0].toUpperCase()+' '+p[1]+(p[2]?' '+p[2].toUpperCase():'');
 }
-const pages={'wb-2026-s2':'/ffws-br-s2/final','wb-2026-s1':'/ffws-br-s1.html#final','ewc-2026':'/index.html#ewc-final','ffws-2026':'/ffws-global-2026/final/','laff-2026-s2':'/laff-2026-s2/#final','laff-2026-s1':'/laff-2026-s1/#final'};
+const pages={'wb-2026-s2':'/ffws-br-s2/final','wb-2026-s1':'/ffws-br-s1.html#final','ewc-2026':'/ewc-2026/#final','ffws-2026':'/ffws-global-2026/final/','laff-2026-s2':'/laff-2026-s2/#final','laff-2026-s1':'/laff-2026-s1/#final'};
 const archive=new Set(['wb-2025-s2','wb-2025-s1','wb-2024','ffws-2025','ffws-2024','ffws-2023','ffws-2022-bangkok','ffws-2022-sentosa','ffws-2021-singapore','ffws-2019','lbff-9','lbff-8','lbff-7','lbff-6','lbff-5','lbff-4','lbff-3','lbff-1','copa-ff-2026','copa-ff-2023','copa-ff-2022','copa-ff-2020']);
-function eventHref(value){const id=eventId(value).replace(/^(wb-2024)-s[12]$/,'$1');return pages[id]||(archive.has(id)?'/index.html?torneio='+id+'#outros-torneios':'')}
+function eventHref(value){const id=eventId(value).replace(/^(wb-2024)-s[12]$/,'$1');return pages[id]||(archive.has(id)?'/'+id+'/':'')}
 /* Só para ordenar campeonatos sem o dia registrado; esta data nunca aparece na tela. */
 const order={'lbff-1':'2020-03','lbff-3':'2020-11','lbff-4':'2021-03','lbff-5':'2021-07','lbff-6':'2021-10','lbff-7':'2022-04','lbff-8':'2022-10','lbff-9':'2023-08','ffws-2019':'2019-11','ffws-2021-singapore':'2021-05','ffws-2022-sentosa':'2022-05','ffws-2022-bangkok':'2022-11','ffws-2023':'2023-11','ffws-2024':'2024-11','ffws-2025':'2025-11','ffws-2026':'2026-11','wb-2024-s1':'2024-05','wb-2024-s2':'2024-10','wb-2024':'2024-10-31','wb-2025-s1':'2025-06','wb-2025-s2':'2025-10','wb-2026-s1':'2026-05','wb-2026-s2':'2026-10','ewc-2026':'2026-07','laff-2025-s1':'2025-06','laff-2026-s1':'2026-06','laff-2026-s2':'2026-12','copa-ff-2020':'2020-12','copa-ff-2022':'2022-12','copa-ff-2023':'2023-02','copa-ff-2026':'2026-02'};
 const sortDate=(value,date)=>/^\d{4}-\d{2}/.test(date||'')?String(date):order[eventId(value)]||String(date||'');

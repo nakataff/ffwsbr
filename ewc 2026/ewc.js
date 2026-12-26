@@ -1168,7 +1168,7 @@
       return window.openTeamProfile(team.name);
     }
     if (document.querySelector('.page.active')?.id !== 'ewc-team-profile' && typeof window.navigate === 'function') window.navigate('ewc-team-profile');
-    history.replaceState(null, '', `#ewc-team-${slug(team.name)}`);
+    history.replaceState(null, '', `${location.pathname}#ewc-team-${slug(team.name)}`);
     const root = document.getElementById('ewc-team-profile-content');
     if (!root) return;
 

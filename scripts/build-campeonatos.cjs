@@ -39,14 +39,31 @@ const editions={
   'ffws-2026':{start:world.event.startDate,end:world.event.endDate,teams:world.event.teamCount,place:'Bangkok, Tailândia',podium:top3(ordered(world.final.rows).map(t=>t.team))},
   'ewc-2026':{start:ewcDates.startDate,end:ewcDates.endDate,teams:ewcTeams.teams.length,place:ewcDates.location,podium:top3(ordered(ewc.teams).map(t=>t.team))}
 };
+/* Abas de cada torneio de arquivo, sempre na ordem da WB 2026 S1. Só entra o que a edição tem;
+   js/torneio.js desenha cada uma e o topo do campeonato mostra esta mesma lista. */
+function tabsOf(id,data){
+  const list=(data.standings||[]).filter(t=>t.rows?.length),main=list.filter(t=>t.type!=='pointRush'),paid=(data.prizePool?.rows||[]).length>0,awards=data.awards?.rows||data.awards||[];
+  const ranking=data.playerRanking?.rows?.length||data.individualRanking?.rows?.length||fs.existsSync(path.join(root,'novos-torneios/abates/'+id+'.json'));
+  return [
+    main.length&&[data.standingsLabel||(main[0].stageId==='playins'?'Play-ins':'Classificatória'),'classificacao'],
+    data.clashSquad&&['Contra Squad','contra-squad'],
+    list.length>main.length&&['Point Rush','point-rush'],
+    data.final?.rows?.length&&['Final','final'],
+    ranking&&['Ranking MVP','mvp'],
+    data.teams?.items?.length&&['Equipes','equipes'],
+    [...(data.standings||[]),data.final].some(t=>t?.maps?.some(m=>/^\d{4}-/.test(m[2]||'')))&&['Datas','datas'],
+    (paid||awards.length)&&['Premiação','premiacao'],
+    data.format&&['Formato','formato']
+  ].filter(Boolean);
+}
 for(const entry of [...archive.entries,...archive.copaEntries]){
-  if(!/^(wb|lbff|ffws|copa-ff)-/.test(entry.id))continue;
+  if(!/^(wb|lbff|ffws|copa-ff|showmatch)-/.test(entry.id))continue;
   const data=json('novos-torneios/'+entry.id+'.json'),table=data.final||data.standings?.[0];
   const column=table?.cols?.indexOf('team')??-1;
   let names=column>=0?table.rows.slice(0,3).map(r=>r[column]):[];
   if(!names.length){const event=archive.year2026.events.find(e=>e.detailId===entry.id);names=event?[event.winner,event.runnerUp,event.third]:[entry.champion];}
   editions[entry.id]={start:data.startDate||data.date||'',end:data.endDate||data.date||'',year:Number(data.year),teams:entry.teamCount,
-    ...(data.location?{place:data.location.split(' · ')[0]}:{}),podium:top3(names)};
+    ...(data.location?{place:data.location.split(' · ')[0]}:{}),podium:top3(names),tabs:tabsOf(entry.id,data)};
 }
 for(const [id,e] of Object.entries(editions)){
   if(!e.podium.length||e.podium.some(t=>!t.name))throw Error('Pódio ausente em '+id);

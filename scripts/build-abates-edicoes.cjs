@@ -25,7 +25,7 @@ for(const [id,keys] of Object.entries(EDITIONS)){
   claim((s,r)=>onTeam(s,r)&&(loose(r.nick)===loose(s.name)||(Math.min(loose(r.nick).length,loose(s.name).length)>=3&&(loose(r.nick).includes(loose(s.name))||loose(s.name).includes(loose(r.nick))))));
   claim((s,r)=>onTeam(s,r)&&SPELLING[norm(s.name)]===norm(r.nick));
   const rows=stats.sort((a,b)=>b.kills-a.kills||a.matches-b.matches||a.name.localeCompare(b.name,'pt-BR')).map((s,i)=>[i+1,s.row?.nick||s.name.split('|')[0],s.name.split('|')[0],s.row?.team||[...s.teams][0]||'',s.kills,s.matches,s.matches?+(s.kills/s.matches).toFixed(2):null]);
-  const text=JSON.stringify({type:'playerRanking',title:'Ranking de abates • '+edition.name,cols:['pos','player','link','team','kills','matches','avgKills'],rows})+'\n',file=path.join(dir,id+'.json');
+  const text=JSON.stringify({type:'playerRanking',title:'Ranking de abates • '+edition.name,cols:['pos','player','link','team','kills','matches','avgKills'],rows,...(keys.length>1?{stages:keys.map((k,i)=>'Fase '+(i+1)),split:stats.map(s=>keys.map(k=>{const e=data[s.name][k];return e?[+e.k||0,+e.q||0]:null;}))}:{})})+'\n',file=path.join(dir,id+'.json');
   if(process.argv.includes('--check')){if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==text){console.error(id+' desatualizado');failed=true;}}
   else fs.writeFileSync(file,text);
   if(process.argv.includes('--verbose'))console.log(id,rows.length,'| sem equipe:',stats.filter(s=>!s.row).map(s=>s.name+' '+s.kills+'/'+s.matches).join(', '),'| elenco sem número:',[...free].map(r=>r.nick+'@'+r.team).join(', '));
