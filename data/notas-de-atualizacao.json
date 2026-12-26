@@ -1,7 +1,20 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "entries": [
+    {
+      "id": "2026-12-26-notas-cff-mapa",
+      "date": "2026-12-26",
+      "category": "Notas CFF",
+      "kind": "fix",
+      "title": "Filtro de mapa das Notas CFF corrigido",
+      "summary": "Na WB 2026 S1, escolher um mapa travava o ranking de Notas CFF e os outros filtros paravam de responder.",
+      "items": [
+        "O filtro de mapa voltou a funcionar, sozinho ou junto com etapa, equipe, dia e queda."
+      ],
+      "url": "/ffws-br-s1.html#notas-cff",
+      "linkLabel": "Ver Notas CFF da WB 2026 S1"
+    },
     {
       "id": "2026-12-25-quadro-de-equipes",
       "date": "2026-12-25",
