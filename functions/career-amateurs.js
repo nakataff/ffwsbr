@@ -1,21 +1,29 @@
 'use strict';
 // Amateur tournaments: one small row each, outside official titles, results and rankings.
-module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson}){
+module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson,storeLogo}){
  const LIMIT=500;let cached;
  const all=()=>rows('SELECT data FROM career_amateurs').map(r=>JSON.parse(r.data)).filter(e=>!e.deletedAt);
  const newest=(a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt;
  const list=()=>({ok:true,entries:all().sort(newest).map(({updatedBy,...e})=>e)});
+ // Rebuilt only when a tournament, a person or a team changes; names always follow the current records.
  function publicRead(){
-  if(cached&&now()-cached.at<60000)return cached.value;
-  const entries=all().sort(newest),teams={};
-  for(const t of entries.flatMap(e=>e.teams))if(t.teamId&&!teams[t.teamId]){
-   const saved=findTeam(t.teamId);
-   // Every known name of the organization, so its page finds the result after a rename.
-   teams[t.teamId]={name:saved?.name||t.name,pageName:saved?.pageName||saved?.name||t.name,keys:rows('SELECT alias FROM career_team_aliases WHERE team=?',t.teamId).map(r=>r.alias)};
-  }
-  const value={ok:true,version:rows("SELECT value FROM career_meta WHERE id='amateurs'")[0]?.value||0,teams,
-   entries:entries.map(({id,name,date,organizer,link,teams})=>({id,name,date,organizer,link,teams}))};
-  cached={at:now(),value};return value;
+  const meta=Object.fromEntries(rows("SELECT id,value FROM career_meta WHERE id IN ('amateurs','version')").map(r=>[r.id,r.value])),version=(meta.amateurs||0)+'-'+(meta.version||0);
+  if(cached?.version===version)return cached;
+  const teams={},people=new Map();
+  const nick=p=>{
+   if(!p.id)return p;
+   const id=canonicalPerson(p.id);if(!people.has(id))people.set(id,rows('SELECT name FROM career_people WHERE id=?',id)[0]?.name||p.name);
+   return {id,name:people.get(id)};
+  };
+  const entries=all().sort(newest).map(({id,name,date,organizer,link,logo='',prize='',mvp=null,teams:list})=>({id,name,date,organizer,link,logo,prize,mvp:mvp&&nick(mvp),teams:list.map(t=>{
+   if(t.teamId&&!teams[t.teamId]){
+    const saved=findTeam(t.teamId);
+    // Every known name of the organization, so its page finds the result after a rename.
+    teams[t.teamId]={name:saved?.name||t.name,pageName:saved?.pageName||saved?.name||t.name,logo:saved?.logo||'',keys:rows('SELECT alias FROM career_team_aliases WHERE team=?',t.teamId).map(r=>r.alias)};
+   }
+   return {...t,name:teams[t.teamId]?.name||t.name,players:t.players.map(nick)};
+  })}));
+  return cached={ok:true,version,teams,entries};
  }
  // Typed nicks against the names and "outros nicks" already kept in each person's record.
  function matchPlayers(b){
@@ -51,12 +59,14 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
   if(!Array.isArray(b.teams)||!b.teams.length||b.teams.length>20)throw fail(400,'Registre de 1 a 20 equipes.');
   const teams=b.teams.map(cleanTeam).sort((x,y)=>(x.place??100)-(y.place??100));
   if(new Set(teams.map(t=>t.teamId||key(t.name))).size!==teams.length)throw fail(400,'A mesma equipe aparece duas vezes.');
-  const people=teams.flatMap(t=>t.players.map(p=>p.id||'nick:'+p.name.toLowerCase()));
-  if(new Set(people).size!==people.length)throw fail(400,'O mesmo jogador aparece duas vezes.');
+  const people=teams.flatMap(t=>t.players),keys=people.map(p=>p.id||'nick:'+p.name.toLowerCase());
+  if(new Set(keys).size!==keys.length)throw fail(400,'O mesmo jogador aparece duas vezes.');
   const link=text(b.link,1500);
   if(link){let u;try{u=new URL(link);}catch{}if(u?.protocol!=='https:'||u.username||u.password)throw fail(400,'O link precisa começar com https://.');}
+  const mvp=b.mvp?.name?people.find(p=>b.mvp.id?p.id===canonicalPerson(text(b.mvp.id,100)):!p.id&&p.name.toLowerCase()===text(b.mvp.name,60).toLowerCase()):null;
+  if(b.mvp?.name&&!mvp)throw fail(400,'O MVP precisa estar entre os jogadores registrados.');
   if(!old&&rows('SELECT COUNT(*) AS n FROM career_amateurs')[0].n>=LIMIT)throw fail(400,'O limite é de '+LIMIT+' torneios amadores.');
-  const next={id:old?.id||freeId(name,date),name,date,organizer:text(b.organizer,80),link,teams,revision:(old?.revision||0)+1,createdAt:old?.createdAt||now(),updatedAt:now(),updatedBy:identity.uid};
+  const next={id:old?.id||freeId(name,date),name,date,organizer:text(b.organizer,80),link,prize:text(b.prize,60),logo:b.logo?storeLogo(text(b.logo,95000)):'',mvp:mvp||null,teams,revision:(old?.revision||0)+1,createdAt:old?.createdAt||now(),updatedAt:now(),updatedBy:identity.uid};
   store(next);const {updatedBy,...entry}=next;return {ok:true,entry};
  }
  function freeId(name,date){
@@ -70,9 +80,16 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
   if(b.revision!==old.revision)throw fail(409,'Este torneio foi alterado em outra janela. Reabra antes de excluir.');
   store({...old,revision:old.revision+1,deletedAt:now(),updatedBy:identity.uid});return {ok:true,id:old.id};
  }
+ // Undo of a deletion, from the same row.
+ function restore(identity,b){
+  const row=rows('SELECT data FROM career_amateurs WHERE id=?',text(b.id,120))[0],old=row&&JSON.parse(row.data);
+  if(!old?.deletedAt)throw fail(404,'Este torneio não está excluído. Atualize a lista.');
+  const {deletedAt,...rest}=old,next={...rest,revision:old.revision+1,updatedAt:now(),updatedBy:identity.uid};
+  store(next);const {updatedBy,...entry}=next;return {ok:true,entry};
+ }
  function store(entry){
   sql.exec('INSERT OR REPLACE INTO career_amateurs VALUES(?,?)',entry.id,JSON.stringify(entry));
-  sql.exec("INSERT INTO career_meta VALUES('amateurs',1) ON CONFLICT(id) DO UPDATE SET value=value+1");cached=null;
+  sql.exec("INSERT INTO career_meta VALUES('amateurs',1) ON CONFLICT(id) DO UPDATE SET value=value+1");
  }
- return {list,matchPlayers,publicRead,save,remove};
+ return {list,matchPlayers,publicRead,save,remove,restore};
 };

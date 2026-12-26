@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-26",
   "entries": [
     {
+      "id": "2026-12-26-amadores-completos",
+      "date": "2026-12-26",
+      "category": "Campeonatos",
+      "kind": "improvement",
+      "title": "Torneios amadores mais completos",
+      "summary": "Os torneios amadores agora podem mostrar logo, premiação e MVP, e os perfis abertos recebem resultados novos sem recarregar a página.",
+      "items": [
+        "O MVP do torneio aparece no perfil do jogador e no da equipe.",
+        "O nome do jogador acompanha o nick atual do cadastro."
+      ],
+      "url": "/index.html#outros-torneios",
+      "linkLabel": "Ver Outros torneios"
+    },
+    {
       "id": "2026-12-26-pagina-por-torneio",
       "date": "2026-12-26",
       "category": "Campeonatos",

@@ -28,3 +28,10 @@
 .amador-equipe-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;font-weight:700;overflow-wrap:anywhere}
 .amador-equipe .amador-elenco{margin-top:4px}
 :is(.amador-secao,.amador-card) a:focus-visible,.amador-busca:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}
+.amador-card header{display:flex;align-items:center;gap:14px}
+.amador-card header>div{min-width:0}
+.amador-capa{flex:none;border-radius:10px;object-fit:contain}
+.amador-dados{display:flex;flex-wrap:wrap;gap:8px 24px;margin:14px 0 0}
+.amador-dados dt{color:#8fa6c2;font-size:.78rem}
+.amador-dados dd{margin:2px 0 0;font-size:.92rem;font-weight:700;overflow-wrap:anywhere}
+.amador-mvp{display:inline-block;margin-top:7px;color:#f5c542;font-size:.82rem;font-weight:700}

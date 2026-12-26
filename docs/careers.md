@@ -189,8 +189,10 @@ Os lotes de chegadas cadastrados na versão anterior, que geravam um card por pe
 
 ## Torneios amadores (24/12/2026)
 
-- **Torneio amador** no topo do painel (ou `/admin-carreiras.html?sec=amadores`) registra nome, data e só as equipes desejadas, com colocação e jogadores. Uma equipe basta. Organizador e link são opcionais.
-- `functions/career-amateurs.js` guarda cada torneio em uma linha de `career_amateurs`, separado de resultados, títulos e rankings. Operações: `amateurList`, `amateurPlayers`, `amateurSave`, `amateurDelete` (revisão e nonce como no restante). Excluir só oculta a linha.
+- `/admin-amadores.html` (`js/admin-amadores.js` faz o login, `js/amateur-admin.mjs` monta a tela, `css/admin-amadores.css`) registra nome, data e só as equipes desejadas, com colocação e jogadores. Uma equipe basta. Logo, organizador, premiação, link e MVP são opcionais. O endereço antigo `/admin-carreiras.html?sec=amadores` redireciona para lá.
+- O formulário tem prévia com o mesmo HTML das páginas públicas, leitura de resultado colado (`parseResult`), rascunho no próprio navegador e criação de página de equipe (`saveTeam`) e perfil de jogador (`createPeople`) que ainda não existem.
+- `functions/career-amateurs.js` guarda cada torneio em uma linha de `career_amateurs`, separado de resultados, títulos e rankings. Operações: `amateurList`, `amateurPlayers`, `amateurSave`, `amateurDelete`, `amateurRestore` (revisão e nonce como no restante). Excluir só oculta a linha, e o painel oferece desfazer.
 - Equipe ou jogador sem cadastro é aceito pelo nome, sem criar ficha. `amateurPlayers` liga o nick digitado ao perfil pelos nomes e "Outros nicks" do próprio cadastro (`career_aliases`); homônimos ficam sem ligação até a escolha manual.
-- `GET /careers/amateurs` devolve a lista inteira com cache de 60 s na borda. `js/amateur-tournaments.mjs` a lê uma vez por página e monta a seção nos perfis e a aba **Amadores** de Outros torneios (`/index.html?amador=ID#outros-torneios`).
-- Testes: `functions/test/career-amateurs.test.cjs` e `test/amateur-tournaments.test.cjs`.
+- `GET /careers/amateurs` devolve a lista inteira, com cache de 15 s no navegador. O Worker só a remonta quando um torneio, pessoa ou equipe muda (`version` junta os dois contadores); fora isso lê duas linhas. Os nomes seguem o cadastro atual.
+- `js/amateur-tournaments.mjs` lê a lista uma vez por página e monta a seção nos perfis e a aba **Amadores** de Outros torneios (`/index.html?amador=ID#outros-torneios`). Ao voltar para uma aba aberta há mais de 30 s, confere de novo e atualiza a seção sem recarregar; no navegador do administrador, o aviso é imediato (`BroadcastChannel` `cff-amadores`).
+- Testes: `functions/test/career-amateurs.test.cjs`, `test/amateur-tournaments.test.cjs` e `test/admin-amadores.test.cjs`.

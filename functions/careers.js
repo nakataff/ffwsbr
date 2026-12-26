@@ -466,7 +466,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
  }
  const supporters=createCommunitySupporters({sql,rows,text,fail,now,day});
  const tournamentAssets=createTournamentAssets({sql,rows,key,text,fail,now});
- const amateurs=createAmateurs({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson:id=>laffSync.canonical(id)});
+ const amateurs=createAmateurs({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson:id=>laffSync.canonical(id),storeLogo:value=>directory.storeLogo(value)});
  const directory=createDirectory({rows,sql,pagination,key,text,fail,day,now,findTeam,revision,roles:ROLES});
  const catalogue=createTeamCatalog({sql,rows,transaction,key,catalog:teamCatalog});
  async function admin(identity,b){if(!identity?.admin)throw fail(403,'Somente administrador.');ensure();const op=b.operation;
@@ -490,12 +490,12 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
   if(op==='departureCandidates')return departureCandidates(b);
   if(op==='history')return {ok:true,entries:rows("SELECT id,at,actor,kind,after_revision AS revision,CASE WHEN LENGTH(before_data)=4 OR kind IN ('identitySplit','identitySplitManual') THEN 0 ELSE 1 END AS canUndo FROM career_changes WHERE person=? ORDER BY at DESC,rowid DESC LIMIT 20",text(b.personId,100))};
   if(op==='summary')return {ok:true,people:rows('SELECT COUNT(*) AS n FROM career_people')[0].n,teams:rows('SELECT COUNT(*) AS n FROM career_teams')[0].n,tenures:rows("SELECT COUNT(*) AS n FROM career_tenures WHERE COALESCE(json_extract(data,'$.deleted'),0)=0")[0].n,version:revision()};
-  if(!['supporterSave','amateurSave','amateurDelete','saveTournamentAsset','competitionCreate','createPeople','savePerson','saveTenure','archiveTenure','transfer','undo','releasePerson','bulkDeparture','bulkArrivals','saveTeam','marketSave','marketDelete','marketExportDepartures','marketPublishPending','marketPossibleDepartures','marketPossibleArrivals'].includes(op))throw fail(400,'Operação desconhecida.');
+  if(!['supporterSave','amateurSave','amateurDelete','amateurRestore','saveTournamentAsset','competitionCreate','createPeople','savePerson','saveTenure','archiveTenure','transfer','undo','releasePerson','bulkDeparture','bulkArrivals','saveTeam','marketSave','marketDelete','marketExportDepartures','marketPublishPending','marketPossibleDepartures','marketPossibleArrivals'].includes(op))throw fail(400,'Operação desconhecida.');
   if(!/^[a-f0-9-]{36}$/i.test(b.nonce||''))throw fail(400,'Reabra o formulário para preparar a alteração.');
   return transaction(()=>{
    const body=JSON.stringify(b),prior=rows('SELECT * FROM career_requests WHERE nonce=?',b.nonce)[0];if(prior){if(prior.actor!==identity.uid||prior.body!==body)throw fail(409,'Este pedido já foi usado em outra alteração.');return JSON.parse(prior.response);}
    if(op==='supporterSave'){const result=supporters.save(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
-   if(op==='amateurSave'||op==='amateurDelete'){const result=op==='amateurSave'?amateurs.save(identity,b):amateurs.remove(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
+   if(['amateurSave','amateurDelete','amateurRestore'].includes(op)){const result=amateurs[{amateurSave:'save',amateurDelete:'remove',amateurRestore:'restore'}[op]](identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='saveTournamentAsset'){const result=tournamentAssets.save(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='competitionCreate'){const result=competitions.create(b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
    if(op==='createPeople'){const result=createPeople(identity,b);sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;}
