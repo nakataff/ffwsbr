@@ -44,12 +44,17 @@ function matcher(teams){
   return cache.get(code);
  };
 }
+// "GYOMEI|link=Trap" is Trap under another nick, so the linked page names the player.
+// "Prozin|link=Prozin (Brazilian Player)" is the same nick, and the wiki knows someone else who uses it.
+function identity(played,link){
+ const page=plain(link).replace(/_/g,' ').split('/').pop().trim(),name=page.replace(/\s*\([^)]*\)\s*$/,'').trim();
+ return {played,name:key(name)&&key(name)!==key(played)?name:played,shared:/\(.+\)/.test(page)};
+}
 function rosters(tree){
  const nick=p=>plain(p.list[0]||p.args.name||p.args.id),plays=p=>!/staff|former/i.test(p.args.type||'')&&!/coach|analyst|manager/i.test(p.args.role||'');
- const teams=all(tree,/^(team)?opponent$/).filter(o=>o.args.players).map(o=>({name:label(o),players:all(o.children,/^person$/).filter(plays).map(p=>({name:nick(p),link:p.args.link}))}));
- for(const card of all(tree,/^team ?card$/))teams.push({name:plain(card.args.team),other:[plain(card.args.link)].filter(v=>key(v)),players:Object.keys(card.args).filter(k=>/^p\d+$/.test(k)).map(k=>({name:plain(card.args[k]),link:card.args[k+'link']}))});
- // "link=Prozin (Brazilian Player)" means that the wiki knows someone else with the same nick.
- return teams.filter(t=>!vague(t.name)).map(t=>{const list=t.players.filter(p=>!vague(p.name));return {...t,players:[...new Set(list.map(p=>p.name.slice(0,60)))].slice(0,15),shared:list.filter(p=>/\(.+\)/.test(p.link||'')).map(p=>p.name)};});
+ const teams=all(tree,/^(team)?opponent$/).filter(o=>o.args.players).map(o=>({name:label(o),players:all(o.children,/^person$/).filter(plays).map(p=>identity(nick(p),p.args.link))}));
+ for(const card of all(tree,/^team ?card$/))teams.push({name:plain(card.args.team),other:[plain(card.args.link)].filter(v=>key(v)),players:Object.keys(card.args).filter(k=>/^p\d+$/.test(k)).map(k=>identity(plain(card.args[k]),card.args[k+'link']))});
+ return teams.filter(t=>!vague(t.name)).map(t=>{const list=t.players.filter(p=>!vague(p.played));return {...t,people:list,players:[...new Set(list.map(p=>p.name.slice(0,60)))].slice(0,15),shared:list.filter(p=>p.shared).map(p=>p.name)};});
 }
 const AWARD=/award/,SLOT=/^(slot|.*prize ?pool ?slot.*)$/,OPPONENT=/^(team|solo)?opponent$/;
 function prizePlaces(tree){
@@ -102,12 +107,18 @@ export function parseLiquipedia(source){
   if(!team)teams.push({name,players:[],place});else{team.place??=place;if(!/[A-Z]/.test(team.name)&&key(team.name)===key(name))team.name=name;}
  }
  for(const t of teams)if(!/[A-Z]/.test(t.name)&&!CODES[t.name.toLowerCase()])t.name=t.name.toUpperCase();
- const award=all(tree,SLOT).find(s=>/\bmvp\b|most valuable/i.test(s.args.award||'')),nick=award&&label(award.children.find(n=>OPPONENT.test(n.name))||award);
- const files=['icondark','icon','imagedark','image'].map(k=>plain(box[k]).replace(/^file:/i,'')).filter(f=>/\.(png|jpe?g|webp|svg)$/i.test(f));
+ const award=all(tree,SLOT).find(s=>/\bmvp\b|most valuable/i.test(s.args.award||'')),winner=award&&(award.children.find(n=>OPPONENT.test(n.name))||award),played=winner&&label(winner);
+ const nick=played&&(winner.args.link?identity(played,winner.args.link).name:teams.flatMap(t=>t.people||[]).find(p=>key(p.played)===key(played))?.name||played);
+ const logos=[];
+ for(const k of ['icondark','icon','imagedark','image']){
+  const file=plain(box[k]).replace(/^file:/i,'').replace(/ /g,'_');if(!/\.(png|jpe?g|webp|svg)$/i.test(file)||logos.some(l=>l.file===file))continue;
+  const mode=/dark/i.test(file)||/dark$/.test(k)?'darkmode':/light/i.test(file)||box[k+'dark']?'lightmode':'';
+  logos.push({file,label:(k.startsWith('icon')?'Ícone':'Logo')+(mode?' '+mode:'')});
+ }
  return {
   name:(plain(box.name)||plain(text.match(/\{\{DISPLAYTITLE:([^}]*)\}\}/i)?.[1])).slice(0,100),date:day(box.edate)||day(box.date)||day(box.sdate),
   organizer:['organizer','organizer1','organizer2','organizer3'].map(k=>plain(box[k])).filter(Boolean).join(' / ').slice(0,80),link:address(box),
-  logos:[...new Set(files)].map(f=>f.replace(/ /g,'_')),mvp:nick&&!vague(nick)?nick.slice(0,60):'',scored:!!scored.length,
+  logos,mvp:nick&&!vague(nick)?nick.slice(0,60):'',scored:!!scored.length,
   teams:teams.map(t=>({name:(fullName(t.name)||t.name).slice(0,100),names:[...new Set([fullName(t.name),t.name,...t.other||[],fullName(t.name).replace(/\b(e-?sports?|gaming|team|gg)\b/ig,'').trim()])].filter(n=>key(n)).map(n=>n.slice(0,100)),place:t.place??null,players:t.players,shared:t.shared||[]})).sort((a,b)=>(a.place??100)-(b.place??100)).slice(0,48)
  };
 }

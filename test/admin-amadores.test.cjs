@@ -79,7 +79,7 @@ const wiki=name=>require('node:fs').readFileSync(__dirname+'/fixtures/liquipedia
 test('Liquipedia pages: places, players, final date and MVP in the three layouts',async()=>{
  const {parseLiquipedia}=await import('../js/amateur-liquipedia.mjs'),team=(page,place)=>page.teams.find(t=>t.place===place),noPrizes=text=>text.replace(/\|\{\{Slot.*\n/g,'');
  const cpn=parseLiquipedia(wiki('cpn-2026'));
- assert.deepEqual([cpn.name,cpn.date,cpn.organizer,cpn.mvp,cpn.logos[0],cpn.teams.length],['CPN Favela Gaming 2026','2026-07-11','CPN / Favela Gaming','Carlin$','CPN_icon_darkmode.png',18]);
+ assert.deepEqual([cpn.name,cpn.date,cpn.organizer,cpn.mvp,cpn.logos.map(l=>l.label).join(),cpn.teams.length],['CPN Favela Gaming 2026','2026-07-11','CPN / Favela Gaming','Carlin$','Ícone darkmode,Ícone lightmode,Logo darkmode,Logo lightmode',18]);
  assert.deepEqual(cpn.teams.map(t=>t.name),['Fury United','Fluxo W7M','Alpha7 Esports','LOS','Team Solid','LOUD','Influence Rage','CPT VOX','INTZ','AXS','Civis','Six Eight','Team Cauan7','RUSH Gaming','LOOPS','Rise Gaming','PEDR','Faz o C']);
  assert.deepEqual(team(cpn,1).players,['Carlin$','Mlk1ing7','brota10','vtrlq']);assert.ok(!cpn.teams.some(t=>t.players.includes('Wanheda')));assert.deepEqual(team(cpn,12).shared,['Prozin']);assert.deepEqual(team(cpn,18).players,[]);
  const enzo=parseLiquipedia(wiki('copa-enzo-13'));
@@ -104,4 +104,17 @@ test('a pasted Liquipedia page fills the form in few requests and completes a sa
  assert.match([...f.root.querySelectorAll('[data-players]')][3].textContent,/VtegaSem perfil no siteÉ Vtega\?/);
  f.submit();await waitFor(()=>f.read().some(e=>e.teams.some(t=>t.players.some(p=>p.name==='Novato'))));saved=f.read().find(e=>e.name==='Copa Enzo Season 13');
  assert.equal(f.read().length,2);assert.deepEqual(saved.teams[0].players.map(p=>p.name),['Carlin$','Vtega','Rdzk1ng','mlking']);f.close();
+});
+test('Liquipedia: another nick follows the linked player and the logo version can be chosen',async()=>{
+ const {parseLiquipedia}=await import('../js/amateur-liquipedia.mjs'),text=wiki('cpn-2026').replace('{{Person|vtrlq|flag=br}}','{{Person|GYOMEI|flag=br|link=Vtega}}').replace('{{Opponent|Carlin$|','{{Opponent|GYOMEI|'),page=parseLiquipedia(text);
+ assert.deepEqual(page.teams[0].players,['Carlin$','Mlk1ing7','brota10','Vtega']);assert.equal(page.mvp,'Vtega');assert.ok(page.teams[4].players.includes('Pitbull'));
+ assert.deepEqual(parseLiquipedia('{{TeamCard|team=A|p1=GYOMEI|p1link=Trap|p2=X|p2link=X (Player)}}').teams[0].players,['Trap','X']);
+ const f=await fixture(),{$}=f;await waitFor(()=>f.calls.includes('amateurList'));
+ // The light logo is broken and the wiki does not allow a copy.
+ globalThis.Image=class{set src(v){if(v)setTimeout(()=>this.crossOrigin||/Cpn_favela_gaming_light/.test(v)?this.onerror():this.onload());}};
+ $('[data-paste-text]').value=text;$('[data-paste-apply]').click();await waitFor(()=>f.root.querySelectorAll('[data-cover-option]').length);
+ const options=[...f.root.querySelectorAll('[data-cover-option]')],pressed=()=>options.map(b=>b.getAttribute('aria-pressed')).join();
+ assert.deepEqual(options.map(b=>b.textContent),['Ícone darkmode','Ícone lightmode','Logo darkmode']);assert.equal(pressed(),'true,false,false');
+ options[1].click();assert.equal(pressed(),'false,true,false');assert.match($('[data-players]').textContent,/Vtega/);
+ await waitFor(()=>!$('[type=submit]').disabled);f.submit();await waitFor(()=>f.read().length);assert.match(f.read()[0].logo,/CPN_icon_lightmode\.png$/);assert.equal(f.read()[0].mvp.id,'vtega');assert.equal(f.root.querySelectorAll('[data-cover-option]').length,0);f.close();
 });
