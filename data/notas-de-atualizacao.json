@@ -26,6 +26,7 @@
       "summary": "Nos perfis de jogadores e equipes, um filtro mostra os torneios oficiais, os amadores ou todos juntos.",
       "items": [
         "Os torneios amadores podem ter o top 5 MVP, com abates, quedas e média.",
+        "A carreira do jogador agora é dividida por ano, com um filtro para ver um ano só.",
         "Em Outros torneios, os amadores com muitas equipes mostram o pódio primeiro e abrem o restante com um toque."
       ],
       "url": "/jogador/carlinwp21",

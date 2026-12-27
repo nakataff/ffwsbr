@@ -84,7 +84,7 @@
         throw new Error('Não foi possível restaurar o campeonato. Seu backup foi preservado.');
       }
       window.__CFF_CAMP_READY__=true;
-      let enhancements=await fetchText('admin-camp-ao-vivo/enhancements.js?v=20261003-camp-fixes-v25');
+      let enhancements=await fetchText('admin-camp-ao-vivo/enhancements.js?v=20261227-anos-v1');
       enhancements=enhancements.replace("base:{url:'admin-camp-ao-vivo/data/backup-torneio.json',label:'Base do torneio'}","base:{url:'camp-ao-vivo/base.json',label:'Novo campeonato'}");
       await runScript(enhancements,'camp-ao-vivo/enhancements.js');
       await addon('admin-camp-ao-vivo/launch-extras.js');

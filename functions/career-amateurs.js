@@ -6,9 +6,21 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
  const LIMIT=500,TEAMS=48;let cached;
  const all=()=>rows('SELECT data FROM career_amateurs').map(r=>JSON.parse(r.data)).filter(e=>!e.deletedAt);
  const newest=(a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt;
+ // The first record of the team LYON used "lyon.webp", which is the photo of the player Lyon.
+ function lyonLogo(){
+  const row=rows("SELECT data FROM career_teams WHERE id='lyon'")[0],team=row&&JSON.parse(row.data),logo='home-assets/teams/global/lyon-gold.webp',old=v=>/^\/?lyon\.webp$/.test(v||'');
+  if(team&&(old(team.logo)||(team.identityHistory||[]).some(p=>old(p.logo)))){
+   const next={...team,logo:old(team.logo)?logo:team.logo,...(team.identityHistory?{identityHistory:team.identityHistory.map(p=>old(p.logo)?{...p,logo}:p)}:{}),revision:(team.revision||1)+1};
+   sql.exec("UPDATE career_teams SET data=? WHERE id='lyon'",JSON.stringify(next));sql.exec("UPDATE career_meta SET value=value+1 WHERE id='version'");
+  }
+ }
  // Codes informed by the administrator before the form could save them; kept once, as names of each team.
+ let reviewed=false;
  function firstCodes(){
-  if(rows("SELECT value FROM career_meta WHERE id='amateur-codes-1'").length)return;
+  if(reviewed)return;reviewed=true;
+  const done=new Set(rows("SELECT id FROM career_meta WHERE id IN ('amateur-codes-1','amateur-lyon-logo-1')").map(r=>r.id));
+  if(!done.has('amateur-lyon-logo-1')){sql.exec("INSERT INTO career_meta VALUES('amateur-lyon-logo-1',1)");lyonLogo();}
+  if(done.has('amateur-codes-1'))return;
   sql.exec("INSERT INTO career_meta VALUES('amateur-codes-1',1)");
   for(const [code,name] of [['VP','VIRTUS PRO'],['E1','E1 SPORTS']]){const team=known(name);if(team&&!rows('SELECT team FROM career_team_aliases WHERE alias=?',key(code)).length)teamCode({uid:'system'},{teamId:team.id,code});}
  }

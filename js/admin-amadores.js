@@ -1,4 +1,4 @@
-import {mountAmateurAdmin} from './amateur-admin.mjs?v=20261227-siglas-v1';
+import {mountAmateurAdmin} from './amateur-admin.mjs?v=20261227-anos-v1';
 import {careerAdmin} from './career-client.mjs?v=20261018-career-chronology-v2';
 import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,setPersistence,browserLocalPersistence,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';

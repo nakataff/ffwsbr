@@ -189,7 +189,7 @@
           return;
         }
         const extra=document.createElement('script');
-        extra.src='admin-camp-ao-vivo/enhancements.js?v=20261104-camp-history-v5';
+        extra.src='admin-camp-ao-vivo/enhancements.js?v=20261227-anos-v1';
         extra.async=false;
         extra.onload=()=>{
           const startPersistence=()=>{
