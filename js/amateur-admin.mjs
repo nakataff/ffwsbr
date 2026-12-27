@@ -55,7 +55,7 @@ export async function linkedImage(value){
 
 export function mountAmateurAdmin({root,call,valid}){
  const today=()=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
- let entries=[],listed=false,editing=null,blocks=[],nonce=crypto.randomUUID(),dirty=false,busy=false,closed=false,cover='',mvp=null,view='player',ranks=[],draftTimer,uploading=0;
+ let entries=[],listed=false,editing=null,blocks=[],nonce=crypto.randomUUID(),dirty=false,busy=false,closed=false,cover='',coverOptions=[],mvp=null,view='player',ranks=[],draftTimer,uploading=0;
  const live=()=>!closed&&valid(),$=s=>root.querySelector(s);
  const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('cff-amadores'):null;channel?.unref?.();
  root.innerHTML=`<div class="am-top"><div><h1>Torneios amadores</h1><p class="admin-muted">Registre só quem você quiser. O perfil da equipe e dos jogadores se atualiza sozinho.</p></div><p class="am-count" data-count></p></div>
@@ -67,7 +67,7 @@ export function mountAmateurAdmin({root,call,valid}){
   <div class="am-basics"><label class="am-cover" title="Logo do torneio"><input type="file" data-cover accept="image/png,image/jpeg,image/webp"><span data-cover-view></span></label><button type="button" class="am-link am-cover-link" data-cover-link aria-expanded="false">Usar link</button>
    <div class="am-fields"><label>Nome do torneio<input name="name" maxlength="100" autocomplete="off" placeholder="Ex.: Copa do Bairro 2026"></label>
    <label>Data<span class="am-date"><input name="date" maxlength="10" autocomplete="off" inputmode="numeric" placeholder="DD/MM/AAAA"><button type="button" data-calendar aria-label="Abrir calendário"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg></button><input type="date" data-picker tabindex="-1" aria-hidden="true"></span><small>Também vale só o mês (11/2026) ou o ano.</small></label></div>
-   <div class="am-link-row" data-cover-link-row hidden><input type="url" data-link maxlength="1500" autocomplete="off" aria-label="Link da logo do torneio" placeholder="https://… link da imagem"><button type="button" class="admin-btn" data-link-use>Usar imagem</button></div></div>
+   <div class="am-link-row" data-cover-link-row hidden><input type="url" data-link maxlength="1500" autocomplete="off" aria-label="Link da logo do torneio" placeholder="https://… link da imagem"><button type="button" class="admin-btn" data-link-use>Usar imagem</button></div><div class="am-cover-options" data-cover-options hidden></div></div>
   <div class="am-teams" data-teams></div>
   <button type="button" class="am-add" data-add-team>+ Adicionar outra equipe</button>
   <details class="am-extra" data-rank><summary>Top 5 MVP (opcional)</summary><p class="am-hint">Do 1º ao 5º. Preencha só os abates ou abates e quedas, e a média sai sozinha. Pode deixar linhas vazias.</p><div class="am-rank" data-rank-rows></div></details>
@@ -97,7 +97,7 @@ export function mountAmateurAdmin({root,call,valid}){
  function saveDraft(){clearTimeout(draftTimer);if(!dirty)return;try{localStorage.setItem(DRAFT,JSON.stringify({entry:collect(),editing:editing&&{id:editing.id,name:editing.name,revision:editing.revision}}));}catch{/* Private window or full storage: the form still works. */}}
  function dropDraft(){clearTimeout(draftTimer);dirty=false;try{localStorage.removeItem(DRAFT);}catch{}}
  function fill(entry,edit=null){
-  editing=edit;form.reset();blocks=[];$('[data-teams]').replaceChildren();cover=entry?.logo||'';mvp=entry?.mvp||null;paintCover();
+  editing=edit;form.reset();blocks=[];$('[data-teams]').replaceChildren();cover=entry?.logo||'';mvp=entry?.mvp||null;coverOptions=[];$('[data-cover-options]').replaceChildren();$('[data-cover-options]').hidden=true;paintCover();
   field('name').value=entry?.name||'';field('date').value=entry?dateText(entry.date||''):today();if(entry&&!entry.date)field('date').value='';
   for(const name of ['organizer','prize','link'])field(name).value=entry?.[name]||'';
   $('[data-extra]').open=!!(entry?.organizer||entry?.prize||entry?.link);
@@ -107,7 +107,7 @@ export function mountAmateurAdmin({root,call,valid}){
   $('[data-heading]').textContent=edit?'Editar '+edit.name:'Novo torneio';$('[data-clear]').textContent=edit?'Cancelar edição':'Limpar';form.querySelector('[type=submit]').textContent=edit?'Salvar alterações':'Salvar torneio';
   message('');nonce=crypto.randomUUID();dirty=false;preview();
  }
- function paintCover(){$('[data-cover-view]').innerHTML=cover?`<img src="${esc(imageSrc(cover))}" alt="Logo do torneio"><button type="button" data-cover-remove aria-label="Remover logo">×</button>`:'<b>+</b>Logo';}
+ function paintCover(){$('[data-cover-view]').innerHTML=cover?`<img src="${esc(imageSrc(cover))}" alt="Logo do torneio"><button type="button" data-cover-remove aria-label="Remover logo">×</button>`:'<b>+</b>Logo';root.querySelectorAll('[data-cover-option]').forEach((b,i)=>b.setAttribute('aria-pressed',String(coverOptions[i]?.url===cover)));}
  async function upload(input,apply){
   const file=input.files?.[0];if(!file)return;uploading++;
   try{const url=await readImage(file);if(live())apply(url);}catch(error){message(error.message,true);}finally{uploading--;input.value='';}
@@ -279,7 +279,7 @@ export function mountAmateurAdmin({root,call,valid}){
 
  // ---- Liquipedia: the page fills the form, and nothing is saved until the admin confirms.
  async function importPage(text){
-  const {parseLiquipedia}=await import('./amateur-liquipedia.mjs?v=20261227-liquipedia-v1'),page=parseLiquipedia(text);
+  const {parseLiquipedia}=await import('./amateur-liquipedia.mjs?v=20261227-liquipedia-v2'),page=parseLiquipedia(text);
   if(!page.teams.length)throw Error('Não encontrei equipes nesse código. Copie a página inteira pelo Edit da Liquipedia.');
   if(!listed)await refresh();
   const found=(await call('amateurLookup',{teams:page.teams.map(t=>({names:t.names,players:t.players}))})).teams;if(!live())return;
@@ -300,13 +300,17 @@ export function mountAmateurAdmin({root,call,valid}){
   const pick=field=>old?.[field]||page[field];
   fill({name:pick('name'),date:pick('date'),organizer:pick('organizer'),prize:old?.prize||'',link:pick('link'),logo:old?.logo||'',mvp:old?.mvp||mvp,ranking:old?.ranking||[],teams},old||null);changed();
   const count=teams.reduce((n,t)=>n+t.players.length,0),empty=teams.filter(t=>!t.players.length).length,done=(old?'Este torneio já estava registrado: mantive o que você tinha e completei o resto. ':'')+`${teams.length} ${teams.length===1?'equipe':'equipes'} e ${count} jogadores no formulário`+(empty?`, ${empty} ${empty===1?'equipe':'equipes'} sem elenco na página`:'')+'. '+(page.teams.every(t=>!t.place)?'A página não traz as colocações: escolha em cada equipe. ':page.scored?'As colocações vieram da soma de pontos. ':'')+'Confira e salve.';
-  if(cover||!page.logos.length){message(done);return;}
-  message(done+' Buscando a logo…');uploading++;const heading=form;
-  try{const url=await firstImage(page.logos.slice(0,3).map(f=>'https://liquipedia.net/commons/Special:FilePath/'+encodeURIComponent(f)));if(live()&&heading.isConnected&&!cover){cover=url;paintCover();changed();message(done);}}
-  catch{if(live()){message(done);toast(`<strong>A logo não abriu direto da Liquipedia.</strong><span><a href="https://liquipedia.net/commons/File:${esc(encodeURIComponent(page.logos[0]))}" target="_blank" rel="noopener">Abrir a logo</a> Baixe a imagem e envie em “Logo”.</span>`);}}
-  finally{uploading--;}
+  if(!page.logos.length||cover&&page.logos.length===1){message(done);return;}
+  message(done+' Buscando a logo…');uploading++;const box=$('[data-cover-options]');
+  const images=(await Promise.all(page.logos.map(async logo=>{try{return {...logo,url:await linkedImage('https://liquipedia.net/commons/Special:FilePath/'+encodeURIComponent(logo.file))};}catch{return null;}}))).filter(Boolean);
+  uploading--;if(!live())return;message(done);
+  if(!images.length){if(!cover)toast(`<strong>A logo não abriu direto da Liquipedia.</strong><span><a href="https://liquipedia.net/commons/File:${esc(encodeURIComponent(page.logos[0].file))}" target="_blank" rel="noopener">Abrir a logo</a> Baixe a imagem e envie em “Logo”.</span>`);return;}
+  if(!cover){cover=images[0].url;paintCover();changed();}
+  if(images.length===1&&cover===images[0].url)return;
+  box.innerHTML='<p>Escolha a logo</p><div>'+images.map((o,i)=>`<button type="button" data-cover-option="${i}"><img src="${esc(o.url)}" alt=""><span>${esc(o.label)}</span></button>`).join('')+'</div>';box.hidden=false;
+  box.onclick=event=>{const b=event.target.closest('[data-cover-option]');if(b){cover=images[Number(b.dataset.coverOption)].url;paintCover();changed();}};
+  coverOptions=images;paintCover();
  }
- async function firstImage(urls){for(const url of urls)try{return await linkedImage(url);}catch{}throw Error();}
 
  // ---- Top MVP: five fixed lines; the ones without a nick are ignored.
  const formPlayers=()=>blocks.flatMap(b=>b.value().players.map(p=>({...p,team:b.input.value.trim()})));

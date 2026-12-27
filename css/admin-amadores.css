@@ -105,6 +105,14 @@
 .am-basics>.am-fields{grid-column:2;grid-row:1/3}
 .am-link-row{display:flex;gap:10px;min-width:0}
 .am-basics>.am-link-row{grid-column:1/-1}
+.am-cover-options{grid-column:1/-1}
+.am-cover-options p{margin:0 0 8px;font-weight:700;font-size:14px}
+.am-cover-options>div{display:flex;flex-wrap:wrap;gap:10px}
+.am-cover-options button{display:grid;justify-items:center;gap:8px;width:132px;padding:12px 8px;border:1px solid #26354f;border-radius:12px;background:#07101d;color:#c5d8ec;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.am-cover-options button:hover{border-color:#4d6a92}
+.am-cover-options button[aria-pressed=true]{border-color:#00c8ff;color:#fff;box-shadow:inset 0 0 0 1px #00c8ff}
+.am-cover-options button:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}
+.am-cover-options img{width:100%;height:64px;object-fit:contain}
 .am-link-row input{flex:1;min-width:0}
 .am-link-row button{flex:none}
 .am-new-team .am-link-row{flex:1 1 300px}
