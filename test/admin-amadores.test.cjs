@@ -116,5 +116,23 @@ test('Liquipedia: another nick follows the linked player and the logo version ca
  const options=[...f.root.querySelectorAll('[data-cover-option]')],pressed=()=>options.map(b=>b.getAttribute('aria-pressed')).join();
  assert.deepEqual(options.map(b=>b.textContent),['Ícone darkmode','Ícone lightmode','Logo darkmode']);assert.equal(pressed(),'true,false,false');
  options[1].click();assert.equal(pressed(),'false,true,false');assert.match($('[data-players]').textContent,/Vtega/);
- await waitFor(()=>!$('[type=submit]').disabled);f.submit();await waitFor(()=>f.read().length);assert.match(f.read()[0].logo,/CPN_icon_lightmode\.png$/);assert.equal(f.read()[0].mvp.id,'vtega');assert.equal(f.root.querySelectorAll('[data-cover-option]').length,0);f.close();
+ await waitFor(()=>!$('[type=submit]').disabled);f.submit();await waitFor(()=>f.read().length);assert.match(f.read()[0].logo,/CPN_icon_lightmode\.png$/);assert.equal(f.read()[0].mvp.id,'vtega');assert.equal(f.root.querySelectorAll('[data-cover-option]').length,0);assert.equal(f.read()[0].logoFiles,undefined);
+ // The choice is still there when the tournament is edited, even for the ones saved with only one address.
+ const again=()=>[...f.root.querySelectorAll('[data-cover-option]')];await waitFor(()=>!$('[type=submit]').disabled);$('[data-edit]').click();await waitFor(()=>again().length===3);assert.equal(again()[1].getAttribute('aria-pressed'),'true');assert.match($('[data-cover-options]').nextElementSibling.textContent,/Mais detalhes/);
+ again()[0].click();f.submit();await waitFor(()=>/CPN_icon_darkmode/.test(f.read()[0].logo));
+ await f.core.admin({uid:'admin',admin:true},{operation:'amateurSave',nonce:crypto.randomUUID(),name:'Antigo',date:'2027',logo:'https://liquipedia.net/commons/Special:FilePath/Copa_lightmode.png',teams:[{name:'LOOPS',place:1,players:[]}]});f.close();
+ const {entries}=await f.core.admin({uid:'admin',admin:true},{operation:'amateurList'}),g=await fixture({'cff-amadores-rascunho':JSON.stringify({entry:entries[0]})});
+ await waitFor(()=>g.root.querySelectorAll('[data-cover-option]').length===2);assert.deepEqual([...g.root.querySelectorAll('[data-cover-option]')].map(b=>[b.textContent,b.getAttribute('aria-pressed')]),[['Logo darkmode','false'],['Logo lightmode','true']]);g.close();
+});
+test('a code saved once leads to its team in the form, in saved tournaments and in the next import',async()=>{
+ const f=await fixture(),{$}=f;await waitFor(()=>f.calls.includes('amateurList'));
+ f.type('[name=name]','Copa');f.type('[data-team]','LPX');await waitFor(()=>$('[data-code]'),'sigla 1');f.submit();await waitFor(()=>f.read().length);assert.equal(f.read()[0].teams[0].teamId,'');
+ await waitFor(()=>!$('[type=submit]').disabled);f.type('[data-team]','LPX');await waitFor(()=>$('[data-code]'),'sigla 2');$('[data-code]').click();
+ f.type('[data-code-team]','loo');await waitFor(()=>$('[data-code-menu] button'));$('[data-code-menu] button').click();
+ await waitFor(()=>$('[data-team]').value==='LOOPS'&&/LPX agora leva para LOOPS/.test($('[data-toast]').textContent));
+ assert.deepEqual([f.read()[0].teams[0].teamId,f.read()[0].teams[0].name],['loops','LOOPS']);
+ const {team}=await f.core.admin({uid:'admin',admin:true},{operation:'resolveTeam',name:'lpx'});assert.equal(team.id,'loops');assert.ok(team.aliases.includes('Loops Esports'));
+ $('[data-toast] button').click();await waitFor(()=>f.read()[0].teams[0].teamId==='');assert.equal(f.read()[0].teams[0].name,'LPX');
+ // Correcting a saved team by hand offers to keep the old name as a code.
+ await waitFor(()=>/LPX/.test($('[data-list]').textContent));$('[data-edit]').click();await waitFor(()=>$('[data-code]'),'sigla 3');f.type('[data-team]','LOOPS');await waitFor(()=>$('[data-learn]'));$('[data-learn]').click();await waitFor(()=>f.read()[0].teams[0].teamId==='loops');f.close();
 });

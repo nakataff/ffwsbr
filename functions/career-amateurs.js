@@ -2,13 +2,27 @@
 // Spelling variations of one nick: Mlk1ng7, Mlk1ing7 and mlking share the same form.
 const loose=(value,key)=>{const base=key(value).replace(/\d+[a-z]?$/,''),form=base.replace(/(awp|mvp|wp|xp|zk|rlq|ftw)$/,'');return (form.length>2?form:base).replace(/1/g,'i').replace(/0/g,'o').replace(/3/g,'e').replace(/4/g,'a').replace(/(.)\1+/g,'$1');};
 // Amateur tournaments: one small row each, outside official titles, results and rankings.
-module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson,storeLogo,resolveTeam}){
+module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson,storeLogo,resolveTeam,teamCode}){
  const LIMIT=500,TEAMS=48;let cached;
  const all=()=>rows('SELECT data FROM career_amateurs').map(r=>JSON.parse(r.data)).filter(e=>!e.deletedAt);
  const newest=(a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt;
- const list=()=>({ok:true,entries:all().sort(newest).map(({updatedBy,...e})=>e)});
+ // Codes informed by the administrator before the form could save them; kept once, as names of each team.
+ function firstCodes(){
+  if(rows("SELECT value FROM career_meta WHERE id='amateur-codes-1'").length)return;
+  sql.exec("INSERT INTO career_meta VALUES('amateur-codes-1',1)");
+  for(const [code,name] of [['VP','VIRTUS PRO'],['E1','E1 SPORTS']]){const team=known(name);if(team&&!rows('SELECT team FROM career_team_aliases WHERE alias=?',key(code)).length)teamCode({uid:'system'},{teamId:team.id,code});}
+ }
+ const known=name=>{try{return findTeam(name);}catch(error){if(error.status===409)return null;throw error;}};
+ // A team saved without a page follows it as soon as that name or code belongs to one.
+ function linked(e){
+  if(e.teams.every(t=>t.teamId)&&(e.ranking||[]).every(r=>r.teamId||!r.team))return e;
+  const used=new Set(e.teams.map(t=>t.teamId));
+  return {...e,teams:e.teams.map(t=>{const team=t.teamId?null:known(t.name);if(!team||used.has(team.id))return t;used.add(team.id);return {...t,teamId:team.id,name:team.name};}),ranking:(e.ranking||[]).map(r=>{const team=r.teamId||!r.team?null:known(r.team);return team?{...r,teamId:team.id,team:team.name}:r;})};
+ }
+ const list=()=>{firstCodes();return {ok:true,entries:all().sort(newest).map(({updatedBy,...e})=>linked(e))};};
  // Rebuilt only when a tournament, a person or a team changes; names always follow the current records.
  function publicRead(){
+  firstCodes();
   const meta=Object.fromEntries(rows("SELECT id,value FROM career_meta WHERE id IN ('amateurs','version')").map(r=>[r.id,r.value])),version=(meta.amateurs||0)+'-'+(meta.version||0);
   if(cached?.version===version)return cached;
   const teams={},people=new Map();
@@ -26,7 +40,7 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
    }
    return {...t,[field]:teams[t.teamId].name};
   };
-  const entries=all().sort(newest).map(({id,name,date,organizer,link,logo='',prize='',mvp=null,ranking=[],teams:list})=>({id,name,date,organizer,link,logo,prize,mvp:mvp?nick(mvp):ranking.length?nick({id:ranking[0].id,name:ranking[0].name}):null,ranking:ranking.map(r=>({...current(r,'team'),...nick({id:r.id,name:r.name})})),teams:list.map(t=>({...current(t,'name'),players:t.players.map(nick)}))}));
+  const entries=all().sort(newest).map(linked).map(({id,name,date,organizer,link,logo='',prize='',mvp=null,ranking=[],teams:list})=>({id,name,date,organizer,link,logo,prize,mvp:mvp?nick(mvp):ranking.length?nick({id:ranking[0].id,name:ranking[0].name}):null,ranking:ranking.map(r=>({...current(r,'team'),...nick({id:r.id,name:r.name})})),teams:list.map(t=>({...current(t,'name'),players:t.players.map(nick)}))}));
   return cached={ok:true,version,teams,entries};
  }
  // Typed nicks against the names and "outros nicks" already kept in each person's record.
@@ -39,23 +53,24 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
  }
  // Whole form in one request: teams by any of their names, their players and close spellings of unknown nicks.
  function lookup(b){
+  firstCodes();
   if(!Array.isArray(b.teams)||!b.teams.length||b.teams.length>TEAMS)throw fail(400,'Consulte de 1 a '+TEAMS+' equipes.');
-  let known;
+  let nicks;
   const close=name=>{
    const form=loose(name,key);if(form.length<3)return [];
-   if(!known){
-    known=new Map();const add=(alias,p)=>{const k=loose(alias,key);if(k.length>2)known.set(k,[...known.get(k)||[],p]);};
+   if(!nicks){
+    nicks=new Map();const add=(alias,p)=>{const k=loose(alias,key);if(k.length>2)nicks.set(k,[...nicks.get(k)||[],p]);};
     for(const r of rows('SELECT alias,person FROM career_aliases'))add(r.alias,{id:r.person});
     for(const e of all().sort(newest))for(const t of e.teams)for(const p of t.players)if(!p.id)add(p.name,{id:'',name:p.name,team:t.name});
    }
    const found=new Map();
-   for(const p of known.get(form)||[]){const id=p.id&&canonicalPerson(p.id),k=id||'nick:'+key(p.name);if(!found.has(k)&&key(p.name)!==key(name))found.set(k,id?{id}:p);}
+   for(const p of nicks.get(form)||[]){const id=p.id&&canonicalPerson(p.id),k=id||'nick:'+key(p.name);if(!found.has(k)&&key(p.name)!==key(name))found.set(k,id?{id}:p);}
    return found.size>3?[]:[...found.values()].map(p=>{if(!p.id)return p;const saved=person(p.id);return {id:saved.id,name:saved.name,team:saved.current.map(t=>t.teamName).join(' · ')};});
   };
   return {ok:true,teams:b.teams.map(raw=>{
    if(!Array.isArray(raw?.names)||!raw.names.length||raw.names.length>5||raw.players!==undefined&&(!Array.isArray(raw.players)||raw.players.length>15))throw fail(400,'Confira as equipes informadas.');
-   let team=null;for(const name of raw.names){try{team=findTeam(text(name,100));}catch(error){if(error.status!==409)throw error;}if(team)break;}
-   const found=resolveTeam({name:team?.id||raw.names[0]});
+   let team=null;for(const name of raw.names){team=known(text(name,100));if(team)break;}
+   const found=resolveTeam({name:team?.id||raw.names.reduce((a,b)=>String(b).length>String(a).length?b:a)});
    return {team:found.team,similar:found.similar,players:raw.players?.length?matchPlayers({names:raw.players}).players.map(p=>p.matches.length?p:{...p,similar:close(p.name)}):[]};
   })};
  }
@@ -77,6 +92,10 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
   });
   if(new Set(ranking.map(p=>p.id||'nick:'+p.name.toLowerCase())).size!==ranking.length)throw fail(400,'O mesmo jogador aparece duas vezes no top MVP.');
   return ranking;
+ }
+ // File names of the logo versions in the wiki page, only to offer the choice again when editing.
+ function cleanLogoFiles(list){
+  return (Array.isArray(list)?list:[]).slice(0,4).filter(o=>typeof o?.file==='string'&&/^[^\/\\|<>[\]{}#?]{1,160}\.(png|jpe?g|webp|svg)$/i.test(o.file)).map(o=>({file:o.file,label:text(o.label,40)||'Logo',on:o.on===true}));
  }
  function cleanTeam(raw){
   const name=text(raw?.name,100);if(!key(name))throw fail(400,'Informe o nome da equipe.');
@@ -106,6 +125,7 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
   if(b.mvp?.name&&!mvp)throw fail(400,'O MVP precisa estar entre os jogadores registrados.');
   if(!old&&rows('SELECT COUNT(*) AS n FROM career_amateurs')[0].n>=LIMIT)throw fail(400,'O limite é de '+LIMIT+' torneios amadores.');
   const next={id:old?.id||freeId(name,date),name,date,organizer:text(b.organizer,80),link,prize:text(b.prize,60),logo:b.logo?storeLogo(text(b.logo,95000)):'',mvp:mvp||null,ranking:cleanRanking(b.ranking),teams,revision:(old?.revision||0)+1,createdAt:old?.createdAt||now(),updatedAt:now(),updatedBy:identity.uid};
+  const logoFiles=cleanLogoFiles(b.logoFiles);if(logoFiles.length>1)next.logoFiles=logoFiles;
   store(next);const {updatedBy,...entry}=next;return {ok:true,entry};
  }
  function freeId(name,date){
