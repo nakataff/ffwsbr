@@ -56,3 +56,10 @@ test('the public list is rebuilt only after a change and follows a new nick',asy
  const {person:p}=await f.run('person',{personId:'vtega'});await f.run('savePerson',{personId:p.id,revision:p.revision,name:'Vtega Novo',kind:p.kind,availability:p.availability,aliases:[]});
  const next=f.core.publicRead('amateurs',{});assert.notEqual(next.version,first.version);assert.equal(next.entries[0].teams[0].players[0].name,'Vtega Novo');
 });
+test('top MVP keeps the order, follows the profile and refuses wrong numbers',async()=>{
+ const f=fixture();const {entry}=await f.save({ranking:[{id:'nick2',name:'x',team:'loops esports',kills:30,matches:12},{name:'Sem Perfil',kills:25}]});
+ assert.deepEqual(entry.ranking,[{id:'nick2',name:'Nick2',teamId:'loops',team:'LOOPS',kills:30,matches:12},{id:'',name:'Sem Perfil',teamId:'',team:'',kills:25,matches:null}]);
+ assert.deepEqual(f.core.publicRead('amateurs',{}).entries[0].mvp,{id:'nick2',name:'Nick2'});
+ const p=(extra={})=>({name:'a',kills:1,...extra});
+ for(const ranking of [[p({kills:''})],[p({kills:-1})],[p({kills:1.5})],[p({matches:0})],[p(),p({name:'A'})],Array.from({length:6},(_,i)=>p({name:'n'+i})),'x'])await assert.rejects(f.save({ranking}),{status:400},JSON.stringify(ranking));
+});

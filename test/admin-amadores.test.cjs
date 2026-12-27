@@ -27,7 +27,7 @@ test('only the champions: preview, save, edit, delete and undo reach the public 
  f.type('[data-player]','VTRLQ, Sem Perfil');f.submit();
  await waitFor(()=>$('.am-row'));assert.match($('.am-row').textContent,/Copa Teste.*Campeão: LOOPS.*1 jogador sem perfil/);assert.match($('[data-toast]').textContent,/já está no site.*LOOPS.*Vtega/);
  assert.deepEqual(f.read()[0].teams[0].players,[{id:'vtega',name:'Vtega'},{id:'',name:'Sem Perfil'}]);assert.equal($('[name=name]').value,'');
- $('[data-edit]').click();await waitFor(()=>$('[data-players] li'));$('[data-mvp="0"]').click();assert.match($('[data-preview]').textContent,/MVP do torneio/);
+ $('[data-edit]').click();await waitFor(()=>$('[data-players] li'));$('[data-mvp="0"]').click();assert.match($('[data-preview]').textContent,/Amador · MVP/);
  f.submit();await waitFor(()=>f.read()[0].mvp);assert.equal(f.read()[0].mvp.id,'vtega');assert.equal(f.read().length,1);
  await waitFor(()=>!$('[type=submit]').disabled);$('[data-delete]').click();await waitFor(()=>f.read().length===0);
  await waitFor(()=>$('[data-toast] button'));$('[data-toast] button').click();await waitFor(()=>f.read().length===1);f.close();
@@ -45,4 +45,33 @@ test('errors keep the form and a draft comes back after leaving',async()=>{
  f.type('[data-team]','LOOPS');f.submit();await waitFor(()=>$('[data-message]').classList.contains('is-error'));assert.equal(f.read().length,0);assert.equal($('[data-team]').value,'LOOPS');
  f.type('[name=name]','<b>Rascunho</b>');f.close();const draft=f.w.localStorage.getItem('cff-amadores-rascunho');assert.equal(f.root.textContent,'');
  const g=await fixture({'cff-amadores-rascunho':draft});assert.equal(g.$('[name=name]').value,'<b>Rascunho</b>');assert.equal(g.$('[data-team]').value,'LOOPS');assert.equal(g.$('[data-preview] b b'),null);g.close();
+});
+test('top MVP: average is automatic, drops are optional and incomplete lines are explained',async()=>{
+ const f=await fixture(),{$}=f,row=i=>f.root.querySelectorAll('.am-rank-row')[i],set=(i,k,v)=>{const el=row(i).querySelector('[data-rank-'+k+']');el.value=v;f.fire(el,'input');};await waitFor(()=>f.calls.includes('amateurList'));
+ f.type('[name=name]','Copa');f.type('[data-team]','LOOPS');f.type('[data-player]','vtega');
+ set(0,'name','VTRLQ');set(0,'kills','39');set(0,'matches','10');assert.match(row(0).textContent,/Média 3,90/);
+ set(1,'name','Fora do Elenco');f.submit();await waitFor(()=>/abates de Fora do Elenco/.test($('[data-message]').textContent));assert.equal(f.read().length,0);
+ set(1,'kills','20');f.submit();await waitFor(()=>f.read().length);
+ assert.deepEqual(f.read()[0].ranking.map(p=>[p.id,p.name,p.kills,p.matches]),[['vtega','Vtega',39,10],['','Fora do Elenco',20,null]]);assert.equal(f.read()[0].mvp.id,'vtega');f.close();
+});
+test('a nick without profile comes back exactly as in an earlier tournament',async()=>{
+ const f=await fixture(),{$}=f;await waitFor(()=>f.calls.includes('amateurList'));
+ f.type('[name=name]','Copa do Bairro');f.type('[data-team]','Time da Rua');f.type('[data-player]','mlking');f.submit();await waitFor(()=>f.read().length===1);await waitFor(()=>!$('[type=submit]').disabled);
+ const input=$('[data-player]');input.value='ml';f.fire(input,'input');await waitFor(()=>$('[data-player-menu] button'));assert.match($('[data-player-menu] button').textContent,/mlking.*Já registrado · Time da Rua/);
+ $('[data-player-menu] button').click();assert.equal($('[data-players] strong').textContent,'mlking');
+ f.type('[name=name]','Copa do Bairro 2');f.type('[data-team]','Outro Time');f.type('[data-player]','');input.value='MLKING';f.submit();await waitFor(()=>f.read().length===2);
+ assert(f.read().every(e=>e.teams[0].players.length===1&&e.teams[0].players[0].name==='mlking'));f.close();
+});
+test('tournament and team logos accept a link, and a broken one is explained',async()=>{
+ const f=await fixture(),{$}=f;await waitFor(()=>f.calls.includes('amateurList'));
+ // The remote site refuses a copy (no CORS), so the link itself is kept.
+ globalThis.Image=class{set src(v){if(v)setTimeout(()=>this.crossOrigin||/quebrado/.test(v)?this.onerror():this.onload());}};
+ const use=async(row,url)=>{row.querySelector('[data-link]').value=url;row.querySelector('[data-link-use]').click();await waitFor(()=>!row.isConnected||!row.querySelector('[data-link-use]').disabled);},cover=$('[data-cover-link-row]');
+ await use(cover,'nada');assert.match($('[data-message]').textContent,/https:/);await use(cover,'https://img.test/quebrado.png');assert.match($('[data-message]').textContent,/Não consegui abrir/);
+ await use(cover,'http://img.test/copa.png');assert.equal($('[data-cover-view] img').getAttribute('src'),'https://img.test/copa.png');
+ f.type('[name=name]','Copa');f.type('[data-team]','Time da Rua');await waitFor(()=>$('[data-new-team]'));$('[data-new-team]').click();await use($('[data-note] .am-link-row'),'https://img.test/time.png');$('[data-confirm]').click();
+ await waitFor(()=>/time\.png/.test($('[data-logo]').getAttribute('src')));f.submit();await waitFor(()=>f.read().length);
+ assert.equal(f.read()[0].logo,'https://img.test/copa.png');assert.equal(f.core.publicRead('amateurs',{}).teams.timedarua.logo,'https://img.test/time.png');
+ await waitFor(()=>!$('[type=submit]').disabled);f.type('[data-team]','LOOPS');await waitFor(()=>/Colocar escudo/.test($('[data-note]').textContent));$('[data-new-team]').click();await use($('[data-note] .am-link-row'),'https://img.test/loops.png');$('[data-confirm]').click();
+ await waitFor(()=>/loops\.png/.test($('[data-logo]').getAttribute('src')));const {team}=await f.core.admin({uid:'admin',admin:true},{operation:'resolveTeam',name:'Loops Esports'});assert.equal(team.id,'loops');assert.equal(team.logo,'https://img.test/loops.png');f.close();
 });

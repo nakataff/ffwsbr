@@ -35,3 +35,17 @@
 .amador-dados dt{color:#8fa6c2;font-size:.78rem}
 .amador-dados dd{margin:2px 0 0;font-size:.92rem;font-weight:700;overflow-wrap:anywhere}
 .amador-mvp{display:inline-block;margin-top:7px;color:#f5c542;font-size:.82rem;font-weight:700}
+.amador-top{margin-top:14px;padding-top:14px;border-top:1px solid #1c2a42}
+.amador-top h4{margin:0 0 8px;color:#fff;font-size:.95rem}
+.amador-top table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.amador-top th{padding:4px 6px;color:#8fa6c2;font-size:.78rem;font-weight:600;text-align:right}
+.amador-top td{padding:7px 6px;border-top:1px solid #18243a;text-align:right;vertical-align:top}
+.amador-top :is(th,td):first-child{width:30px;padding-left:0;text-align:left}
+.amador-top :is(th,td):nth-child(2){text-align:left;overflow-wrap:anywhere}
+.amador-top a{color:#9fdcff;font-weight:600;text-decoration:none}
+.amador-top a:hover{color:#fff}
+.amador-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.historical-section-head .perfil-filtro{margin-left:auto}
+.perfil-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.perfil-filtro{width:auto;max-width:100%;min-height:42px;padding:8px 12px;border:1px solid #2a3d5a;border-radius:8px;background:#0a1222;color:#eaf3ff;font:inherit;font-size:.9rem;font-weight:600}
+.perfil-filtro:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}

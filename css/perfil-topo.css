@@ -242,3 +242,7 @@
  .perfil-carreira :is(th,td):nth-child(2){padding-left:11px}
  .perfil-equipe-curta{display:block!important}
 }
+/* Filtro oficiais / amadores / todos */
+.perfil-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.perfil-filtro{width:auto;max-width:100%;min-height:42px;padding:8px 12px;border:1px solid #2a3d5a;border-radius:8px;background:#0a1222;color:#eaf3ff;font:inherit;font-size:.9rem;font-weight:600}
+.perfil-filtro:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}

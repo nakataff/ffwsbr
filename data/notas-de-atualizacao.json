@@ -3,6 +3,19 @@
   "updatedAt": "2026-12-27",
   "entries": [
     {
+      "id": "2026-12-27-filtro-amadores",
+      "date": "2026-12-27",
+      "category": "Perfis",
+      "kind": "improvement",
+      "title": "Torneios amadores na mesma tabela da carreira",
+      "summary": "Nos perfis de jogadores e equipes, um filtro mostra os torneios oficiais, os amadores ou todos juntos.",
+      "items": [
+        "Os torneios amadores podem ter o top 5 MVP, com abates, quedas e média."
+      ],
+      "url": "/jogador/carlinwp21",
+      "linkLabel": "Ver um exemplo"
+    },
+    {
       "id": "2026-12-27-link-do-jogador",
       "date": "2026-12-27",
       "category": "Perfis",
