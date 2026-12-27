@@ -1,0 +1,116 @@
+{
+  "updatedAt": "2026-12-27",
+  "team": "ANGELS OUTPLAY",
+  "seasons": {
+    "s1": {
+      "id": "ffws-br-2026-s1",
+      "name": "WB 2026 S1",
+      "stages": [
+        {
+          "id": "classificatoria",
+          "label": "Classificatória",
+          "position": 16,
+          "points": 589,
+          "kills": 354,
+          "booyahs": 0,
+          "matches": 90,
+          "status": "Eliminado"
+        }
+      ],
+      "players": [
+        {
+          "id": "seu-pai",
+          "name": "SEU PAI",
+          "photo": "seu pai.webp",
+          "role": "",
+          "team": "ANGELS OUTPLAY",
+          "kills": 125,
+          "damage": 100160,
+          "assists": 73,
+          "matches": 90,
+          "mvp": 1,
+          "avg": 1.39
+        },
+        {
+          "id": "nepoign",
+          "name": "nepoIGN",
+          "photo": "player-photos/s2/nepoign.webp",
+          "role": "",
+          "team": "ANGELS OUTPLAY",
+          "kills": 111,
+          "damage": 74139,
+          "assists": 54,
+          "matches": 83,
+          "mvp": 0,
+          "avg": 1.34
+        },
+        {
+          "id": "drade-11",
+          "name": "DRADE.11",
+          "photo": "drade.webp",
+          "role": "",
+          "team": "ANGELS OUTPLAY",
+          "kills": 69,
+          "damage": 45814,
+          "assists": 64,
+          "matches": 75,
+          "mvp": 0,
+          "avg": 0.92
+        },
+        {
+          "id": "rick9z",
+          "name": "Rick9z",
+          "photo": "silhueta.webp",
+          "role": "",
+          "team": "ANGELS OUTPLAY",
+          "kills": 26,
+          "damage": 25263,
+          "assists": 43,
+          "matches": 46,
+          "mvp": 0,
+          "avg": 0.57
+        },
+        {
+          "id": "wm",
+          "name": "WM",
+          "photo": "wm.webp",
+          "role": "",
+          "team": "ANGELS OUTPLAY",
+          "kills": 14,
+          "damage": 12696,
+          "assists": 22,
+          "matches": 34,
+          "mvp": 0,
+          "avg": 0.41
+        },
+        {
+          "id": "fixa-10",
+          "name": "Fixa.10",
+          "photo": "silhueta.webp",
+          "role": "",
+          "team": "ANGELS OUTPLAY",
+          "kills": 8,
+          "damage": 11944,
+          "assists": 21,
+          "matches": 29,
+          "mvp": 0,
+          "avg": 0.28
+        },
+        {
+          "id": "seu-tio",
+          "name": "SEU TIO",
+          "photo": "silhueta.webp",
+          "role": "",
+          "team": "ANGELS OUTPLAY",
+          "kills": 1,
+          "damage": 1269,
+          "assists": 3,
+          "matches": 3,
+          "mvp": 0,
+          "avg": 0.33
+        }
+      ]
+    },
+    "ewc": null
+  }
+}

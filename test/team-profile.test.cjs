@@ -89,3 +89,8 @@ test('LAFF-only organizations use the same page and all 24 routes resolve unique
 });
 
 test('team roster identity does not remove numeric suffixes or accept ambiguous names',()=>{const e=environment();const source=fs.readFileSync('js/team-page-fast.min.js','utf8'),start=source.indexOf('function uniquePlayerEntry('),end=source.indexOf('function playerStats(',start),match=new Function('norm',source.slice(start,end)+'return uniquePlayerEntry;')(model.norm),rows=[['a',{id:'a',name:'Player7'}],['b',{id:'b',name:'Player9'}]];assert.equal(match(rows,{name:'Player'}),null);assert.equal(match(rows,{id:'a',name:'Player9'}).id,'a');assert.equal(match(rows,{name:'Player7',aliases:['Player9']}),null);});
+test('season tabs match the teams that really played the closed 2026 editions',()=>{
+ const src=fs.readFileSync('js/team-page-fast.min.js','utf8'),set=name=>JSON.parse(src.match(new RegExp('const '+name+'=new Set\\((\\[.*?\\])\\)'))[1]).sort();
+ const played=key=>fs.readdirSync('team-data/seasons').filter(f=>read('team-data/seasons/'+f).seasons[key]).map(f=>f.replace('.json','')).sort();
+ assert.deepEqual(set('WB_S1_TEAMS'),played('s1'));assert.deepEqual(set('EWC_TEAMS'),played('ewc'));
+});
