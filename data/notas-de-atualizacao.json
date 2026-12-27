@@ -3,6 +3,19 @@
   "updatedAt": "2026-12-27",
   "entries": [
     {
+      "id": "2026-12-27-equipes-da-laff",
+      "date": "2026-12-27",
+      "category": "Equipes",
+      "kind": "improvement",
+      "title": "Equipes da LAFF com perfil completo e na busca",
+      "summary": "PHOENIX HAWK e as outras equipes das duas edições da LAFF 2026 agora abrem no perfil completo, com resultados, campanhas e elenco, e aparecem na busca do site.",
+      "items": [
+        "Os links antigos dessas equipes levam direto para o perfil completo."
+      ],
+      "url": "/equipe/phoenix-hawk",
+      "linkLabel": "Ver a PHOENIX HAWK"
+    },
+    {
       "id": "2026-12-27-link-do-jogador",
       "date": "2026-12-27",
       "category": "Perfis",

@@ -18,3 +18,12 @@ test('old current-team URLs redirect before downloading historical records, with
  vm.createContext(context);vm.runInContext(fs.readFileSync('js/historical-teams.min.js','utf8'),context);await tick();assert.deepEqual(redirects,['/equipe/loud-snickers']);assert.equal(calls.length,1);assert.equal(profile.innerHTML,'');
  const {teamHref}=await import('../js/career-client.mjs');assert.equal(teamHref('LOUD'),'/equipe/loud-snickers');assert.equal(teamHref('FLUXO W7M'),'/equipe/fluxo-w7m');assert.equal(teamHref('W7M ESPORTS'),'/equipe-historica.html?time=W7M%20ESPORTS');
 });
+test('LAFF 2026 teams open the complete profile and appear in the search',async()=>{
+ const laff=[...read('laff-2026-s2/data.json').teams,...read('dados laff/classificacao.json').laffStandings.map(t=>({name:t.team}))],items=read('search-index-lite.json').items,{teamHref}=await import('../js/career-client.mjs'),key=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ for(const t of laff){assert.match(teamHref(t.name),/^\/equipe\/[a-z0-9-]+$/,t.name);assert(items.some(x=>x.type==='team'&&[x.title,...x.aliases].some(a=>key(a)===key(t.name))),t.name);}
+ assert.equal(teamHref('PHOENIX HAWK'),'/equipe/phoenix-hawk');assert.equal(teamHref('CIVIS SPORTS'),'/equipe/civis');assert.equal(items.find(x=>x.id==='phoenix-hawk').url,'/equipe/phoenix-hawk');
+ const open=async search=>{const redirects=[],context={document:{getElementById:id=>id==='historical-team-profile'?{innerHTML:''}:null},location:{search,hash:'',replace:path=>redirects.push(path)},URLSearchParams,fetch:async()=>({ok:true,json:async()=>index})};vm.createContext(context);vm.runInContext(fs.readFileSync('js/historical-teams.min.js','utf8'),context);await tick();return redirects;};
+ assert.deepEqual(await open('?time=PHOENIX%20HAWK'),['/equipe/phoenix-hawk']);
+ // equipe.html já tentou e falhou: não volta para lá.
+ assert.deepEqual(await open('?time=SIX%20EIGHT&perfil=historico'),[]);
+});
