@@ -225,11 +225,13 @@ async function staffRosterFallback(team){
   return '<section class="career-staff-tournament-fallback" data-staff-s2-public><h3>Comissão registrada · WB 2026 S2</h3><p class="career-hint">Lista histórica do campeonato. Não confirma vínculo atual nem reverte saídas ou transferências registradas no painel.</p>'+rows+'<p class="career-hint"><a href="'+esc(data.source)+'" target="_blank" rel="noopener noreferrer">Fonte: participantes da FFWS BR 2026 S2 ↗</a></p></section>';
  }catch{return '';}
 }
+// Players open the statistics profile; staff and hand-made records only have the career page.
+const memberHref=t=>t.role==='player'&&!/^person-/.test(t.personId)?'/jogador.html?id='+encodeURIComponent(t.personId):personHref(t.personId);
 function teamMemberCard(t){
  const active=t.isCurrent??['active','loan','substitute'].includes(t.status),status=t.status==='unverified'?'A confirmar':active?'Na equipe':'Passagem encerrada',photo=t.photo&&!/silhueta\.webp$/.test(t.photo)?t.photo:(t.role==='player'?window.cffResolvePlayerPhoto?.(t.name,t.photo):window.cffCoachPhoto?.(t.name,t.photo))||t.photo||'/silhueta.webp';
  const date=boundary=>boundary?.date||boundary?.edition?periodLabel(boundary):'',start=date(t.start),end=date(t.end);
  const period=[start?'Desde '+start:'',end?'Até '+end:active?'Atual':''].filter(Boolean).join(' · ');
- return `<a class="career-member-card${active?' is-current':''}" href="${personHref(t.personId)}"><img src="${esc(photo)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/silhueta.webp'"><span class="career-member-info"><strong>${esc(t.name)}</strong><span>${esc(ROLES[t.role]||t.role||'Comissão')}</span><small>${esc(period||'Período a confirmar')}</small></span><span class="career-member-status${active?' is-current':''}">${status}</span><span class="career-member-arrow" aria-hidden="true">›</span></a>`;
+ return `<a class="career-member-card${active?' is-current':''}" href="${memberHref(t)}"><img src="${esc(photo)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/silhueta.webp'"><span class="career-member-info"><strong>${esc(t.name)}</strong><span>${esc(ROLES[t.role]||t.role||'Comissão')}</span><small>${esc(period||'Período a confirmar')}</small></span><span class="career-member-status${active?' is-current':''}">${status}</span><span class="career-member-arrow" aria-hidden="true">›</span></a>`;
 }
 function teamMemberGroups(entries){return [['Jogadores',entries.filter(t=>t.role==='player')],['Comissão técnica',entries.filter(t=>t.role!=='player')]].filter(([,rows])=>rows.length).map(([label,rows])=>`<section class="career-member-group"><h3>${label}<span>${rows.length}</span></h3><div class="career-member-grid">${rows.map(teamMemberCard).join('')}</div></section>`).join('');}
 export function mountTeamCareer(root,name,{standalone=false}={}){

@@ -10,7 +10,7 @@
       "title": "Endereço do jogador com o nick",
       "summary": "Os perfis de jogadores que só disputaram a LAFF agora usam o nick no endereço, como /jogador/carlinwp21. Os links antigos continuam funcionando.",
       "items": [
-        "Nos torneios amadores, clicar no nome do jogador abre o perfil completo dele."
+        "Nos torneios amadores e no elenco das equipes, clicar no nome do jogador abre o perfil completo dele."
       ],
       "url": "/jogador/carlinwp21",
       "linkLabel": "Ver um exemplo"
