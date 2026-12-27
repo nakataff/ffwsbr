@@ -389,7 +389,7 @@ as fotos locais existentes foram preservadas.
 | `js/team-identity-history.js` | Modelo compartilhado de nomes e escudos por data. `identityHistory` fica no cadastro central da organização; configure em admin-carreiras → Times → Nome e escudo no tempo. O contexto público usa `data-team-date`, sem duplicar times ou reatribuir resultados |
 | `data/team-logo-catalog.json` | Índice estático leve de escudos para o admin-carreiras, com nomes, aliases e origens; gerado por `scripts/build-team-logo-catalog.cjs`. A galeria `js/career-logo-picker.mjs` carrega sob demanda e filtra localmente, sem consultas ao Cloudflare |
 | `team-data/historical-index.json` e `historical/` | Índice e perfis das equipes históricas |
-| `team-data/seasons/` e `history/` | Campanhas e histórico por equipe |
+| `team-data/seasons/` e `history/` | Campanhas e histórico por equipe. As abas WB 2026 S1 e EWC 2026 do perfil só aparecem para quem está em `WB_S1_TEAMS` e `EWC_TEAMS`, em `js/team-page-fast.min.js` |
 | `team-data/competition-periods.json` | Datas/períodos de competições para ordenar passagens |
 | `career-data/` e `docs/careers.md` | Eventos, resultados e documentação do sistema de carreiras |
 | `scripts/build-career-*.py` e `build-team-views.py` | Geradores dos arquivos derivados de carreiras e equipes |

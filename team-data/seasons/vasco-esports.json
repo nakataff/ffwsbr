@@ -1,0 +1,90 @@
+{
+  "updatedAt": "2026-12-27",
+  "team": "VASCO ESPORTS",
+  "seasons": {
+    "s1": {
+      "id": "ffws-br-2026-s1",
+      "name": "WB 2026 S1",
+      "stages": [
+        {
+          "id": "classificatoria",
+          "label": "Classificatória",
+          "position": 15,
+          "points": 604,
+          "kills": 370,
+          "booyahs": 0,
+          "matches": 90,
+          "status": "Eliminado"
+        }
+      ],
+      "players": [
+        {
+          "id": "bielgod",
+          "name": "BIELGOD",
+          "photo": "bielgod.webp",
+          "role": "",
+          "team": "VASCO ESPORTS",
+          "kills": 106,
+          "damage": 77502,
+          "assists": 99,
+          "matches": 90,
+          "mvp": 1,
+          "avg": 1.18
+        },
+        {
+          "id": "zetsu9",
+          "name": "ZETSU9",
+          "photo": "zetsu.webp",
+          "role": "",
+          "team": "VASCO ESPORTS",
+          "kills": 95,
+          "damage": 76272,
+          "assists": 65,
+          "matches": 90,
+          "mvp": 0,
+          "avg": 1.06
+        },
+        {
+          "id": "bahiaz7",
+          "name": "Bahiaz7",
+          "photo": "bahia.webp",
+          "role": "",
+          "team": "VASCO ESPORTS",
+          "kills": 89,
+          "damage": 65974,
+          "assists": 106,
+          "matches": 90,
+          "mvp": 0,
+          "avg": 0.99
+        },
+        {
+          "id": "rojao",
+          "name": "Rojão",
+          "photo": "silhueta.webp",
+          "role": "",
+          "team": "VASCO ESPORTS",
+          "kills": 48,
+          "damage": 30832,
+          "assists": 70,
+          "matches": 54,
+          "mvp": 0,
+          "avg": 0.89
+        },
+        {
+          "id": "mts007",
+          "name": "Mts007",
+          "photo": "mts007.webp",
+          "role": "",
+          "team": "VASCO ESPORTS",
+          "kills": 32,
+          "damage": 24184,
+          "assists": 47,
+          "matches": 36,
+          "mvp": 0,
+          "avg": 0.89
+        }
+      ]
+    },
+    "ewc": null
+  }
+}
