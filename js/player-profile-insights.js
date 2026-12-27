@@ -195,11 +195,22 @@ function careerPlacement(p,row){
  if(/Global Finals 2026/.test(row.name)&&world){const stage={lastChance:'repescagem',classificatoria:'fase 1',segundaFase:'fase 2'}[world.stage];return world.champion?{place:'1º'}:world.position?{place:world.position+'º',note:world.stage==='final'?'':stage||''}:{place:'—',note:world.label};}
  return {place:'—'};
 }
-function careerTable(p,rows,teamHref){
- const P=window.CFF_PERFIL;if(!P||!rows.length)return '';
+/* Amadores entram na mesma tabela; sem campeonato oficial, a lista já abre completa. */
+let amateurs=[],amateurScope='';
+const SCOPES=[['official','Torneios oficiais'],['amateur','Torneios amadores'],['all','Todos os torneios']];
+function careerFilter(parent,official){
+ const head=parent.querySelector('#player-career .profile-section-head');if(!head)return 'official';
+ let select=head.querySelector('[data-pi-scope]');const scope=amateurScope||(official?'official':'all');
+ if(!amateurs.length){select?.remove();return 'official';}
+ if(!select){select=document.createElement('select');select.dataset.piScope='1';select.className='perfil-filtro';select.setAttribute('aria-label','Quais torneios mostrar');select.innerHTML=SCOPES.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');select.onchange=()=>{amateurScope=select.value;updateTimeline();};head.append(select);}
+ select.value=scope;return scope;
+}
+function careerTable(p,rows,teamHref,extra=[]){
+ const P=window.CFF_PERFIL;if(!P||!rows.length&&!extra.length)return '';
  const clubs=new Map();const known=v=>Number.isFinite(v)&&v>=0?number(v):'—',when=r=>P.sortDate(r.name,'')||String(r.year||'');
  return '<div class="perfil-tabela-caixa"><table class="perfil-tabela perfil-carreira"><thead><tr><th>Ano</th><th>Campeonato</th><th>Equipe</th><th class="num">Colocação</th><th class="num">Abates</th><th class="num">Quedas</th><th class="num">Média</th><th class="num">Dano</th></tr></thead><tbody>'+
-  [...rows].sort((a,b)=>when(b).localeCompare(when(a)))  .map(r=>{
+  [...rows.map(r=>({when:when(r),r})),...extra].sort((a,b)=>b.when.localeCompare(a.when)).map(({r,html})=>{
+   if(html)return html;
    // Um só jeito de escrever cada equipe: o da passagem mais recente.
    const key=clubKey(r.team);if(r.team&&!clubs.has(key))clubs.set(key,r.team);r={...r,team:clubs.get(key)||r.team};
    const href=P.eventHref(r.name),name=safe(P.eventName(r.name)),{place,note}=careerPlacement(p,r),average=Number.isFinite(r.kills)&&r.matches>0?(r.kills/r.matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
@@ -225,7 +236,7 @@ function timelineTable(rows,team){
 function updateTimeline(){
  if(!active)return;
  const {p,parent,teamHref}=active,box=parent.querySelector('[data-pi-time]'),table=parent.querySelector('[data-pi-career]');
- if(table){const html=careerTable(p,careerRows(p),teamHref);if(table.dataset.last!==html){table.dataset.last=html;table.innerHTML=html;}table.closest('.profile-section').hidden=!html;}
+ if(table){const rows=careerRows(p),scope=careerFilter(parent,rows.length),html=careerTable(p,scope==='amateur'?[]:rows,teamHref,scope==='official'?[]:amateurs);if(table.dataset.last!==html){table.dataset.last=html;table.innerHTML=html;}table.closest('.profile-section').hidden=!html;}
  if(!box)return;
  const rows=yearRows(p).filter(r=>leagueOrder(r.name)&&r.team);
  const current=seasonPlayers[p.id]||seasonPlayers[teamKey(p.name).toLowerCase()];
@@ -757,7 +768,7 @@ function profileNavigation(parent){
  if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'});}
 }
 function mount(parent,p,teamHref){
- cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};
+ cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};amateurs=[];amateurScope='';
  const actions=parent.querySelector('[data-perfil-acoes]');
  if(actions&&p.id){const a=document.createElement('a');a.href='/raio-x-jogador/?jogador='+encodeURIComponent(p.id);a.textContent='Raio-X do jogador';actions.append(a);}
  parent.querySelector('.profile-hero')?.insertAdjacentHTML('afterend','<section class="profile-section" id="player-career"><div class="profile-section-head"><h2>Carreira</h2><p>Do campeonato mais recente ao mais antigo</p></div><div data-pi-career></div></section>');
@@ -768,7 +779,7 @@ function mount(parent,p,teamHref){
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
 function mountCard(parent,p,teamHref){cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};return share(parent,p,{standalone:true});}
-window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardTeamNames,recordedCareerTeams,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,buildCardRanks,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(placementKey(edition,team)),label:placementLabels.get(edition)?.get(placementKey(edition,team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setCareer(person){
+window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardTeamNames,recordedCareerTeams,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,buildCardRanks,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(placementKey(edition,team)),label:placementLabels.get(edition)?.get(placementKey(edition,team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setAmateurs(rows){amateurs=rows;updateTimeline()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();active.refreshCard?.();
 }};

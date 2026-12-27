@@ -15,14 +15,16 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
    const id=canonicalPerson(p.id);if(!people.has(id))people.set(id,rows('SELECT name FROM career_people WHERE id=?',id)[0]?.name||p.name);
    return {id,name:people.get(id)};
   };
-  const entries=all().sort(newest).map(({id,name,date,organizer,link,logo='',prize='',mvp=null,teams:list})=>({id,name,date,organizer,link,logo,prize,mvp:mvp&&nick(mvp),teams:list.map(t=>{
-   if(t.teamId&&!teams[t.teamId]){
+  // Teams follow the current record too, with every known name for the organization's own page.
+  const current=(t,field)=>{
+   if(!t.teamId)return t;
+   if(!teams[t.teamId]){
     const saved=findTeam(t.teamId);
-    // Every known name of the organization, so its page finds the result after a rename.
-    teams[t.teamId]={name:saved?.name||t.name,pageName:saved?.pageName||saved?.name||t.name,logo:saved?.logo||'',keys:rows('SELECT alias FROM career_team_aliases WHERE team=?',t.teamId).map(r=>r.alias)};
+    teams[t.teamId]={name:saved?.name||t[field],pageName:saved?.pageName||saved?.name||t[field],logo:saved?.logo||'',keys:rows('SELECT alias FROM career_team_aliases WHERE team=?',t.teamId).map(r=>r.alias)};
    }
-   return {...t,name:teams[t.teamId]?.name||t.name,players:t.players.map(nick)};
-  })}));
+   return {...t,[field]:teams[t.teamId].name};
+  };
+  const entries=all().sort(newest).map(({id,name,date,organizer,link,logo='',prize='',mvp=null,ranking=[],teams:list})=>({id,name,date,organizer,link,logo,prize,mvp:mvp?nick(mvp):ranking.length?nick({id:ranking[0].id,name:ranking[0].name}):null,ranking:ranking.map(r=>({...current(r,'team'),...nick({id:r.id,name:r.name})})),teams:list.map(t=>({...current(t,'name'),players:t.players.map(nick)}))}));
   return cached={ok:true,version,teams,entries};
  }
  // Typed nicks against the names and "outros nicks" already kept in each person's record.
@@ -33,6 +35,25 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
    return {name,matches:[...new Set(ids)].map(person).map(p=>({id:p.id,name:p.name,current:p.current.map(t=>({id:t.teamId,name:t.teamName}))}))};
   })};
  }
+ function cleanPlayer(raw,where){
+  const nick=text(raw?.name,60);if(!nick)throw fail(400,'Há um jogador sem nome em '+where+'.');
+  if(!raw.id)return {id:'',name:nick};
+  const id=canonicalPerson(text(raw.id,100)),saved=rows('SELECT name FROM career_people WHERE id=?',id)[0];
+  if(!saved)throw fail(404,'Jogador não encontrado: '+nick+'.');
+  return {id,name:saved.name};
+ }
+ // Top 5 in the order informed. Kills are required, drops are optional and the average is never stored.
+ function cleanRanking(list){
+  if(list===undefined||list===null)return [];
+  if(!Array.isArray(list)||list.length>5)throw fail(400,'O top MVP aceita até 5 jogadores.');
+  const count=(value,label,name,min)=>{const n=Number(value);if(value===''||value===null||value===undefined||!Number.isInteger(n)||n<min||n>9999)throw fail(400,'Confira '+label+' de '+name+' no top MVP.');return n;};
+  const ranking=list.map(raw=>{
+   const player=cleanPlayer(raw,'top MVP'),typed=text(raw.team,100),saved=typed?findTeam(typed):null;
+   return {...player,teamId:saved?.id||'',team:saved?.name||typed,kills:count(raw.kills,'os abates',player.name,0),matches:raw.matches===null||raw.matches===undefined||raw.matches===''?null:count(raw.matches,'as quedas',player.name,1)};
+  });
+  if(new Set(ranking.map(p=>p.id||'nick:'+p.name.toLowerCase())).size!==ranking.length)throw fail(400,'O mesmo jogador aparece duas vezes no top MVP.');
+  return ranking;
+ }
  function cleanTeam(raw){
   const name=text(raw?.name,100);if(!key(name))throw fail(400,'Informe o nome da equipe.');
   let saved=null;
@@ -41,13 +62,7 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
   const place=raw.place===null||raw.place===undefined||raw.place===''?null:Number(raw.place);
   if(place!==null&&(!Number.isInteger(place)||place<1||place>99))throw fail(400,'Confira a colocação de '+name+'.');
   if(!Array.isArray(raw.players)||raw.players.length>15)throw fail(400,'Use até 15 jogadores por equipe.');
-  const players=raw.players.map(p=>{
-   const nick=text(p?.name,60);if(!nick)throw fail(400,'Há um jogador sem nome em '+name+'.');
-   if(!p.id)return {id:'',name:nick};
-   const id=canonicalPerson(text(p.id,100)),person=rows('SELECT name FROM career_people WHERE id=?',id)[0];
-   if(!person)throw fail(404,'Jogador não encontrado: '+nick+'.');
-   return {id,name:person.name};
-  });
+  const players=raw.players.map(p=>cleanPlayer(p,name));
   return {teamId:saved?.id||'',name:saved?.name||name,place,players};
  }
  function save(identity,b){
@@ -66,7 +81,7 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
   const mvp=b.mvp?.name?people.find(p=>b.mvp.id?p.id===canonicalPerson(text(b.mvp.id,100)):!p.id&&p.name.toLowerCase()===text(b.mvp.name,60).toLowerCase()):null;
   if(b.mvp?.name&&!mvp)throw fail(400,'O MVP precisa estar entre os jogadores registrados.');
   if(!old&&rows('SELECT COUNT(*) AS n FROM career_amateurs')[0].n>=LIMIT)throw fail(400,'O limite é de '+LIMIT+' torneios amadores.');
-  const next={id:old?.id||freeId(name,date),name,date,organizer:text(b.organizer,80),link,prize:text(b.prize,60),logo:b.logo?storeLogo(text(b.logo,95000)):'',mvp:mvp||null,teams,revision:(old?.revision||0)+1,createdAt:old?.createdAt||now(),updatedAt:now(),updatedBy:identity.uid};
+  const next={id:old?.id||freeId(name,date),name,date,organizer:text(b.organizer,80),link,prize:text(b.prize,60),logo:b.logo?storeLogo(text(b.logo,95000)):'',mvp:mvp||null,ranking:cleanRanking(b.ranking),teams,revision:(old?.revision||0)+1,createdAt:old?.createdAt||now(),updatedAt:now(),updatedBy:identity.uid};
   store(next);const {updatedBy,...entry}=next;return {ok:true,entry};
  }
  function freeId(name,date){
