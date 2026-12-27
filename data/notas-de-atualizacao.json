@@ -23,7 +23,8 @@
       "title": "Torneios amadores na mesma tabela da carreira",
       "summary": "Nos perfis de jogadores e equipes, um filtro mostra os torneios oficiais, os amadores ou todos juntos.",
       "items": [
-        "Os torneios amadores podem ter o top 5 MVP, com abates, quedas e média."
+        "Os torneios amadores podem ter o top 5 MVP, com abates, quedas e média.",
+        "Em Outros torneios, os amadores com muitas equipes mostram o pódio primeiro e abrem o restante com um toque."
       ],
       "url": "/jogador/carlinwp21",
       "linkLabel": "Ver um exemplo"

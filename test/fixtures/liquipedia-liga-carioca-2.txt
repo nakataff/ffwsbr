@@ -1,0 +1,174 @@
+{{DISPLAYTITLE:Liga Carioca Major Season 2}}
+{{Infobox league
+|name=Liga Carioca Major Season 2
+|image=Liga_carioca_allmode.png          
+|icon=Liga_carioca_allmode.png           
+|organizer=Liga Carioca
+|sdate=2026-02-09
+|edate=2026-03-18
+|youtube=@rafaonr
+}}
+** Champion Rush format is applied. {{ChampionRush|crp=80|maxmatch=10|margin-left=2em}}
+==Prize Pool==
+{{TeamPrizePool |localcurrency=brl |import=false
+|{{Slot|localprize=0     |{{Opponent|CKV}} }}
+|{{Slot|localprize=0     |{{Opponent|AST}} }}
+|{{Slot|localprize=0     |{{Opponent|MIB7 GAMING    }} }}
+|{{Slot|localprize=0     |{{Opponent|CKC SELEÇÃO    }} }}
+|{{Slot|localprize=0     |{{Opponent|MAZE GG        }} }}
+|{{Slot|localprize=0     |{{Opponent|TEN EGGS TROOPS}} }}
+|{{Slot|localprize=0     |{{Opponent|DEBOXE         }} }}
+|{{Slot|localprize=0     |{{Opponent|RESIST GAMING  }} }}
+|{{Slot|localprize=0     |{{Opponent|CPT VOX        }} }}
+|{{Slot|localprize=0     |{{Opponent|TET HAWK       }} }}
+|{{Slot|localprize=0     |{{Opponent|MANSORY GAMING }} }}
+|{{Slot|localprize=0     |{{Opponent|SINÉRGICOS     }} }}
+|adjacentContent=
+{{AwardPrizePool |localcurrency=brl |exchangeinfo=false
+|{{Slot |award=MVP|{{Opponent|xGUTO7|flag=br|team=ast|localprize=150}} }}
+}}
+}}
+
+==Final Participants==
+{{TeamParticipants
+|{{Opponent|ast|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|Pollux7|flag=br}}
+    |{{Person|fnx04|flag=br}}
+    |{{Person|brota.10|flag=br}}
+    |{{Person|xGUTO7|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|ckv|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|Mlk1ng7|flag=br}}
+    |{{Person|vtrlq|flag=br}}
+    |{{Person|Salomao7|flag=br}}
+    |{{Person|Gui|flag=br}}
+    |{{Person|Cachorrin7|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|MIB7 GAMING|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|Rdzking|flag=br}}
+    |{{Person|chryszx|flag=br}}
+    |{{Person|Dv245|flag=br}}
+    |{{Person|BAHIA|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|CKC SELEÇÃO|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|YMOB|flag=br}}
+    |{{Person|Killer7|flag=br}}
+    |{{Person|MG7|flag=br|link=MG7 (Brazilian Player)}}
+    |{{Person|amanda7|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|MAZE GG|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|GUXTAftw|flag=br}}
+    |{{Person|GREGUII|flag=br}}
+    |{{Person|Meq369|flag=br}}
+    |{{Person|DELTA|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|TEN EGGS TROOPS|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|XITER|flag=br}}
+    |{{Person|FAEL|flag=br}}
+    |{{Person|MONEY|flag=br}}
+    |{{Person|ALINE|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|DEBOXE GG|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|EASY|flag=br}}
+    |{{Person|Yato7|flag=br}}
+    |{{Person|Cauã9|flag=br}}
+    |{{Person|Vitin9|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|RESIST GAMING|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|EZEQUIA7|flag=br}}
+    |{{Person|FRANK|flag=br|link=FRANK (Brazilian Player)}}
+    |{{Person|SUPLAY|flag=br}}
+    |{{Person|Pogba999|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|CPT VOX|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|bad9|flag=br}}
+    |{{Person|gbtrem22|flag=br}}
+    |{{Person|TREVOR9|flag=br}}
+    |{{Person|ÂNGELO7|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|TET HAWK|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|ISOPOR21|flag=br}}
+    |{{Person|MK7|flag=br}}
+    |{{Person|DENE10|flag=br}}
+    |{{Person|KazumaWP|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|MANSORY GAMING|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|Chico9|flag=br}}
+    |{{Person|Ronizin|flag=br}}
+    |{{Person|PH10|flag=br}}
+    |{{Person|YANNxD|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+|{{Opponent|SINÉRGICOS|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|TICO|flag=br}}
+    |{{Person|HAZARDxr|flag=br}}
+    |{{Person|NANDOLA|flag=br}}
+    |{{Person|RaroxD|flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+  }}
+}}
+}}
+
+{{Tabs dynamic/tab|3}}
+{{FfaStandings|title=Overall Standings|bg=1=up
+|round1={{Round|title=Headstart Points|started=true|finished=true}}
+|{{TeamOpponent|CKV |r1=3  |r2=42 |r3=98}}
+|{{TeamOpponent|AST |r1=12  |r2=52 |r3=85}}
+|{{TeamOpponent|MIB7 GAMING     |r1=6  |r2=47 |r3=75}}
+|{{TeamOpponent|CKC SELEÇÃO     |r1=0  |r2=47 |r3=74}}
+|{{TeamOpponent|MAZE GG         |r1=0  |r2=42 |r3=71}}
+|{{TeamOpponent|TEN EGGS TROOPS |r1=5  |r2=42 |r3=52}}
+|{{TeamOpponent|DEBOXE          |r1=8  |r2=29 |r3=53}}
+|{{TeamOpponent|RESIST GAMING   |r1=2  |r2=30 |r3=53}}
+|{{TeamOpponent|CPT VOX         |r1=9  |r2=26 |r3=50}}
+|{{TeamOpponent|TET HAWK        |r1=7  |r2=19 |r3=31}}
+|{{TeamOpponent|MANSORY GAMING  |r1=1  |r2=15 |r3=34}}
+|{{TeamOpponent|SINÉRGICOS      |r1=4  |r2=8 |r3=18}}
+}}
+{{Tabs dynamic/end}}
+<!---[[Category:PC Emulator Tournaments]]--->

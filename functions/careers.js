@@ -466,15 +466,16 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
  }
  const supporters=createCommunitySupporters({sql,rows,text,fail,now,day});
  const tournamentAssets=createTournamentAssets({sql,rows,key,text,fail,now});
- const amateurs=createAmateurs({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson:id=>laffSync.canonical(id),storeLogo:value=>directory.storeLogo(value)});
+ const amateurs=createAmateurs({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson:id=>laffSync.canonical(id),storeLogo:value=>directory.storeLogo(value),resolveTeam:b=>directory.resolve(b)});
  const directory=createDirectory({rows,sql,pagination,key,text,fail,day,now,findTeam,revision,roles:ROLES});
  const catalogue=createTeamCatalog({sql,rows,transaction,key,catalog:teamCatalog});
  async function admin(identity,b){if(!identity?.admin)throw fail(403,'Somente administrador.');ensure();const op=b.operation;
-  if(['teams','resolveTeam','teamDetail','saveTeam','marketSave','amateurSave','createPeople','saveTenure','transfer','bulkArrivals','summary'].includes(op))catalogue.ensure();
+  if(['teams','resolveTeam','teamDetail','saveTeam','marketSave','amateurSave','amateurLookup','createPeople','saveTenure','transfer','bulkArrivals','summary'].includes(op))catalogue.ensure();
   if(op==='supporterList')return supporters.list();
   if(op==='tournamentAssets')return tournamentAssets.publicRead();
   if(op==='amateurList')return amateurs.list();
   if(op==='amateurPlayers')return amateurs.matchPlayers(b);
+  if(op==='amateurLookup')return amateurs.lookup(b);
   if(op==='competitionOptions')return competitions.options(b);
   if(op==='marketDepartureCandidates')return marketDepartureCandidates(b);
   if(op==='marketPendingDepartures')return marketPendingDepartures();

@@ -37,7 +37,7 @@ export function forTeam(data,name){
  const wanted=key(name),ids=new Set(Object.entries(data.teams).filter(([id,t])=>id===wanted||t.keys.includes(wanted)).map(([id])=>id));
  return data.entries.flatMap(e=>e.teams.filter(t=>t.teamId?ids.has(t.teamId):key(t.name)===wanted).map(team=>({entry:e,team})));
 }
-function style(){if(document.querySelector('link[href*="amateur-tournaments.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/amateur-tournaments.css?v=20261227-v1';document.head.append(link);}
+function style(){if(document.querySelector('link[href*="amateur-tournaments.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/amateur-tournaments.css?v=20261227-liquipedia-v1';document.head.append(link);}
 const image=v=>!v||v==='escudo.webp'?'':/^(https:|data:image\/|\/)/.test(v)?v:'/'+v;
 const isMvp=(entry,p)=>!!entry.mvp&&(entry.mvp.id?entry.mvp.id===p.id:!p.id&&entry.mvp.name===p.name);
 const known=v=>Number.isInteger(v)?v.toLocaleString('pt-BR'):'—';
@@ -106,9 +106,10 @@ function rankingTable(e){
  const rows=e.ranking||[];if(!rows.length)return '';const drops=rows.some(p=>p.matches);
  return `<div class="amador-top"><h4>Top ${rows.length>1?rows.length+' ':''}MVP</h4><table><thead><tr><th scope="col"><span class="amador-sr">Posição</span></th><th scope="col">Jogador</th><th scope="col">Abates</th>${drops?'<th scope="col">Quedas</th><th scope="col">Média</th>':''}</tr></thead><tbody>${rows.map((p,i)=>`<tr><td>${i+1}º</td><td>${p.id?`<a href="${playerHref(p.id)}">${esc(p.name)}</a>`:`<span>${esc(p.name)}</span>`}${p.team?`<small>${esc(p.team)}</small>`:''}</td><td>${known(p.kills)}</td>${drops?`<td>${known(p.matches)}</td><td>${average(p)}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
 }
-export function tournamentCard(e,teams={},selected=''){
- const cover=image(e.logo),facts=[e.prize&&['Premiação',e.prize],e.mvp&&!e.ranking?.some(p=>isMvp(e,p))&&['MVP',e.mvp.name]].filter(Boolean);
- return `<article class="amador-card${e.id===selected?' is-selected':''}" data-amador="${esc(e.id)}"><header>${cover?`<img class="amador-capa" src="${esc(cover)}" width="56" height="56" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}<div><h3><a href="${esc(tournamentHref(e.id))}">${esc(e.name)}</a></h3><small>${esc(dateLabel(e.date))}${e.organizer?' · '+esc(e.organizer):''}${e.link?` · <a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer nofollow">Ver publicação ↗</a>`:''}</small></div></header>${facts.length?`<dl class="amador-dados">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}${e.teams.map(t=>`<div class="amador-equipe">${logo(t,40,teams)}<div><div class="amador-equipe-topo">${t.teamId?`<a href="${esc(canonicalTeamHref(teams[t.teamId]?.pageName||t.name))}">${esc(t.name)}</a>`:`<strong>${esc(t.name)}</strong>`}${place(t)}</div>${t.players.length?`<div class="amador-elenco">${roster(t)}</div>`:''}</div></div>`).join('')}${rankingTable(e)}</article>`;
+// Long tournaments show the podium first; a search or a direct link opens the rest.
+export function tournamentCard(e,teams={},selected='',open=e.id===selected){
+ const cover=image(e.logo),item=t=>`<div class="amador-equipe">${logo(t,40,teams)}<div><div class="amador-equipe-topo">${t.teamId?`<a href="${esc(canonicalTeamHref(teams[t.teamId]?.pageName||t.name))}">${esc(t.name)}</a>`:`<strong>${esc(t.name)}</strong>`}${place(t)}</div>${t.players.length?`<div class="amador-elenco">${roster(t)}</div>`:''}</div></div>`,cut=e.teams.length>6?3:e.teams.length,facts=[e.prize&&['Premiação',e.prize],e.mvp&&!e.ranking?.some(p=>isMvp(e,p))&&['MVP',e.mvp.name]].filter(Boolean);
+ return `<article class="amador-card${e.id===selected?' is-selected':''}" data-amador="${esc(e.id)}"><header>${cover?`<img class="amador-capa" src="${esc(cover)}" width="56" height="56" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}<div><h3><a href="${esc(tournamentHref(e.id))}">${esc(e.name)}</a></h3><small>${esc(dateLabel(e.date))}${e.organizer?' · '+esc(e.organizer):''}${e.link?` · <a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer nofollow">Ver publicação ↗</a>`:''}</small></div></header>${facts.length?`<dl class="amador-dados">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}${e.teams.slice(0,cut).map(item).join('')}${cut<e.teams.length?`<details class="amador-mais"${open?' open':''}><summary>Mais ${e.teams.length-cut} equipes</summary>${e.teams.slice(cut).map(item).join('')}</details>`:''}${rankingTable(e)}</article>`;
 }
 // "Amadores" tab in Outros torneios, with a shareable address for each tournament.
 export async function mountDirectory(host,{selected=''}={}){
@@ -120,9 +121,9 @@ export async function mountDirectory(host,{selected=''}={}){
  if(!data.entries.length){host.innerHTML='<p class="ot-empty">Nenhum torneio amador registrado ainda.</p>';return;}
  host.innerHTML=`<input type="search" class="amador-busca" placeholder="Buscar torneio, equipe ou jogador" aria-label="Buscar torneio amador" autocomplete="off"><div class="amador-cards"></div>`;
  const list=host.querySelector('.amador-cards'),search=host.querySelector('input');
- const paint=()=>{const q=key(search.value),found=data.entries.filter(e=>!q||key([e.name,e.organizer,...e.teams.flatMap(t=>[t.name,...t.players.map(p=>p.name)]),...(e.ranking||[]).map(p=>p.name)].join(' ')).includes(q));list.innerHTML=found.map(e=>tournamentCard(e,data.teams,selected)).join('')||'<p class="ot-empty">Nada encontrado com esse nome.</p>';};
+ const paint=()=>{const q=key(search.value),found=data.entries.filter(e=>!q||key([e.name,e.organizer,...e.teams.flatMap(t=>[t.name,...t.players.map(p=>p.name)]),...(e.ranking||[]).map(p=>p.name)].join(' ')).includes(q));list.innerHTML=found.map(e=>tournamentCard(e,data.teams,selected,!!q||e.id===selected)).join('')||'<p class="ot-empty">Nada encontrado com esse nome.</p>';};
  search.addEventListener('input',paint);paint();
  // A later update repaints the cards without touching the search in progress.
  follow(host,async()=>{data=await load();paint();});
- if(selected)[...list.children].find(n=>n.dataset.amador===selected)?.scrollIntoView({block:'center'});
+ if(selected)[...list.children].find(n=>n.dataset.amador===selected)?.scrollIntoView({block:'start'});
 }
