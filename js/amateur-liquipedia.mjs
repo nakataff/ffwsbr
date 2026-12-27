@@ -119,6 +119,6 @@ export function parseLiquipedia(source){
   name:(plain(box.name)||plain(text.match(/\{\{DISPLAYTITLE:([^}]*)\}\}/i)?.[1])).slice(0,100),date:day(box.edate)||day(box.date)||day(box.sdate),
   organizer:['organizer','organizer1','organizer2','organizer3'].map(k=>plain(box[k])).filter(Boolean).join(' / ').slice(0,80),link:address(box),
   logos,mvp:nick&&!vague(nick)?nick.slice(0,60):'',scored:!!scored.length,
-  teams:teams.map(t=>({name:(fullName(t.name)||t.name).slice(0,100),names:[...new Set([fullName(t.name),t.name,...t.other||[],fullName(t.name).replace(/\b(e-?sports?|gaming|team|gg)\b/ig,'').trim()])].filter(n=>key(n)).map(n=>n.slice(0,100)),place:t.place??null,players:t.players,shared:t.shared||[]})).sort((a,b)=>(a.place??100)-(b.place??100)).slice(0,48)
+  teams:teams.map(t=>({name:(fullName(t.name)||t.name).slice(0,100),names:[...new Set([t.name,...t.other||[],fullName(t.name),fullName(t.name).replace(/\b(e-?sports?|gaming|team|gg)\b/ig,'').trim()])].filter(n=>key(n)).map(n=>n.slice(0,100)),place:t.place??null,players:t.players,shared:t.shared||[]})).sort((a,b)=>(a.place??100)-(b.place??100)).slice(0,48)
  };
 }

@@ -63,3 +63,14 @@ test('top MVP keeps the order, follows the profile and refuses wrong numbers',as
  const p=(extra={})=>({name:'a',kills:1,...extra});
  for(const ranking of [[p({kills:''})],[p({kills:-1})],[p({kills:1.5})],[p({matches:0})],[p(),p({name:'A'})],Array.from({length:6},(_,i)=>p({name:'n'+i})),'x'])await assert.rejects(f.save({ranking}),{status:400},JSON.stringify(ranking));
 });
+test('a code belongs to one team, can be repeated safely and the first codes are kept once',async()=>{
+ const f=fixture(),op=(operation,extra)=>f.run(operation,extra),team=async name=>(await op('saveTeam',{name,short:'',logo:'',state:'active'})).team;
+ const pro=await team('Virtus Pro');await f.run('amateurSave',{name:'Showmatch',date:'2026',teams:[{name:'VP',place:1,players:[{name:'Fulano'}]},{name:'LOOPS',place:2,players:[]}],ranking:[{name:'Fulano',team:'VP',kills:3}]});
+ const [entry]=f.core.publicRead('amateurs',{}).entries;assert.deepEqual([entry.teams[0].teamId,entry.teams[0].name,entry.ranking[0].team],[pro.id,'Virtus Pro','Virtus Pro']);
+ await assert.rejects(op('teamCode',{teamId:'loops',code:'vp'}),/já leva para Virtus Pro/);
+ const once=await op('teamCode',{teamId:'loops',code:'LPS'}),again=await op('teamCode',{teamId:'loops',code:'lps'});assert.equal(again.team.revision,once.team.revision);assert(once.team.aliases.includes('Loops Esports'));
+ // The own name is never removed, and a removed first code does not come back.
+ await op('teamCode',{teamId:'loops',code:'LOOPS',remove:true});assert.equal((await op('resolveTeam',{name:'LOOPS'})).team.id,'loops');
+ await op('teamCode',{teamId:pro.id,code:'VP',remove:true});assert.equal(f.core.publicRead('amateurs',{}).entries[0].teams[0].teamId,'');
+ const {teams:[found]}=await op('amateurLookup',{teams:[{names:['LPS','Outro Nome'],players:[]}]});assert.equal(found.team.id,'loops');
+});

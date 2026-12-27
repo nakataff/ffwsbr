@@ -88,8 +88,25 @@ module.exports=function directory({rows,sql,pagination,key,text,fail,day,now,fin
   sql.exec('INSERT INTO career_team_changes VALUES(?,?,?,?,?,?)',crypto.randomUUID(),id,now(),identity.uid,old?JSON.stringify(old):'null',next.revision);sql.exec("UPDATE career_meta SET value=value+1 WHERE id='version'");
   return {ok:true,team:next};
  }
+ // A short code typed in results ("VP") becomes one more name of the team, and can be taken back.
+ function teamCode(identity,b){
+  const row=rows('SELECT data FROM career_teams WHERE id=?',text(b.teamId,100))[0],old=row&&JSON.parse(row.data),code=text(b.code,100),k=key(code);
+  if(!old)throw fail(404,'Equipe não encontrada.');if(!k)throw fail(400,'Informe a sigla.');
+  const fixed=[old.id,old.name,old.pageName,...(old.identityHistory||[]).map(p=>p.name)].filter(Boolean).map(key),owners=rows('SELECT team FROM career_team_aliases WHERE alias=?',k).map(r=>r.team);let names=old.aliases||[];
+  if(b.remove===true){if(fixed.includes(k)||!owners.includes(old.id))return {ok:true,team:findTeam(old.id)};names=names.filter(n=>key(n)!==k);}
+  else{
+   const other=owners.find(id=>id!==old.id);if(other)throw fail(409,'“'+code+'” já leva para '+(findTeam(other)?.name||'outra equipe')+'.');
+   if(owners.length)return {ok:true,team:findTeam(old.id)};
+   if(names.length>=40)throw fail(400,'Use até 40 nomes alternativos.');names=[...names,code];
+  }
+  const next={...old,aliases:names,revision:(old.revision||1)+1,updatedAt:now()};
+  sql.exec('UPDATE career_teams SET data=? WHERE id=?',JSON.stringify(next),old.id);
+  if(b.remove===true)sql.exec('DELETE FROM career_team_aliases WHERE alias=? AND team=?',k,old.id);else sql.exec('INSERT INTO career_team_aliases VALUES(?,?)',k,old.id);
+  sql.exec('INSERT INTO career_team_changes VALUES(?,?,?,?,?,?)',crypto.randomUUID(),old.id,now(),identity.uid,row.data,next.revision);sql.exec("UPDATE career_meta SET value=value+1 WHERE id='version'");
+  return {ok:true,team:findTeam(old.id)};
+ }
  function storeLogo(value){if(!validLogo(value))throw fail(400,'Confira os escudos. Use PNG/JPG/WebP, caminho local ou link HTTPS.');if(!value.startsWith('data:'))return value;const imageId=crypto.randomUUID();sql.exec('INSERT INTO career_team_logos VALUES(?,?)',imageId,value);return 'https://cff-camp-notifications.nakataffb4.workers.dev/careers/logo/'+imageId;}
  function validLogo(value){if(value.length>94000)return false;if(/^data:image\/(webp|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(value))return true;if(/^https:\/\//i.test(value)){try{const u=new URL(value);return !!u.hostname&&!u.username&&!u.password;}catch{return false;}}return /^\/?[A-Za-z0-9_ %().\/-]+\.(webp|png|jpe?g)(?:\?[A-Za-z0-9_=&%.-]+)?$/i.test(value)&&!value.startsWith('//')&&!value.split('/').includes('..');}
  function teamHistory(b){const id=findTeam(b.teamId)?.id;if(!id)throw fail(404,'Equipe não encontrada.');return {ok:true,entries:rows('SELECT id,at,after_revision AS revision FROM career_team_changes WHERE team=? ORDER BY at DESC,rowid DESC LIMIT 20',id)};}
- return {search,publicSearch,teams,resolve,teamDetail,reviewSummary,saveTeamProfile,storeLogo,teamHistory,source};
+ return {search,publicSearch,teams,resolve,teamDetail,reviewSummary,saveTeamProfile,teamCode,storeLogo,teamHistory,source};
 };
