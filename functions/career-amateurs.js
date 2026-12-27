@@ -1,7 +1,9 @@
 'use strict';
+// Spelling variations of one nick: Mlk1ng7, Mlk1ing7 and mlking share the same form.
+const loose=(value,key)=>{const base=key(value).replace(/\d+[a-z]?$/,''),form=base.replace(/(awp|mvp|wp|xp|zk|rlq|ftw)$/,'');return (form.length>2?form:base).replace(/1/g,'i').replace(/0/g,'o').replace(/3/g,'e').replace(/4/g,'a').replace(/(.)\1+/g,'$1');};
 // Amateur tournaments: one small row each, outside official titles, results and rankings.
-module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson,storeLogo}){
- const LIMIT=500;let cached;
+module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,canonicalPerson,storeLogo,resolveTeam}){
+ const LIMIT=500,TEAMS=48;let cached;
  const all=()=>rows('SELECT data FROM career_amateurs').map(r=>JSON.parse(r.data)).filter(e=>!e.deletedAt);
  const newest=(a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt;
  const list=()=>({ok:true,entries:all().sort(newest).map(({updatedBy,...e})=>e)});
@@ -33,6 +35,28 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
   return {ok:true,players:b.names.map(raw=>{
    const name=text(raw,60),q=key(name),ids=q?rows('SELECT DISTINCT person AS id FROM career_aliases WHERE alias=? LIMIT 6',q).map(r=>canonicalPerson(r.id)):[];
    return {name,matches:[...new Set(ids)].map(person).map(p=>({id:p.id,name:p.name,current:p.current.map(t=>({id:t.teamId,name:t.teamName}))}))};
+  })};
+ }
+ // Whole form in one request: teams by any of their names, their players and close spellings of unknown nicks.
+ function lookup(b){
+  if(!Array.isArray(b.teams)||!b.teams.length||b.teams.length>TEAMS)throw fail(400,'Consulte de 1 a '+TEAMS+' equipes.');
+  let known;
+  const close=name=>{
+   const form=loose(name,key);if(form.length<3)return [];
+   if(!known){
+    known=new Map();const add=(alias,p)=>{const k=loose(alias,key);if(k.length>2)known.set(k,[...known.get(k)||[],p]);};
+    for(const r of rows('SELECT alias,person FROM career_aliases'))add(r.alias,{id:r.person});
+    for(const e of all().sort(newest))for(const t of e.teams)for(const p of t.players)if(!p.id)add(p.name,{id:'',name:p.name,team:t.name});
+   }
+   const found=new Map();
+   for(const p of known.get(form)||[]){const id=p.id&&canonicalPerson(p.id),k=id||'nick:'+key(p.name);if(!found.has(k)&&key(p.name)!==key(name))found.set(k,id?{id}:p);}
+   return found.size>3?[]:[...found.values()].map(p=>{if(!p.id)return p;const saved=person(p.id);return {id:saved.id,name:saved.name,team:saved.current.map(t=>t.teamName).join(' · ')};});
+  };
+  return {ok:true,teams:b.teams.map(raw=>{
+   if(!Array.isArray(raw?.names)||!raw.names.length||raw.names.length>5||raw.players!==undefined&&(!Array.isArray(raw.players)||raw.players.length>15))throw fail(400,'Confira as equipes informadas.');
+   let team=null;for(const name of raw.names){try{team=findTeam(text(name,100));}catch(error){if(error.status!==409)throw error;}if(team)break;}
+   const found=resolveTeam({name:team?.id||raw.names[0]});
+   return {team:found.team,similar:found.similar,players:raw.players?.length?matchPlayers({names:raw.players}).players.map(p=>p.matches.length?p:{...p,similar:close(p.name)}):[]};
   })};
  }
  function cleanPlayer(raw,where){
@@ -71,11 +95,11 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
   if(old&&b.revision!==old.revision)throw fail(409,'Este torneio foi alterado em outra janela. Reabra antes de salvar.');
   const name=text(b.name,100);if(key(name).length<2)throw fail(400,'Informe o nome do torneio.');
   const date=boundary({date:b.date}).date;if(!date)throw fail(400,'Informe a data ou pelo menos o ano.');
-  if(!Array.isArray(b.teams)||!b.teams.length||b.teams.length>20)throw fail(400,'Registre de 1 a 20 equipes.');
+  if(!Array.isArray(b.teams)||!b.teams.length||b.teams.length>TEAMS)throw fail(400,'Registre de 1 a '+TEAMS+' equipes.');
   const teams=b.teams.map(cleanTeam).sort((x,y)=>(x.place??100)-(y.place??100));
   if(new Set(teams.map(t=>t.teamId||key(t.name))).size!==teams.length)throw fail(400,'A mesma equipe aparece duas vezes.');
   const people=teams.flatMap(t=>t.players),keys=people.map(p=>p.id||'nick:'+p.name.toLowerCase());
-  if(new Set(keys).size!==keys.length)throw fail(400,'O mesmo jogador aparece duas vezes.');
+  const repeated=people.find((p,i)=>keys.indexOf(keys[i])!==i);if(repeated)throw fail(400,'O mesmo jogador aparece duas vezes: '+repeated.name+'.');
   const link=text(b.link,1500);
   if(link){let u;try{u=new URL(link);}catch{}if(u?.protocol!=='https:'||u.username||u.password)throw fail(400,'O link precisa começar com https://.');}
   const mvp=b.mvp?.name?people.find(p=>b.mvp.id?p.id===canonicalPerson(text(b.mvp.id,100)):!p.id&&p.name.toLowerCase()===text(b.mvp.name,60).toLowerCase()):null;
@@ -106,5 +130,5 @@ module.exports=function({sql,rows,key,text,fail,now,boundary,findTeam,person,can
   sql.exec('INSERT OR REPLACE INTO career_amateurs VALUES(?,?)',entry.id,JSON.stringify(entry));
   sql.exec("INSERT INTO career_meta VALUES('amateurs',1) ON CONFLICT(id) DO UPDATE SET value=value+1");
  }
- return {list,matchPlayers,publicRead,save,remove,restore};
+ return {list,matchPlayers,lookup,publicRead,save,remove,restore};
 };

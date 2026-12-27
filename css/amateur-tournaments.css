@@ -23,6 +23,10 @@
 .amador-card h3 a:hover,.amador-equipe-topo a:hover{color:#7fdcff}
 .amador-card small a{color:#9fdcff}
 .amador-equipe{display:flex;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #1c2a42}
+.amador-mais{margin-top:14px;padding-top:4px;border-top:1px solid #1c2a42}
+.amador-mais summary{padding:12px 0;color:#9fdcff;font-weight:700;cursor:pointer}
+.amador-mais[open] summary+.amador-equipe{margin-top:0}
+.amador-mais summary:focus-visible{outline:2px solid #00c8ff;outline-offset:2px}
 .amador-equipe>img{flex:none;object-fit:contain}
 .amador-equipe>div{flex:1;min-width:0}
 .amador-equipe-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;font-weight:700;overflow-wrap:anywhere}

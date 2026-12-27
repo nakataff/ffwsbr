@@ -1,0 +1,289 @@
+{{DISPLAYTITLE:CPN Favela Gaming 2026}}
+{{Infobox league
+|liquipediatier=3
+|name=CPN Favela Gaming 2026
+|shortname=2026
+|series=CPN Favela 
+|image=Cpn_favela_gaming_lightmode.png|imagedark=Cpn_favela_gaming_darkmode.png
+|icon=CPN icon lightmode.png|icondark=CPN icon darkmode.png
+|organizer=CPN
+|organizer2=Favela Gaming|organizer2-link=https://favelagaming.gg/
+|sponsor=[https://www.claro.com.br/ Claro]
+|sdate=2026-06-15
+|edate=2026-07-11
+|prizepool=30,000
+|localcurrency=brl
+|web=https://cpn.nobru.gg/
+|instagram=copanobru
+|youtube=channel/UCqWmLengIKFXRjuL1YyXNSg
+|team_number=18
+|previous=CPN/Favela Gaming/2025 {{!}} 2025
+|next=
+}}
+<p style="max-width:990px; padding-top:15px">'''CPN Favela Gaming 2026''' it's an event organized by CPN. </p>
+==About==
+* '''''Group Stage:''' June 15th - ??, 2026
+** {{Bgcolortext|up|Top 10}} Invited Teams qualify for ''Point Rush'' and ''Final''.
+{{Points12|showtb=true}}
+
+==Prize Pool==
+{{TeamPrizePool |localcurrency=brl |import=false
+|{{Slot|localprize=15000|{{Opponent|futd}} }}
+|{{Slot|localprize=10000|{{Opponent|fx w7m}} }}
+|{{Slot|localprize=5000 |{{Opponent|a7}} }}
+|{{Slot|{{Opponent|los}} }}
+|{{Slot|{{Opponent|ts}} }}
+|{{Slot|{{Opponent|loud}} }}
+|{{Slot|{{Opponent|inf}} }}
+|{{Slot|{{Opponent|cpt vox}} }}
+|{{Slot|{{Opponent|intz}} }}
+|{{Slot|{{Opponent|axs}} }}
+|{{Slot|{{Opponent|cvs}} }}
+|{{Slot|{{Opponent|six8}} }}
+|{{Slot|date=2026-07-16    |{{Opponent|tc7}} }}
+|{{Slot|date=2026-07-16    |{{Opponent|rsh m}} }}
+|{{Slot|date=2026-07-16    |{{Opponent|lps}} }}
+|{{Slot|date=2026-07-16    |{{Opponent|rise}} }}
+|{{Slot|date=2026-07-16    |{{Opponent|pedr}} }}
+|{{Slot|date=2026-07-16    |{{Opponent|foc}} }}
+|adjacentContent=
+{{AwardPrizePool
+|{{Slot |award=MVP|{{Opponent|Carlin$|flag=br|team=futd}} }}
+}}
+}}
+
+==Participants==
+{{TeamParticipantsControls|showplayerinfo=true}}
+{{TeamParticipants|minimumplayers=4
+|{{Opponent|Fluxo W7M
+	|players={{Persons
+    |{{Person|Bops|flag=br}}
+	|{{Person|Giuh|flag=br}}
+	|{{Person|But|flag=br}}
+	|{{Person|MT7|flag=br}}
+	|{{Person|Proxx7|flag=br}}
+	
+	|{{Person|LUUUKING|flag=br|type=staff}}
+	|{{Person|Renan|flag=br|type=staff}}
+	|qualification={{Qualification|method=invite|text=Invited}}
+	}}
+}}
+|{{Opponent|Civis
+	|players={{Persons
+    |{{Person|Keven7|flag=br}}
+	|{{Person|Will7|flag=br}}
+	|{{Person|Destroi7|flag=br}}
+	|{{Person|Yoko7|flag=br}}
+	|{{Person|MASTER|flag=br}}
+	|{{Person|Henry|flag=br}}
+	|{{Person|CL7|flag=br|type=staff}}
+	|{{Person|LZZ|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|Team Solid
+	|players={{Persons
+    |{{Person|Pitbull|link=Pitbull (Mobile Player)|flag=br}}
+	|{{Person|VITINxp|flag=br}}
+	|{{Person|Motovea7|flag=br}}
+	|{{Person|BYTE333|flag=br}}
+	|{{Person|PUTSGRILO|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|futd|qualification={{Qualification|method=invite|text=Invited}}
+  |players={{Persons
+    |{{Person|Carlin$|flag=br}}
+	|{{Person|Mlk1ing7|flag=br}}
+	|{{Person|brota10|flag=br}}
+	|{{Person|vtrlq|flag=br}}
+	|{{Person|Wanheda|flag=br|role=head coach|type=staff}}
+	|{{Person||flag=br|role=analyst|type=staff}}
+  }}
+}}
+|{{Opponent|Influence Rage
+	|players={{Persons
+    |{{Person|Lippe!|flag=br}}
+	|{{Person|ItzKing|flag=br}}
+	|{{Person|Razure|flag=br}}
+	|{{Person|Igor7|flag=br}}
+	|{{Person|SASKITO|flag=br}}
+	|{{Person|PEDRO|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|LOUD
+	|players={{Persons
+    |{{Person|HAK|flag=br}}
+	|{{Person|Nickz7|flag=br}}
+	|{{Person|Trap|flag=br}}
+	|{{Person|GUAXA7|flag=br}}
+	|{{Person|bzp10|flag=br}}
+	|{{Person|JOKER|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|Alpha7 Esports
+	|players={{Persons
+    |{{Person|Sam7|flag=br}}
+	|{{Person|JNMVP|flag=br}}
+	|{{Person|Brisa7|flag=br}}
+	|{{Person|NeyWP|flag=br}}
+	|{{Person|MitoMvp|flag=br}}
+	|{{Person|Queiroz|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|RUSH Gaming (Mobile)
+	|players={{Persons
+    |{{Person|BLACK02|flag=br}}
+	|{{Person|LC777|flag=br}}
+	|{{Person|Guimerlq|flag=br}}
+	|{{Person|Prozin10|flag=br}}
+	|{{Person|MitinX|flag=br}}
+	|{{Person|Ribas|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|LOS
+	|players={{Persons
+    |{{Person|Rigby245|flag=br}}
+	|{{Person|General|flag=br}}
+	|{{Person|Raone7|flag=br}}
+	|{{Person|Yago|flag=br}}
+	|{{Person|mtsexy|flag=br}}
+	|{{Person|LIPÃO|flag=br|type=staff}}
+	|{{Person|Jaya|link=Jaya (Analyst)|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|INTZ
+	|players={{Persons
+    |{{Person|João7|flag=br}}
+	|{{Person|Kauã7xp|flag=br}}
+	|{{Person|Gus|flag=br}}
+	|{{Person|HONEY|flag=br}}
+	|{{Person|Pereira|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|AXS|import=true
+	|players={{Persons
+    |{{Person|IguiNmvp|flag=br}}
+	|{{Person|Orochi7rlq|flag=br}}
+	|{{Person|ITALO|flag=br}}
+	|{{Person|Kalango7|flag=br}}
+    |{{Person|CORREIA|flag=br|type=staff}}
+	|{{Person||flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|Lps
+	|players={{Persons
+	|{{Person|LucasAWP|flag=br}}
+	|{{Person|STARK7|flag=br}}
+	|{{Person|Draxx7|flag=br}}
+	|{{Person|Vitin9|flag=br}}
+	|{{Person|VT|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|Rise Gaming
+	|players={{Persons
+    |{{Person|Erick11|flag=br}}
+	|{{Person|O Mala|flag=br}}
+	|{{Person|NandoX|flag=br}}
+	|{{Person|KakaZk|flag=br}}
+	|{{Person|Abreu|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|Team Cauan7
+	|players={{Persons
+    |{{Person|Lost|flag=br}}
+	|{{Person|Cauan7|flag=br}}
+	|{{Person|Nikeboy|flag=br}}
+	|{{Person|Shotzz|flag=br}}
+	|{{Person|Frois|flag=br|type=staff}}
+	}}
+}}
+|{{Opponent|foc|qualification={{Qualification|method=qual.|text=Open Qualifier}}
+  |players={{Persons
+    |{{Person||flag=br}}
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=head coach|type=staff}}
+	}}
+}}
+|{{Opponent|PEDR|qualification={{Qualification|method=qual.|text=Open Qualifier}}
+  |players={{Persons
+    |{{Person||flag=br}}
+    |{{Person||flag=br|role=analyst|type=staff}}
+	}}
+}}
+|{{Opponent|cpt vox|qualification={{Qualification|method=qual.|text=Open Qualifier}}
+  |players={{Persons
+    |{{Person|TREVOR9|flag=br}}
+	|{{Person|bad9|flag=br}}
+	|{{Person|Ângelo7|flag=br}}
+	|{{Person|Gbtrem22|flag=br}}
+	|{{Person|Seven7zk|flag=br}}
+	|{{Person|DARK|link=DARK (Brazilian Coach)|flag=br|role=head coach|type=staff}}
+}}
+}}
+|{{Opponent|six8|qualification={{Qualification|method=qual.|text=Open Qualifier}}
+  |players={{Persons
+    |{{Person|LOSE|flag=br}}
+	|{{Person|HOG.XL|flag=br}}
+	|{{Person|ROVEX|flag=br}}
+	|{{Person|Prozin|link=Prozin (Brazilian Player)|flag=br}}
+	|{{Person|Sants|flag=br}}
+	|{{Person|Revoada|flag=br|role=head coach|type=staff}}
+	|{{Person|Pedro|flag=br|role=analyst|type=staff}}
+  }}
+}}
+}}
+
+==Results==
+===Group Stage===
+{{FfaStandings|title=Group Stage Standings|import=false|bg=1-11=up,12-15=down,17-18=down,16=up
+|rounds=3
+ |round1={{Round|title=Day 1 |started=true|finished=true}}
+<!--|bg=1-10=up,11-12=down--> <!--|startingpoints=-->
+<!--Group A-->
+|{{TeamOpponent|fx     |r1=68  |r2=    |r3=107 }}   
+|{{TeamOpponent|faz o c|r1=17  |r2=29  |r3=    }}   
+|{{TeamOpponent|futd   |r1=    |r2=101 |r3=78  }}   
+}}
+===Finals===
+{{Bracket|Bracket/2-2|id=z0LDWaePSe
+|R1M1header=Day 1|R1M2header=Day 2
+|R1M1={{Match|finished=true|showgamedetails=true
+    |p_kill=1 |p1=12 |p2=9 |p3=8 |p4=7 |p5=6 |p6=5 |p7=4 |p8=3 |p9=2 |p10=1 |p11=0 |p12=0
+    |map1={{Map|date=2026-07-10 13:10 {{Abbr/BRT}}|finished=true|map=Bermuda   |vod=}}
+    |opponent1={{TeamOpponent|futd        |startingpoints=10
+        |m1={{MS|9|11}}|m2={{MS|3|9}}|m3={{MS|3|21}}|m4={{MS|10|4}}|m5={{MS|8|10}}|m6={{MS|8|12}} }}
+    |opponent2={{TeamOpponent|fx w7m      |startingpoints=7
+        |m1={{MS|3|3}}|m2={{MS|7|17}}|m3={{MS|9|5}}|m4={{MS|3|10}}|m5={{MS|6|10}}|m6={{MS|1|21}} }}
+    |opponent3={{TeamOpponent|a7          |startingpoints=5
+        |m1={{MS|2|10}}|m2={{MS|5|2}}|m3={{MS|1|6}}|m4={{MS|1|22}}|m5={{MS|11|5}}|m6={{MS|3|5}} }}
+    |opponent4={{TeamOpponent|los         |startingpoints=1
+        |m1={{MS|10|7}}|m2={{MS|8|12}}|m3={{MS|4|3}}|m4={{MS|12|6}}|m5={{MS|1|16}}|m6={{MS|10|7}} }}
+    |opponent5={{TeamOpponent|ts
+        |m1={{MS|6|11}}|m2={{MS|1|22}}|m3={{MS|12|0}}|m4={{MS|8|14}}|m5={{MS|2|11}}|m6={{MS|12|2}} }}
+}}
+|R1M2={{Match|finished=true|showgamedetails=true
+    |p_kill=1 |p1=12 |p2=9 |p3=8 |p4=7 |p5=6 |p6=5 |p7=4 |p8=3 |p9=2 |p10=1 |p11=0 |p12=0
+    |opponent1={{TeamOpponent|futd
+        |m1={{MS|5|12}}|m2={{MS|1|28}}|m3={{MS|5|13}}|m4={{MS|1|16}}|m5={{MS|6|10}}|m6={{MS|1|14}} }}
+    |opponent2={{TeamOpponent|fx w7m
+        |m1={{MS|3|10}}|m2={{MS|4|8}}|m3={{MS|1|16}}|m4={{MS|2|7}}|m5={{MS|3|12}}|m6={{MS|6|9}} }}
+    |opponent3={{TeamOpponent|a7
+        |m1={{MS|1|27}}|m2={{MS|6|9}}|m3={{MS|9|7}}|m4={{MS|11|0}}|m5={{MS|11|2}}|m6={{MS|3|18}} }}
+    |opponent4={{TeamOpponent|los
+        |m1={{MS|12|9}}|m2={{MS|2|15}}|m3={{MS|4|7}}|m4={{MS|9|0}}|m5={{MS|2|10}}|m6={{MS|5|6}} }}
+    |opponent5={{TeamOpponent|ts
+        |m1={{MS|9|7}}|m2={{MS|3|7}}|m3={{MS|11|4}}|m4={{MS|12|0}}|m5={{MS|4|8}}|m6={{MS|2|15}} }}
+}}
+}}
+
+==Broadcast==
+''To Be Announced''<!---
+{{BroadcasterCard
+|position=Host
+|b1=      |b1flag=br|b1name=
+}}
+<!--{{box|start|padding=1em}} {{box|end|padding=1em}} 
+}}-->
+===Streams===
+{{Streams
+|lang1=br|
+}}

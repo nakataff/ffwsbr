@@ -1,0 +1,201 @@
+{{DISPLAYTITLE:Copa Enzo Season 13}}
+{{Infobox league
+|name=Copa Enzo Season 13
+|image=Copa enzo allmodes.png          
+|icon=Copa enzo allmodes.png           
+|organizer=Copa Enzo
+|sdate=2025-11-03
+|edate=2025-11-13
+|prizepool=3,000
+|localcurrency=brl
+|youtube=@TacaBrasil
+|instagram=copaenzooficial
+|previous=Copa_Enzo/Season_12 {{!}} Season 12
+}}
+==Prize Pool==
+{{TeamPrizePool |localcurrency=brl |import=false
+|{{Slot|localprize=0|{{Opponent|mib7}} }}
+|{{Slot|localprize=0|{{Opponent|mg7 dux}} }}
+|{{Slot|localprize=0|{{Opponent|nvo mob}} }}
+|{{Slot|localprize=0|{{Opponent|novax gg}} }}
+|{{Slot|localprize=0|{{Opponent|nux}} }}
+|{{Slot|localprize=0|{{Opponent|vipers gg}} }}
+|{{Slot|localprize=0|{{Opponent|tropa mec}} }}
+|{{Slot|localprize=0|{{Opponent|cpt vox}} }}
+|{{Slot|localprize=0|{{Opponent|excalibur ac}} }}
+|{{Slot|localprize=0|{{Opponent|igang}} }}
+|{{Slot|localprize=0|{{Opponent|team mudin}} }}
+|{{Slot|localprize=0|{{Opponent|summit gg}} }}
+|adjacentContent=
+{{AwardPrizePool
+|{{Slot |award=MVP|{{Opponent|Carlin$|flag=br|team=mib7}} }}
+}}
+}}
+
+==Final Participants==
+{{TeamCardToggleButton|tcht=220 |playerinfo=true}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=MIB7 Gaming
+|p1=Carlin$|p1flag=br
+|p2=vtrlq|p2flag=br
+|p3=Rdzk1ng|p3flag=br
+|p4=Mlk1ng7|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=MG7 DUX
+|p1=Gbtrem22|p1flag=br
+|p2=bad9|p2flag=br
+|p3=gerson8|p3flag=br
+|p4=PATROAA|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=A Nova Ordem
+|link=nvo mob
+|p1=BOLACHA1|p1flag=br
+|p2=Kingzj|p2flag=br
+|p3=Cascao|p3flag=br
+|p4=Seupai|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=Novax GG
+|p1=|p1flag=br
+|p2=|p2flag=br
+|p3=|p3flag=br
+|p4=|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=NUX Gaming
+|p1=Faelzx7|p1flag=br
+|p2=RTX9|p2flag=br
+|p3=IsackSR|p3flag=br
+|p4=Cachorrin7|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=Vipers GG
+|p1=|p1flag=br
+|p2=|p2flag=br
+|p3=|p3flag=br
+|p4=|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=Tropa MEC
+|p1=CAUÃmf|p1flag=br
+|p2=z7|p2flag=br
+|p3=Markin7|p3flag=br
+|p4=OnetwozZ|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=CPT VOX
+|p1=|p1flag=br
+|p2=|p2flag=br
+|p3=|p3flag=br
+|p4=|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=Excalibur AC
+|p1=|p1flag=br
+|p2=|p2flag=br
+|p3=|p3flag=br
+|p4=|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=iGang E-Sport
+|p1=|p1flag=br
+|p2=|p2flag=br
+|p3=|p3flag=br
+|p4=|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=Team Mudin
+|p1=|p1flag=br
+|p2=|p2flag=br
+|p3=|p3flag=br
+|p4=|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard
+|team=Summit GG
+|p1=MEQTREFF|p1flag=br
+|p2=Bahia7wp|p2flag=br
+|p3=GUXTAFTW|p3flag=br
+|p4=Hrzmvp10|p4flag=br
+|p5=|p5flag=br
+|t2title=Staff
+|t2c1=|t2c1flag=br|t2c1pos={{Abbr|C|Coach}}
+<!--|t2c2=|t2c2flag=br|t2c2pos={{Abbr|A|Analyst}}-->
+|qualifier=
+}}
+{{TeamCard columns end}}
+
+===Grand Finals===
+{{FfaStandings|title=Grand Finals
+|round1={{Round|title=Total <br>Points|started=true|finished=true}}
+|{{TeamOpponent|mib7 gaming|r1=132}}
+|{{TeamOpponent|mg7 dux|r1=115}}
+|{{TeamOpponent|a nova ordem|r1=108}}
+|{{TeamOpponent|novax gg|r1=107}}
+|{{TeamOpponent|nux gaming|r1=96}}
+|{{TeamOpponent|vipers gg|r1=92}}
+|{{TeamOpponent|tropa mec|r1=79}}
+|{{TeamOpponent|cpt vox|r1=56}}
+|{{TeamOpponent|excalibur ac|r1=53}}
+|{{TeamOpponent|igang e-sport|r1=52}}
+|{{TeamOpponent|team mudin|r1=47}}
+|{{TeamOpponent|summit gg|r1=41}}
+}}
+{{Reflist}}

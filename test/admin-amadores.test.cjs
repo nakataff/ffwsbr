@@ -75,3 +75,33 @@ test('tournament and team logos accept a link, and a broken one is explained',as
  await waitFor(()=>!$('[type=submit]').disabled);f.type('[data-team]','LOOPS');await waitFor(()=>/Colocar escudo/.test($('[data-note]').textContent));$('[data-new-team]').click();await use($('[data-note] .am-link-row'),'https://img.test/loops.png');$('[data-confirm]').click();
  await waitFor(()=>/loops\.png/.test($('[data-logo]').getAttribute('src')));const {team}=await f.core.admin({uid:'admin',admin:true},{operation:'resolveTeam',name:'Loops Esports'});assert.equal(team.id,'loops');assert.equal(team.logo,'https://img.test/loops.png');f.close();
 });
+const wiki=name=>require('node:fs').readFileSync(__dirname+'/fixtures/liquipedia-'+name+'.txt','utf8');
+test('Liquipedia pages: places, players, final date and MVP in the three layouts',async()=>{
+ const {parseLiquipedia}=await import('../js/amateur-liquipedia.mjs'),team=(page,place)=>page.teams.find(t=>t.place===place),noPrizes=text=>text.replace(/\|\{\{Slot.*\n/g,'');
+ const cpn=parseLiquipedia(wiki('cpn-2026'));
+ assert.deepEqual([cpn.name,cpn.date,cpn.organizer,cpn.mvp,cpn.logos[0],cpn.teams.length],['CPN Favela Gaming 2026','2026-07-11','CPN / Favela Gaming','Carlin$','CPN_icon_darkmode.png',18]);
+ assert.deepEqual(cpn.teams.map(t=>t.name),['Fury United','Fluxo W7M','Alpha7 Esports','LOS','Team Solid','LOUD','Influence Rage','CPT VOX','INTZ','AXS','Civis','Six Eight','Team Cauan7','RUSH Gaming','LOOPS','Rise Gaming','PEDR','Faz o C']);
+ assert.deepEqual(team(cpn,1).players,['Carlin$','Mlk1ing7','brota10','vtrlq']);assert.ok(!cpn.teams.some(t=>t.players.includes('Wanheda')));assert.deepEqual(team(cpn,12).shared,['Prozin']);assert.deepEqual(team(cpn,18).players,[]);
+ const enzo=parseLiquipedia(wiki('copa-enzo-13'));
+ assert.deepEqual([enzo.date,enzo.teams.length,team(enzo,3).name,team(enzo,3).players],['2025-11-13',12,'A Nova Ordem',['BOLACHA1','Kingzj','Cascao','Seupai']]);
+ const scored=parseLiquipedia(noPrizes(wiki('copa-enzo-13')));assert.equal(scored.scored,true);assert.deepEqual(scored.teams.map(t=>t.name),enzo.teams.map(t=>t.name));
+ // Champion Rush: CKV won with fewer points than AST.
+ const liga=parseLiquipedia(wiki('liga-carioca-2'));assert.deepEqual([1,2,7].map(n=>team(liga,n).name),['CKV','Antisocial Team','DEBOXE GG']);assert.equal(liga.teams.length,12);
+ assert.ok(parseLiquipedia(noPrizes(wiki('liga-carioca-2'))).teams.every(t=>t.place===null));
+ assert.throws(()=>parseLiquipedia(wiki('cpn-2026')+wiki('copa-enzo-13')),/mais de um torneio/);assert.deepEqual(parseLiquipedia('{{x').teams,[]);
+});
+test('a pasted Liquipedia page fills the form in few requests and completes a saved tournament',async()=>{
+ const f=await fixture(),{$}=f;await waitFor(()=>f.calls.includes('amateurList'));globalThis.Image=class{set src(v){if(v)setTimeout(()=>this.onerror());}};
+ const paste=async text=>{$('[data-paste-open]').click();$('[data-paste-text]').value=text;$('[data-paste-apply]').click();await waitFor(()=>/Confira e salve\.$/.test($('[data-message]').textContent)&&!$('[type=submit]').disabled);};
+ f.type('[name=name]','Copa do Bairro');f.type('[data-team]','Time da Rua');f.type('[data-player]','mlking');f.submit();await waitFor(()=>f.read().length===1);await waitFor(()=>!$('[type=submit]').disabled);
+ const before=f.calls.length;await paste(wiki('copa-enzo-13'));assert.ok(f.calls.length-before<=2,f.calls.slice(before).join());
+ assert.equal($('[name=date]').value,'13/11/2025');assert.equal(f.root.querySelectorAll('.am-team').length,12);assert.match($('[data-toast]').textContent,/Abrir a logo/);
+ const first=$('[data-players]');assert.match(first.textContent,/Vtega/);assert.match(first.textContent,/É mlking\?/);first.querySelector('[data-similar-player]').click();assert.match(first.textContent,/mlking/);assert.doesNotMatch(first.textContent,/Mlk1ng7/);
+ f.submit();await waitFor(()=>f.read().length===2);let saved=f.read().find(e=>e.name==='Copa Enzo Season 13');
+ assert.equal(saved.mvp.name,'Carlin$');assert.equal(saved.teams.length,12);assert.deepEqual(saved.teams[0].players.map(p=>p.name),['Carlin$','Vtega','Rdzk1ng','mlking']);
+ // Same page again: what was corrected stays, and no second tournament is created.
+ await waitFor(()=>!$('[type=submit]').disabled);await paste(wiki('copa-enzo-13').replace('|p1=|p1flag=br','|p1=Vtega|p1link=Vtega (Outro)|p1flag=br|p6=Novato'));assert.match($('[data-heading]').textContent,/Editar/);assert.match($('[data-message]').textContent,/já estava registrado/);
+ assert.match([...f.root.querySelectorAll('[data-players]')][3].textContent,/VtegaSem perfil no siteÉ Vtega\?/);
+ f.submit();await waitFor(()=>f.read().some(e=>e.teams.some(t=>t.players.some(p=>p.name==='Novato'))));saved=f.read().find(e=>e.name==='Copa Enzo Season 13');
+ assert.equal(f.read().length,2);assert.deepEqual(saved.teams[0].players.map(p=>p.name),['Carlin$','Vtega','Rdzk1ng','mlking']);f.close();
+});

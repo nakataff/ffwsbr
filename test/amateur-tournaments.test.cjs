@@ -45,3 +45,8 @@ test('player names open the statistics profile, and only hand-made records the c
  const {playerHref}=await load();
  assert.equal(playerHref('laff2-uid-1'),'/jogador.html?id=laff2-uid-1');assert.equal(playerHref('person-1'),'/carreira.html?id=person-1');
 });
+test('a tournament with many teams starts with the podium and keeps the rest one tap away',async()=>{
+ const {tournamentCard}=await import('../js/amateur-tournaments.mjs'),entry=n=>({id:'copa',name:'Copa',date:'2026-07-11',teams:Array.from({length:n},(_,i)=>({name:'T'+(i+1),place:i+1,players:[]}))}),long=tournamentCard(entry(18)),[top,rest]=long.split('<details');
+ assert.equal(top.split('"amador-equipe"').length-1,3);assert.equal(rest.split('"amador-equipe"').length-1,15);assert.match(rest,/Mais 15 equipes/);
+ assert.match(tournamentCard(entry(18),{},'copa'),/<details class="amador-mais" open>/);assert.doesNotMatch(tournamentCard(entry(6)),/<details/);
+});
