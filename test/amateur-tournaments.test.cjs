@@ -8,12 +8,22 @@ test('a team is found by any registered name and an unregistered one only by its
  assert.equal(m.forTeam(DATA,'Loops Esports').length,1);assert.equal(m.forTeam(DATA,'time da rua').length,1);assert.equal(m.forTeam(DATA,'LOUD').length,0);
  assert.equal(m.forPerson(DATA,'vtega')[0].team.name,'LOOPS');assert.equal(m.forPerson(DATA,'outro').length,0);
 });
-test('team profile gets one escaped section after the titles, and none without records',async()=>{
- const m=await load(),doc=dom('<main id="team-page-root"><nav class="cff-profile-nav"><a data-profile-section="titles" href="/equipe/loops#cff-profile-titles">Títulos</a></nav><section id="cff-profile-titles"></section></main>'),root=doc.querySelector('main');
- await m.mountTeam(root,'LOOPS');await m.mountTeam(root,'LOOPS');
- assert.equal(root.querySelectorAll('[data-amadores]').length,1);assert.equal(root.querySelector('#cff-profile-titles').nextElementSibling.id,'cff-profile-amateur');
- assert.equal(root.querySelector('.amador-nome').textContent,'Copa <b>');assert.equal(root.querySelectorAll('[data-amadores-link]').length,1);
- await m.mountTeam(root,'LOUD');assert.equal(root.querySelector('[data-amadores]'),null);assert.equal(root.querySelector('[data-amadores-link]'),null);
+test('team results receive escaped amateur rows, without a separate section or tab',async()=>{
+ const m=await load(),doc=dom('<main id="team-page-root"><div id="cff-team-results-mount"></div><nav class="cff-profile-nav"><a data-profile-section="titles" href="#t">Títulos</a></nav></main>'),root=doc.querySelector('main');let rows;
+ window.CFF_TEAM_RESULTS={setAmateurs(r){rows=r;}};await m.mountTeam(root,'LOOPS');
+ assert.equal(rows.length,1);assert.equal(rows[0].when,'2026-12-20');assert.match(rows[0].html,/Copa &lt;b&gt;/);assert.equal(root.querySelector('[data-amadores],[data-amadores-link]'),null);
+ await m.mountTeam(root,'LOUD');assert.equal(rows.length,0);
+});
+test('historical organizations filter official, amateur and all participations',async()=>{
+ const m=await load(),doc=dom('<main id="historical-team-profile"><section class="historical-section"><div class="historical-section-head"></div><div class="historical-participation-list"><div>LBFF 7</div></div></section></main>'),root=doc.querySelector('main');
+ await m.mountTeam(root,'LOOPS');await m.mountTeam(root,'LOOPS');const shown=()=>[...root.querySelector('.historical-participation-list').children].filter(n=>!n.hidden).length,select=root.querySelector('select');
+ assert.equal(root.querySelectorAll('select').length,1);assert.equal(shown(),1);select.value='amateur';select.onchange();assert.equal(shown(),1);assert(root.querySelector('[data-amador]').hidden===false);select.value='all';select.onchange();assert.equal(shown(),2);
+});
+test('top MVP fills the career row even for someone outside the registered rosters',async()=>{
+ const m=await load(),data=structuredClone(DATA);data.entries[0].ranking=[{id:'outro',name:'Outro',teamId:'',team:'Time da Rua',kills:39,matches:10},{id:'vtega',name:'Vtega',teamId:'loops',team:'LOOPS',kills:20,matches:null}];dom('<main></main>');
+ const cells=id=>{const [row]=m.forPerson(data,id);const t=document.createElement('table');t.innerHTML=m.personRow(row,id,data.teams).html;return [...t.querySelectorAll('td')].map(c=>c.textContent);};
+ assert.deepEqual(cells('outro').slice(2,7),['Time da Rua','—','39','10','3,90']);assert.deepEqual(cells('vtega').slice(2,7),['LOOPS','1º','20','—','—']);
+ const card=document.createElement('div');card.innerHTML=m.tournamentCard(data.entries[0],data.teams);assert.equal(card.querySelectorAll('.amador-top tbody tr').length,2);assert.match(card.querySelector('.amador-top').textContent,/Top 2 MVP/);
 });
 test('player profile names teammates and links only the ones with a profile',async()=>{
  const m=await load(),doc=dom('<main id="player-root"><section id="profile-trophies-section" hidden></section></main>'),root=doc.querySelector('main');

@@ -1,6 +1,6 @@
 // admin-amadores: form with live preview, saved tournaments and in-page creation of missing profiles.
 import {esc,periodLabel,teamHref} from './career-client.mjs?v=20261018-career-chronology-v2';
-import {playerHref,profileRow,tournamentCard,tournamentHref} from './amateur-tournaments.mjs?v=20261227-nick-v1';
+import {average,personRow,playerHref,teamRow,tournamentCard,tournamentHref} from './amateur-tournaments.mjs?v=20261227-filtro-v1';
 const PUBLIC='https://cff-camp-notifications.nakataffb4.workers.dev/careers/amateurs',DRAFT='cff-amadores-rascunho';
 const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const PLACES=[['1','Campeão'],['2','Vice-campeão'],...Array.from({length:97},(_,i)=>[String(i+3),i+3+'º lugar']),['','Só participou']];
@@ -30,19 +30,32 @@ export function parseResult(text){
 async function readImage(file){
  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error('Escolha uma imagem PNG, JPG ou WebP de até 12 MB.');
  const bitmap=await createImageBitmap(file);
- try{
-  for(const size of [256,192,128]){
-   const canvas=document.createElement('canvas'),scale=Math.min(1,size/Math.max(bitmap.width,bitmap.height));canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-   canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
-   const url=canvas.toDataURL('image/webp',.86);if(url.length<=90000)return url;
-  }
- }finally{bitmap.close();}
+ try{return reduce(bitmap,bitmap.width,bitmap.height);}finally{bitmap.close();}
+}
+function reduce(source,width,height){
+ for(const size of [256,192,128]){
+  const canvas=document.createElement('canvas'),scale=Math.min(1,size/Math.max(width,height));canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+  canvas.getContext('2d').drawImage(source,0,0,canvas.width,canvas.height);
+  const url=canvas.toDataURL('image/webp',.86);if(url.length<=90000)return url;
+ }
  throw Error('Não foi possível reduzir esta imagem. Escolha outra.');
+}
+const openImage=(url,cors)=>new Promise((done,fail)=>{
+ const img=new Image(),timer=setTimeout(()=>{img.src='';fail(Error());},8000);if(cors)img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';
+ img.onload=()=>{clearTimeout(timer);done(img);};img.onerror=()=>{clearTimeout(timer);fail(Error());};img.src=url;
+});
+// Keeps a small copy when the other site allows it, so the logo survives if the link stops working.
+export async function linkedImage(value){
+ let url;try{url=new URL(value.trim().replace(/^http:/i,'https:'));}catch{}
+ if(url?.protocol!=='https:'||url.username||url.password||url.href.length>1500)throw Error('Cole o link completo da imagem, começando com https://.');
+ try{const img=await openImage(url.href,true);return reduce(img,img.naturalWidth,img.naturalHeight);}catch{}
+ try{await openImage(url.href,false);}catch{throw Error('Não consegui abrir essa imagem. Use o link direto dela, que costuma terminar em .png, .jpg ou .webp.');}
+ return url.href;
 }
 
 export function mountAmateurAdmin({root,call,valid}){
  const today=()=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
- let entries=[],editing=null,blocks=[],nonce=crypto.randomUUID(),dirty=false,busy=false,closed=false,cover='',mvp=null,view='player',draftTimer,uploading=0;
+ let entries=[],editing=null,blocks=[],nonce=crypto.randomUUID(),dirty=false,busy=false,closed=false,cover='',mvp=null,view='player',ranks=[],draftTimer,uploading=0;
  const live=()=>!closed&&valid(),$=s=>root.querySelector(s);
  const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('cff-amadores'):null;channel?.unref?.();
  root.innerHTML=`<div class="am-top"><div><h1>Torneios amadores</h1><p class="admin-muted">Registre só quem você quiser. O perfil da equipe e dos jogadores se atualiza sozinho.</p></div><p class="am-count" data-count></p></div>
@@ -51,11 +64,13 @@ export function mountAmateurAdmin({root,call,valid}){
  <form class="admin-panel am-form" data-form novalidate>
   <div class="am-form-head"><h2 data-heading>Novo torneio</h2><div><button type="button" class="am-link" data-paste-open aria-expanded="false">Colar resultado pronto</button><button type="button" class="am-link" data-clear>Limpar</button></div></div>
   <div class="am-paste" data-paste hidden><label>Uma equipe por linha<textarea data-paste-text rows="5" placeholder="1º LOOPS: nick1, nick2, nick3, nick4&#10;2º Fúria do Morro: nick5, nick6, nick7, nick8"></textarea></label><p class="am-hint">Sem número, vale a ordem das linhas. As equipes coladas substituem as que estão no formulário.</p><button type="button" class="admin-btn" data-paste-apply>Preencher formulário</button></div>
-  <div class="am-basics"><label class="am-cover" title="Logo do torneio"><input type="file" data-cover accept="image/png,image/jpeg,image/webp"><span data-cover-view></span></label>
+  <div class="am-basics"><label class="am-cover" title="Logo do torneio"><input type="file" data-cover accept="image/png,image/jpeg,image/webp"><span data-cover-view></span></label><button type="button" class="am-link am-cover-link" data-cover-link aria-expanded="false">Usar link</button>
    <div class="am-fields"><label>Nome do torneio<input name="name" maxlength="100" autocomplete="off" placeholder="Ex.: Copa do Bairro 2026"></label>
-   <label>Data<span class="am-date"><input name="date" maxlength="10" autocomplete="off" inputmode="numeric" placeholder="DD/MM/AAAA"><button type="button" data-calendar aria-label="Abrir calendário"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg></button><input type="date" data-picker tabindex="-1" aria-hidden="true"></span><small>Também vale só o mês (11/2026) ou o ano.</small></label></div></div>
+   <label>Data<span class="am-date"><input name="date" maxlength="10" autocomplete="off" inputmode="numeric" placeholder="DD/MM/AAAA"><button type="button" data-calendar aria-label="Abrir calendário"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg></button><input type="date" data-picker tabindex="-1" aria-hidden="true"></span><small>Também vale só o mês (11/2026) ou o ano.</small></label></div>
+   <div class="am-link-row" data-cover-link-row hidden><input type="url" data-link maxlength="1500" autocomplete="off" aria-label="Link da logo do torneio" placeholder="https://… link da imagem"><button type="button" class="admin-btn" data-link-use>Usar imagem</button></div></div>
   <div class="am-teams" data-teams></div>
   <button type="button" class="am-add" data-add-team>+ Adicionar outra equipe</button>
+  <details class="am-extra" data-rank><summary>Top 5 MVP (opcional)</summary><p class="am-hint">Do 1º ao 5º. Preencha só os abates ou abates e quedas, e a média sai sozinha. Pode deixar linhas vazias.</p><div class="am-rank" data-rank-rows></div></details>
   <details class="am-extra" data-extra><summary>Mais detalhes (opcional)</summary><div class="am-fields"><label>Organizador<input name="organizer" maxlength="80" autocomplete="off"></label><label>Premiação<input name="prize" maxlength="60" autocomplete="off" placeholder="Ex.: R$ 500"></label><label class="is-wide">Link do post ou da transmissão<input name="link" type="url" maxlength="1500" placeholder="https://…"></label></div></details>
   <div class="am-save"><p data-message role="status" aria-live="polite"></p><button type="submit" class="admin-btn admin-btn-primary">Salvar torneio</button></div>
  </form>
@@ -68,8 +83,16 @@ export function mountAmateurAdmin({root,call,valid}){
  const player=(p,team)=>({id:p.id,name:p.name,team:team??(p.current||[]).map(t=>t.name).join(' · ')});
  const same=(a,b)=>!!a&&!!b&&(a.id?a.id===b.id:!b.id&&a.name.toLowerCase()===b.name.toLowerCase());
 
+ // Nicks without a profile that were already used, newest spelling first.
+ let usedNicks=new Map();
+ function learnNicks(){
+  usedNicks=new Map();
+  for(const e of entries)for(const p of [...e.teams.flatMap(t=>t.players.map(p=>({...p,team:t.name}))),...(e.ranking||[])])if(!p.id&&key(p.name)&&!usedNicks.has(key(p.name)))usedNicks.set(key(p.name),{id:'',name:p.name,team:p.team||''});
+ }
+ const usedLike=query=>{const q=key(query);return !q?[]:[...usedNicks].filter(([k])=>k.includes(q)).sort(([a],[b])=>b.startsWith(q)-a.startsWith(q)).slice(0,6).map(([,p])=>({label:p.name,note:'Já registrado'+(p.team?' · '+p.team:''),person:p}));};
+
  // ---- Form state: every change refreshes the preview and keeps a draft in this browser.
- const collect=()=>({name:field('name').value.trim(),date:field('date').value.trim(),organizer:field('organizer').value.trim(),link:field('link').value.trim(),prize:field('prize').value.trim(),logo:cover,mvp:mvp&&{id:mvp.id,name:mvp.name},teams:blocks.map(b=>b.value())});
+ const collect=()=>({name:field('name').value.trim(),date:field('date').value.trim(),organizer:field('organizer').value.trim(),link:field('link').value.trim(),prize:field('prize').value.trim(),logo:cover,mvp:mvp&&{id:mvp.id,name:mvp.name},ranking:ranks.map(x=>x.value()).filter(x=>x.name),teams:blocks.map(b=>b.value())});
  function changed(){nonce=crypto.randomUUID();dirty=true;preview();clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,400);}
  function saveDraft(){clearTimeout(draftTimer);if(!dirty)return;try{localStorage.setItem(DRAFT,JSON.stringify({entry:collect(),editing:editing&&{id:editing.id,name:editing.name,revision:editing.revision}}));}catch{/* Private window or full storage: the form still works. */}}
  function dropDraft(){clearTimeout(draftTimer);dirty=false;try{localStorage.removeItem(DRAFT);}catch{}}
@@ -79,6 +102,7 @@ export function mountAmateurAdmin({root,call,valid}){
   for(const name of ['organizer','prize','link'])field(name).value=entry?.[name]||'';
   $('[data-extra]').open=!!(entry?.organizer||entry?.prize||entry?.link);
   for(const team of entry?.teams?.length?entry.teams:[{place:1}])addBlock(team);
+  fillRanks(entry?.ranking||[]);
   $('[data-heading]').textContent=edit?'Editar '+edit.name:'Novo torneio';$('[data-clear]').textContent=edit?'Cancelar edição':'Limpar';form.querySelector('[type=submit]').textContent=edit?'Salvar alterações':'Salvar torneio';
   message('');nonce=crypto.randomUUID();dirty=false;preview();
  }
@@ -86,6 +110,17 @@ export function mountAmateurAdmin({root,call,valid}){
  async function upload(input,apply){
   const file=input.files?.[0];if(!file)return;uploading++;
   try{const url=await readImage(file);if(live())apply(url);}catch(error){message(error.message,true);}finally{uploading--;input.value='';}
+ }
+
+ // A pasted address becomes the logo on "Usar imagem" or Enter.
+ function bindLink(row,apply){
+  const input=row.querySelector('[data-link]'),button=row.querySelector('[data-link-use]');
+  const use=async()=>{
+   if(!input.value.trim()||button.disabled)return;button.disabled=true;uploading++;message('Abrindo a imagem…');
+   try{const url=await linkedImage(input.value);if(live()&&row.isConnected){apply(url);input.value='';message('Imagem carregada.');}}
+   catch(error){if(live())message(error.message,true);}finally{uploading--;button.disabled=false;}
+  };
+  button.onclick=use;input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();use();}});
  }
 
  // ---- Shared dropdown: arrows, Enter and Escape work like a native list.
@@ -140,7 +175,7 @@ export function mountAmateurAdmin({root,call,valid}){
    try{
     return (await call('amateurPlayers',{names:nicks})).players.map(({name,matches})=>{
      const mine=matches.filter(p=>p.current.some(t=>teamId?t.id===teamId:key(t.name)===key(input.value))),hit=matches.length===1?matches[0]:mine.length===1?mine[0]:null;
-     return hit?player(hit):{id:'',name,homonyms:matches.length>1};
+     return hit?player(hit):{id:'',name:usedNicks.get(key(name))?.name||name,homonyms:matches.length>1};
     });
    }catch(error){bad(Error('Não deu para conferir os perfis agora: '+error.message));return nicks.map(name=>({id:'',name}));}
   }
@@ -154,7 +189,8 @@ export function mountAmateurAdmin({root,call,valid}){
    find:async query=>{
     if(key(query).length<2||/[,;]/.test(query))return [];
     const found=(await call('search',{query,limit:6})).entries||[];
-    return [...found.map(p=>({label:p.name,note:player(p).team||'Sem equipe',person:player(p)})),{label:'Usar só o nome “'+query+'”',note:'Sem ligar a um perfil',person:{id:'',name:query.slice(0,60)}}];
+    const used=usedLike(query),exact=used.some(o=>o.label===query);
+    return [...used.map(o=>({...o,person:{id:'',name:o.person.name}})),...found.map(p=>({label:p.name,note:player(p).team||'Sem equipe',person:player(p)})),...exact?[]:[{label:'Usar só o nome “'+query+'”',note:'Sem ligar a um perfil',person:{id:'',name:query.slice(0,60)}}]];
    },
    pick:o=>{const at=swap;swap=-1;nick.value='';add(o.person,at);nick.focus();}});
   async function checkTeam(id=''){
@@ -162,7 +198,7 @@ export function mountAmateurAdmin({root,call,valid}){
    try{
     const result=await call('resolveTeam',{name:id||name});if(request!==sequence||!here())return;
     saved=result.team;
-    if(saved){teamId=saved.id;logo=saved.logo||'';q('[data-logo]').src=imageSrc(logo);note.innerHTML=`<span class="is-ok">Aparece no perfil de ${esc(saved.name)}</span>`;}
+    if(saved){teamId=saved.id;logo=saved.logo||'';q('[data-logo]').src=imageSrc(logo);note.innerHTML=`<span class="is-ok">Aparece no perfil de ${esc(saved.name)}</span>${logo&&!/(^|\/)escudo\.webp$/.test(logo)?'':'<button type="button" class="am-link" data-new-team>Colocar escudo</button>'}`;}
     else note.innerHTML=`<span>Equipe sem página no site.</span><button type="button" class="am-link" data-new-team>Criar página</button>${(result.similar||[]).slice(0,3).map(t=>`<button type="button" class="am-link" data-similar="${esc(t.name)}">É ${esc(t.name)}?</button>`).join('')}`;
     preview();
    }catch(error){if(request===sequence)bad(error);}
@@ -176,14 +212,21 @@ export function mountAmateurAdmin({root,call,valid}){
    const similar=event.target.closest('[data-similar]');if(similar){setTeam(similar.dataset.similar);return;}
    if(event.target.closest('[data-new-team]'))newTeam();
   });
+  // Creates the page, or only adds the crest when the team exists without one.
   function newTeam(){
-   const name=input.value.trim();let badge='';sequence++;
-   note.innerHTML=`<div class="am-new-team"><label class="am-cover is-small"><input type="file" accept="image/png,image/jpeg,image/webp"><span><b>+</b>Escudo</span></label><label>Sigla<input data-short maxlength="12" autocomplete="off" value="${esc(name.split(/\s+/).map(w=>w[0]).join('').slice(0,4).toUpperCase())}"></label><button type="button" class="admin-btn" data-confirm>Criar página de ${esc(name)}</button><button type="button" class="am-link" data-cancel>Cancelar</button></div>`;
-   note.querySelector('[type=file]').addEventListener('change',event=>{event.stopPropagation();upload(event.target,url=>{badge=url;const view=note.querySelector('.am-cover span');if(view)view.innerHTML=`<img src="${esc(url)}" alt="">`;});});
+   const old=saved,name=old?.name||input.value.trim();let badge='';sequence++;
+   note.innerHTML=`<div class="am-new-team"><label class="am-cover is-small"><input type="file" accept="image/png,image/jpeg,image/webp"><span><b>+</b>Escudo</span></label><div class="am-link-row"><input type="url" data-link maxlength="1500" autocomplete="off" aria-label="Link do escudo" placeholder="Ou cole o link do escudo"><button type="button" class="admin-btn" data-link-use>Usar imagem</button></div>${old?'':`<label>Sigla<input data-short maxlength="12" autocomplete="off" value="${esc(name.split(/\s+/).map(w=>w[0]).join('').slice(0,4).toUpperCase())}"></label>`}<button type="button" class="admin-btn" data-confirm>${old?'Salvar escudo':'Criar página de '+esc(name)}</button><button type="button" class="am-link" data-cancel>Cancelar</button></div>`;
+   const setBadge=url=>{badge=url;const view=note.querySelector('.am-cover span');if(view)view.innerHTML=`<img src="${esc(url)}" alt="">`;};
+   note.querySelector('[type=file]').addEventListener('change',event=>{event.stopPropagation();upload(event.target,setBadge);});
+   bindLink(note.querySelector('.am-link-row'),setBadge);
    note.querySelector('[data-cancel]').onclick=()=>checkTeam();
    note.querySelector('[data-confirm]').onclick=async event=>{
-    const button=event.currentTarget;button.disabled=true;
-    try{const {team:made}=await call('saveTeam',{nonce:crypto.randomUUID(),name,short:note.querySelector('[data-short]').value.trim(),logo:badge,state:'active'});if(!here())return;message('Página de '+made.name+' criada.');setTeam(made.name);}
+    const button=event.currentTarget;
+    if(note.querySelector('[data-link]').value.trim()){message('Toque em “Usar imagem” para carregar o link do escudo.',true);return;}
+    if(uploading){message('Espere a imagem terminar de carregar.',true);return;}
+    if(old&&!badge){message('Escolha a imagem do escudo ou cole o link dela.',true);return;}
+    button.disabled=true;
+    try{const {team:made}=await call('saveTeam',{nonce:crypto.randomUUID(),...(old?{teamId:old.id,revision:old.revision,aliases:old.aliases||[],short:old.short||'',state:old.state||'unknown'}:{short:note.querySelector('[data-short]').value.trim(),state:'active'}),name,logo:badge});if(!here())return;message(old?'Escudo de '+made.name+' salvo.':'Página de '+made.name+' criada.');setTeam(made.name);}
     catch(error){button.disabled=false;bad(error);}
    };
   }
@@ -219,14 +262,54 @@ export function mountAmateurAdmin({root,call,valid}){
   return block;
  }
 
+ // ---- Top MVP: five fixed lines; the ones without a nick are ignored.
+ const formPlayers=()=>blocks.flatMap(b=>b.value().players.map(p=>({...p,team:b.input.value.trim()})));
+ function fillRanks(saved){
+  $('[data-rank]').open=!!saved.length;
+  ranks=Array.from({length:5},(_,i)=>rankRow(i,saved[i]));$('[data-rank-rows]').replaceChildren(...ranks.map(x=>x.node));
+ }
+ function rankRow(index,saved){
+  const node=document.createElement('div');node.className='am-rank-row';
+  node.innerHTML=`<b>${index+1}º</b><div class="am-pick"><input data-rank-name maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-label="Jogador em ${index+1}º no MVP" placeholder="Nick"><div class="am-menu" data-rank-menu hidden></div></div><input data-rank-team maxlength="100" autocomplete="off" aria-label="Equipe do ${index+1}º" placeholder="Equipe"><input data-rank-kills inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Abates do ${index+1}º" placeholder="Abates"><input data-rank-matches inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Quedas do ${index+1}º" placeholder="Quedas"><output data-rank-average></output>`;
+  const q=s=>node.querySelector(s),name=q('[data-rank-name]'),team=q('[data-rank-team]'),kills=q('[data-rank-kills]'),matches=q('[data-rank-matches]');let id=saved?.id||'';
+  name.value=saved?.name||'';team.value=saved?.team||'';kills.value=saved?.kills??'';matches.value=saved?.matches??'';
+  const number=el=>el.value.trim()===''?null:Number(el.value),value=()=>({id,name:name.value.trim(),team:team.value.trim(),kills:number(kills),matches:number(matches)});
+  const paint=()=>{q('[data-rank-average]').textContent=value().matches?'Média '+average(value()):'';};
+  function choose(p){id=p.id;name.value=p.name;if(p.team)team.value=p.team;changed();kills.focus();}
+  // A typed nick first means someone already in the form, then whoever has that name in the register.
+  async function settle(){
+   if(!name.value.trim()||id)return;
+   const typed=key(name.value),mine=formPlayers().find(p=>key(p.name)===typed);
+   if(mine){id=mine.id;name.value=mine.name;if(!team.value.trim())team.value=mine.team;return;}
+   const matches=(await call('amateurPlayers',{names:[name.value.trim()]})).players[0].matches;
+   if(matches.length===1&&key(name.value)===typed){id=matches[0].id;name.value=matches[0].name;if(!team.value.trim())team.value=(matches[0].current||[])[0]?.name||'';}
+   else if(!matches.length&&usedNicks.has(typed)){const p=usedNicks.get(typed);name.value=p.name;if(!team.value.trim())team.value=p.team;}
+  }
+  name.addEventListener('input',()=>{id='';});name.addEventListener('change',()=>settle().then(()=>{if(node.isConnected&&live())preview();}).catch(()=>{}));
+  node.addEventListener('input',paint);
+  menu(name,q('[data-rank-menu]'),{enter:()=>kills.focus(),
+   find:async query=>{
+    if(!key(query))return [];
+    const mine=formPlayers().filter(p=>key(p.name).includes(key(query))),found=key(query).length<2?[]:(await call('search',{query,limit:6})).entries||[];
+    return [...mine.map(p=>({label:p.name,note:p.team,person:p})),...usedLike(query).filter(o=>!mine.some(m=>key(m.name)===key(o.label))),...found.filter(p=>!mine.some(m=>m.id===p.id)).map(p=>({label:p.name,note:player(p).team||'Sem equipe',person:{id:p.id,name:p.name,team:(p.current||[])[0]?.name||''}}))].slice(0,8);
+   },pick:o=>choose(o.person)});
+  paint();return {node,value,settle,name,kills,matches};
+ }
+
  // ---- Preview: the same markup used by the public pages.
  function preview(){
   const entry={id:'previa',...collect()};entry.name||='Nome do torneio';entry.teams=entry.teams.filter(t=>t.name).sort((a,b)=>(a.place??100)-(b.place??100));
+  if(!entry.mvp&&entry.ranking.length)entry.mvp={id:entry.ranking[0].id,name:entry.ranking[0].name};
+  const iso=entry.date.split('/').reverse().join('-');
   const label=$('[data-preview-label]'),box=$('[data-preview]'),team=entry.teams[0],who=entry.teams.flatMap(t=>t.players.map(p=>({team:t,player:p})))[0];let html='';
+  const teams=Object.fromEntries(entry.teams.filter(t=>t.teamId).map(t=>[t.teamId,{logo:t.logo}])),table=(head,row)=>`<div class="perfil-tabela-caixa"><table class="perfil-tabela am-mini"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${row.html}</tbody></table></div>`;
   root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  if(view==='player'){label.textContent=who?'No perfil de '+who.player.name+', seção Torneios amadores.':'Adicione um jogador para ver o perfil dele.';if(who)html=profileRow({entry,team:who.team},who.player.id||'sem-perfil');}
-  else if(view==='team'){label.textContent=team?'No perfil de '+team.name+', seção Torneios amadores.':'Escolha uma equipe para ver o perfil dela.';if(team)html=profileRow({entry,team});}
-  else{label.textContent='Em Outros torneios, aba Amadores.';html=tournamentCard(entry,Object.fromEntries(entry.teams.filter(t=>t.teamId).map(t=>[t.teamId,{logo:t.logo}])));}
+  if(view==='player'){
+   label.textContent=who?'Na carreira de '+who.player.name+', com o filtro em Torneios amadores.':'Adicione um jogador para ver a carreira dele.';
+   if(who){const id=who.player.id||'sem-perfil',same=p=>p&&!who.player.id&&!p.id&&key(p.name)===key(who.player.name)?{...p,id}:p,shown={...entry,date:iso,mvp:same(entry.mvp),ranking:entry.ranking.map(same)};html=table(['Ano','Campeonato','Equipe','Colocação','Abates','Quedas','Média','Dano'],personRow({entry:shown,team:who.team},id,teams)).replace('am-mini','am-mini perfil-carreira');}
+  }
+  else if(view==='team'){label.textContent=team?'Nos resultados de '+team.name+', com o filtro em Torneios amadores.':'Escolha uma equipe para ver os resultados dela.';if(team)html=table(['Data','Campeonato','Colocação','Abates'],teamRow({entry:{...entry,date:iso},team}));}
+  else{label.textContent='Em Outros torneios, aba Amadores.';html=tournamentCard(entry,teams);}
   box.innerHTML=html;box.querySelectorAll('a').forEach(a=>{a.removeAttribute('href');});
  }
 
@@ -238,7 +321,7 @@ export function mountAmateurAdmin({root,call,valid}){
   $('[data-list]').innerHTML=found.map(e=>`<article class="am-row">${e.logo?`<img src="${esc(imageSrc(e.logo))}" width="48" height="48" alt="" loading="lazy">`:''}<div><h3>${esc(e.name)}</h3><p>${esc(dateText(e.date))} · ${e.teams.length} ${e.teams.length===1?'equipe':'equipes'}</p><p><b>${esc(placeLabel(e.teams[0].place))}:</b> ${esc(e.teams[0].name)}</p>${missing(e)?`<p class="am-warn">${missing(e)} ${missing(e)===1?'jogador':'jogadores'} sem perfil</p>`:''}</div><div class="am-row-actions"><button type="button" class="admin-btn" data-edit="${esc(e.id)}">Editar</button><button type="button" class="am-link" data-copy="${esc(e.id)}">Nova edição</button><a class="am-link" href="${esc(tournamentHref(e.id))}" target="_blank" rel="noopener">Ver no site</a><button type="button" class="am-link is-danger" data-delete="${esc(e.id)}">Excluir</button></div></article>`).join('')||`<p class="am-hint">${entries.length?'Nada encontrado com esses filtros.':'Nenhum torneio registrado ainda. O primeiro aparece aqui assim que você salvar.'}</p>`;
  }
  function paintEntries(){
-  entries.sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+  entries.sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);learnNicks();
   const select=$('[data-year]'),chosen=select.value,years=[...new Set(entries.map(e=>e.date.slice(0,4)))];select.innerHTML='<option value="">Todos os anos</option>'+years.map(y=>`<option>${esc(y)}</option>`).join('');select.value=years.includes(chosen)?chosen:'';
   const people=new Set(entries.flatMap(e=>e.teams.flatMap(t=>t.players.map(p=>p.id||key(p.name)))));
   $('[data-count]').textContent=entries.length?`${entries.length} ${entries.length===1?'torneio':'torneios'} · ${people.size} ${people.size===1?'jogador':'jogadores'}`:'';paintList();
@@ -255,13 +338,21 @@ export function mountAmateurAdmin({root,call,valid}){
  async function save(event){
   event.preventDefault();if(busy||!live())return;
   if(uploading){message('Espere a imagem terminar de carregar.',true);return;}
+  if($('[data-cover-link-row] input').value.trim()){message('Toque em “Usar imagem” para carregar o link da logo, ou apague o link.',true);return;}
   lock(true);message('Salvando…');
   try{
    await Promise.all(blocks.map(b=>b.addTyped()));if(!live())return;
+   await Promise.all(ranks.map(x=>x.settle()));if(!live())return;
    const body=collect();
    if(key(body.name).length<2){field('name').focus();throw Error('Informe o nome do torneio.');}
    if(!body.date){field('date').focus();throw Error('Informe a data ou pelo menos o ano.');}
    const empty=blocks.find((b,i)=>!body.teams[i].name);if(empty){empty.input.focus();throw Error('Informe o nome da equipe ou remova o bloco vazio.');}
+   for(const x of ranks){
+    const v=x.value(),open=field=>{$('[data-rank]').open=true;field.focus();};
+    if(!v.name&&(v.kills!==null||v.matches!==null)){open(x.name);throw Error('Informe o nick em todas as linhas preenchidas do top MVP.');}
+    if(v.name&&!Number.isInteger(v.kills)){open(x.kills);throw Error('Informe os abates de '+v.name+' no top MVP.');}
+    if(v.name&&v.matches!==null&&!(Number.isInteger(v.matches)&&v.matches>0)){open(x.matches);throw Error('Confira as quedas de '+v.name+' no top MVP.');}
+   }
    const {entry}=await call('amateurSave',{nonce,...(editing?{id:editing.id,revision:editing.revision}:{}),...body,teams:body.teams.map(({logo,...t})=>t)});
    if(!live())return;const links=[`<a href="${esc(tournamentHref(entry.id))}" target="_blank" rel="noopener">Torneio</a>`,...entry.teams.filter(t=>t.teamId).map(t=>`<a href="${esc(teamHref(t.name))}" target="_blank" rel="noopener">${esc(t.name)}</a>`),...entry.teams.flatMap(t=>t.players).filter(p=>p.id).map(p=>`<a href="${esc(playerHref(p.id))}" target="_blank" rel="noopener">${esc(p.name)}</a>`)];
    dropDraft();fill(null);put(entry);toast(`<strong>${esc(entry.name)} já está no site.</strong><span>${links.join('')}</span>`);$('[data-toast]').scrollIntoView?.({block:'nearest',behavior:'smooth'});
@@ -291,9 +382,11 @@ export function mountAmateurAdmin({root,call,valid}){
  }
 
  form.addEventListener('submit',save);
- form.addEventListener('input',event=>{if(!event.target.matches('[type=file],[data-paste-text],[data-player],[data-picker],[data-short]'))changed();});
- form.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.matches('[name],[data-short]'))event.preventDefault();});
+ form.addEventListener('input',event=>{if(!event.target.matches('[type=file],[data-paste-text],[data-player],[data-picker],[data-short],[data-link]'))changed();});
+ form.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.matches('[name],[data-short],[data-rank-team],[data-rank-kills],[data-rank-matches]'))event.preventDefault();});
  $('[data-cover]').addEventListener('change',event=>upload(event.target,url=>{cover=url;paintCover();changed();}));
+ const linkRow=$('[data-cover-link-row]'),linkButton=$('[data-cover-link]'),showLink=open=>{linkRow.hidden=!open;linkButton.setAttribute('aria-expanded',String(open));if(open)linkRow.querySelector('input').focus();};
+ linkButton.onclick=()=>showLink(linkRow.hidden);bindLink(linkRow,url=>{cover=url;paintCover();changed();showLink(false);});
  $('[data-cover-view]').addEventListener('click',event=>{if(event.target.closest('[data-cover-remove]')){event.preventDefault();cover='';paintCover();changed();}});
  const picker=$('[data-picker]');$('[data-calendar]').onclick=()=>{try{picker.showPicker();}catch{field('date').focus();}};
  picker.addEventListener('change',()=>{if(picker.value){field('date').value=picker.value.split('-').reverse().join('/');changed();}});
