@@ -13,7 +13,7 @@
     ANTISOCIAL:'ast.webp',
     AST:'ast.webp',
     ATS:'ast.webp',
-    LYON:'lyon.webp',
+    LYON:'home-assets/teams/global/lyon-gold.webp',
     LOS:'home-assets/teams/los.webp',
     LOUDSNICKERS:'home-assets/teams/loud-snickers.webp',
     FLUXOW7M:'home-assets/teams/fluxo-w7m.webp',

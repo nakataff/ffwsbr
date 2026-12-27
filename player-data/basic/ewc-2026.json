@@ -14,7 +14,7 @@
       "country": "cl",
       "role": "SUPORTE",
       "currentTeam": "LYON",
-      "currentTeamLogo": "lyon.webp",
+      "currentTeamLogo": "home-assets/teams/global/lyon-gold.webp",
       "competitions": [
         {
           "key": "ewc-2026",
@@ -52,7 +52,7 @@
         {
           "team": "LYON",
           "cargo": "Jogador",
-          "logo": "lyon.webp",
+          "logo": "home-assets/teams/global/lyon-gold.webp",
           "edition": "EWC 2026"
         }
       ],

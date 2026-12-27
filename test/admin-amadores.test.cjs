@@ -123,6 +123,10 @@ test('Liquipedia: another nick follows the linked player and the logo version ca
  await f.core.admin({uid:'admin',admin:true},{operation:'amateurSave',nonce:crypto.randomUUID(),name:'Antigo',date:'2027',logo:'https://liquipedia.net/commons/Special:FilePath/Copa_lightmode.png',teams:[{name:'LOOPS',place:1,players:[]}]});f.close();
  const {entries}=await f.core.admin({uid:'admin',admin:true},{operation:'amateurList'}),g=await fixture({'cff-amadores-rascunho':JSON.stringify({entry:entries[0]})});
  await waitFor(()=>g.root.querySelectorAll('[data-cover-option]').length===2);assert.deepEqual([...g.root.querySelectorAll('[data-cover-option]')].map(b=>[b.textContent,b.getAttribute('aria-pressed')]),[['Logo darkmode','false'],['Logo lightmode','true']]);g.close();
+ // Only light versions in the page: the dark one is found by its name and comes first; the icon has none.
+ globalThis.Image=class{set src(v){if(v)setTimeout(()=>this.crossOrigin||/icon_dark/.test(v)?this.onerror():this.onload());}};
+ const h=await fixture();await waitFor(()=>h.calls.includes('amateurList'));h.$('[data-paste-text]').value='{{Infobox league|name=Liga Marinho|edate=2026-01-02|image=Liga marinho lightmode.png|icon=Liga marinho icon lightmode.png}}{{TeamCard|team=LOOPS|p1=Vtega}}';h.$('[data-paste-apply]').click();
+ await waitFor(()=>h.root.querySelectorAll('[data-cover-option]').length);assert.deepEqual([...h.root.querySelectorAll('[data-cover-option]')].map(b=>[b.textContent,b.getAttribute('aria-pressed')]),[['Ícone lightmode','false'],['Logo darkmode','true'],['Logo lightmode','false']]);assert.match(h.$('[data-cover-view] img').getAttribute('src'),/Liga_marinho_darkmode/);h.close();
 });
 test('a code saved once leads to its team in the form, in saved tournaments and in the next import',async()=>{
  const f=await fixture(),{$}=f;await waitFor(()=>f.calls.includes('amateurList'));

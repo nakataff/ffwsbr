@@ -128,17 +128,25 @@ export function mountAmateurAdmin({root,call,valid}){
  // ---- Logo versions of the wiki page: kept with the tournament, so they can be switched later.
  const wikiImage=file=>'https://liquipedia.net/commons/Special:FilePath/'+encodeURIComponent(file);
  function setCover(url,chosen=null){cover=url;logoFiles=logoFiles.map(o=>({...o,on:o.file===chosen?.file}));for(const o of logos)o.on=o===chosen;paintCover();changed();}
+ // Pages often cite only the light version even when the wiki has the dark one, with the same name.
+ function bothModes(list){
+  const all=[];
+  for(const o of list)for(const mode of /(light|dark)(?=mode)/i.test(o.file)?['dark','light']:['']){
+   const file=mode?o.file.replace(/(light|dark)(?=mode)/i,mode):o.file,known=list.find(x=>x.file.toLowerCase()===file.toLowerCase());
+   if(!all.some(x=>x.file.toLowerCase()===file.toLowerCase()))all.push(known||{file,label:o.label.replace(/ ?(light|dark)mode/,'')+' '+mode+'mode'});
+  }
+  return all.slice(0,6);
+ }
  // Tournaments saved before this choice only have the address of one version.
  function siblings(url){
-  const file=url.startsWith(wikiImage(''))?decodeURIComponent(url.slice(wikiImage('').length)):'';if(!/(light|dark)mode/i.test(file))return [];
-  return ['dark','light'].map(mode=>({file:file.replace(/(light|dark)(?=mode)/i,mode),label:'Logo '+mode+'mode'}));
+  const file=url.startsWith(wikiImage(''))?decodeURIComponent(url.slice(wikiImage('').length)):'';return /(light|dark)mode/i.test(file)?[{file,label:'Logo '+file.match(/(light|dark)mode/i)[0].toLowerCase()}]:[];
  }
  async function showLogos(list,pick=false){
   const request=++logoRequest,box=$('[data-cover-options]');logos=[];box.hidden=true;box.replaceChildren();logoFiles=list;if(!list.length)return 0;if(pick)uploading++;
-  let images;try{images=(await Promise.all(list.map(async o=>{try{return {...o,url:await linkedImage(wikiImage(o.file))};}catch{return null;}}))).filter(Boolean);}finally{if(pick)uploading--;}
+  let images;try{images=(await Promise.all(bothModes(list).map(async o=>{try{return {...o,url:await linkedImage(wikiImage(o.file))};}catch{return null;}}))).filter(Boolean);}finally{if(pick)uploading--;}
   if(!live()||request!==logoRequest)return 0;
   logos=images.map(o=>({...o,on:o.on||cover===o.url||cover===wikiImage(o.file)}));
-  if(pick&&!cover&&logos.length)setCover(logos[0].url,logos[0]);
+  if(pick&&!cover&&logos.length){const best=logos.find(o=>!/lightmode/.test(o.label))||logos[0];setCover(best.url,best);}
   if(logos.length>1){
    box.innerHTML='<h3>Logo do torneio</h3><p class="am-hint">Toque na versão que vai aparecer no site.</p><div>'+logos.map((o,i)=>`<button type="button" data-cover-option="${i}"><img src="${esc(o.url)}" alt=""><span>${esc(o.label)}</span></button>`).join('')+'</div>';box.hidden=false;
    box.onclick=event=>{const o=logos[event.target.closest('[data-cover-option]')?.dataset.coverOption];if(o)setCover(o.url,o);};paintCover();

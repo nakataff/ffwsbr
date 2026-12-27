@@ -198,24 +198,34 @@ function careerPlacement(p,row){
 /* Amadores entram na mesma tabela; sem campeonato oficial, a lista já abre completa. */
 let amateurs=[],amateurScope='';
 const SCOPES=[['official','Torneios oficiais'],['amateur','Torneios amadores'],['all','Todos os torneios']];
-function careerFilter(parent,official){
- const head=parent.querySelector('#player-career .profile-section-head');if(!head)return 'official';
- let select=head.querySelector('[data-pi-scope]');const scope=amateurScope||(official?'official':'all');
- if(!amateurs.length){select?.remove();return 'official';}
- if(!select){select=document.createElement('select');select.dataset.piScope='1';select.className='perfil-filtro';select.setAttribute('aria-label','Quais torneios mostrar');select.innerHTML=SCOPES.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');select.onchange=()=>{amateurScope=select.value;updateTimeline();};head.append(select);}
- select.value=scope;return scope;
+const careerDate=r=>window.CFF_PERFIL?.sortDate(r.name,'')||String(r.year||''),careerYear=when=>/^\d{4}/.exec(when)?.[0]||'';
+let yearFilter='';
+/* Só aparecem os filtros que mudam alguma coisa: tipo com amadores, ano com mais de um ano na lista. */
+function careerFilter(parent,rows){
+ const head=parent.querySelector('#player-career .profile-section-head'),scope=!amateurs.length?'official':amateurScope||(rows.length?'official':'all');if(!head)return {scope,year:''};
+ const years=[...new Set([...scope==='amateur'?[]:rows.map(careerDate),...scope==='official'?[]:amateurs.map(r=>r.when)].map(careerYear).filter(Boolean))].sort().reverse(),year=years.includes(yearFilter)?yearFilter:'';
+ let box=head.querySelector('.perfil-filtros');if(!box){box=document.createElement('div');box.className='perfil-filtros';head.append(box);}
+ const paint=(name,label,options,value,pick)=>{
+  let select=box.querySelector('[data-pi-'+name+']');if(options.length<2){select?.remove();return;}
+  if(!select){select=document.createElement('select');select.setAttribute('data-pi-'+name,'1');select.className='perfil-filtro';select.setAttribute('aria-label',label);select.onchange=()=>{pick(select.value);updateTimeline();};box[name==='scope'?'prepend':'append'](select);}
+  const html=options.map(([id,text])=>'<option value="'+id+'">'+text+'</option>').join('');if(select.dataset.last!==html){select.dataset.last=html;select.innerHTML=html;}select.value=value;
+ };
+ paint('scope','Quais torneios mostrar',amateurs.length?SCOPES:[],scope,v=>{amateurScope=v;});
+ paint('year','Ano dos torneios',years.length>1?[['','Todos os anos'],...years.map(y=>[y,y])]:[],year,v=>{yearFilter=v;});
+ return {scope,year};
 }
-function careerTable(p,rows,teamHref,extra=[]){
+function careerTable(p,rows,teamHref,extra=[],only=''){
  const P=window.CFF_PERFIL;if(!P||!rows.length&&!extra.length)return '';
- const clubs=new Map();const known=v=>Number.isFinite(v)&&v>=0?number(v):'—',when=r=>P.sortDate(r.name,'')||String(r.year||'');
+ const clubs=new Map();const known=v=>Number.isFinite(v)&&v>=0?number(v):'—';let shown=null;
  return '<div class="perfil-tabela-caixa"><table class="perfil-tabela perfil-carreira"><thead><tr><th>Ano</th><th>Campeonato</th><th>Equipe</th><th class="num">Colocação</th><th class="num">Abates</th><th class="num">Quedas</th><th class="num">Média</th><th class="num">Dano</th></tr></thead><tbody>'+
-  [...rows.map(r=>({when:when(r),r})),...extra].sort((a,b)=>b.when.localeCompare(a.when)).map(({r,html})=>{
-   if(html)return html;
+  [...rows.map(r=>({when:careerDate(r),r})),...extra].filter(x=>!only||careerYear(x.when)===only).sort((a,b)=>b.when.localeCompare(a.when)).map(({when,r,html})=>{
+   const year=careerYear(when),divider=year===shown?'':'<tr class="perfil-ano"><th colspan="8" scope="rowgroup">'+(year||'Sem data')+'</th></tr>';shown=year;
+   if(html)return divider+html;
    // Um só jeito de escrever cada equipe: o da passagem mais recente.
    const key=clubKey(r.team);if(r.team&&!clubs.has(key))clubs.set(key,r.team);r={...r,team:clubs.get(key)||r.team};
    const href=P.eventHref(r.name),name=safe(P.eventName(r.name)),{place,note}=careerPlacement(p,r),average=Number.isFinite(r.kills)&&r.matches>0?(r.kills/r.matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
    const logo=window.cffResolveTournamentLogo?.(r.name,'trofeu.webp')||'trofeu.webp',club=r.team&&(window.cffResolveTeamLogo?.(r.team,timelineLogos.get(clubKey(r.team)))||'/escudo.webp');
-   return '<tr><td class="perfil-data">'+safe(r.year||'—')+'</td><td><span class="perfil-camp"><img data-tournament-name="'+safe(r.name)+'" src="'+safe(logo)+'" width="28" height="28" alt="" loading="lazy"><span>'+(href?'<a href="'+safe(href)+'">'+name+'</a>':'<strong>'+name+'</strong>')+(r.team?'<small class="perfil-equipe-curta">'+safe(r.team)+'</small>':'')+'</span></span></td><td>'+
+   return divider+'<tr><td class="perfil-data">'+safe(r.year||'—')+'</td><td><span class="perfil-camp"><img data-tournament-name="'+safe(r.name)+'" src="'+safe(logo)+'" width="28" height="28" alt="" loading="lazy"><span>'+(href?'<a href="'+safe(href)+'">'+name+'</a>':'<strong>'+name+'</strong>')+(r.team?'<small class="perfil-equipe-curta">'+safe(r.team)+'</small>':'')+'</span></span></td><td>'+
     (r.team?'<a class="perfil-equipe" href="'+safe(teamHref(r.team))+'"><img data-team-logo="'+safe(r.team)+'" src="'+safe(club)+'" width="24" height="24" alt="" loading="lazy">'+safe(r.team)+'</a>':'—')+
     '</td><td class="num"><b class="perfil-lugar'+(note?'':P.medal(place))+'">'+safe(place)+'</b>'+(note?'<small class="perfil-fase">'+safe(note)+'</small>':'')+'</td><td class="num">'+known(r.kills)+'</td><td class="num">'+known(r.matches)+'</td><td class="num">'+average+'</td><td class="num">'+known(r.damage)+'</td></tr>';
   }).join('')+'</tbody></table></div>';
@@ -236,7 +246,7 @@ function timelineTable(rows,team){
 function updateTimeline(){
  if(!active)return;
  const {p,parent,teamHref}=active,box=parent.querySelector('[data-pi-time]'),table=parent.querySelector('[data-pi-career]');
- if(table){const rows=careerRows(p),scope=careerFilter(parent,rows.length),html=careerTable(p,scope==='amateur'?[]:rows,teamHref,scope==='official'?[]:amateurs);if(table.dataset.last!==html){table.dataset.last=html;table.innerHTML=html;}table.closest('.profile-section').hidden=!html;}
+ if(table){const rows=careerRows(p),{scope,year}=careerFilter(parent,rows),html=careerTable(p,scope==='amateur'?[]:rows,teamHref,scope==='official'?[]:amateurs,year);if(table.dataset.last!==html){table.dataset.last=html;table.innerHTML=html;}table.closest('.profile-section').hidden=!html;}
  if(!box)return;
  const rows=yearRows(p).filter(r=>leagueOrder(r.name)&&r.team);
  const current=seasonPlayers[p.id]||seasonPlayers[teamKey(p.name).toLowerCase()];

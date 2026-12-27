@@ -74,3 +74,11 @@ test('a code belongs to one team, can be repeated safely and the first codes are
  await op('teamCode',{teamId:pro.id,code:'VP',remove:true});assert.equal(f.core.publicRead('amateurs',{}).entries[0].teams[0].teamId,'');
  const {teams:[found]}=await op('amateurLookup',{teams:[{names:['LPS','Outro Nome'],players:[]}]});assert.equal(found.team.id,'loops');
 });
+test('the team LYON no longer uses the photo of the player Lyon, and a custom crest is kept',async()=>{
+ const gold='home-assets/teams/global/lyon-gold.webp',seed=require('../career-seed.json');assert.equal(seed.teams.find(t=>t.id==='lyon').logo,gold);assert.equal(seed.people.find(p=>p.id==='lyon').photo,'lyon.webp');
+ for(const [saved,expected] of [['lyon.webp',gold],['https://x.test/outro.png','https://x.test/outro.png']]){
+  const db=new DatabaseSync(':memory:'),sql={exec(q,...args){let out=[];for(const query of q.split(';').filter(x=>x.trim())){const s=db.prepare(query);out=s.columns().length?s.all(...args):(s.run(...args),[]);}return out;}},options={sql,registration:null,seed:{teams:[{id:'lyon',name:'LYON',logo:saved}],people:[{id:'lyon',name:'Lyon',photo:'lyon.webp',kind:'player',aliases:[],tenures:[]}]},transaction:fn=>fn()};
+  C.create(options).ensure();const core=C.create(options);core.ensure();core.publicRead('amateurs',{});const run=(operation,extra)=>core.admin({uid:'a',admin:true},{operation,...extra});
+  assert.equal((await run('resolveTeam',{name:'Lyon'})).team.logo,expected);assert.equal((await run('person',{personId:'lyon'})).person.photo,'lyon.webp');
+ }
+});
