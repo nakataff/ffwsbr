@@ -7,7 +7,8 @@ const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLow
 const dateLabel=v=>String(v||'').split('-').reverse().join('/');
 export const placeLabel=place=>place===1?'Campeão':place===2?'Vice':place?place+'º':'Participou';
 export const tournamentHref=id=>'/index.html?amador='+encodeURIComponent(id)+'#outros-torneios';
-const playerHref=id=>'/carreira.html?id='+encodeURIComponent(id);
+// Profiles created by hand (person-…) have no statistics page yet, only the career one.
+export const playerHref=id=>(/^person-/.test(id)?'/carreira.html?id=':'/jogador.html?id=')+encodeURIComponent(id);
 let pending,readAt=0;
 const read=cache=>{readAt=Date.now();return fetch(API,{cache,signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw Error('Torneios amadores indisponíveis no momento.');return r.json();});};
 export function load(){return pending??=read('default').catch(error=>{pending=null;throw error;});}

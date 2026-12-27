@@ -1,6 +1,6 @@
 // admin-amadores: form with live preview, saved tournaments and in-page creation of missing profiles.
-import {esc,periodLabel,personHref,teamHref} from './career-client.mjs?v=20261018-career-chronology-v2';
-import {profileRow,tournamentCard,tournamentHref} from './amateur-tournaments.mjs?v=20261226-amadores-v2';
+import {esc,periodLabel,teamHref} from './career-client.mjs?v=20261018-career-chronology-v2';
+import {playerHref,profileRow,tournamentCard,tournamentHref} from './amateur-tournaments.mjs?v=20261227-nick-v1';
 const PUBLIC='https://cff-camp-notifications.nakataffb4.workers.dev/careers/amateurs',DRAFT='cff-amadores-rascunho';
 const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const PLACES=[['1','Campeão'],['2','Vice-campeão'],...Array.from({length:97},(_,i)=>[String(i+3),i+3+'º lugar']),['','Só participou']];
@@ -263,7 +263,7 @@ export function mountAmateurAdmin({root,call,valid}){
    if(!body.date){field('date').focus();throw Error('Informe a data ou pelo menos o ano.');}
    const empty=blocks.find((b,i)=>!body.teams[i].name);if(empty){empty.input.focus();throw Error('Informe o nome da equipe ou remova o bloco vazio.');}
    const {entry}=await call('amateurSave',{nonce,...(editing?{id:editing.id,revision:editing.revision}:{}),...body,teams:body.teams.map(({logo,...t})=>t)});
-   if(!live())return;const links=[`<a href="${esc(tournamentHref(entry.id))}" target="_blank" rel="noopener">Torneio</a>`,...entry.teams.filter(t=>t.teamId).map(t=>`<a href="${esc(teamHref(t.name))}" target="_blank" rel="noopener">${esc(t.name)}</a>`),...entry.teams.flatMap(t=>t.players).filter(p=>p.id).map(p=>`<a href="${esc(personHref(p.id))}" target="_blank" rel="noopener">${esc(p.name)}</a>`)];
+   if(!live())return;const links=[`<a href="${esc(tournamentHref(entry.id))}" target="_blank" rel="noopener">Torneio</a>`,...entry.teams.filter(t=>t.teamId).map(t=>`<a href="${esc(teamHref(t.name))}" target="_blank" rel="noopener">${esc(t.name)}</a>`),...entry.teams.flatMap(t=>t.players).filter(p=>p.id).map(p=>`<a href="${esc(playerHref(p.id))}" target="_blank" rel="noopener">${esc(p.name)}</a>`)];
    dropDraft();fill(null);put(entry);toast(`<strong>${esc(entry.name)} já está no site.</strong><span>${links.join('')}</span>`);$('[data-toast]').scrollIntoView?.({block:'nearest',behavior:'smooth'});
   }catch(error){if(live())message(error.message,true);}
   finally{if(!closed)lock(false);}

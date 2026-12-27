@@ -31,3 +31,7 @@ test('open pages follow a new result without reloading',async()=>{
  const next=structuredClone(DATA);next.version=2;next.entries[0].mvp={id:'novo',name:'Novo'};next.entries[0].teams[0].players.push({id:'novo',name:'Novo'});globalThis.fetch=async()=>({ok:true,json:async()=>next});
  await m.refresh(true);await new Promise(r=>setTimeout(r,5));assert.match(root.querySelector('#player-amateur').textContent,/MVP do torneio/);
 });
+test('player names open the statistics profile, and only hand-made records the career page',async()=>{
+ const {playerHref}=await load();
+ assert.equal(playerHref('laff2-uid-1'),'/jogador.html?id=laff2-uid-1');assert.equal(playerHref('person-1'),'/carreira.html?id=person-1');
+});
