@@ -56,35 +56,41 @@
   }
   return results.sort((a,b)=>(b.year||0)-(a.year||0)||a.name.localeCompare(b.name,'pt-BR'));
  }
- function metricCell(value,label){
-  return '<div class="player-year-kills'+(value===null?' is-unknown':'')+'"><b>'+(value===null?'?':formatted(value))+'</b><small>'+label+'</small></div>';
+ const METRICS=[['kills','abates','abate'],['matches','quedas','queda'],['damage','dano','dano'],['assists','assistências','assistência']];
+ // O nome curto só aparece em telas estreitas, onde "assistências" não cabe na coluna.
+ const metricLabel=(key,label)=>key==='assists'?'<span class="player-year-longo">'+label+'</span><span class="player-year-curto" aria-hidden="true">assist.</span>':label;
+ function metricCell(row,[key,plural,singular]){
+  const value=row[key];
+  return '<div class="player-year-num is-'+key+(value===null?' is-unknown':'')+'"><b>'+(value===null?'?':formatted(value))+'</b> <small>'+metricLabel(key,value===1?singular:plural)+'</small></div>';
  }
- function annualTotal(entries,key,label){
-  const known=entries.filter(row=>row[key]!==null);
-  if(!known.length)return label[0].toUpperCase()+label.slice(1)+' não informad'+(key==='matches'?'as':'os');
-  const total=known.reduce((sum,row)=>sum+row[key],0),missing=entries.length-known.length;
-  return formatted(total)+' '+(total===1?label.slice(0,-1):label)+(missing?' ('+missing+' sem registro)':'');
+ function totalCell(entries,[key,plural,singular]){
+  const known=entries.filter(row=>row[key]!==null),total=known.reduce((sum,row)=>sum+row[key],0);
+  return '<span class="player-year-num is-'+key+'"><b>'+formatted(total)+'</b> <small>'+metricLabel(key,total===1?singular:plural)+'</small>'+(known.length<entries.length?' <em>parcial</em>':'')+'</span>';
+ }
+ function rowMarkup(row,metrics){
+  const details=[row.team,row.result,row.status==='Elenco registrado'?row.status:''].filter(Boolean).map(text=>'<small>'+escapeHTML(text)+'</small>').join('');
+  const known=metrics.some(([key])=>row[key]!==null);
+  return '<div class="player-year-row"><div class="player-year-edition"><img class="pi-event-logo" alt="" loading="lazy" data-tournament-name="'+escapeHTML(row.name)+'" src="'+escapeHTML(window.cffResolveTournamentLogo?.(row.name)||'/trofeu.webp')+'"><div><strong>'+escapeHTML(row.name)+'</strong>'+details+'</div></div>'+
+   '<div class="player-year-nums">'+(known?metrics.map(metric=>metricCell(row,metric)).join(''):'<p class="player-year-vazio">Números sem registro</p>')+'</div></div>';
+ }
+ function yearMarkup(year,entries){
+  // Uma coluna sem nenhum número no ano inteiro não aparece.
+  const metrics=METRICS.filter(([key])=>entries.some(row=>row[key]!==null));
+  return '<details class="player-year-group"><summary class="player-year-head"><div class="player-year-title"><h3>'+escapeHTML(year)+'</h3><span>'+entries.length+' ediç'+(entries.length===1?'ão':'ões')+'</span></div>'+
+   '<div class="player-year-nums">'+(metrics.length?metrics.map(metric=>totalCell(entries,metric)).join(''):'<span class="player-year-vazio">Números sem registro</span>')+'</div></summary>'+
+   '<div class="player-year-rows">'+entries.map(row=>rowMarkup(row,metrics)).join('')+'</div></details>';
  }
  function content(p){
   const rows=collect(p),years=new Map();
   rows.forEach(r=>{const key=r.year==null?'Ano não informado':String(r.year);if(!years.has(key))years.set(key,[]);years.get(key).push(r)});
-  return years.size?[...years].map(([year,entries])=>{
-    const summary=annualTotal(entries,'kills','abates')+' · '+annualTotal(entries,'matches','quedas');
-    const metricSummary=key=>{const known=entries.filter(r=>r[key]!==null);return known.length?formatted(known.reduce((sum,r)=>sum+r[key],0))+(known.length<entries.length?' (parcial)':''):'—'};
-    return '<details class="player-year-group"><summary class="player-year-head"><h3>'+escapeHTML(year)+'</h3><span>'+entries.length+' ediç'+(entries.length===1?'ão':'ões')+' · '+escapeHTML(summary)+'</span></summary><div class="pi-year-totals"><span>Dano: <b>'+metricSummary('damage')+'</b></span><span>Assistências: <b>'+metricSummary('assists')+'</b></span></div><div class="player-year-rows">'+entries.map(row=>
-      '<div class="player-year-row"><div class="player-year-edition"><img class="pi-event-logo" alt="" loading="lazy" data-tournament-name="'+escapeHTML(row.name)+'" src="'+escapeHTML(window.cffResolveTournamentLogo?.(row.name)||'/trofeu.webp')+'"><strong>'+escapeHTML(row.name)+'</strong>'+
-      ([row.team,row.result,row.status==='Elenco registrado'?row.status:''].filter(Boolean).map(text=>'<small>'+escapeHTML(text)+'</small>').join(''))+'</div>'+
-      metricCell(row.kills,'ABATES')+metricCell(row.matches,'QUEDAS')+metricCell(row.damage,'DANO')+metricCell(row.assists,'ASSIST.')+'</div>'
-
-    ).join('')+'</div></details>';
-  }).join(''):'<p class="season-empty">Ainda não há competições registradas para este jogador.</p>';
+  return years.size?[...years].map(([year,entries])=>yearMarkup(year,entries)).join(''):'<p class="season-empty">Ainda não há competições registradas para este jogador.</p>';
  }
  function markup(p){
   const count=collect(p).length;
   if(!count)return '';
   return '<details class="profile-section player-year-history-details" data-player-year-history>'+
     '<summary class="profile-history-summary"><div><h2>Histórico por ano</h2><p>'+count+' competiç'+(count===1?'ão':'ões')+' · abates, quedas, dano e assistências por edição</p></div><span class="profile-history-action"><span class="when-closed">Expandir</span><span class="when-open">Recolher</span><b aria-hidden="true">⌄</b></span></summary>'+
-    '<p class="player-year-help">O símbolo <strong>?</strong> indica um dado indisponível. O total do ano soma as edições com registro.</p>'+
+    '<p class="player-year-help">O símbolo <strong>?</strong> indica um dado indisponível. Total <strong>parcial</strong> soma só as edições do ano que têm esse número.</p>'+
     '<div class="player-year-history-content" data-player-year-content>'+content(p)+'</div></details>';
  }
  function attach(p){

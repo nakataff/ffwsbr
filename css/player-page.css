@@ -100,30 +100,56 @@
 .player-year-help{margin:13px 18px 0;color:#9cb4d0;font-size:.77rem;line-height:1.5}
 .player-year-help strong{color:#ffd166}
 .player-year-history-content{padding:10px 16px 18px;display:grid;gap:15px}
-.player-year-group{border:1px solid #29415d;border-radius:12px;overflow:hidden;background:#0c1828}
-.player-year-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:14px 16px;border-bottom:1px solid #29415d;background:#122239}
-.player-year-head h3{margin:0;color:var(--accent);font-size:1.14rem}
-.player-year-head span{color:#b6d2e8;font-size:.75rem;font-weight:700}
-.player-year-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:5px 12px}
-.player-year-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 8px;border-bottom:1px solid rgba(94,133,167,.18);min-width:0}
-.player-year-edition{flex:1;min-width:0}
-.player-year-edition strong{display:block;font-size:.85rem;font-weight:850;color:#eef6ff;overflow-wrap:anywhere}
-.player-year-edition small{display:block;color:#8da9c5;margin-top:4px;font-size:.7rem}
-.player-year-kills{flex:0 0 auto;min-width:4ch;text-align:right}
-.player-year-kills b{display:block;color:var(--accent);font-size:1.16rem}
-.player-year-kills small{display:block;color:#7f9dbc;letter-spacing:.05em;font-size:.57rem}
-.player-year-kills.is-unknown b{color:#ffd166}
+.player-year-group{border:1px solid #29415d;border-radius:12px;overflow:hidden;background:#0a1322}
+/* O total do ano e as edições usam as mesmas colunas, para os números ficarem alinhados. */
+.player-year-head,.player-year-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px) 16px;align-items:center;gap:12px 20px;padding:18px}
+.player-year-head{background:linear-gradient(100deg,#12365a,#0f2038 60%);cursor:pointer;list-style:none}
+.player-year-head::-webkit-details-marker{display:none}
+.player-year-head:hover{background:linear-gradient(100deg,#164270,#122848 60%)}
+.player-year-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
+.player-year-head::after{content:'';grid-column:3;grid-row:1;justify-self:center;width:9px;height:9px;border:solid #a9c9e6;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+.player-year-group[open]>.player-year-head::after{transform:translateY(3px) rotate(225deg)}
+.player-year-title h3{margin:0;color:#fff;font-size:1.7rem;font-weight:800;line-height:1.1}
+.player-year-title span{display:block;margin-top:4px;color:#a9c9e6;font-size:.82rem;font-weight:600}
+.player-year-nums{display:grid;grid-template-columns:1fr 1fr 1.35fr 1.15fr;gap:12px;min-width:0}
+.player-year-num{display:block;min-width:0;font-variant-numeric:tabular-nums}
+.player-year-num b{display:block;color:#e6f1fc;font-size:1.2rem;font-weight:700;line-height:1.15;white-space:nowrap}
+.player-year-num small{display:block;margin-top:3px;color:#93acc8;font-size:.78rem}
+.player-year-num.is-kills b{color:var(--accent)}
+.player-year-num.is-unknown b{color:#7288a3}
+.player-year-head .player-year-num b{font-size:2.1rem;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.player-year-head .player-year-num:not(.is-kills) b{color:#fff}
+.player-year-head .player-year-num small{color:#c3d8ec;font-size:.86rem;font-weight:600}
+.player-year-num em{display:block;margin-top:2px;color:#ffd166;font-size:.74rem;font-style:normal;font-weight:600}
+.player-year-vazio{grid-column:1/-1;margin:0;color:#8299b5;font-size:.86rem}
+.player-year-curto{display:none}
+.player-year-row{padding:13px 18px;border-top:1px solid rgba(94,133,167,.18)}
+.player-year-edition{display:flex;align-items:center;gap:12px;min-width:0}
+.player-year-edition>div{min-width:0}
+.player-year-edition .pi-event-logo{flex:none;width:36px;height:36px}
+.player-year-edition strong{display:block;font-size:.95rem;font-weight:750;color:#eef6ff;overflow-wrap:anywhere}
+.player-year-edition small{display:block;color:#93acc8;margin-top:3px;font-size:.78rem}
+@media(max-width:980px){
+ .player-year-head,.player-year-row{grid-template-columns:minmax(0,1fr) 16px;padding:14px}
+ .player-year-head::after{grid-column:2}
+ .player-year-nums{grid-column:1/-1}
+ .player-year-title{display:flex;align-items:baseline;gap:10px}
+}
+@media(max-width:560px){
+ .player-year-nums{grid-template-columns:1fr .95fr 1.6fr 1fr;gap:6px}
+ .player-year-num b{font-size:1.08rem}
+ .player-year-head .player-year-num b{font-size:clamp(1.05rem,5.7vw,2rem)}
+ .player-year-longo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .player-year-curto{display:inline}
+}
 @media(max-width:1150px){
  .player-season-panel .player-unified-season .current-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px){
  .player-season-panel .player-unified-season .current-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .player-year-rows{grid-template-columns:minmax(0,1fr)}
- .player-year-head{padding:12px 14px}
  .player-year-history-content{padding:10px}
  .player-season-detail-link{width:100%}
 }
 @media(max-width:390px){
  .player-season-panel .player-unified-season .current-grid .stat-card{padding:14px 12px}
- .player-year-row{padding:11px 6px}
 }

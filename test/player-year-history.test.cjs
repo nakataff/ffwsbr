@@ -96,7 +96,7 @@ test('annual totals include Mundial once, including a champion with no appearanc
    const rows=w.document.querySelectorAll('.player-year-row');
    assert.equal(rows.length,2);
    assert.match(rows[0].textContent,/FFWS Global Finals 2026.*Campeão mundial/);
-   const stats=w.CFF_GLOBAL_2026_BRIDGE.recordedStats(world,'geral');const expected=[String(kills),String(matches),stats?.damage==null?'?':Number(stats.damage).toLocaleString('pt-BR'),stats?.assists==null?'?':Number(stats.assists).toLocaleString('pt-BR')];assert.deepEqual([...rows[0].querySelectorAll('b')].map(node=>node.textContent),expected);
+   const stats=w.CFF_GLOBAL_2026_BRIDGE.recordedStats(world,'geral');/* Sem dano ou assistências no ano inteiro, a coluna não aparece. */const expected=[kills,matches,stats?.damage,stats?.assists].filter(value=>value!=null).map(value=>Number(value).toLocaleString('pt-BR'));assert.deepEqual([...rows[0].querySelectorAll('b')].map(node=>node.textContent),expected);
    assert.match(w.document.querySelector('.player-year-head').textContent,new RegExp((kills+1)+' abate.*'+(matches+3)+' quedas'));
   }
  }finally{w.close();}
@@ -116,3 +116,20 @@ test('squad, kill distribution and map samples reflect individual entries in bot
 });
 
 test('duplicate edition aliases fill absent teams without merging WB 2024 phases',()=>{const w=yearAPI();try{const rows=w.CFF_PLAYER_YEAR_HISTORY.collect({editions:[{edition:'WB 2024 F1',kills:10,matches:5},{edition:'WB 2024 F2',kills:20,matches:5},{edition:'FFWS Brasil 2024 F1',team:'Equipe A',kills:10,matches:5}]});assert.equal(rows.length,2);assert.equal(rows.find(r=>r.name==='WB 2024 F1').team,'Equipe A');assert.equal(rows.find(r=>r.name==='WB 2024 F2').kills,20);}finally{w.close();}});
+
+test('year header shows the totals in the same columns as its editions',()=>{
+ const w=yearAPI();try{
+  w.document.body.innerHTML=w.CFF_PLAYER_YEAR_HISTORY.content({editions:[
+   {edition:'WB 2026 S1',kills:191,matches:101,damage:115889,assists:233},
+   {edition:'WB 2026 S2',kills:9,matches:4,damage:null,assists:7},
+   {edition:'Copa FF 2023',year:2023,team:'LOUD',status:'Elenco registrado'}
+  ]});
+  const [recent,old]=w.document.querySelectorAll('.player-year-group'),texts=(node,selector)=>[...node.querySelectorAll(selector)].map(n=>n.textContent);
+  assert.deepEqual(texts(recent,'.player-year-head b'),['200','105','115.889','240']);
+  assert.equal(recent.querySelectorAll('.player-year-head em').length,1,'só o dano está incompleto');
+  assert.match(recent.querySelector('.player-year-head .is-damage').textContent,/parcial/);
+  assert.deepEqual(texts(recent.querySelectorAll('.player-year-row')[1],'b'),['9','4','?','7']);
+  assert.equal(old.querySelectorAll('b').length,0);
+  assert.match(old.querySelector('.player-year-head').textContent,/sem registro/);
+ }finally{w.close();}
+});

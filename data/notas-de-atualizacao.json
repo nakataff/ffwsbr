@@ -1,7 +1,22 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "entries": [
+    {
+      "id": "2026-12-28-historico-por-ano",
+      "date": "2026-12-28",
+      "category": "Perfis",
+      "kind": "improvement",
+      "title": "Histórico por ano com números em destaque",
+      "summary": "No perfil do jogador, abates, quedas, dano e assistências de cada ano agora aparecem grandes, no topo do ano.",
+      "items": [
+        "Os totais do ano aparecem mesmo com a lista de campeonatos fechada.",
+        "Os números de cada campeonato ficam alinhados com o total do ano.",
+        "Anos sem registro de dano ou assistências não mostram mais essas colunas vazias."
+      ],
+      "url": "/jogador/cauan7",
+      "linkLabel": "Ver um exemplo"
+    },
     {
       "id": "2026-12-27-equipes-da-laff",
       "date": "2026-12-27",
