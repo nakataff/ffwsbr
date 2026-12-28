@@ -967,6 +967,12 @@ A importação adiciona 480 participações em cada etapa, preserva todas as ant
 `player-data/titles-local.json` também inclui o título coletivo dos cinco jogadores cadastrados do Fluxo e o prêmio individual de Bops. O bridge dos perfis de carreira reutiliza as estatísticas consolidadas e apresenta o resultado, sem somar duas vezes a mesma edição.
 
 
+### Comparador e filtros do Raio-X de jogador e de equipe
+
+`player-rx-data/2026/comparador.json` e `team-rx-data/2026/comparador.json` guardam números somáveis por competição e fase (`fields` dá a ordem das colunas). O arquivo de jogadores traz também a função (`r`: RUSH, GRAN, SUP ou nulo) e se é brasileiro (`br`). Para regenerar, depois de `build-player-rx.mjs`, rode `node scripts/build-rx-comparador.mjs`. A função vem, nesta ordem, da WB S2, do Mundial, da EWC e da WB S1; 3º homem conta como Rush e Sniper como Suporte. Quem só jogou a Copa FF não tem função cadastrada e é comparado com todas as posições. O mínimo de quedas é 20% do maior número do recorte, entre 3 e 20.
+
+`js/raio-x-comum.js` e `css/raio-x-comum.css` têm o filtro com caixinhas e o comparador das duas páginas. Na URL, `comp`, `fase` e `time` aceitam listas separadas por vírgula. `groups`/`grupos` e `survival`/`lastChance`/`repescagem` contam como a mesma fase.
+
 ### Raio-X da FFWS Brasil 2026 S2
 
 A rota `/ffws-br-s2/stats/raio-x/` consulta `dados.json` no próprio diretório. Para reconstruir o arquivo, rode `node scripts/build-s2-raio-x.cjs caminho/ffwsLive-2026-s2.json` na raiz. O export precisa incluir `segundaFase` e `final`. A geração combina os lançamentos por queda com a classificatória e os aliases do MVP e confere os quatro jogadores e a soma dos abates de cada equipe em cada queda.
