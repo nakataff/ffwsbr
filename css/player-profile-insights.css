@@ -1,5 +1,4 @@
 
-
 .pi-champion{color:#ffe298;background:#3b3022;border:1px solid #a68744}.pi-champion img,.pi-event-logo{width:24px;height:24px;object-fit:contain}
 .pi-panel>summary{padding:16px 20px;cursor:pointer;font-weight:800;font-size:1.1rem}.pi-body{padding:0 20px 20px}.pi-body h3{margin:20px 0 8px;font-size:1rem}
 .pi-controls,.pi-records{display:flex;flex-wrap:wrap;align-items:end;gap:12px}.pi-body label{display:grid;gap:6px;color:#b6d1e4;font-size:.82rem}
@@ -7,7 +6,7 @@
 .pi-records>a{flex:1;min-width:160px;padding:12px;background:#14283a;border-radius:9px;font-size:.83rem;color:#c4d7e4}.pi-records b,.pi-records small,.pi-time small{display:block}.pi-records b{color:white;font-size:1.15rem;margin:5px 0}
 .pi-participation b{color:#7bddfa;font-size:1.3em}.pi-bars>div{display:grid;grid-template-columns:70px 1fr 32px;gap:10px;align-items:center}.pi-bars progress{width:100%;accent-color:#49b9d9}.pi-scroll{overflow:auto}.pi-body table{border-collapse:collapse;width:100%;margin-top:10px;font-variant-numeric:tabular-nums}.pi-body th,.pi-body td{padding:9px 6px;text-align:right;border-bottom:1px solid #263950;font-size:.84rem}.pi-body th:first-child{text-align:left}
 .pi-peers,.pi-time{list-style:none;padding:0}.pi-peers li{display:flex;justify-content:space-between;padding:7px 0}.pi-time li{border-left:2px solid #35738b;padding:5px 13px 14px}.pi-time small{color:#93b4c7}.pi-body a{color:#a4e4ff}
-.player-year-head{cursor:pointer}.player-year-head::after{content:'+'}.player-year-group[open]>.player-year-head::after{content:'−'}.pi-event-logo{float:left;margin-right:8px}
+
 @media(max-width:600px){.pi-body{padding:0 12px 14px}.pi-controls label{min-width:0;max-width:100%}.pi-controls{align-items:stretch}}
 
 /* Player header and card preview: scoped to the existing profile. */
@@ -42,12 +41,7 @@
 .pi-profile-nav a{flex:none;padding:9px 12px;color:#b9cede;text-decoration:none;font-size:.76rem;font-weight:800;border-radius:6px;white-space:nowrap}
 .pi-profile-nav a:hover,.pi-profile-nav a[aria-current]{background:#1a3349;color:#d8f4ff}
 #player-root .profile-section[id]{scroll-margin-top:135px}
-#player-root .player-year-rows{grid-template-columns:minmax(0,1fr)}
-#player-root .player-year-row{display:grid;grid-template-columns:minmax(140px,1fr) repeat(4,minmax(60px,95px));gap:12px}
-#player-root .player-year-kills b{font-size:1rem;white-space:nowrap}
-@media(max-width:600px){.pi-profile-nav{top:62px;padding:5px}.pi-profile-nav a{padding:8px 9px}#player-root .player-year-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#player-root .player-year-edition{grid-column:1/-1}#player-root .player-year-kills{text-align:left;min-width:0}#player-root .player-year-kills b{font-size:.86rem}}
-
-.pi-year-totals{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 16px 4px;color:#9db5cb;font-size:.78rem}.pi-year-totals b{color:#e0f4ff;font-weight:800}
+@media(max-width:600px){.pi-profile-nav{top:62px;padding:5px}.pi-profile-nav a{padding:8px 9px}}
 
 @font-face{font-family:ProfileDisplay;src:url('/assets/fonts/avilock-bold.woff2') format('woff2');font-display:swap}
 
