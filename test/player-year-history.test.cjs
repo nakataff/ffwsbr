@@ -133,3 +133,28 @@ test('year header shows the totals in the same columns as its editions',()=>{
   assert.match(old.querySelector('.player-year-head').textContent,/sem registro/);
  }finally{w.close();}
 });
+
+test('Final filter recalculates one year from final-stage numbers only',async()=>{
+ const w=yearAPI();try{
+  const s1=read('ffws-br-2026-s1/player-stats.json').players.rigby245,copa=read('copa-ff-2026/player-data/rigby245.json');
+  w.CFF_COPA_2026_BRIDGE.load=async()=>copa;
+  w.fetch=async url=>({ok:true,json:async()=>read(String(url).split('?')[0].replace(/^\//,''))});
+  const p={id:'rigby245',name:'Rigby245',s2:{stages:{final:{kills:12,matches:13,damage:10588,assists:11}}},editions:[
+   {edition:'WB 2026 S1',kills:s1.kills,matches:s1.matches,damage:s1.damage,assists:s1.assists},
+   {edition:'WB 2026 S2',kills:178,matches:121,damage:113281,assists:163},
+   {edition:'LAFF 2026 S1',kills:50,matches:30,stages:{classificatoria:{kills:50,matches:30}}},
+   {edition:'WB 2025 S1',kills:213,matches:104}
+  ]};
+  w.document.body.innerHTML=w.CFF_PLAYER_YEAR_HISTORY.markup(p);w.CFF_PLAYER_YEAR_HISTORY.attach(p);
+  const details=w.document.querySelector('[data-player-year-history]');details.open=true;details.dispatchEvent(new w.Event('toggle'));await settle();
+  const block=year=>w.document.querySelector('[data-year-block="'+year+'"]'),head=()=>[...block(2026).querySelectorAll('.player-year-head b')].map(n=>n.textContent),press=stage=>block(2026).querySelector('[data-year-stage="'+stage+'"]').click();
+  assert.equal(block(2025).querySelector('[data-year-stage]'),null,'sem números da final, sem filtro');
+  const all=head();press('final');
+  const f=[s1.stages.final,p.s2.stages.final,copa.stats.final],sum=k=>f.reduce((n,x)=>n+x[k],0).toLocaleString('pt-BR');
+  assert.deepEqual(head(),['kills','matches','damage','assists'].map(sum));
+  assert.match(block(2026).querySelector('.player-year-title').textContent,/3 finais/);
+  assert.match(block(2026).querySelector('.player-year-fora').textContent,/LAFF 2026 S1/);
+  assert.equal(block(2026).querySelector('[data-year-stage="final"]').getAttribute('aria-pressed'),'true');
+  press('all');assert.deepEqual(head(),all);
+ }finally{w.close();}
+});

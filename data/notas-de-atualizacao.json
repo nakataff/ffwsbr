@@ -12,7 +12,8 @@
       "items": [
         "Os totais do ano aparecem mesmo com a lista de campeonatos fechada.",
         "Os números de cada campeonato ficam alinhados com o total do ano.",
-        "Anos sem registro de dano ou assistências não mostram mais essas colunas vazias."
+        "Anos sem registro de dano ou assistências não mostram mais essas colunas vazias.",
+        "Em 2026, o filtro Todos / Final mostra só os números das finais e refaz os totais do ano."
       ],
       "url": "/jogador/cauan7",
       "linkLabel": "Ver um exemplo"
