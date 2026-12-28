@@ -999,6 +999,8 @@ O clique na composição alterna entre camadas visíveis sobrepostas, consideran
 
 **Endereço das equipes da LAFF 2026 (S1 e S2):** todas usam `/equipe/{slug}`. `scripts/build-team-views.py` gera os nomes e endereços em `routes`, no `team-data/historical-index.json`, e em `js/team-routes.mjs`; `equipe-historica.html` redireciona por eles. Depois rode `node scripts/build-search-laff.cjs` para a busca.
 
+**Filtro Todos / Final do Histórico por ano:** `js/player-year-history.js` só mostra o filtro no ano em que o jogador tem números da final. Usa `stages.final` de cada edição, `player-totals.json` (WB 2026 S2) e, ao abrir a seção, `ffws-br-2026-s1/player-stats.json` (WB 2026 S1). Antes de 2026 não há números individuais por fase.
+
 **Perfis de equipe e jogador:** `css/perfil-topo.css` guarda o topo, as abas, as tabelas e as listas dos dois perfis, no mesmo desenho de `css/campeonato-topo.css`. `js/perfil-competicoes.js` dá a cada campeonato um só nome, link, tier e data; use-o em vez de escrever nomes à mão. Os abates da tabela de resultados vêm de `team-data/history/*.json` (`kills`, soma da campanha) e só aparecem quando todas as fases têm abates registrados.
 
 **Totais individuais da WB 2026 S2:** `ffws-br-2026-s2/player-totals.json` soma todas as fases e alimenta os perfis de jogador e de equipe. Gere com `node scripts/build-s2-player-totals.cjs` (`--check` confere com o Hall); já roda em `scripts/atualizar-resultados.sh`. `player-stats.json` tem só a classificatória.
