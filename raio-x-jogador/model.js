@@ -2,7 +2,10 @@
 "use strict";
 const valid=v=>typeof v==="number"&&Number.isFinite(v),sum=a=>a.reduce((s,v)=>s+(valid(v)?v:0),0),mean=a=>a.length?sum(a)/a.length:null;
 const order={s1:0,copa:1,ewc:2,s2:3,world:4};
-const pass=(r,s)=> (!s.event||s.event==="all"||r.e===s.event)&&(!s.phase||s.phase==="all"||r.ph===s.phase)&&(!s.team||s.team==="all"||r.team===s.team)&&(!s.events||s.events.includes(r.e));
+// Cada filtro aceita um valor, uma lista ou nada ("all" ou lista vazia = tudo). Fases iguais com nomes diferentes contam juntas.
+const same={groups:"grupos",survival:"repescagem",lastChance:"repescagem"},samePhase=v=>same[v]||v;
+const list=v=>v==null||v==="all"?[]:Array.isArray(v)?v:[v],pick=(sel,v)=>{const l=list(sel);return !l.length||l.includes(v)},pickPhase=(sel,v)=>pick(list(sel).map(samePhase),samePhase(v));
+const pass=(r,s)=>pick(s.event,r.e)&&pickPhase(s.phase,r.ph)&&pick(s.team,r.team)&&(!s.events||s.events.includes(r.e));
 function extract(person,teams){
  const games=[],ag=[],context=[];
  for(const ref of person.teams){const t=teams.find(t=>t.id===ref.id);if(!t)continue;
@@ -25,13 +28,24 @@ function impact(src){const g=src.games.filter(r=>r.complete),ctx=src.context.fil
  return {rates,with:side(eligible.filter(r=>r.present)),without:side(eligible.filter(r=>!r.present)),mates:group(g.flatMap(r=>r.mates.map(p=>({...r,mate:p.name+" · "+r.teamName}))),r=>r.mate).map(([name,rows])=>({name,...stats(rows)})).sort((a,b)=>b.q-a.q)};
 }
 function percentile(v,arr){return arr.length?arr.reduce((n,x)=>n+(x<v?1:x===v?.5:0),0)/arr.length:null}
+function benchBucket(bench,e,phase){
+ if(!list(phase).length)return bench.scopes[e+"|all"]||{};
+ const out={};for(const [key,rows] of Object.entries(bench.scopes)){const [ev,ph]=key.split("|");if(ev!==e||ph==="all"||!pickPhase(phase,ph))continue;for(const [id,r] of Object.entries(rows))out[id]=out[id]?out[id].map((v,i)=>v+r[i]):r}
+ return out;
+}
+// Números somáveis usados no comparador com a posição.
+const compareFields=["q","k","kq","d","dq","a","aq","detail","scored","three","share","shareTotal","wins","winq"];
+function compareRow(src){
+ const t=stats(src.totals),g=src.games.filter(r=>valid(r.k)),full=src.games.filter(r=>r.complete&&valid(r.k)&&valid(r.tk)),w=src.games.filter(r=>valid(r.win));
+ return [t.q,t.k||0,t.kq,t.d||0,t.dq,t.a||0,t.aq,g.length,g.filter(r=>r.k>0).length,g.filter(r=>r.k>=3).length,sum(full.map(r=>r.k)),sum(full.map(r=>r.tk)),sum(w.map(r=>r.win)),w.length];
+}
 function overall(id,scope,bench,events){
- if(scope.team&&scope.team!=="all")return null;
- const rows=[];for(const e of events){if(scope.event&&scope.event!=="all"&&e!==scope.event)continue;const bucket=bench.scopes[e+"|"+(scope.phase||"all")]||{},own=bucket[id];if(!own||own[0]<10)continue;
+ if(list(scope.team).length)return null;
+ const rows=[];for(const e of events){if(!pick(scope.event,e))continue;const bucket=benchBucket(bench,e,scope.phase),own=bucket[id];if(!own||own[0]<10)continue;
   const components=[0,1,2].map(i=>{if(own[i+4]<10||own[i+4]!==own[0])return null;const peer=Object.values(bucket).filter(r=>r[0]>=10&&r[i+4]===r[0]).map(r=>r[i+1]/r[i+4]);return peer.length>=5?percentile(own[i+1]/own[i+4],peer):null});
   if(components.some(v=>v===null))continue;const value=mean(components),confidence=Math.min(1,own[0]/30);rows.push({e,q:own[0],components,score:65+27*(.5+(value-.5)*confidence)});
  }
  if(!rows.length)return null;const q=sum(rows.map(r=>r.q));return {q,score:sum(rows.map(r=>r.score*r.q))/q,components:[0,1,2].map(i=>sum(rows.map(r=>r.components[i]*r.q))/q),events:rows.map(r=>r.e)};
 }
-root.CFF_PLAYER_RX_MODEL={valid,sum,mean,extract,scoped,stats,group,regularity,impact,overall};
+root.CFF_PLAYER_RX_MODEL={valid,sum,mean,extract,scoped,stats,group,regularity,impact,overall,compareRow,compareFields};
 })(typeof window!=="undefined"?window:globalThis);

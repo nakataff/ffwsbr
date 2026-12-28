@@ -3,6 +3,22 @@
   "updatedAt": "2026-12-28",
   "entries": [
     {
+      "id": "2026-12-28-raio-x-comparador",
+      "date": "2026-12-28",
+      "category": "Raio-X",
+      "kind": "feature",
+      "title": "Raio-X com comparador por posição e filtros combinados",
+      "summary": "O Raio-X de jogador e de equipe ganhou visual novo, comparação com o resto do cenário e filtros que aceitam mais de uma opção.",
+      "items": [
+        "Marque várias competições, fases e equipes ao mesmo tempo, como as finais da WB S1 e da WB S2 juntas.",
+        "Veja em que posição o jogador está entre os brasileiros ou gringos da mesma função, em abates, dano, assistências e regularidade.",
+        "As equipes são comparadas com outras equipes brasileiras ou gringas.",
+        "Destaque um rival no gráfico e abra os dois lado a lado."
+      ],
+      "url": "/raio-x-jogador/?jogador=nickz",
+      "linkLabel": "Abrir o Raio-X"
+    },
+    {
       "id": "2026-12-28-historico-por-ano",
       "date": "2026-12-28",
       "category": "Perfis",

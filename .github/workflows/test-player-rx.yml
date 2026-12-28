@@ -6,7 +6,10 @@ on:
       - 'raio-x-jogador/**'
       - 'player-rx-data/**'
       - 'team-rx-data/**'
+      - 'raio-x-equipe/**'
+      - 'js/raio-x-comum.js'
       - 'scripts/build-player-rx.mjs'
+      - 'scripts/build-rx-comparador.mjs'
       - 'test/player-rx.test.cjs'
       - '.github/workflows/test-player-rx.yml'
   workflow_dispatch:
@@ -24,6 +27,6 @@ jobs:
           mkdir -p /tmp/cff-player-rx-test
           cp test/game-gifts-browser-package.json /tmp/cff-player-rx-test/package.json
           npm install --prefix /tmp/cff-player-rx-test --no-audit --no-fund
-      - run: node --check raio-x-jogador/player-rx.js && node --test test/player-rx.test.cjs
+      - run: node --check raio-x-jogador/player-rx.js && node --check raio-x-equipe/team-rx.js && node --check js/raio-x-comum.js && node --test test/player-rx.test.cjs
         env:
           NODE_PATH: /tmp/cff-player-rx-test/node_modules

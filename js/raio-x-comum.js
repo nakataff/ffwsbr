@@ -1,0 +1,92 @@
+// Partes comuns do Raio-X de jogador e de equipe: filtro com caixinhas e comparador com a posição.
+(function(root){
+"use strict";
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const valid=v=>typeof v==="number"&&Number.isFinite(v);
+const fmt=v=>valid(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:2}):"—";
+const pct=v=>valid(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"—";
+// Fases com nomes diferentes nas fontes, mas que são a mesma etapa para o público.
+const same={groups:"grupos",survival:"repescagem",lastChance:"repescagem"},phase=v=>same[v]||v;
+const phaseOrder=["classificatoria","grupos","segundaFase","repescagem","final"];
+const phaseList=keys=>[...new Set(keys.map(phase))].sort((a,b)=>phaseOrder.indexOf(a)-phaseOrder.indexOf(b));
+// Seleção vazia (ou "all") significa tudo.
+const list=v=>v==null||v==="all"?[]:Array.isArray(v)?v:[v];
+const pick=(selected,v)=>{const s=list(selected);return !s.length||s.includes(v)};
+const pickPhase=(selected,v)=>pick(list(selected).map(phase),phase(v));
+const fromURL=v=>[...new Set(String(v||"").split(",").filter(x=>x&&x!=="all"))];
+
+/* Filtro com caixinhas de seleção */
+function multi(host,{label,all,many,options,selected}){
+ const signature=JSON.stringify(options);let button=host.querySelector(".rxm-button");
+ if(!button){
+  host.classList.add("rxm");
+  host.innerHTML='<span class="rxm-label" id="'+host.id+'-label">'+esc(label)+'</span><button type="button" class="rxm-button" id="'+host.id+'-button" aria-haspopup="true" aria-expanded="false" aria-controls="'+host.id+'-list" aria-labelledby="'+host.id+'-label '+host.id+'-button"><span></span></button><div class="rxm-list" id="'+host.id+'-list" role="group" aria-label="'+esc(label)+'" hidden></div>';
+  button=host.querySelector(".rxm-button");
+  const box=host.querySelector(".rxm-list"),toggle=open=>{box.hidden=!open;button.setAttribute("aria-expanded",String(open))};
+  button.addEventListener("click",e=>{e.stopPropagation();const open=box.hidden;host.ownerDocument.querySelectorAll(".rxm-list").forEach(x=>{x.hidden=true;x.parentNode.querySelector(".rxm-button").setAttribute("aria-expanded","false")});toggle(open)});
+  host.ownerDocument.addEventListener("click",e=>{if(!host.contains(e.target))toggle(false)});
+  host.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden){e.stopPropagation();toggle(false);button.focus()}});
+  host.addEventListener("change",e=>{
+   const checks=[...box.querySelectorAll("input")];
+   const values=e.target.value===""?[]:checks.filter(x=>x.value&&x.checked).map(x=>x.value);
+   e.stopPropagation();
+   host.dispatchEvent(new (host.ownerDocument.defaultView.CustomEvent)("rx-filter",{bubbles:true,detail:values}));
+  });
+ }
+ const box=host.querySelector(".rxm-list");
+ if(host.dataset.options!==signature){host.dataset.options=signature;box.innerHTML=[["",all],...options].map(([v,l])=>'<label><input type="checkbox" value="'+esc(v)+'"><span>'+esc(l)+'</span></label>').join("")}
+ box.querySelectorAll("input").forEach(x=>{x.checked=x.value?selected.includes(x.value):!selected.length});
+ const names=options.filter(([v])=>selected.includes(v)).map(([,l])=>l);
+ button.firstChild.textContent=!names.length?all:names.length<=2?names.join(" + "):names.length+" "+many;
+ button.classList.toggle("is-active",names.length>0);
+}
+// Filtros ativos em etiquetas que podem ser removidas uma a uma.
+const chips=groups=>groups.flatMap(([key,selected,name])=>selected.map(v=>'<button type="button" class="rx-chip" data-unfilter="'+esc(key)+'" data-value="'+esc(v)+'" aria-label="Remover filtro '+esc(name(v))+'">'+esc(name(v))+' <b aria-hidden="true">×</b></button>')).join("");
+
+/* Comparador */
+function merge(scopes,events,phases){
+ const out=new Map;
+ for(const [key,rows] of Object.entries(scopes)){const [e,ph]=key.split("|");if(!pick(events,e)||!pickPhase(phases,ph))continue;
+  for(const [id,row] of Object.entries(rows)){const old=out.get(id);out.set(id,old?old.map((v,i)=>v+row[i]):row.slice())}}
+ return out;
+}
+// Mínimo de quedas para entrar na comparação: cresce com o tamanho do recorte, de 3 a 20.
+const minimum=entries=>Math.max(3,Math.min(20,Math.ceil(.2*Math.max(0,...entries.map(e=>e.row[0])))));
+function rank(metric,self,entries,min){
+ const own=metric.value(self.row);if(!valid(own))return null;
+ const others=entries.filter(e=>e.id!==self.id&&metric.n(e.row)>=min).map(e=>({id:e.id,name:e.name,v:metric.value(e.row)})).filter(e=>valid(e.v));
+ const better=(a,b)=>metric.lower?a<b:a>b,all=[...others,{id:self.id,name:self.name,v:own}];
+ const ahead=others.filter(e=>better(e.v,own)).length,ties=others.filter(e=>e.v===own).length;
+ return {own,others,total:all.length,place:ahead+1,percent:others.length?100*(others.length-ahead-ties+.5*ties)/others.length:null,leader:all.reduce((a,b)=>better(b.v,a.v)?b:a),low:Math.min(...all.map(e=>e.v)),high:Math.max(...all.map(e=>e.v))};
+}
+/* config: {title, self, entries, groups, controls:[{key,label,options}], state, who, only, small, empty, onSide} */
+function comparator(host,build){
+ const paint=()=>{
+  const c=build(),s=c.state,min=minimum(c.entries),rivals=c.entries.filter(e=>e.id!==c.self.id&&e.row[0]>=min).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+  const rival=rivals.find(e=>e.id===s.rival)||null;
+  const groups=c.groups.map(([name,metrics])=>[name,metrics.map(m=>({m,r:rank(m,c.self,c.entries,min)})).filter(x=>x.r)]).filter(([,rows])=>rows.length);
+  const rows=groups.flatMap(([,r])=>r).filter(x=>x.r.others.length&&valid(x.r.percent)),sorted=rows.filter(x=>!x.m.context).sort((a,b)=>b.r.percent-a.r.percent);
+  const x=(r,v,lower)=>{const at=r.high===r.low?50:100*(v-r.low)/(r.high-r.low);return (lower?100-at:at).toFixed(2)};
+  const controls='<div class="rxc-controls">'+c.controls.map(k=>'<div class="rxc-switch" role="group" aria-label="'+esc(k.label)+'">'+k.options.map(([v,l])=>'<button type="button" data-rxc="'+esc(k.key)+'" data-value="'+esc(v)+'" aria-pressed="'+(s[k.key]===v)+'">'+esc(l)+'</button>').join("")+'</div>').join("")+'<label class="rxc-rival">Destacar no gráfico<select data-rxc-rival><option value="">Ninguém</option>'+rivals.map(e=>'<option value="'+esc(e.id)+'"'+(rival?.id===e.id?" selected":"")+'>'+esc(e.name)+'</option>').join("")+'</select></label>'+(rival?'<button type="button" data-rxc-side="'+esc(rival.id)+'">Ver lado a lado</button>':"")+'</div>';
+  const line=({m,r})=>{
+   const f=m.format||fmt,other=rival&&r.others.find(e=>e.id===rival.id);
+   const dots=r.others.filter(e=>e!==other).map(e=>'<i data-rxc-dot="'+esc(e.id)+'" style="left:'+x(r,e.v,m.lower)+'%" title="'+esc(e.name+": "+f(e.v))+'"></i>').join("");
+   return '<div class="rxc-row"><div class="rxc-name"><b>'+esc(m.label)+'</b><small>1º '+esc(r.leader.name)+' ('+esc(f(r.leader.v))+')</small></div><div class="rxc-value"><strong>'+esc(f(r.own))+'</strong>'+(rival?'<small>'+esc(other?f(other.v):"—")+'</small>':"")+'</div><div class="rxc-strip" aria-hidden="true">'+dots+(other?'<i class="is-rival" style="left:'+x(r,other.v,m.lower)+'%" title="'+esc(other.name+": "+f(other.v))+'"></i>':"")+'<i class="is-self" style="left:'+x(r,r.own,m.lower)+'%" title="'+esc(c.self.name+": "+f(r.own))+'"></i></div><div class="rxc-percent" style="--p:'+Math.round(r.percent??0)+'%">'+(valid(r.percent)?Math.round(r.percent)+"%":"—")+'</div><div class="rxc-place">'+r.place+'º <small>de '+r.total+'</small></div></div>';
+  };
+  const best=sorted[0],worst=sorted.at(-1),say=(title,k)=>'<div><small>'+title+'</small><b>'+esc(k.m.label)+'</b><span>'+k.r.place+'º de '+k.r.total+'</span></div>';
+  host.innerHTML='<section class="trx-section rxc"><header><h2>'+esc(c.title)+'</h2><p>'+esc(c.who)+'</p></header>'+controls+(!rows.length?'<div class="trx-empty">'+esc(c.empty)+'</div>':
+   (sorted.length>1&&c.self.row[0]>=min?'<div class="rxc-summary">'+say("Ponto mais forte",best)+say("Onde fica mais atrás",worst)+'</div>':"")+
+   '<div class="rxc-legend"><span><i></i>cada ponto é '+esc(c.each)+'</span><span><i class="is-self"></i>'+esc(c.self.name)+'</span>'+(rival?'<span><i class="is-rival"></i>'+esc(rival.name)+'</span>':"")+'</div><div class="rxc-table"><div class="rxc-row rxc-head" aria-hidden="true"><div>Indicador</div><div class="rxc-value">Número</div><div>Pior <span>Melhor</span></div><div class="rxc-percent">Melhor que</div><div class="rxc-place">Posição</div></div>'+groups.map(([name,r])=>'<h3>'+esc(name)+'</h3>'+r.map(line).join("")).join("")+'</div>')+
+   '<p class="rxc-note">Entram '+esc(c.plural)+' com pelo menos '+min+' quedas no filtro escolhido.'+(c.self.row[0]<min?" "+esc(c.self.name)+" jogou só "+fmt(c.self.row[0])+", então a comparação é uma amostra pequena.":"")+(c.note?" "+esc(c.note):"")+'</p></section>';
+ };
+ host.onclick=e=>{
+  const b=e.target.closest("[data-rxc],[data-rxc-dot],[data-rxc-side]");if(!b)return;const c=build();e.stopPropagation();
+  if(b.dataset.rxcSide)return c.onSide(b.dataset.rxcSide);
+  if(b.dataset.rxcDot)c.state.rival=b.dataset.rxcDot;else c.state[b.dataset.rxc]=b.dataset.value;
+  paint();if(b.dataset.rxc)host.querySelector('[data-rxc="'+b.dataset.rxc+'"][aria-pressed=true]')?.focus({preventScroll:true});
+ };
+ host.onchange=e=>{if(!e.target.matches("[data-rxc-rival]"))return;e.stopPropagation();build().state.rival=e.target.value;paint();host.querySelector("[data-rxc-rival]")?.focus({preventScroll:true})};
+ paint();
+}
+root.CFF_RX_UI={multi,chips,merge,minimum,rank,comparator,phase,phaseList,list,pick,pickPhase,fromURL,fmt,pct};
+})(typeof window!=="undefined"?window:globalThis);
