@@ -136,3 +136,21 @@ test('both searches show who the server found by a name saved only in the career
   type(w,input,'xqzwkjhp');await sleep(500);assert.deepEqual(found(w,box),[]);
  }}finally{all.forEach(([w])=>w.close());}
 });
+
+test('MitoMVP10 (INTZ) and MITOmvp (ALPHA7) keep separate careers',()=>{
+ const json=p=>JSON.parse(read(p)),ids=name=>players.filter(x=>[x.title,...x.aliases].some(a=>low(a)===name)).map(x=>x.id);
+ assert.deepEqual(ids('mitomvp'),['mitomvp']);assert.deepEqual(ids('mitomvp10'),['mitomvp10']);
+ const intz=json('player-data/historical.json').players.mitomvp10,alpha=json('player-data/s2/alpha7.json').players.mitomvp;
+ assert.deepEqual(intz.editions.map(e=>[e.edition,e.team,e.kills]),[['LBFF 9','INTZ',86]]);
+ assert.deepEqual(alpha.teamHistory.map(t=>t.team),['ALPHA7']);assert(!alpha.editions.some(e=>/LBFF/.test(e.edition)));
+ assert(json('novos-torneios/abates/lbff-9.json').rows.some(r=>r[1]==='MitoMVP10'&&r[3]==='INTZ'&&r[4]===86));
+});
+
+test('the ALPHA7 history counts every WB once, including 2026 S2',()=>{
+ const json=p=>JSON.parse(read(p)),s2=json('ffws-br-2026-s2/player-totals.json').players,own=json('player-data/s2/alpha7.json').players;
+ for(const p of json('team-data/history/alpha7.json').history.players.filter(p=>own[p.id])){
+  const past=Object.values(own[p.id].historical),sum=k=>past.reduce((n,e)=>n+e[k],0);
+  assert.equal(own[p.id].allTime.kills,sum('kills'),p.id);
+  assert.equal(p.kills,sum('kills')+s2[p.id].kills,p.id);assert.equal(p.matches,sum('matches')+s2[p.id].matches,p.id);
+ }
+});

@@ -475,7 +475,7 @@ function buildCardRanks(p,historical,current,idx,edition=null){
  return {kills:position('kills'),matches:position('matches'),avg:position('avg')};
 }
 async function cardRanking(p,edition=null){
- if(!cardRankingPromise)cardRankingPromise=Promise.all(['/lbffData.json?v=20260825-naandox-alias-v1','/ffws-br-2026-s2/hall-player-stats.json?v=20261023-full-s2-v1','/player-data/aliases.json?v=20261213-fac-alias-v1'].map(url=>fetch(url,{cache:'default'}).then(r=>{if(!r.ok)throw Error();return r.json()}))).catch(()=>{cardRankingPromise=null;return null;});
+ if(!cardRankingPromise)cardRankingPromise=Promise.all(['/lbffData.json?v=20261229-mitomvp10','/ffws-br-2026-s2/hall-player-stats.json?v=20261023-full-s2-v1','/player-data/aliases.json?v=20261229-mitomvp10'].map(url=>fetch(url,{cache:'default'}).then(r=>{if(!r.ok)throw Error();return r.json()}))).catch(()=>{cardRankingPromise=null;return null;});
  const data=await cardRankingPromise;return data?buildCardRanks(p,...data,edition):null;
 }
 async function cardExtra(p,period,ids){
