@@ -101,3 +101,15 @@ test('team page combines competitions and compares with other teams',async()=>{
   d.querySelector('[data-value=foreign]').click();assert.match(d.querySelector('.rxc').textContent,/equipes gringas/);
  }finally{w.close()}
 });
+
+test('Booyah and points leaders are not dropped because the Copa FF source has no such data',()=>{
+ const ctx={window:{},location:{search:''},URLSearchParams};vm.runInNewContext(read('raio-x-jogador/panorama.js'),ctx);const P=ctx.window.CFF_RX_PANORAMA,s=json('player-rx-data/2026/panorama.json'),ti=json('team-rx-data/2026/index.json');
+ const d={summary:s.scopes,players:bench.scopes,teamRegional:s.teamRegional,brTeams:new Set(ti.teams.filter(t=>t.events.some(e=>['s1','s2','copa'].includes(e))).map(t=>t.id))},rows=P.aggregate(d,{event:'all',phase:'all',region:'br'},'team').rows;
+ for(const k of ['w','wa'])assert.equal(P.leaders(rows,k,20)[0].id,'fluxo-w7m');assert.equal(P.leaders(rows,'w',1)[0].w,61);assert.equal(P.leaders(rows,'pa',20)[0].id,'los');
+ const pair=P.aggregate(d,{event:['s1','s2'],phase:['final'],region:'br'},'team').rows.find(r=>r.id==='loud-snickers');assert.equal(pair.q,27);
+});
+
+test('side menu has a Raio-X block with team and player shortcuts right above Tier Constructor',()=>{
+ const dom=new JSDOM('<nav id="cff-public-sidebar-nav"></nav>',{url:'https://centralfreefire.com.br/raio-x-jogador/',runScripts:'outside-only'}),w=dom.window,d=w.document;
+ try{w.eval(read('js/shared-navigation.js'));d.dispatchEvent(new w.Event('DOMContentLoaded'));const box=d.querySelector('.cff-menu-raiox');assert.equal(box.querySelector('span').textContent,'Raio-X');assert.deepEqual([...box.querySelectorAll('a')].map(a=>a.textContent),['Equipes','Jogadores']);assert.equal(box.nextElementSibling.textContent,'Tier Constructor')}finally{w.close()}
+});

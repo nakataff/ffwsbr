@@ -1,7 +1,23 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "entries": [
+    {
+      "id": "2026-12-29-raio-x-menu-e-panorama",
+      "date": "2026-12-29",
+      "category": "Raio-X",
+      "kind": "improvement",
+      "title": "Raio-X no menu e panorama renovado",
+      "summary": "O Raio-X ganhou atalhos no menu lateral, um panorama mais direto e a correção da liderança em Booyahs.",
+      "items": [
+        "Atalhos para equipes e jogadores no menu lateral, acima do Tier Constructor.",
+        "O panorama mostra os três primeiros de cada número e aceita várias competições e fases juntas.",
+        "Um mosaico resume os números do jogador ou da equipe, do melhor para o pior.",
+        "Correção: equipes que jogaram a Copa FF ficavam fora da liderança de Booyahs e pontos."
+      ],
+      "url": "/raio-x-equipe/?aba=panorama",
+      "linkLabel": "Abrir o panorama"
+    },
     {
       "id": "2026-12-28-raio-x-comparador",
       "date": "2026-12-28",
