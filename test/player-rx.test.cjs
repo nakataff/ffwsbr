@@ -113,3 +113,9 @@ test('side menu has a Raio-X block with team and player shortcuts right above Ti
  const dom=new JSDOM('<nav id="cff-public-sidebar-nav"></nav>',{url:'https://centralfreefire.com.br/raio-x-jogador/',runScripts:'outside-only'}),w=dom.window,d=w.document;
  try{w.eval(read('js/shared-navigation.js'));d.dispatchEvent(new w.Event('DOMContentLoaded'));const box=d.querySelector('.cff-menu-raiox');assert.equal(box.querySelector('span').textContent,'Raio-X');assert.deepEqual([...box.querySelectorAll('a')].map(a=>a.textContent),['Equipes','Jogadores']);assert.equal(box.nextElementSibling.textContent,'Tier Constructor')}finally{w.close()}
 });
+
+test('finals keep average leaders because the minimum follows the number of drops in the filter',()=>{
+ const ctx={window:{},location:{search:''},URLSearchParams};vm.runInNewContext(read('raio-x-jogador/panorama.js'),ctx);const P=ctx.window.CFF_RX_PANORAMA,d={summary:json('player-rx-data/2026/panorama.json').scopes,players:bench.scopes,countries:json('player-rx-data/2026/nationalities.json').countries};
+ const min=s=>P.autoMinimum(P.aggregate(d,s,'player').rows);assert.equal(min({event:'all',phase:'all',region:'br'}),20);
+ const s={event:[],phase:['final'],region:'foreign'},rows=P.aggregate(d,s,'player').rows;assert.equal(min(s),4);for(const k of ['ka','da','aa'])assert(P.leaders(rows,k,4).length>=3);
+});
