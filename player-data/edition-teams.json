@@ -931,8 +931,10 @@
       "WB 2025 S2": "Alpha7"
     },
     "mitomvp": {
-      "LBFF 9": "INTZ",
       "WB 2025 S2": "Alpha7"
+    },
+    "mitomvp10": {
+      "LBFF 9": "INTZ"
     },
     "mmhatx": {
       "LBFF 4": "RED Canids"

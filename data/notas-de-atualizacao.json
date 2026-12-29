@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-29",
   "entries": [
     {
+      "id": "2026-12-29-mitomvp10-e-alpha7",
+      "date": "2026-12-29",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "Os dois MitoMVP agora têm perfis separados",
+      "summary": "O jogador que passou pela INTZ em 2023 virou MitoMVP10. O MITOmvp da Alpha7 ficou só com a própria carreira.",
+      "items": [
+        "A LBFF 9 e a Copa FF 2023, pela INTZ, foram para a página do MitoMVP10.",
+        "A busca, o Hall da Fama e as páginas desses torneios mostram cada um com seu nome.",
+        "Correção: o histórico da Alpha7 contava a WB 2026 S1 duas vezes e deixava a S2 de fora. O JNmvp7, por exemplo, passou de 476 para 483 abates."
+      ],
+      "url": "/jogador/mitomvp10",
+      "linkLabel": "Ver página do MitoMVP10"
+    },
+    {
       "id": "2026-12-29-raio-x-menu-e-panorama",
       "date": "2026-12-29",
       "category": "Raio-X",

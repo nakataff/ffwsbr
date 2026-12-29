@@ -4648,16 +4648,18 @@
     }
   },
   "MITOmvp": {
-    "LBFF 9": {
-      "k": 86,
-      "q": 123
-    },
     "WB 2026 S1": {
       "k": 154,
       "q": 102,
       "team": "ALPHA7",
       "equipe": "ALPHA7",
       "source": "dados+dados-final"
+    }
+  },
+  "MitoMVP10": {
+    "LBFF 9": {
+      "k": 86,
+      "q": 123
     }
   },
   "Redxz7": {

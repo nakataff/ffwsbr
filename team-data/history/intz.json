@@ -366,20 +366,18 @@
         "passageOrder": 1
       },
       {
-        "id": "mitomvp",
-        "name": "MITOmvp",
-        "photo": "mitomvp.webp",
-        "currentTeam": "ALPHA7",
+        "id": "mitomvp10",
+        "name": "MitoMVP10",
+        "photo": "silhueta.webp",
+        "currentTeam": "",
         "isCurrent": false,
         "hasProfile": true,
         "cargo": "Jogador",
-        "kills": 403,
-        "matches": 337,
-        "avg": 1.2,
+        "kills": 86,
+        "matches": 123,
+        "avg": 0.7,
         "editions": [
-          "WB 2026 S1",
-          "WB 2025 S2",
-          "WB 2026 S2"
+          "LBFF 9"
         ],
         "passageOrder": 1
       },

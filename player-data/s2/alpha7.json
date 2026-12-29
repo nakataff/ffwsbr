@@ -86,8 +86,8 @@
         }
       ],
       "allTime": {
-        "kills": 276,
-        "matches": 208,
+        "kills": 138,
+        "matches": 104,
         "damage": 108588,
         "assists": 188,
         "mvp": 2,
@@ -175,8 +175,8 @@
         }
       ],
       "allTime": {
-        "kills": 50,
-        "matches": 54,
+        "kills": 25,
+        "matches": 27,
         "damage": 18026,
         "assists": 76,
         "mvp": 0,
@@ -237,10 +237,6 @@
         }
       },
       "historical": {
-        "LBFF 9": {
-          "kills": 86,
-          "matches": 123
-        },
         "WB 2026 S1": {
           "kills": 154,
           "matches": 102
@@ -251,13 +247,6 @@
         }
       },
       "editions": [
-        {
-          "edition": "LBFF 9",
-          "kills": 86,
-          "matches": 123,
-          "avg": 0.7,
-          "team": ""
-        },
         {
           "edition": "WB 2026 S1",
           "kills": 154,
@@ -288,12 +277,6 @@
       ],
       "teamHistory": [
         {
-          "team": "INTZ",
-          "cargo": "Jogador",
-          "logo": "Intz 1.webp",
-          "edition": ""
-        },
-        {
           "team": "ALPHA7",
           "cargo": "Jogador",
           "logo": "escudo.webp",
@@ -301,12 +284,12 @@
         }
       ],
       "allTime": {
-        "kills": 403,
-        "matches": 337,
+        "kills": 163,
+        "matches": 112,
         "damage": 102796,
         "assists": 160,
         "mvp": 1,
-        "avg": 1.2
+        "avg": 1.46
       },
       "profileType": "full",
       "dataSource": "WB 2026 S2",
@@ -427,12 +410,12 @@
         }
       ],
       "allTime": {
-        "kills": 407,
-        "matches": 295,
+        "kills": 267,
+        "matches": 210,
         "damage": 142755,
         "assists": 141,
         "mvp": 3,
-        "avg": 1.38
+        "avg": 1.27
       },
       "profileType": "full",
       "dataSource": "WB 2026 S2",
@@ -530,8 +513,8 @@
         }
       ],
       "allTime": {
-        "kills": 476,
-        "matches": 208,
+        "kills": 238,
+        "matches": 104,
         "damage": 133023,
         "assists": 171,
         "mvp": 7,

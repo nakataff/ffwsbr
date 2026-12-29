@@ -2100,7 +2100,7 @@ LBFF 9:
 |team=INTZ
 |p1=DRK10|p1flag=br
 |p2=Victor7|p2flag=br
-|p3=MITOmvp|p3flag=br
+|p3=MitoMVP10|p3flag=br
 |p4=Azay|p4flag=br
 |p5=Invisible|p5flag=br|p5link=INVISIBLE
 |p6=GUIGA
