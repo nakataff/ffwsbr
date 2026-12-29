@@ -40,11 +40,11 @@ for(const t of teamIndex){
  const data=teams.get(t.id);teamInfo[t.id]={br:t.events.some(e=>['s1','s2','copa'].includes(e))?1:0};
  for(const key of new Set([...data.games,...data.aggregates].map(r=>r[0]+'|'+r[1]))){
   const [e,ph]=key.split('|'),games=data.games.filter(g=>g[0]===e&&g[1]===ph),ag=data.aggregates.filter(r=>r[0]===e&&r[1]===ph),detail=e==='ewc'&&ag.length?[]:games,copa=e==='copa'?ag:[];
-  const cq=sum(copa.map(r=>r[3]))/4,with_=i=>games.filter(g=>valid(g[i])),pos=with_(8);
+  const cq=sum(copa.map(r=>r[3]))/4,with_=i=>games.filter(g=>valid(g[i])),pos=with_(8),placed=games.filter(g=>valid(g[6])&&valid(g[7]));
   const covered=c=>detail.filter(g=>g[10].length===4&&g[10].every(p=>valid(p[c]))).length+sum(ag.filter(r=>valid(r[c+3])).map(r=>r[3]))/4;
   const total=c=>sum(detail.flatMap(g=>g[10].map(p=>p[c])))+sum(ag.map(r=>r[c+3]));
-  (teamScopes[key]??={})[t.id]=[games.length+cq,sum(games.map(g=>g[6]))+sum(copa.map(r=>r[4])),with_(6).length+cq,sum(games.map(g=>g[7])),with_(7).length,sum(games.map(g=>g[9])),with_(9).length,pos.filter(g=>g[8]<=3).length,sum(pos.map(g=>g[8])),pos.length,total(2),covered(2),total(3),covered(3)];
+  (teamScopes[key]??={})[t.id]=[games.length+cq,sum(games.map(g=>g[6]))+sum(copa.map(r=>r[4])),with_(6).length+cq,sum(games.map(g=>g[7])),with_(7).length,sum(games.map(g=>g[9])),with_(9).length,pos.filter(g=>g[8]<=3).length,sum(pos.map(g=>g[8])),pos.length,total(2),covered(2),total(3),covered(3),sum(placed.map(g=>g[7]-g[6])),placed.length,pos.filter(g=>g[8]<=5).length,with_(6).filter(g=>g[6]>=10).length,with_(6).length];
  }
 }
-write('team-rx-data/2026/comparador.json',{schema:1,fields:['q','k','kq','p','pq','w','wq','top3','pos','posq','d','dq','a','aq'],teams:teamInfo,scopes:teamScopes});
+write('team-rx-data/2026/comparador.json',{schema:1,fields:['q','k','kq','p','pq','w','wq','top3','pos','posq','d','dq','a','aq','pl','plq','top5','ten','detail'],teams:teamInfo,scopes:teamScopes});
 const count=Object.values(players).reduce((o,p)=>(o[p.r]=(o[p.r]||0)+1,o),{});console.log(index.length+' jogadores',count,teamIndex.length+' equipes');
