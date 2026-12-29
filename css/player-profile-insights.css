@@ -252,3 +252,9 @@ body.cff-card-tool #player-card{scroll-margin-top:84px}
 #player-card .pi-card-slides button[aria-pressed=true]{background:#e4f3f8;color:#102332;border-color:#e4f3f8}
 @media(max-width:640px){#player-card .pi-card-preview:has(.pi-card-slides:not([hidden])) img{max-height:23dvh!important}#player-card .pi-card-slides{margin-top:6px}}
 @media(min-width:641px){#player-card .pi-card-preview:has(.pi-card-slides:not([hidden])) img{max-height:calc(100dvh - var(--cff-profile-nav-top,72px) - 170px)!important}}
+.pi-card-ask[hidden]{display:none}
+#player-card .pi-card-ask{grid-column:1/-1}
+#player-card .pi-card-chips span{padding-left:5px}
+#player-card .pi-card-chips input[type=color]{width:30px;height:30px;min-height:0;padding:0;border:2px solid #eef6fa;border-radius:50%;background:none;overflow:hidden;cursor:pointer;flex:none}
+#player-card .pi-card-chips input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#player-card .pi-card-chips input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}

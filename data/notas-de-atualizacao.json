@@ -3,6 +3,22 @@
   "updatedAt": "2026-12-29",
   "entries": [
     {
+      "id": "2026-12-29-card-modelos",
+      "date": "2026-12-29",
+      "category": "Gerador de card",
+      "kind": "improvement",
+      "title": "Mais controle na comparação de jogadores",
+      "summary": "Os modelos de comparação mostram só os dados marcados, cada jogador pode ter a sua cor e há um modelo só com as médias.",
+      "items": [
+        "O modelo Só as médias compara abates, dano e assistências por queda.",
+        "A cor de cada jogador é escolhida ao lado do nome. Quando duas cores automáticas são iguais, uma delas muda sozinha.",
+        "Trocar o modelo por objetivo avisa o que vai mudar e permite manter a divisão por competição.",
+        "Os dados se dividem em linhas iguais e as fotos ficam do mesmo tamanho em todos os cards do carrossel."
+      ],
+      "url": "/gerador-de-card.html",
+      "linkLabel": "Abrir o gerador de card"
+    },
+    {
       "id": "2026-12-29-raio-x-aspectos",
       "date": "2026-12-29",
       "category": "Raio-X",
