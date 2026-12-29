@@ -13,7 +13,8 @@
         "Atalhos para equipes e jogadores no menu lateral, acima do Tier Constructor.",
         "O panorama mostra os três primeiros de cada número e aceita várias competições e fases juntas.",
         "Um mosaico resume os números do jogador ou da equipe, do melhor para o pior.",
-        "Correção: equipes que jogaram a Copa FF ficavam fora da liderança de Booyahs e pontos."
+        "Correção: equipes que jogaram a Copa FF ficavam fora da liderança de Booyahs e pontos.",
+        "Correção: as médias por queda agora aparecem também quando o filtro mostra só as finais."
       ],
       "url": "/raio-x-equipe/?aba=panorama",
       "linkLabel": "Abrir o panorama"
