@@ -245,3 +245,10 @@ body.cff-card-tool #player-card{scroll-margin-top:84px}
 .pi-card-ask div{display:flex;flex-wrap:wrap;gap:7px}
 .pi-card-ask div button{min-height:42px;padding:8px 13px;border-radius:8px;border:1px solid #436176;background:#142738;color:#eaf5fa;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
 .pi-card-ask div button[data-keep]{background:#e4f3f8;color:#102332;border-color:#e4f3f8}
+#player-card .pi-card-comp .pi-card-comp,#player-card [data-card-compare-comps]{grid-column:1/-1}
+#player-card [data-card-compare-comps]{display:grid;gap:7px;max-height:220px;overflow:auto}
+#player-card .pi-card-slides{display:flex;gap:6px;justify-content:safe center;overflow-x:auto;margin-top:9px;padding-bottom:3px}
+#player-card .pi-card-slides button{flex:none;min-height:34px;padding:5px 11px;border-radius:999px;font-size:.74rem;background:#142738;border:1px solid #436176;color:#c9e2ee}
+#player-card .pi-card-slides button[aria-pressed=true]{background:#e4f3f8;color:#102332;border-color:#e4f3f8}
+@media(max-width:640px){#player-card .pi-card-preview:has(.pi-card-slides:not([hidden])) img{max-height:23dvh!important}#player-card .pi-card-slides{margin-top:6px}}
+@media(min-width:641px){#player-card .pi-card-preview:has(.pi-card-slides:not([hidden])) img{max-height:calc(100dvh - var(--cff-profile-nav-top,72px) - 170px)!important}}
