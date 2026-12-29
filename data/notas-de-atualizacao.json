@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-29",
   "entries": [
     {
+      "id": "2026-12-29-card-comparacao",
+      "date": "2026-12-29",
+      "category": "Gerador de card",
+      "kind": "feature",
+      "title": "Compare até 4 jogadores no mesmo card",
+      "summary": "O card do jogador agora coloca até quatro jogadores lado a lado e permite trocar de jogador sem perder o estilo.",
+      "items": [
+        "Cada formato tem um encaixe próprio: duelo com 2 jogadores, colunas com 3 ou 4 e tabela no formato paisagem.",
+        "A comparação usa os dados marcados, o período e a opção Só finais, e destaca o melhor de cada indicador.",
+        "Embaixo do card dá para procurar outro jogador e escolher se quer manter o mesmo estilo ou começar do zero. Vale no gerador e na página do jogador."
+      ],
+      "url": "/gerador-de-card.html",
+      "linkLabel": "Abrir o gerador de card"
+    },
+    {
       "id": "2026-12-29-card-por-competicao",
       "date": "2026-12-29",
       "category": "Gerador de card",

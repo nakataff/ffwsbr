@@ -23,3 +23,12 @@ test('table leaves room for indicators and stays inside the panel in every forma
   const metrics=Array.from({length:n},(_,i)=>({id:'m'+i})),x=a.cardLayout(metrics,format==='story',{format,style,tableRows});
   assert(x.tableSpace>70,[format,style,tableRows,n].join());assert(x.gridBottom>=x.gridTop-1e-6,'grid '+[format,style,tableRows,n]);assert(Math.abs(x.gridBottom+x.tableSpace-x.footTop)<1e-6);if(n)assert(x.rowH>=70,[format,style,tableRows,x.rowH].join());
  }});
+test('comparison highlights the best value, lower for placements, and ignores ties and unknowns',()=>{const {compareWinners:w}=api();
+ assert.deepEqual(plain(w('kills',['1.200','937','—'])),[true,false,false]);assert.deepEqual(plain(w('avg',['2,69','2,72'])),[false,true]);
+ assert.deepEqual(plain(w('bestPlacement',['2º','1º','10º'])),[false,true,false]);assert.deepEqual(plain(w('evolution',['-0,20','+0,10'])),[false,true]);
+ assert.deepEqual(plain(w('kills',['10','10'])),[false,false]);assert.deepEqual(plain(w('kills',['10','—'])),[false,false]);assert.deepEqual(plain(w('bestMap',['A','B'])),[false,false]);});
+test('comparison fits two to four players in every format',()=>{const {compareLayout:c}=api();
+ for(const format of ['feed','story','square','portrait','poster','wide'])for(const n of [2,3,4])for(const rows of [1,4,8]){
+  const x=c(n,rows,format,{footer:true}),tag=[format,n,rows].join();
+  assert.equal(x.photos.length,n);assert.equal(x.centers.length,n);assert(x.photos[0][3]>=x.H*.32,tag);assert(x.top+x.rowH*rows<=x.bottom-40,tag);assert(x.rowH>40,tag+' '+x.rowH);
+  assert(x.centers.every(v=>v-x.valueW/2>=-1&&v+x.valueW/2<=x.W+1),tag);}});
