@@ -162,8 +162,16 @@ Testes: `test/player-card-competitions.test.cjs`.
 - `compareLayout` define o encaixe por formato e quantidade (`duel`, `columns`,
   `sides`, `grid`); `createCompareCard` desenha. Limite: `COMPARE_LIMIT` (4).
 - `compare-mode` escolhe o modelo: `carousel` (temporada + um card por jogador),
-  `summary` (`createSummaryCard`, blocos por competição), `season` (uma foto) e
-  `data` (`createDataCard`, uma faixa por jogador com todos os números).
+  `summary` (`createSummaryCard`, blocos por competição), `season` (uma foto),
+  `averages` (uma foto só com médias) e `data` (`createDataCard`, uma faixa por
+  jogador). Todos mostram apenas os indicadores marcados.
+- `evenColumns` divide os indicadores em linhas iguais (6 vira 3 e 3).
+- No carrossel, `tableSlots` e `panelY` mantêm a mesma área de foto em todos os
+  cards, e `portraitImage` tira a margem transparente das fotos.
+- `comparisonColors` usa a cor escolhida, a da equipe ou uma cor livre quando
+  duas automáticas são iguais.
+- Trocar o modelo por objetivo pede confirmação quando há ajustes ou tabela por
+  competição a perder (`applyPreset`).
 - As competições marcadas (`compPick`) recortam totais, tabela e comparação para
   todos (`pickContext`). Ranking e evolução ficam com "—" nesse recorte.
 - `slides` guarda as imagens geradas; `cardZip` monta o ZIP sem biblioteca externa.

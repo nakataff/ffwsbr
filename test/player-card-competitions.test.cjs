@@ -42,3 +42,10 @@ test('carousel ZIP is a valid store-only archive',async()=>{const window={},ctx=
  assert.equal(zip.readUInt32LE(0),0x04034b50);const end=zip.length-22;assert.equal(zip.readUInt32LE(end),0x06054b50);assert.equal(zip.readUInt16LE(end+10),2);
  const dir=zip.readUInt32LE(end+16);assert.equal(zip.readUInt32LE(dir),0x02014b50);assert.equal(dir+zip.readUInt32LE(end+12),end);
  const second=dir+46+zip.readUInt16LE(dir+28);assert.equal(zip.readUInt32LE(second+16),0xcbf43926,'CRC-32 check value');assert.equal(zip.readUInt32LE(zip.readUInt32LE(second+42)),0x04034b50);});
+test('indicators split into even rows',()=>{const a=api();
+ for(const [n,cols] of [[6,3],[8,4],[10,5],[12,4],[5,3],[9,3],[7,4]])assert.equal(a.evenColumns(n),cols,String(n));
+ for(const format of ['feed','story','square','portrait','poster','wide'])for(const tableRows of [0,3,5,8]){const x=a.cardLayout(Array.from({length:6},(_,i)=>({id:'m'+i})),format==='story',{format,style:'stats',tableRows});assert.equal(x.cols,3,[format,tableRows].join());}
+ const fixed=a.cardLayout(Array.from({length:6},(_,i)=>({id:'m'+i})),false,{format:'feed',style:'stats',tableRows:3,panelY:520});assert.equal(fixed.panelY,520);assert(fixed.gridTop===614);});
+test('compared players never share an automatic color',()=>{const {comparisonColors:c}=api();
+ const auto=plain(c([{team:''},{team:'TEAM SOLID'},{team:'LOUD'},{team:'LOUD'}]));assert.equal(new Set(auto).size,4);
+ assert.deepEqual(plain(c([{team:'LOUD',color:'#112233'},{team:'LOUD',color:'#112233'}])),['#112233','#112233'],'chosen colors are always kept');});
