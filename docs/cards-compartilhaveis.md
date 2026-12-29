@@ -154,3 +154,14 @@ Fica em `js/player-profile-insights.js` e vale no gerador e no perfil.
   cinco quedas no mapa (duas em “Só finais”).
 
 Testes: `test/player-card-competitions.test.cjs`.
+
+### Comparação e troca de jogador
+
+- `window.CFF_CARD_PLAYERS` (`js/player-page.min.js`) busca e carrega outros
+  jogadores pela mesma `hydratePlayer` do perfil, sem mexer no perfil aberto.
+- `compareLayout` define o encaixe por formato e quantidade (`duel`, `columns`,
+  `sides`, `grid`); `createCompareCard` desenha. Limite: `COMPARE_LIMIT` (4).
+- `compareWinners` destaca o maior valor; colocações e rankings usam o menor.
+- A troca de jogador guarda o estilo em `sessionStorage` (`cff:card-carry`) e a
+  próxima página consome uma vez. Foto enviada não vai junto; imagem de fundo vai.
+- `career-public.js` e o `import` dele em `player-page.min.js` precisam da mesma versão.

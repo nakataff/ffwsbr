@@ -224,3 +224,24 @@ body.cff-card-tool #player-card{scroll-margin-top:84px}
 #player-card .pi-card-comp .pi-card-scope-actions{display:flex;gap:5px}
 #player-card [data-card-comp-list]{display:grid;gap:7px;max-height:220px;overflow:auto}
 #player-card .pi-card-comp .pi-card-check{font-size:.8rem}
+
+/* Comparação e troca de jogador no card. */
+#player-card .pi-card-found{display:grid;gap:5px;max-height:230px;overflow:auto}
+#player-card .pi-card-found:empty{display:none}
+#player-card .pi-card-found>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:8px 11px;text-align:left;background:#142331;border:1px solid #293d4c;border-radius:7px;color:#eff7fb}
+#player-card .pi-card-found>button:hover,#player-card .pi-card-found>button:focus-visible{background:#253a4b;border-color:#83bbd2}
+#player-card .pi-card-found small{font-size:.72rem;color:#a7bdcd;text-align:right}
+#player-card .pi-card-chips{display:flex;flex-wrap:wrap;gap:6px}
+#player-card .pi-card-chips:empty{display:none}
+#player-card .pi-card-chips span{display:inline-flex;align-items:center;gap:6px;padding:4px 5px 4px 11px;border-radius:999px;background:#20374a;color:#eef6fa;font-size:.78rem;font-weight:700}
+#player-card .pi-card-chips button{min-width:30px;min-height:30px;padding:0;border-radius:50%;line-height:1}
+#player-card .pi-card-switch{display:grid;gap:9px;margin:0 16px 16px;padding:14px;border:1px solid #30424f;border-radius:10px;background:#0e1b27}
+#player-card .pi-card-switch h3{margin:0;font-size:.98rem}
+#player-card .pi-card-switch>p{margin:0;font-size:.78rem;color:#9eb7c7}
+#player-card .pi-card-switch input{box-sizing:border-box;width:100%;max-width:620px;min-height:44px;padding:9px 12px;border-radius:7px;background:#142337;border:1px solid #39536b;color:#eef4f8;font:inherit}
+#player-card .pi-card-switch .pi-card-found{max-width:620px}
+.pi-card-ask{display:grid;gap:9px;max-width:620px;padding:12px;border:1px solid #83bbd2;border-radius:9px;background:#142b3c;color:#eef6fa}
+.pi-card-ask p{margin:0!important;font-size:.88rem!important;color:#eef6fa!important}
+.pi-card-ask div{display:flex;flex-wrap:wrap;gap:7px}
+.pi-card-ask div button{min-height:42px;padding:8px 13px;border-radius:8px;border:1px solid #436176;background:#142738;color:#eaf5fa;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
+.pi-card-ask div button[data-keep]{background:#e4f3f8;color:#102332;border-color:#e4f3f8}
