@@ -362,3 +362,9 @@ body:has(.cff-public-overlay.is-open) .cff-bottom-navigation-toggle { display:no
 
 /* Upcoming LAFF edition: intentionally no link or expandable content. */
 .cff-unified-menu .cff-menu-locked{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;min-height:48px;padding:8px 12px;color:#8ea2ba;background:#0a121d;border-color:#26364a;cursor:default;user-select:none}.cff-menu-locked-copy{display:grid;gap:3px;font-size:12px;font-weight:900;letter-spacing:.4px;line-height:1.2}.cff-menu-locked-copy small{font-size:9px;font-weight:750;color:#8295ac;letter-spacing:.65px}.cff-menu-locked svg{flex:none;color:#8498b2}
+/* Raio-X: título pequeno com atalhos para equipes e jogadores. */
+.cff-unified-menu .cff-menu-raiox{margin:8px 0;padding:10px 10px 8px;border:1px solid #1f3a55;border-radius:10px;background:#00c8ff0a}
+.cff-unified-menu .cff-menu-raiox>span{display:block;padding:0 2px 7px;color:#7f9bb6;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.cff-unified-menu .cff-menu-raiox>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cff-unified-menu .cff-menu-raiox .cff-menu-link{justify-content:center;min-height:42px;padding:8px 6px!important;background:#12263a;font-size:12px!important}
+.cff-unified-menu .cff-menu-raiox .cff-menu-link:is(:hover,.active){background:#00c8ff26;box-shadow:none}

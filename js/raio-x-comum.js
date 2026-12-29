@@ -67,7 +67,7 @@ function comparator(host,build){
   const rivals=[[c.plural[0].toUpperCase()+c.plural.slice(1),everyone.filter(e=>inside.has(e.id))],[c.others,everyone.filter(e=>!inside.has(e.id))]].filter(([,l])=>l.length);
   const rival=everyone.find(e=>e.id===s.rival)||null;
   const groups=c.groups.map(([name,metrics])=>[name,metrics.map(m=>({m,r:rank(m,c.self,c.entries,min)})).filter(x=>x.r)]).filter(([,rows])=>rows.length);
-  const rows=groups.flatMap(([,r])=>r).filter(x=>x.r.others.length&&valid(x.r.percent)),sorted=rows.filter(x=>!x.m.context).sort((a,b)=>b.r.percent-a.r.percent);
+  const rows=groups.flatMap(([,r])=>r).filter(x=>x.r.others.length&&valid(x.r.percent)),sorted=[...rows].sort((a,b)=>b.r.percent-a.r.percent);
   const x=(r,v,lower)=>{const at=r.high===r.low?50:100*(v-r.low)/(r.high-r.low);return (lower?100-at:at).toFixed(2)};
   const controls='<div class="rxc-controls">'+c.controls.map(k=>'<div class="rxc-switch" role="group" aria-label="'+esc(k.label)+'">'+k.options.map(([v,l])=>'<button type="button" data-rxc="'+esc(k.key)+'" data-value="'+esc(v)+'" aria-pressed="'+(s[k.key]===v)+'">'+esc(l)+'</button>').join("")+'</div>').join("")+'<label class="rxc-rival">Comparar com<select data-rxc-rival><option value="">Ninguém</option>'+rivals.map(([name,list])=>'<optgroup label="'+esc(name)+'">'+list.map(e=>'<option value="'+esc(e.id)+'"'+(rival?.id===e.id?" selected":"")+'>'+esc(e.name+(e.tag?" · "+e.tag:""))+'</option>').join("")+'</optgroup>').join("")+'</select></label>'+(rival?'<button type="button" data-rxc-side="'+esc(rival.id)+'">Ver lado a lado</button>':"")+'</div>';
   const line=({m,r:base})=>{
@@ -75,9 +75,8 @@ function comparator(host,build){
    const dots=r.others.filter(e=>e.id!==rival?.id).map(e=>'<i data-rxc-dot="'+esc(e.id)+'" style="left:'+x(r,e.v,m.lower)+'%" title="'+esc(e.name+": "+f(e.v))+'"></i>').join("");
    return '<div class="rxc-row"><div class="rxc-name"><b>'+esc(m.label)+'</b><small>1º '+esc(r.leader.name)+' ('+esc(f(r.leader.v))+')</small></div><div class="rxc-value"><strong>'+esc(f(r.own))+'</strong>'+(rival?'<small>'+esc(other?f(other.v):"—")+'</small>':"")+'</div><div class="rxc-strip" aria-hidden="true">'+dots+(other?'<i class="is-rival" style="left:'+x(r,other.v,m.lower)+'%" title="'+esc(other.name+": "+f(other.v))+'"></i>':"")+'<i class="is-self" style="left:'+x(r,r.own,m.lower)+'%" title="'+esc(c.self.name+": "+f(r.own))+'"></i></div><div class="rxc-percent" style="--p:'+Math.round(r.percent??0)+'%">'+(valid(r.percent)?Math.round(r.percent)+"%":"—")+'</div><div class="rxc-place">'+r.place+'º <small>de '+r.total+'</small></div></div>';
   };
-  const best=sorted[0],worst=sorted.at(-1),say=(title,k)=>'<div><small>'+title+'</small><b>'+esc(k.m.label)+'</b><span>'+k.r.place+'º de '+k.r.total+'</span></div>';
   host.innerHTML='<section class="trx-section rxc"><header><h2>'+esc(c.title)+'</h2><p>'+esc(c.who)+'</p></header>'+controls+(!rows.length?'<div class="trx-empty">'+esc(c.empty)+'</div>':
-   (sorted.length>1&&c.self.row[0]>=min?'<div class="rxc-summary">'+say("Ponto mais forte",best)+say("Onde fica mais atrás",worst)+'</div>':"")+
+   (sorted.length>1&&c.self.row[0]>=min?'<div class="rxc-mosaic-head"><span>Do melhor para o pior</span></div><div class="rxc-mosaic">'+sorted.map(({m,r})=>'<div style="--p:'+Math.round(r.percent)+'%"><small>'+esc(m.short||m.label)+'</small><strong>'+esc((m.format||fmt)(r.own))+'</strong><span>'+r.place+'º de '+r.total+'</span></div>').join("")+'</div>':"")+
    '<div class="rxc-legend"><span><i></i>cada ponto é '+esc(c.each)+'</span><span><i class="is-self"></i>'+esc(c.self.name)+'</span>'+(rival?'<span><i class="is-rival"></i>'+esc(rival.name+(rival.tag?" · "+rival.tag:""))+'</span>':"")+'</div><div class="rxc-table"><div class="rxc-row rxc-head" aria-hidden="true"><div>Indicador</div><div class="rxc-value">Número</div><div>Pior <span>Melhor</span></div><div class="rxc-percent">Melhor que</div><div class="rxc-place">Posição</div></div>'+groups.map(([name,r])=>'<h3>'+esc(name)+'</h3>'+r.map(line).join("")).join("")+'</div>')+
    '<p class="rxc-note">Entram '+esc(c.plural)+' com pelo menos '+min+' quedas no filtro escolhido.'+(c.self.row[0]<min?" "+esc(c.self.name)+" jogou só "+fmt(c.self.row[0])+", então a comparação é uma amostra pequena.":"")+(c.note?" "+esc(c.note):"")+'</p></section>';
  };
@@ -90,5 +89,8 @@ function comparator(host,build){
  host.onchange=e=>{if(!e.target.matches("[data-rxc-rival]"))return;e.stopPropagation();build().state.rival=e.target.value;paint();host.querySelector("[data-rxc-rival]")?.focus({preventScroll:true})};
  paint();
 }
-root.CFF_RX_UI={multi,chips,merge,minimum,rank,comparator,phase,phaseList,list,pick,pickPhase,fromURL,fmt,pct};
+const short={"Abates por queda": "Abates / Q", "Dano por queda": "Dano / Q", "Assistências por queda": "Assist. / Q", "Participação nos abates da equipe": "Part. nos abates", "Quedas com 3 ou mais abates": "Quedas com 3+", "Quedas com pelo menos 1 abate": "Quedas com abate", "Taxa de Booyah em jogo": "Taxa de Booyah", "Booyahs em jogo": "Booyahs", "Quedas disputadas": "Quedas", "Pontos por queda": "Pontos / Q", "Quedas no Top 3": "Top 3"};
+// Notas do topo. Com Overall, cada nota diz quantos % do cenário o jogador ou a equipe supera.
+const score=(items,overall)=>'<div class="rx-hero-notes"><dl>'+items.map(([l,v])=>'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd></div>').join("")+'</dl>'+(valid(overall)?'<small>Nota de 0 a 100: quanto do cenário supera</small>':"")+'</div>'+(valid(overall)?'<div class="rx-overall"><strong>'+Math.round(overall)+'</strong>Overall</div>':"");
+root.CFF_RX_UI={short,score,multi,chips,merge,minimum,rank,comparator,phase,phaseList,list,pick,pickPhase,fromURL,fmt,pct};
 })(typeof window!=="undefined"?window:globalThis);

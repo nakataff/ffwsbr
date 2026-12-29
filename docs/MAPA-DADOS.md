@@ -973,6 +973,8 @@ A importação adiciona 480 participações em cada etapa, preserva todas as ant
 
 `js/raio-x-comum.js` e `css/raio-x-comum.css` têm o filtro com caixinhas e o comparador das duas páginas. Na URL, `comp`, `fase` e `time` aceitam listas separadas por vírgula. `groups`/`grupos` e `survival`/`lastChance`/`repescagem` contam como a mesma fase.
 
+No Panorama, um líder precisa ter o dado em todas as quedas em que a fonte o oferece. Fases em que ninguém tem a métrica (Booyahs e pontos na Copa FF) não eliminam a equipe; o total aparece com `*`. `pancomp` e `panfase` também aceitam listas. A LAFF só entra com a caixinha “Somar LAFF” marcada.
+
 ### Raio-X da FFWS Brasil 2026 S2
 
 A rota `/ffws-br-s2/stats/raio-x/` consulta `dados.json` no próprio diretório. Para reconstruir o arquivo, rode `node scripts/build-s2-raio-x.cjs caminho/ffwsLive-2026-s2.json` na raiz. O export precisa incluir `segundaFase` e `final`. A geração combina os lançamentos por queda com a classificatória e os aliases do MVP e confere os quatro jogadores e a soma dos abates de cada equipe em cada queda.
