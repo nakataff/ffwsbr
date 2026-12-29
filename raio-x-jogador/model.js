@@ -34,10 +34,10 @@ function benchBucket(bench,e,phase){
  return out;
 }
 // Números somáveis usados no comparador com a posição.
-const compareFields=["q","k","kq","d","dq","a","aq","detail","scored","three","share","shareTotal","wins","winq"];
+const compareFields=["q","k","kq","d","dq","a","aq","detail","scored","three","share","shareTotal","wins","winq","five","top3","posq","pts","ptsq","shareD","shareDTotal","shareDq","shareA","shareATotal","shareAq"];
 function compareRow(src){
- const t=stats(src.totals),g=src.games.filter(r=>valid(r.k)),full=src.games.filter(r=>r.complete&&valid(r.k)&&valid(r.tk)),w=src.games.filter(r=>valid(r.win));
- return [t.q,t.k||0,t.kq,t.d||0,t.dq,t.a||0,t.aq,g.length,g.filter(r=>r.k>0).length,g.filter(r=>r.k>=3).length,sum(full.map(r=>r.k)),sum(full.map(r=>r.tk)),sum(w.map(r=>r.win)),w.length];
+ const t=stats(src.totals),g=src.games.filter(r=>valid(r.k)),full=src.games.filter(r=>r.complete&&valid(r.k)&&valid(r.tk)),w=src.games.filter(r=>valid(r.win)),pos=src.games.filter(r=>valid(r.pos)),pts=src.games.filter(r=>valid(r.pts)),fd=src.games.filter(r=>r.complete&&valid(r.d)&&valid(r.td)),fa=src.games.filter(r=>r.complete&&valid(r.a)&&valid(r.ta));
+ return [t.q,t.k||0,t.kq,t.d||0,t.dq,t.a||0,t.aq,g.length,g.filter(r=>r.k>0).length,g.filter(r=>r.k>=3).length,sum(full.map(r=>r.k)),sum(full.map(r=>r.tk)),sum(w.map(r=>r.win)),w.length,g.filter(r=>r.k>=5).length,pos.filter(r=>r.pos<=3).length,pos.length,sum(pts.map(r=>r.pts)),pts.length,sum(fd.map(r=>r.d)),sum(fd.map(r=>r.td)),fd.length,sum(fa.map(r=>r.a)),sum(fa.map(r=>r.ta)),fa.length];
 }
 function overall(id,scope,bench,events){
  if(list(scope.team).length)return null;

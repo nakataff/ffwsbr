@@ -19,6 +19,21 @@
       "linkLabel": "Abrir o gerador de card"
     },
     {
+      "id": "2026-12-29-raio-x-aspectos",
+      "date": "2026-12-29",
+      "category": "Raio-X",
+      "kind": "feature",
+      "title": "Escolha o que aparece no \"Do melhor para o pior\"",
+      "summary": "O comparador do Raio-X de jogador e de equipe agora deixa marcar de 1 a 8 aspectos, e já vem com 8.",
+      "items": [
+        "Jogadores ganharam Top 3, quedas com 5 ou mais abates, participação no dano e nas assistências, abates + assistências e pontos da equipe.",
+        "Equipes ganharam pontos de colocação, Top 5 e quedas com 10 ou mais abates.",
+        "A escolha fica salva no aparelho e vale para os quadros e para a tabela logo abaixo."
+      ],
+      "url": "/raio-x-jogador/",
+      "linkLabel": "Abrir o Raio-X"
+    },
+    {
       "id": "2026-12-29-card-carrossel",
       "date": "2026-12-29",
       "category": "Gerador de card",

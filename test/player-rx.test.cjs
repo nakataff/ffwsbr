@@ -119,3 +119,18 @@ test('finals keep average leaders because the minimum follows the number of drop
  const min=s=>P.autoMinimum(P.aggregate(d,s,'player').rows);assert.equal(min({event:'all',phase:'all',region:'br'}),20);
  const s={event:[],phase:['final'],region:'foreign'},rows=P.aggregate(d,s,'player').rows;assert.equal(min(s),4);for(const k of ['ka','da','aa'])assert(P.leaders(rows,k,4).length>=3);
 });
+
+test('comparator shows 8 aspects by default and lets the visitor pick from 1 to 8',async()=>{
+ for(const [page,script,query] of [['raio-x-jogador','player-rx.js','?jogador=pitbull'],['raio-x-equipe','team-rx.js','?time=loud-snickers']]){
+  const dom=new JSDOM(read(page+'/index.html'),{url:'https://centralfreefire.com.br/'+page+'/'+query,runScripts:'outside-only'}),w=dom.window,d=w.document;
+  try{w.fetch=async url=>({ok:true,json:async()=>json(String(url).replace(/^\//,'').split('?')[0])});w.eval(read('raio-x-jogador/model.js'));w.eval(read('js/raio-x-comum.js'));w.eval(read(page+'/'+script));await new Promise(r=>setTimeout(r,80));
+   const tiles=()=>d.querySelectorAll('.rxc-mosaic>div').length,rows=()=>d.querySelectorAll('.rxc-row:not(.rxc-head)').length,boxes=()=>[...d.querySelectorAll('[data-rxc-aspect]')],toggle=i=>{i.checked=!i.checked;i.dispatchEvent(new w.Event('change',{bubbles:true}))};
+   for(const mode of ['total','avg']){d.querySelector('[data-rxc=mode][data-value='+mode+']').click();assert.equal(tiles(),8,page+' '+mode);assert.equal(rows(),8)}
+   d.querySelector('[data-rxc-pick]').click();assert(boxes().length>8);assert(boxes().filter(i=>!i.checked).every(i=>i.disabled));
+   toggle(boxes().find(i=>i.checked));assert.equal(tiles(),7);assert.equal(rows(),7);assert(boxes().every(i=>!i.disabled));
+   const other=boxes().filter(i=>!i.checked).at(-1).dataset.rxcAspect;toggle(boxes().find(i=>i.dataset.rxcAspect===other));assert.equal(tiles(),8);assert(w.localStorage.getItem('cff-rx-aspectos-'+(page==='raio-x-jogador'?'jogador':'equipe')+'-avg').includes(other));
+   while(boxes().filter(i=>i.checked).length>1)toggle(boxes().find(i=>i.checked));assert.equal(tiles(),1);assert(boxes().find(i=>i.checked).disabled);
+   d.querySelector('[data-rxc-standard]').click();assert.equal(tiles(),8);
+  }finally{w.close()}
+ }
+});

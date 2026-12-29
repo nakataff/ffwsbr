@@ -106,9 +106,25 @@
 .rx-about summary{cursor:pointer;width:max-content;padding:6px 0;color:#aebbd0}
 .rx-about p{margin:4px 0 8px}
 /* Mosaico do comparador */
-.rxc-mosaic-head{margin-bottom:7px;font-size:.76rem;color:#aebbd0}
-.rxc-mosaic{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:18px}
-.rxc-mosaic>div{display:flex;flex-direction:column;min-height:92px;padding:10px 11px;border-radius:9px;background:color-mix(in srgb,var(--accent) calc(var(--p)*.55),#1c2738)}
+.rxc-mosaic-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:.82rem;color:#c3cfdf}
+.trx .rxc-mosaic-head button{min-height:38px;padding:6px 12px;font-size:.8rem;border-radius:9px;color:#ecf1fa}
+.rxc-mosaic-head button b{margin-left:5px;color:var(--accent);font-weight:700}
+.trx .rxc-mosaic-head button[aria-expanded=true]{border-color:var(--accent)}
+.rxc-picker{margin-bottom:12px;padding:12px 14px;border:1px solid #2b394b;border-radius:10px;background:#0f1722}
+.rxc-picker p{margin:0 0 10px;font-size:.78rem;color:#aebbd0}
+.rxc-picker-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 18px}
+.rxc-picker fieldset{min-width:0;margin:0;padding:0;border:0}
+.rxc-picker legend{padding:0 0 4px;font-size:.76rem;font-weight:700;color:#c3cfdf}
+.trx .rxc-picker label{display:flex;flex-direction:row;align-items:center;gap:9px;min-height:36px;margin:0;font-size:.82rem;color:#ecf1fa;cursor:pointer}
+.trx .rxc-picker input{flex:none;width:18px;height:18px;min-height:0;margin:0;accent-color:var(--accent)}
+.trx .rxc-picker label.is-locked{color:#8493a9;cursor:default}
+.rxc-picker label small{color:#8fa1ba}
+.rxc-picker-foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.trx .rxc-picker-foot button{min-height:38px;padding:6px 14px;font-size:.8rem}
+.trx .rxc-picker-foot button:disabled{opacity:.45;cursor:default}
+/* As peças da última linha crescem, então nenhuma quantidade deixa buraco. */
+.rxc-mosaic{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.rxc-mosaic>div{flex:1 1 calc((100% - (var(--c) - 1)*6px)/var(--c) - .5px);min-width:0;box-sizing:border-box;display:flex;flex-direction:column;min-height:92px;padding:10px 11px;border-radius:9px;background:color-mix(in srgb,var(--accent) calc(var(--p)*.55),#1c2738)}
 .rxc-mosaic small{font-size:.73rem;font-weight:650;line-height:1.25;color:#fff}
 .rxc-mosaic strong{margin-top:auto;font-size:1.2rem;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
 .rxc-mosaic span{font-size:.72rem;color:#ffffffd9}
@@ -133,17 +149,17 @@
 .trx.is-panorama .trx-scroll th:nth-child(2),.trx.is-panorama .trx-scroll td:nth-child(2){text-align:left;position:sticky;left:46px;z-index:1;background:#15202e;box-shadow:1px 0 0 #2a3749}
 .trx.is-panorama .trx-scroll th:nth-child(2){background:#1b2635;z-index:2}
 .trx.is-panorama .trx-scroll :is(th,td):first-child{width:46px;min-width:46px;padding-inline:8px;box-shadow:none;color:#aebbd0}
-@media(max-width:900px){.pan-podiums{grid-template-columns:repeat(2,minmax(0,1fr))}.rxc-mosaic{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.pan-podiums{grid-template-columns:repeat(2,minmax(0,1fr))}.rxc-mosaic[data-n="5"]{--c:3!important}.rxc-mosaic[data-n="7"]{--c:4!important}}
 @media(max-width:760px){
  .rx-topline .trx-bread{display:none}
  .trx .trx-rx-links{width:100%}.trx .trx-rx-links a{flex:1;text-align:center}
  .trx .trx-nav-groups{gap:20px}.trx .trx-nav-groups button{font-size:.86rem;padding:8px 2px}
  .trx .trx-hero{padding:14px}
  .rx-hero-notes{flex:1;min-width:0}.rx-hero-score dl{justify-content:space-between;gap:6px}.rx-hero-notes small{text-align:left}
- .rxc-mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.rxc-mosaic>div{min-height:78px}
+ .rxc-mosaic[data-n]{--c:2!important}.rxc-mosaic>div{min-height:78px}
  .trx .pan-region{grid-column:1/-1}.trx .trx-filters .pan-laff-toggle{grid-column:1/-1}
  .pan-podiums{grid-template-columns:1fr;gap:8px}
 }
 .trx .trx-hero,.trx .trx-section.trx-feature{border-left-color:#2a374b}
 .trx .pan-record-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
-@media(max-width:760px){.rxc-mosaic>div:last-child:nth-child(odd){grid-column:1/-1}.trx .pan-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.trx .pan-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

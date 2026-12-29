@@ -973,6 +973,8 @@ A importação adiciona 480 participações em cada etapa, preserva todas as ant
 
 `js/raio-x-comum.js` e `css/raio-x-comum.css` têm o filtro com caixinhas e o comparador das duas páginas. Na URL, `comp`, `fase` e `time` aceitam listas separadas por vírgula. `groups`/`grupos` e `survival`/`lastChance`/`repescagem` contam como a mesma fase.
 
+Os aspectos do comparador ficam em `versusMetrics` (`player-rx.js` e `team-rx.js`): os sem `extra` formam o padrão, sempre 8 por tipo de número. A pessoa marca de 1 a 8, e a escolha fica no `localStorage` em `cff-rx-aspectos-<página>-<tipo>`. Pontos de colocação são pontos menos abates nas quedas que têm os dois dados. Campo novo entra no fim de `compareFields`/`fields`, com nova versão na URL do `comparador.json`.
+
 No Panorama, um líder precisa ter o dado em todas as quedas em que a fonte o oferece. Fases em que ninguém tem a métrica (Booyahs e pontos na Copa FF) não eliminam a equipe; o total aparece com `*`. `pancomp` e `panfase` também aceitam listas. A LAFF só entra com a caixinha “Somar LAFF” marcada.
 
 ### Raio-X da FFWS Brasil 2026 S2
