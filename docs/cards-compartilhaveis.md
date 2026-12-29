@@ -138,3 +138,19 @@ consultas; exportação e desenho continuam inteiramente no navegador.
 ## Auditoria de dados históricos
 
 Antes de alterar cards e perfis, consulte [AUDITORIA-CARDS-E-DADOS.md](AUDITORIA-CARDS-E-DADOS.md). Execute `node scripts/audit-card-data.cjs --check` para verificar a consistência das fontes.
+
+## Card do jogador: competições e finais (29/12/2026)
+
+Fica em `js/player-profile-insights.js` e vale no gerador e no perfil.
+
+- **Fases** (`stage`): em `final`, `cardStageDetails` troca só os números de
+  desempenho pelos de `row.final` (`js/player-year-history.js`). Títulos e
+  participações continuam do período inteiro. Sem registro da final aparece “—”, nunca zero.
+- **Tabela por competição**: `competitionRows` monta as linhas e `cardLayout`
+  recebe `tableRows` para dividir o painel. O que não couber vira aviso na prévia.
+- **Dano abreviado**: `compactDamage` muda só o texto do card (312k).
+- **Ranking de abates do ano** usa `ranking-data/abates-brasil-2026.json` e confere
+  nome e números antes de vincular. **Melhor mapa** usa os resumos do Raio-X e exige
+  cinco quedas no mapa (duas em “Só finais”).
+
+Testes: `test/player-card-competitions.test.cjs`.
