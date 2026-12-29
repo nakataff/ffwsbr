@@ -161,6 +161,14 @@ Testes: `test/player-card-competitions.test.cjs`.
   jogadores pela mesma `hydratePlayer` do perfil, sem mexer no perfil aberto.
 - `compareLayout` define o encaixe por formato e quantidade (`duel`, `columns`,
   `sides`, `grid`); `createCompareCard` desenha. Limite: `COMPARE_LIMIT` (4).
+- `compare-mode` escolhe o modelo: `carousel` (temporada + um card por jogador),
+  `summary` (`createSummaryCard`, blocos por competição), `season` (uma foto) e
+  `data` (`createDataCard`, uma faixa por jogador com todos os números).
+- As competições marcadas (`compPick`) recortam totais, tabela e comparação para
+  todos (`pickContext`). Ranking e evolução ficam com "—" nesse recorte.
+- `slides` guarda as imagens geradas; `cardZip` monta o ZIP sem biblioteca externa.
+- Ao juntar o primeiro adversário em um card ainda no padrão, entra o Estatístico
+  da temporada mais recente. Um card já personalizado não é alterado.
 - `compareWinners` destaca o maior valor; colocações e rankings usam o menor.
 - A troca de jogador guarda o estilo em `sessionStorage` (`cff:card-carry`) e a
   próxima página consome uma vez. Foto enviada não vai junto; imagem de fundo vai.

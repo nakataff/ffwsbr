@@ -32,3 +32,13 @@ test('comparison fits two to four players in every format',()=>{const {compareLa
   const x=c(n,rows,format,{footer:true}),tag=[format,n,rows].join();
   assert.equal(x.photos.length,n);assert.equal(x.centers.length,n);assert(x.photos[0][3]>=x.H*.32,tag);assert(x.top+x.rowH*rows<=x.bottom-40,tag);assert(x.rowH>40,tag+' '+x.rowH);
   assert(x.centers.every(v=>v-x.valueW/2>=-1&&v+x.valueW/2<=x.W+1),tag);}});
+test('summary and data-only cards keep every row inside the picture',()=>{const a=api();
+ for(const format of ['feed','story','square','portrait','poster','wide'])for(const n of [2,3,4]){
+  for(const blocks of [1,2,6,14]){const x=a.summaryLayout(n,blocks,format),tag=[format,n,blocks].join();assert(x.start+x.per*(x.head+n*x.row+x.gap)<=x.bottom-30,tag);assert(x.row>=18,tag);assert(x.per*x.cols+x.hidden>=blocks,tag);if(blocks<=6)assert.equal(x.hidden,0,tag);}
+  for(const metrics of [1,5,16]){const x=a.dataLayout(n,metrics,format),tag=[format,n,metrics].join();assert(x.cols*x.lines>=metrics,tag);assert(x.cellH>=43,tag+' '+x.cellH);assert(x.top+n*x.band+(n-1)*x.gap<=x.bottom-40,tag);}
+ }});
+test('carousel ZIP is a valid store-only archive',async()=>{const window={},ctx={window,Blob,TextEncoder};vm.runInNewContext(fs.readFileSync('js/player-profile-insights.js','utf8'),ctx);
+ const bytes=new Uint8Array([0,255,1,2]),zip=Buffer.from(await window.CFF_PROFILE_INSIGHTS.cardZip([{name:'1-á.png',bytes},{name:'2.png',bytes:new TextEncoder().encode('123456789')}]).arrayBuffer());
+ assert.equal(zip.readUInt32LE(0),0x04034b50);const end=zip.length-22;assert.equal(zip.readUInt32LE(end),0x06054b50);assert.equal(zip.readUInt16LE(end+10),2);
+ const dir=zip.readUInt32LE(end+16);assert.equal(zip.readUInt32LE(dir),0x02014b50);assert.equal(dir+zip.readUInt32LE(end+12),end);
+ const second=dir+46+zip.readUInt16LE(dir+28);assert.equal(zip.readUInt32LE(second+16),0xcbf43926,'CRC-32 check value');assert.equal(zip.readUInt32LE(zip.readUInt32LE(second+42)),0x04034b50);});

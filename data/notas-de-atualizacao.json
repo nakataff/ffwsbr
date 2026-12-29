@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-29",
   "entries": [
     {
+      "id": "2026-12-29-card-carrossel",
+      "date": "2026-12-29",
+      "category": "Gerador de card",
+      "kind": "feature",
+      "title": "Quatro modelos de comparação e download em ZIP",
+      "summary": "A comparação de jogadores agora respeita as competições escolhidas e pode sair em carrossel, resumo por competição, só a temporada ou só os dados.",
+      "items": [
+        "O carrossel junta o card da temporada com um card de cada jogador, e tudo baixa em um ZIP.",
+        "O resumo separa os números por competição em uma foto só. O modelo só de dados mostra todos os números em uma faixa por jogador.",
+        "As competições marcadas mudam os totais e aparecem no rodapé. Ao comparar, o modelo Estatístico já vem como padrão e as fotos ocupam menos espaço."
+      ],
+      "url": "/gerador-de-card.html",
+      "linkLabel": "Abrir o gerador de card"
+    },
+    {
       "id": "2026-12-29-card-comparacao",
       "date": "2026-12-29",
       "category": "Gerador de card",
