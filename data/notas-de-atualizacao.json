@@ -3,6 +3,23 @@
   "updatedAt": "2026-12-29",
   "entries": [
     {
+      "id": "2026-12-29-card-por-competicao",
+      "date": "2026-12-29",
+      "category": "Gerador de card",
+      "kind": "feature",
+      "title": "Card do jogador com desempenho por competição",
+      "summary": "O gerador agora monta uma tabela com os números do jogador em cada campeonato e tem a opção de mostrar só as finais.",
+      "items": [
+        "Tabela por competição com colocação, abates, quedas, média, dano e assistências. Dá para escolher as colunas e os campeonatos.",
+        "Opção Só finais, quando o número da final está registrado, e linha da final embaixo de cada campeonato.",
+        "Novos dados por temporada: números em finais, dano e assistências por queda, ranking de abates do ano, evolução da média, melhor colocação e melhor mapa.",
+        "O dano aparece abreviado, como 312k. Dá para voltar ao número completo.",
+        "Correção: a colocação da LOS na EWC 2026 agora aparece na carreira dos jogadores."
+      ],
+      "url": "/gerador-de-card.html",
+      "linkLabel": "Abrir o gerador de card"
+    },
+    {
       "id": "2026-12-29-mitomvp10-e-alpha7",
       "date": "2026-12-29",
       "category": "Jogadores",

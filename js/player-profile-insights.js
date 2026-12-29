@@ -7,12 +7,13 @@ const sources=[
  {label:'WB 2026 S2',path:'/ffws-br-s2/stats/raio-x/',id:p=>p.id},
  {label:'FFWS Global Finals 2026',path:'/ffws-global-2026/stats/raio-x/',id:p=>p.global2026?.id}
 ];
-function analyze(data,id){
+function analyze(data,id,only=null){
  const player=data.players[id];
  if(!player)return null;
  const maps=new Map(),peers=new Map(),days=new Map(),bins=[0,0,0,0];
  let matches=0,teamMatches=0,best=null;
  for(const [phase,stage] of Object.entries(data.phases)){
+  if(only&&phase!==only)continue;
   for(const round of stage.rounds){
    const lineup=new Map();
    for(const [other,entries] of Object.entries(round.players)){
@@ -81,8 +82,10 @@ function analysisPanel(parent,p){
 }
 function yearRows(p){return window.CFF_PLAYER_YEAR_HISTORY.collect(p)}
 async function enrich(p){
+ const split=window.CFF_PLAYER_YEAR_HISTORY?.loadFirstSplit?.(p).catch(()=>{});
  const bridge=window.CFF_COPA_2026_BRIDGE;
  if(bridge?.eligible(p)&&!p.copa2026){const data=await bridge.load(p);if(data?.generalId===p.id&&!data.failed)p.copa2026=data;}
+ await split;
 }
 function comparison(parent,p){
  const rows=()=>yearRows(p).map(row=>{
@@ -154,9 +157,9 @@ async function loadTimeline(){
    placements.set('WB 2026 S2',positions);
   }
   registerTimelineResults(wb,copa,qual,rep,final,laff);
-  const ewc=new Map(),ewcLabels=new Map();
-  for(const t of teamResults?.teams||[]){const last=t.tournaments?.find(x=>x.id==='ewc-2026')?.stages.at(-1);if(!last?.position)continue;const key=clubKey(t.canonical);ewc.set(key,last.position);if(last.id!=='final')ewcLabels.set(key,last.id==='survival'?' lugar (repescagem)':' lugar (fase de grupos)');}
-  if(ewc.size){placements.set('EWC 2026',ewc);placementLabels.set('EWC 2026',ewcLabels);}
+  const ewc=new Map(),ewcLabels=new Map(),ewcNames=new Map();
+  for(const t of teamResults?.teams||[]){const last=t.tournaments?.find(x=>x.id==='ewc-2026')?.stages.at(-1);if(!last?.position)continue;const key=clubKey(t.canonical);ewc.set(key,last.position);for(const name of t.aliases||[])ewcNames.set(teamKey(name),key);if(last.id!=='final')ewcLabels.set(key,last.id==='survival'?' lugar (repescagem)':' lugar (fase de grupos)');}
+  if(ewc.size){placements.set('EWC 2026',ewc);placementLabels.set('EWC 2026',ewcLabels);placementAliases.set('EWC 2026',ewcNames);}
   seasonPlayers=stats?.players||{};
   if(results.some(r=>r.status==='rejected'))timelineLoad=null;
   updateTimeline();
@@ -297,7 +300,7 @@ function updateTimeline(){
  box.hidden=!content;
 }
 const CARD_METRICS=[
- ['kills','Abates'],['matches','Quedas'],['avg','Abates / queda'],['individual','Títulos individuais'],['selections','Seleções LBFF / WB'],['collective','Títulos coletivos'],['worlds','Mundiais disputados'],['worldWins','Mundiais conquistados'],['editions','Edições disputadas'],['elite','Competições de elite'],['eliteWins','Títulos de elite'],['mvp','Prêmios MVP'],['revelation','Jogador Revelação'],['absurdo','Player Absurdo'],['damage','Dano'],['assists','Assistências'],['teams','Equipes registradas'],['bestEdition','Melhor edição em abates'],['bestAverage','Melhor média por edição'],['bestDay','Melhor dia registrado'],['bestDrop','Melhor queda registrada'],['runnersUp','Vice-campeonatos'],['podiums','Pódios registrados'],['finals','Finais registradas (elite / Mundiais)'],['seasons','Temporadas disputadas'],['debut','Ano de estreia registrado'],['historicalRank','Ranking de abates LBFF / WB'],['editionRankKills','Posição em abates na edição'],['editionRankMatches','Posição em quedas na edição'],['editionRankAvg','Posição em média na edição'],['teamPlacement','Colocação da equipe na edição'],['custom','Destaque personalizado']
+ ['kills','Abates'],['matches','Quedas'],['avg','Abates / queda'],['individual','Títulos individuais'],['selections','Seleções LBFF / WB'],['collective','Títulos coletivos'],['worlds','Mundiais disputados'],['worldWins','Mundiais conquistados'],['editions','Edições disputadas'],['elite','Competições de elite'],['eliteWins','Títulos de elite'],['mvp','Prêmios MVP'],['revelation','Jogador Revelação'],['absurdo','Player Absurdo'],['damage','Dano'],['damageAvg','Dano / queda'],['assists','Assistências'],['assistsAvg','Assistências / queda'],['finalKills','Abates em finais'],['finalMatches','Quedas em finais'],['finalAvg','Abates / queda em finais'],['finalDamage','Dano em finais'],['annualRank','Ranking de abates do ano'],['evolution','Evolução da média no ano'],['bestPlacement','Melhor colocação'],['bestMap','Melhor mapa registrado'],['teams','Equipes registradas'],['bestEdition','Melhor edição em abates'],['bestAverage','Melhor média por edição'],['bestDay','Melhor dia registrado'],['bestDrop','Melhor queda registrada'],['runnersUp','Vice-campeonatos'],['podiums','Pódios registrados'],['finals','Finais registradas (elite / Mundiais)'],['seasons','Temporadas disputadas'],['debut','Ano de estreia registrado'],['historicalRank','Ranking de abates LBFF / WB'],['editionRankKills','Posição em abates na edição'],['editionRankMatches','Posição em quedas na edição'],['editionRankAvg','Posição em média na edição'],['teamPlacement','Colocação da equipe na edição'],['custom','Destaque personalizado']
 ];
 const eventKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^ffwsbr(?:asil)?/,'wb').replace(/^copafreefire/,'copaff').replace(/^wb2024[fs][12]$/,'wb2024').replace(/^globalseries2026$/,'ffwsglobalfinals2026');
 const isWorld=name=>/^(?:mundial|ffwsglobal(?:finals|series)|freefireworldseries|ffws20\d{2}(?:singapur[ae]|singapore|sentosa|bangkok)?$)/.test(cardScopeKey(name))&&!/^ffwsbr/.test(eventKey(name));
@@ -328,6 +331,47 @@ function cardScopedPeriod(period,titles,selection){
  const partial=rows.some(r=>r.kills==null||r.matches==null);
  return {period:{label:'Edições selecionadas',rows,kills:sum('kills'),matches:sum('matches'),damage:sum('damage'),assists:sum('assists'),avg:pairs.length?pairs.reduce((n,r)=>n+r.kills,0)/pairs.reduce((n,r)=>n+r.matches,0):null,partial,scoped:true},titles:filtered,caption:available.length?available.map(o=>o.name).join(' · '):'Nenhuma edição selecionada',partial};
 }
+/* Totais de um conjunto de edições. Médias usam só as edições que têm os dois números. */
+function cardTotals(rows){
+ const has=(r,k)=>Number.isFinite(r[k]),sum=k=>rows.some(r=>has(r,k))?rows.reduce((n,r)=>n+(has(r,k)?r[k]:0),0):null;
+ const per=k=>{const known=rows.filter(r=>has(r,k)&&r.matches>0);return known.length?known.reduce((n,r)=>n+r[k],0)/known.reduce((n,r)=>n+r.matches,0):null;};
+ return {kills:sum('kills'),matches:sum('matches'),damage:sum('damage'),assists:sum('assists'),avg:per('kills'),damageAvg:per('damage'),assistsAvg:per('assists')};
+}
+/* Troca os números de cada edição pelos da final. Quem não tem registro na final fica de fora. */
+const finalRowsOf=rows=>(rows||[]).filter(r=>r.final).map(r=>({...r,...r.final}));
+function cardFinalPeriod(period){
+ const rows=finalRowsOf(period.rows);
+ return {...period,rows,...cardTotals(rows),partial:rows.length<(period.rows||[]).length};
+}
+// Só estes indicadores mudam em "Só finais"; títulos e participações continuam do período inteiro.
+const FINAL_METRICS=['kills','matches','avg','damage','damageAvg','assists','assistsAvg','bestEdition','bestAverage','bestDay','bestDrop','bestMap'];
+const FULL_ONLY_METRICS=['editionRankKills','editionRankMatches','editionRankAvg','annualRank','historicalRank','evolution'];
+function cardStageDetails(period,titles,scopes,extras={},stage='all'){
+ const full=cardMetricDetails(period,titles,scopes,extras);if(stage!=='final')return full;
+ const final=cardMetricDetails(cardFinalPeriod(period),titles,scopes,extras),out={...full,values:{...full.values},legends:{...full.legends},partial:final.partial};
+ for(const id of FINAL_METRICS){out.values[id]=final.values[id];out.legends[id]=final.legends[id];}
+ for(const id of FULL_ONLY_METRICS){out.values[id]='—';out.legends[id]='';}
+ return out;
+}
+/* 312.102 vira 312k no card; abaixo de mil fica como está. */
+function compactDamage(value){
+ const n=typeof value==='number'?value:/^\d[\d.]*$/.test(String(value))?Number(String(value).replace(/\./g,'')):NaN;
+ if(!Number.isFinite(n))return value;
+ if(n<1000)return number(n);
+ if(n<999500)return number(n/1000,n<10000?1:0)+'k';
+ return number(n/1e6,2)+'M';
+}
+const COMP_COLUMNS=[['place','Colocação','COL.'],['kills','Abates','ABATES'],['matches','Quedas','QUEDAS'],['avg','Abates / queda','MÉDIA'],['damage','Dano','DANO'],['assists','Assistências','ASSIST.']];
+/* Linhas da tabela por competição, da mais nova à mais antiga; sem número registrado não entra. */
+function competitionRows(p,period,{stage='all',withFinal=false,pick=null}={}){
+ const chosen=pick&&new Set(pick);
+ return (stage==='final'?finalRowsOf(period.rows):period.rows||[]).filter(r=>(r.kills!=null||r.matches!=null)&&(!chosen||chosen.has(cardScopeKey(r.name))))
+  .sort((a,b)=>careerDate(b).localeCompare(careerDate(a))).flatMap(r=>{
+   const {place,note}=careerPlacement(p,r),line=x=>({kills:x.kills,matches:x.matches,avg:x.kills!=null&&x.matches>0?x.kills/x.matches:null,damage:x.damage,assists:x.assists});
+   const main={key:cardScopeKey(r.name),name:eventName(r.name),event:r.name,team:r.team||'',place:place==='—'?null:place,note:note||'',...line(r)};
+   return stage!=='final'&&withFinal&&r.final?[main,{sub:true,key:main.key,name:'Só a final',place:null,...line(r.final)}]:[main];
+  });
+}
 function cardMetricDetails(period,titles,scopes,extras={}){
  const base=cardDetails(period,titles,extras.all||{}),out={values:{...base.values},legends:{...base.legends},captions:{},partial:!!period.partial};
  for(const [id,selection] of Object.entries(scopes||{})){
@@ -351,7 +395,7 @@ function recordedCareerTeams(p,person){
 function cardPeriods(p){
  const rows=yearRows(p),years=[...new Set(rows.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a);
  const aggregate=(label,selected)=>{const sum=k=>selected.some(r=>r[k]!=null)?selected.reduce((n,r)=>n+(r[k]??0),0):null;const pairs=selected.filter(r=>Number.isFinite(r.kills)&&r.matches>0);return {label,rows:selected,kills:sum('kills'),matches:sum('matches'),damage:sum('damage'),assists:sum('assists'),avg:pairs.length?pairs.reduce((n,r)=>n+r.kills,0)/pairs.reduce((n,r)=>n+r.matches,0):null,partial:selected.some(r=>r.kills==null||r.matches==null)}};
- return [{...(rows.length?aggregate('Carreira',rows):{label:'Carreira',rows:[],...p.allTime}),teamHistory:recordedCareerTeams(p,career)},...years.map(y=>aggregate('Temporada '+y,rows.filter(r=>r.year===y))),...rows.map(r=>({...aggregate(r.name,[r]),team:r.team})),...[['LBFF (todas as edições)',rows.filter(r=>/^LBFF\b/i.test(r.name))],['WB (todos os splits)',rows.filter(r=>/^WB\b|^FFWS Brasil\b|^FFWS BR\b/i.test(r.name))],['LBFF + WB (carreira nacional)',rows.filter(r=>/^LBFF\b|^WB\b|^FFWS Brasil\b|^FFWS BR\b/i.test(r.name))]].filter(([,r])=>r.length).map(([label,r])=>aggregate(label,r))];
+ return [{...(rows.length?aggregate('Carreira',rows):{label:'Carreira',rows:[],...p.allTime}),teamHistory:recordedCareerTeams(p,career)},...years.map((y,i)=>{const now=aggregate('Temporada '+y,rows.filter(r=>r.year===y)),before=years.slice(i+1).map(v=>({year:v,avg:cardTotals(rows.filter(r=>r.year===v)).avg})).find(v=>v.avg!=null);return {...now,year:y,previous:before||null};}),...rows.map(r=>({...aggregate(r.name,[r]),team:r.team})),...[['LBFF (todas as edições)',rows.filter(r=>/^LBFF\b/i.test(r.name))],['WB (todos os splits)',rows.filter(r=>/^WB\b|^FFWS Brasil\b|^FFWS BR\b/i.test(r.name))],['LBFF + WB (carreira nacional)',rows.filter(r=>/^LBFF\b|^WB\b|^FFWS Brasil\b|^FFWS BR\b/i.test(r.name))]].filter(([,r])=>r.length).map(([label,r])=>aggregate(label,r))];
 }
 function cardDetails(period,titles=[],extra={}){
  const rows=period.rows||[],keys=new Set(rows.map(r=>cardScopeKey(r.name))),year=period.label.match(/^Temporada (\d{4})$/)?.[1];
@@ -379,7 +423,12 @@ function cardDetails(period,titles=[],extra={}){
  const count=items=>fmt(uniq(items).length);
  const teams=cardTeamNames(rows,period.label==='Carreira'&&!period.scoped?period.teamHistory:[]);
  const only=rows.length===1?rows[0]:null,rank=only?extra.editionRanks:null,place=only?timelinePlacement(only):null,rankText=n=>Number.isInteger(n)&&n>0?'#'+n:'—';
+ const totals=cardTotals(rows),finals=finalRowsOf(rows),finalTotals=cardTotals(finals),finalNames=list(finals);
+ const bestPlace=rows.map(r=>({name:r.name,position:timelinePlacement(r)})).filter(r=>r.position.position>0&&r.position.label.trim()==='lugar').sort((a,b)=>a.position.position-b.position.position),topPlace=bestPlace.filter(r=>r.position.position===bestPlace[0].position.position);
+ const previous=!period.scoped&&period.previous,change=previous&&period.avg!=null?period.avg-previous.avg:null;
  const result={
+  damageAvg:fmt(totals.damageAvg),assistsAvg:fmt(totals.assistsAvg,2),finalKills:fmt(finalTotals.kills),finalMatches:fmt(finalTotals.matches),finalAvg:fmt(finalTotals.avg,2),finalDamage:fmt(finalTotals.damage),
+  annualRank:extra.annual?extra.annual.rank+'º':'—',evolution:change===null?'—':(change>=.005?'+':'')+fmt(Math.abs(change)<.005?0:change,2),bestPlacement:topPlace.length?topPlace[0].position.position+'º':'—',bestMap:extra.map?.name||'—',
   editionRankKills:rankText(rank?.kills),editionRankMatches:rankText(rank?.matches),editionRankAvg:rankText(rank?.avg),teamPlacement:place?.position?place.position+'º':'—',
   kills:fmt(period.kills),matches:fmt(period.matches),avg:fmt(period.scoped?period.avg:period.avg??(period.matches>0&&Number.isFinite(period.kills)?period.kills/period.matches:null),2),
   individual:fmt(individual.length),selections:count(selections),collective:count(collective),worlds:count(worlds),worldWins:count(worldWins),editions:fmt(new Set(rows.map(r=>cardScopeKey(r.name)).filter(Boolean)).size),elite:count(elite),eliteWins:count(eliteWins),mvp:fmt(mvp.length),revelation:count(revelation),absurdo:count(absurdo),
@@ -387,7 +436,7 @@ function cardDetails(period,titles=[],extra={}){
   bestEdition:fmt(best?.kills),bestAverage:fmt(bestAvg?bestAvg.kills/bestAvg.matches:null,2),bestDay:fmt(extra.day?.kills),bestDrop:fmt(extra.drop?.kills),
   runnersUp:placed.length?count(runners):'—',podiums:placed.length?count(podiums):'—',finals:placed.length?count(placed):'—',seasons:years.length?fmt(years.length):'—',debut:years.length?String(years[0]):'—',historicalRank:period.label==='Carreira'&&Number.isInteger(extra.rank)?extra.rank+'º':'—',custom:'—'
  };
- const legends={editionRankKills:rank?.kills?only.name+' · ranking LBFF / WB':'',editionRankMatches:rank?.matches?only.name+' · ranking LBFF / WB':'',editionRankAvg:rank?.avg?only.name+' · ranking LBFF / WB':'',teamPlacement:place?.position?[only.name,only.team,place.label.trim()].filter(Boolean).join(' · '):'',individual:awards(individual),selections:list(selections),collective:list(collective),worlds:list(worlds),worldWins:list(worldWins),editions:[...new Map(rows.map(r=>[cardScopeKey(r.name),r.name])).values()].join(' · '),elite:list(elite),eliteWins:list(eliteWins),mvp:awards(mvp),revelation:list(revelation),absurdo:list(absurdo),
+ const legends={finalKills:finalNames,finalMatches:finalNames,finalAvg:finalNames,finalDamage:finals.some(r=>r.damage!=null)?list(finals.filter(r=>r.damage!=null)):'',annualRank:extra.annual?'Brasil '+extra.annual.year+' · '+fmt(extra.annual.kills)+' abates':'',evolution:change===null?'':previous.year+': '+fmt(previous.avg,2)+' · '+period.year+': '+fmt(period.avg,2),bestPlacement:list(topPlace),bestMap:extra.map?extra.map.caption:'',editionRankKills:rank?.kills?only.name+' · ranking LBFF / WB':'',editionRankMatches:rank?.matches?only.name+' · ranking LBFF / WB':'',editionRankAvg:rank?.avg?only.name+' · ranking LBFF / WB':'',teamPlacement:place?.position?[only.name,only.team,place.label.trim()].filter(Boolean).join(' · '):'',individual:awards(individual),selections:list(selections),collective:list(collective),worlds:list(worlds),worldWins:list(worldWins),editions:[...new Map(rows.map(r=>[cardScopeKey(r.name),r.name])).values()].join(' · '),elite:list(elite),eliteWins:list(eliteWins),mvp:awards(mvp),revelation:list(revelation),absurdo:list(absurdo),
   bestEdition:best?.name||'',bestAverage:bestAvg?.name||'',bestDay:extra.day?.caption||'',bestDrop:extra.drop?.caption||'',runnersUp:list(runners),podiums:list(podiums),finals:list(placed),seasons:years.join(' · '),debut:years.length?list(rows.filter(r=>r.year===years[0])):'',historicalRank:period.label==='Carreira'&&extra.rank?'Acervo LBFF / WB · abates':'',teams:teams.join(' · ')};
  return {values:result,legends};
 }
@@ -410,6 +459,8 @@ const CARD_PRESETS={
  awards:{label:'Premiações individuais',ids:['individual','mvp','selections','revelation','absurdo'],legend:'inline',style:'trophies',settings:{columns:'2'}},
  trophies:{label:'Conquistas',ids:['collective','individual','worldWins','selections'],legend:'inline',style:'trophies',settings:{columns:'2','legend-lines':'auto'}},
  record:{label:'Recorde',ids:['kills','bestEdition','bestAverage'],highlight:'kills',style:'record'},
+ season:{label:'Desempenho por competição',ids:['kills','matches','avg','damage'],style:'stats',settings:{'comp-table':true}},
+ finals:{label:'Só finais',ids:['kills','matches','avg','bestPlacement'],style:'stats',settings:{stage:'final','comp-table':true}},
  hall:{label:'Hall da Fama',ids:['historicalRank','kills','elite','eliteWins','worldWins'],legend:'inline',style:'stats',highlight:'historicalRank'}
 };
 function shortCardLegend(value){
@@ -422,7 +473,7 @@ function shortCardLegend(value){
   .replace(/\b(LBFF\s+\d+)\s*[—–-]\s*(?:Time das Estrelas|Seleção(?: da LBFF)?)\b/gi,'$1')).join('');
 }
 // Only split actual lists of achievements/editions, not contextual labels such as map and day.
-const CARD_LIST_LEGENDS=new Set(['individual','selections','collective','worlds','worldWins','editions','elite','eliteWins','mvp','revelation','absurdo','runnersUp','podiums','finals','seasons','debut','teams']);
+const CARD_LIST_LEGENDS=new Set(['individual','selections','collective','worlds','worldWins','editions','elite','eliteWins','mvp','revelation','absurdo','runnersUp','podiums','finals','seasons','debut','teams','finalKills','finalMatches','finalAvg','finalDamage','bestPlacement']);
 function formatCardLegend(id,value,{mode='vertical',short=false,manual=''}={}){
  const edited=String(manual||'').trim();
  if(edited)return edited;
@@ -478,15 +529,29 @@ async function cardRanking(p,edition=null){
  if(!cardRankingPromise)cardRankingPromise=Promise.all(['/lbffData.json?v=20261229-mitomvp10','/ffws-br-2026-s2/hall-player-stats.json?v=20261023-full-s2-v1','/player-data/aliases.json?v=20261229-mitomvp10'].map(url=>fetch(url,{cache:'default'}).then(r=>{if(!r.ok)throw Error();return r.json()}))).catch(()=>{cardRankingPromise=null;return null;});
  const data=await cardRankingPromise;return data?buildCardRanks(p,...data,edition):null;
 }
-async function cardExtra(p,period,ids){
+let annualKillsLoad;
+/* A linha do ranking só vale para este jogador se o nome e os números de uma competição baterem. */
+async function annualKills(p,period){
+ if(period.year!==2026||period.scoped)return null;
+ if(!annualKillsLoad)annualKillsLoad=fetch('/ranking-data/abates-brasil-2026.json?v=20261222-v1').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>{annualKillsLoad=null;return null;});
+ const data=await annualKillsLoad,names=new Set([p.id,p.name,...(p.aliases||[])].map(teamKey).filter(Boolean));
+ const row=data?.rows.find(r=>names.has(teamKey(r.name))&&r.results.some(e=>period.rows.some(x=>x.kills===e.kills&&x.matches===e.matches)));
+ return row?{rank:row.rank,kills:row.kills,year:data.year}:null;
+}
+async function cardExtra(p,period,ids,stage='all'){
  const out={};
- if(ids.some(id=>['runnersUp','podiums','finals','teamPlacement'].includes(id)))await loadTimeline().catch(()=>{});
+ if(ids.includes('annualRank'))out.annual=await annualKills(p,period);
+ if(ids.some(id=>['runnersUp','podiums','finals','teamPlacement','bestPlacement'].includes(id)))await loadTimeline().catch(()=>{});
  if(ids.includes('historicalRank')&&period.label==='Carreira')out.rank=(await cardRanking(p).catch(()=>null))?.kills??null;
  if(period.rows?.length===1&&ids.some(id=>['editionRankKills','editionRankMatches','editionRankAvg'].includes(id)))out.editionRanks=await cardRanking(p,period.rows[0].name).catch(()=>null);
- if(ids.includes('bestDay')||ids.includes('bestDrop')){
+ if(ids.includes('bestDay')||ids.includes('bestDrop')||ids.includes('bestMap')){
+  const maps=new Map(),used=[];
   const wanted=new Set((period.rows||[]).map(r=>eventKey(r.name)));
   const eligible=sources.filter((s,i)=> (i?s.id(p):p.s2||p.availableSeasons?.includes('s2'))&&(period.label==='Carreira'||wanted.has(eventKey(s.label))));
-  await Promise.all(eligible.map(async s=>{try{const a=analyze(await loadSource(s),s.id(p));if(a?.best&&(!out.drop||a.best.kills>out.drop.kills))out.drop={kills:a.best.kills,caption:s.label+' · '+a.best.stage+' · Q'+a.best.drop};if(a?.day&&(!out.day||a.day.kills>out.day.kills))out.day={kills:a.day.kills,caption:s.label+' · '+a.day.date};}catch{}}));
+  await Promise.all(eligible.map(async s=>{try{const a=analyze(await loadSource(s),s.id(p),stage==='final'?'final':null);if(a?.matches){used.push(s.label);for(const [map,v] of a.maps){const m=maps.get(map)||{kills:0,drops:0};m.kills+=v.kills.reduce((n,k)=>n+k,0);m.drops+=v.kills.length;maps.set(map,m);}}if(a?.best&&(!out.drop||a.best.kills>out.drop.kills))out.drop={kills:a.best.kills,caption:s.label+' · '+a.best.stage+' · Q'+a.best.drop};if(a?.day&&(!out.day||a.day.kills>out.day.kills))out.day={kills:a.day.kills,caption:s.label+' · '+a.day.date};}catch{}}));
+  // Poucas quedas num mapa não dizem nada sobre ele.
+  const top=[...maps].filter(([name,m])=>name!=='Mapa sem registro'&&m.drops>=(stage==='final'?2:5)).sort((a,b)=>b[1].kills/b[1].drops-a[1].kills/a[1].drops)[0];
+  if(top)out.map={name:top[0],caption:number(top[1].kills/top[1].drops,2)+' abates por queda em '+top[1].drops+' quedas · '+used.sort().join(' + ')};
  }
  return out;
 }
@@ -495,9 +560,18 @@ async function cardImage(src){
  const image=new Image();image.crossOrigin='anonymous';image.src=src;
  try{await image.decode();return image}catch{return null}
 }
+/* Logo toda branca some no painel claro (e a toda preta no escuro): ganha um fundo próprio. */
+function blendsIn(image,darkPanel){
+ try{
+  const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(image,0,0,24,24);
+  const d=x.getImageData(0,0,24,24).data;let light=0,seen=0;
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>128){seen++;light+=d[i]*.299+d[i+1]*.587+d[i+2]*.114;}
+  return seen>0&&(darkPanel?light/seen<45:light/seen>215);
+ }catch{return false;}
+}
 // A bounded layout keeps long titles and dense grids within the safe area.
 function cardLayout(metrics,story,config={}){
- const n=metrics.length,requested=Math.max(1,Math.min(4,n||1,Number(config.columns)||(n===1?1:n===2||n===4?2:n>12?4:3)));
+ const n=metrics.length,requested=Math.max(1,Math.min(4,n||1,Number(config.columns)||(config.tableRows?Math.min(n,4):n===1?1:n===2||n===4?2:n>12?4:3)));
  const highlight=metrics.find(m=>m.id===config.highlight),second=metrics.find(m=>m.id===config.highlight2&&m!==highlight);
  const featured=[highlight,second].filter(Boolean),rest=metrics.filter(m=>!featured.includes(m)),legendMode=config.legendMode||'none';
  const footerItems=legendMode==='footer'?[...new Set(metrics.map(m=>m.legend?.trim()).filter(Boolean))]:[];
@@ -505,27 +579,34 @@ function cardLayout(metrics,story,config={}){
  const chosenLines=config.legendLines||'auto',lineTarget=chosenLines==='auto'?Math.max(2,Math.min(12,Number(config.measuredLines)||3)):Math.max(1,Number(chosenLines)||2);
  const footLines=chosenLines==='auto'?Math.max(2,Math.min(14,Number(config.footerLines)||4)):lineTarget;
  const footSpace=footerItems.length?Math.min(44+footLines*23,h*.28):0,customSpace=config.footer?32:0;
- const gridBottom=footer-48-footSpace-customSpace,limitY=dim.wide?0:Math.min(h*.36,style.header?Math.max(story?290:230,style.header*.78):story?640:430);
+ const footTop=footer-48-footSpace-customSpace,tableRows=config.tableRows||0,limitY=dim.wide?0:Math.min(h*(tableRows>8?.29:.36),style.header?Math.max(story?290:230,style.header*.78):story?640:430);
+ // A tabela por competição divide o painel com os indicadores e encolhe as linhas antes de cortar alguma.
+ const guess=n?Math.ceil(rest.length/requested)+(featured.length?1:0):0,roomForTable=footTop-limitY-94-guess*(legendMode==='inline'?125:104);
+ let tableSpace=tableRows?Math.max(0,Math.min(tableRows*62+46,roomForTable)):0;let gridBottom=footTop-tableSpace;
  const capacity=gridBottom-limitY-94,minRow=metrics.some(m=>m.scope)||legendMode==='inline'?Math.max(95,65+lineTarget*15):76;
  let cols=requested,normalRows=Math.ceil(rest.length/cols);
  const weight=featured.length?(rest.length?1.4:1):0;
  while(cols<Math.min(4,Math.max(1,n))&&capacity/Math.max(1,normalRows+weight)<minRow){cols++;normalRows=Math.ceil(rest.length/cols);}
- const units=Math.max(1,normalRows+weight),rows=normalRows+(featured.length?1:0);
- const desired=130+units*(legendMode==='inline'||metrics.some(m=>m.scope)?125+lineTarget*24:136)+footSpace+customSpace+75;
- const panelH=Math.min(h-limitY,Math.max(story?530:420,desired)),panelY=dim.wide?0:style.header?Math.max(limitY,Math.min(story?style.header*1.35:style.header,h-panelH)):h-panelH;
- const gridTop=panelY+94,rowH=(gridBottom-gridTop)/units,highlightH=featured.length?rowH*weight:0;
- return {cols,highlight,second,featured,rest,rows,panelY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace,customSpace,warning:rowH<(legendMode==='inline'?95:76)||n>12||cols!==requested};
+ const units=Math.max(tableRows&&!n?0:1,normalRows+weight),rows=normalRows+(featured.length?1:0);
+ const desired=(tableRows?h-footTop+94:205+footSpace+customSpace)+units*(legendMode==='inline'||metrics.some(m=>m.scope)?125+lineTarget*24:tableRows?116:136)+tableSpace;
+ const panelH=Math.min(h-limitY,Math.max(story?530:420,desired)),panelY=dim.wide?0:style.header&&tableRows?Math.max(limitY,Math.min(h*.6,h-panelH)):style.header?Math.max(limitY,Math.min(story?style.header*1.35:style.header,h-panelH)):h-panelH;
+ const gridTop=panelY+94;
+ // O espaço que sobrar engorda a tabela até um limite e só depois os indicadores.
+ if(tableRows){tableSpace=Math.max(tableSpace,Math.min(tableRows*84+46,footTop-gridTop-units*(legendMode==='inline'?150:128)));gridBottom=footTop-tableSpace;}
+ const rowH=units?Math.min(tableRows&&legendMode!=='inline'?150:Infinity,(gridBottom-gridTop)/units):0,tableTop=tableRows&&units?gridTop+units*rowH:gridBottom,highlightH=featured.length?rowH*weight:0;
+ return {cols,highlight,second,featured,rest,rows,panelY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace,footTop,tableTop,tableSpace,customSpace,warning:n>0&&rowH<(legendMode==='inline'?95:76)||n>12||n>0&&cols!==requested};
 }
 async function createCard(p,period,story,parent,config){
  const canvas=document.createElement('canvas'),dim=cardDimensions(story,config);canvas.width=dim.w;canvas.height=dim.h;
  const h=dim.logicalHeight,ctx=canvas.getContext('2d'),metrics=config.metrics,style=CARD_STYLES[config.style]||CARD_STYLES.classic,side=dim.wide?null:style.side;
  await document.fonts.load('80px ProfileDisplay').catch(()=>{});
  const measure=(t,size)=>{ctx.font=size+'px Arial, sans-serif';return ctx.measureText(t).width;};
+ const table=config.table?.rows.length?config.table:null;config={...config,tableRows:table?.rows.length||0};
  const first=cardLayout(metrics,story,config),width=960/first.cols-20;
  const measuredLines=Math.max(1,...metrics.map(m=>cardLegendLines([m.scope,config.legendMode==='inline'?m.legend:''].filter(Boolean).join('\n'),width,t=>measure(t,19)).length)),footerText=first.footerItems.join(config.footerGroup||config.legendFormat==='vertical'?'\n':' · ');
  const footerLines=cardLegendLines(footerText,960,t=>measure(t,19)).length;
  const layout=cardLayout(metrics,story,{...config,measuredLines,footerLines});
- const {cols,featured,rest,panelY:statsY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace}=layout,panelY=dim.wide?1350:statsY;
+ const {cols,featured,rest,panelY:statsY,footer,gridTop,gridBottom,rowH,highlightH,footerItems,footSpace,footTop,tableTop,tableSpace}=layout,panelY=dim.wide?1350:statsY;
  const paper=config.paper||'#f2f0e7',darkPanel=(()=>{const rgb=paper.slice(1).match(/../g)?.map(x=>parseInt(x,16));return rgb?.length===3&&rgb[0]*.299+rgb[1]*.587+rgb[2]*.114<140})(),ink=darkPanel?'#f4f7fa':'#10161c',muted=darkPanel?'#c0cbd3':'#46515b';
  const bg=config.background||'#10161c',top=story?144:66;
  function type(value,x,y,size,color,width,display=false){
@@ -563,7 +644,7 @@ async function createCard(p,period,story,parent,config){
  if(source&&!photo&&config.photoSize!=='none')throw Error('A foto não permite exportação. Envie um arquivo no editor do card ou use uma foto hospedada no Cloudinary.');
  const chosenSide=config.photoPosition&&config.photoPosition!=='auto'?config.photoPosition:side||'center';
  if(photo){
-  const height=Math.max(100,panelY-(side?15:top)+55),presetFactor=({small:.55,medium:.78,large:1.12})[config.photoSize]||1,scale=Math.min((side?450:1000)/photo.naturalWidth,height/photo.naturalHeight)*(Number(config.scale)||100)/100*style.photo*presetFactor;
+  const height=Math.max(100,panelY-(side?15:top)+55),presetFactor=({small:.55,medium:.78,large:1.12})[config.photoSize]||1,scale=Math.min((side?(table&&panelY>450?640:450):1000)/photo.naturalWidth,height/photo.naturalHeight)*(Number(config.scale)||100)/100*style.photo*presetFactor;
   const w=photo.naturalWidth*scale,ph=photo.naturalHeight*scale,center=chosenSide==='left'?(side?245:320):chosenSide==='right'?(side?835:760):540;
   ctx.drawImage(photo,center-w/2+Number(config.x||0)*7,panelY-ph+Number(config.y||0)*7,w,ph);
  }
@@ -583,13 +664,16 @@ async function createCard(p,period,story,parent,config){
  type(name,textX,lineY,ns,'white',textWidth,true);
  ctx.restore();ctx.save();if(dim.wide){ctx.translate(864,0);ctx.scale(1056/1080,1056/1080);}
  rect(0,statsY,1080,h-statsY,paper);
- type(String(config.heading||period.label).toUpperCase(),60,statsY+61,42,ink,960,true);
+ type(String(config.heading||period.label+(config.stageFinal?' · só finais':'')).toUpperCase(),60,statsY+61,42,ink,960,true);
  const colW=960/cols;
  function metric(m,x,y,width,height,large=false){
   if(height<=0)return;
   const legend=config.legendMode==='inline'?m.legend:'',inline=!!(m.scope||legend),weight=({large:1.2,small:.78})[m.weight]||1;
   const labelSize=Math.min(25,height*(inline?.15:.19)),size=Math.min(large?140:98,height*(inline?.30:.57)*weight);
-  type(m.value,x,y+size,size,ink,width,true);
+  // A fonte do card não tem o "º".
+  const ordinal=/^(\d+)º$/.exec(m.value);
+  if(ordinal){type(ordinal[1],x,y+size,size,ink,width,true);const w=ctx.measureText(ordinal[1]).width;type('º',x+w+4,y+size*.72,size*.55,ink,width);}
+  else type(m.value,x,y+size,size,ink,width,true);
   if(config.numbersOnly&&!inline)return;
   const labelY=y+size+labelSize*1.2;
   type(String(m.label).toUpperCase(),x,labelY,labelSize,muted,width);
@@ -605,9 +689,35 @@ async function createCard(p,period,story,parent,config){
   metric(m,x,y,colW-20,rowH);
   if(config.separators&&i%cols===0&&i+cols<rest.length)rect(60,y+rowH-3,960,1,darkPanel?'#ffffff28':'#10161c22');
  });
+ let hiddenRows=0;
+ if(table&&tableSpace>70){
+  const columns=table.columns.filter(([id])=>table.rows.some(x=>x[id]!=null)),y0=tableTop+6,head=30,room=tableSpace-head-10;
+  // Nunca corta entre a competição e a linha da final dela.
+  let rows=table.rows;const fits=Math.max(1,Math.floor(room/33));
+  if(rows.length>fits){let cut=fits;while(cut>1&&rows[cut]?.sub)cut--;hiddenRows=rows.slice(cut).filter(x=>!x.sub).length;rows=rows.slice(0,cut);}
+  const rh=Math.min(84,room/rows.length),right=1020,cw=Math.min(112,560/Math.max(1,columns.length)),nameW=960-cw*columns.length-12,big=rh>=46;
+  const cell=(value,x,y,size,color)=>{ctx.font='bold '+size+'px Arial, sans-serif';const w=Math.min(cw-10,ctx.measureText(value).width);type(value,x-w,y,size,color,cw-10);};
+  type(config.stageFinal?'COMPETIÇÃO · SÓ FINAIS':'COMPETIÇÃO',60,y0+20,17,muted,nameW);
+  columns.forEach(([,,label],i)=>cell(label,right-(columns.length-1-i)*cw,y0+20,17,muted));
+  const logoFor=new Map();for(const x of rows)if(!x.sub)logoFor.set(x,window.cffResolveTournamentLogo?.(x.event)||'');
+  const images=new Map(await Promise.all([...new Set(logoFor.values())].filter(Boolean).map(async src=>[src,await cardImage(src)])));
+  rows.forEach((x,i)=>{
+   const y=y0+head+i*rh,mid=y+rh/2,size=Math.round(Math.min(x.sub?22:27,rh*(x.sub?.42:.5)));
+   if(!x.sub)rect(60,y,960,1,darkPanel?'#ffffff30':'#10161c26');
+   const logoSize=Math.min(46,rh*.78),tx=60+logoSize+14,logo=x.sub?null:images.get(logoFor.get(x));
+   if(logo){const k=Math.min(logoSize/logo.naturalWidth,logoSize/logo.naturalHeight),w=logo.naturalWidth*k,hh=logo.naturalHeight*k;if(blendsIn(logo,darkPanel)){ctx.fillStyle=darkPanel?'#f2f0e7':'#10161c';ctx.beginPath();ctx.roundRect(56,mid-logoSize/2-4,logoSize+8,logoSize+8,8);ctx.fill();}ctx.drawImage(logo,60+(logoSize-w)/2,mid-hh/2,w,hh);}
+   const under=x.sub||!big?'':[x.team,x.note].filter(Boolean).join(' · ');
+   if(under){type(x.name,tx,mid-1,Math.min(24,size),ink,nameW-logoSize-14);type(under.toUpperCase(),tx,mid+19,15,muted,nameW-logoSize-14);}
+   else type(x.name,tx,mid+size*.35,Math.min(24,size),x.sub?muted:ink,nameW-logoSize-14);
+   columns.forEach(([id],c)=>{
+    const v=x[id],text=id==='place'?(v&&(big||!x.note)?v:x.sub?'':'—'):v==null?'—':id==='avg'?v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):id==='damage'&&config.compactDamage?compactDamage(v):number(v);
+    if(text)cell(text,right-(columns.length-1-c)*cw,mid+size*.35,size,x.sub?muted:ink);
+   });
+  });
+ }else if(table)hiddenRows=table.rows.filter(x=>!x.sub).length;
  if(footerItems.length){
-  type('CONQUISTAS E REGISTROS',60,gridBottom+23,20,ink,960);
-  caption(footerItems.join(config.footerGroup||config.legendFormat==='vertical'?'\n':' · '),60,gridBottom+31,960,footSpace-33);
+  type('CONQUISTAS E REGISTROS',60,footTop+23,20,ink,960);
+  caption(footerItems.join(config.footerGroup||config.legendFormat==='vertical'?'\n':' · '),60,footTop+31,960,footSpace-33);
  }
  if(config.footer)type(config.footer,60,footer-44,19,muted,960);
  // Branding is mandatory in every footer, with contrast and safe margins.
@@ -618,7 +728,7 @@ async function createCard(p,period,story,parent,config){
  else type(text,60,footer,22,muted,960);
  ctx.restore();
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('Não foi possível exportar.');
- return {blob,warning:layout.warning||truncated,truncated,filename:p.id+'-'+period.label.replace(/[^a-z0-9]+/gi,'-')+'-'+(config.format||(story?'story':'feed'))+'.png'};
+ return {blob,warning:layout.warning||truncated,truncated,hiddenRows,filename:p.id+'-'+period.label.replace(/[^a-z0-9]+/gi,'-')+'-'+(config.format||(story?'story':'feed'))+'.png'};
 }
 // Coalesce quick edits and discard stale asynchronous renders.
 function cardPreviewQueue(render,{delay=160,setTimer=setTimeout,clearTimer=clearTimeout}={}){
@@ -638,15 +748,16 @@ function share(parent,p,{standalone=false}={}){
  const textInput=(key,label,max,placeholder='')=>'<label>'+label+'<input data-card-'+key+' maxlength="'+max+'" placeholder="'+safe(placeholder)+'"></label>';
  const modeHtml='<div class="pi-card-mode" role="group" aria-label="Modo de edição"><button type="button" data-card-edit-mode="simple" aria-pressed="true">Simples</button><button type="button" data-card-edit-mode="advanced" aria-pressed="false">Avançado</button></div><small class="pi-card-mode-help" data-card-mode-help>Escolha o estilo e marque os dados que quer na arte.</small>';
  const configHtml=modeHtml+detail('Modelos', '<label>Modelo por objetivo'+select('preset',[['','Personalizado'],...Object.entries(CARD_PRESETS).map(([k,v])=>[k,v.label])])+'</label><button type="button" data-card-smart>Montar card automaticamente</button><label>Meus modelos<select data-card-model><option value="">Selecionar</option></select></label>'+textInput('model-name','Nome do modelo',45,'Ex.: Lendas da LBFF')+'<div class="pi-card-actions"><button type="button" data-card-save-model>Salvar modelo</button><button type="button" data-card-delete-model>Excluir</button></div><small>Os modelos ficam neste navegador e reaproveitam os dados automáticos de cada jogador.</small>',true)
- +detail('Informações','<label>Período<select data-card-period>'+cardPeriods(p).map(r=>'<option value="'+safe(r.label)+'">'+safe(r.label)+'</option>').join('')+'</select></label><label>Formato'+select('format',Object.entries(CARD_FORMATS).map(([k,f])=>[k,f.label]))+'</label><label>Nome no card<input data-card-name maxlength="60" value="'+safe(p.name)+'"></label>'+textInput('heading','Título da seção',50,'Automático')+textInput('subtitle','Subtítulo',70,'Ex.: Lenda do competitivo')+'<label>Período da carreira'+select('span-mode',[['none','Oculto'],['auto','Anos registrados'],['custom','Personalizado']])+'</label><label data-card-span-custom hidden>Período personalizado<input data-card-span maxlength="30"></label><label>Equipe'+select('team',[['auto','Equipe atual (se confirmada)'],['none','Sem equipe'],['period','Equipe da edição'],['custom','Personalizar']])+'</label><label data-card-team-custom hidden>Nome da equipe<input data-card-team-name maxlength="65"></label><small data-card-team-status></small>',true)
- +detail('Indicadores e conquistas','<p>Marque os indicadores que deseja incluir. Dados indisponíveis aparecem como —.</p><label>Legendas das conquistas'+select('legend-mode',[['none','Sem legendas'],['inline','Abaixo do indicador'],['footer','No rodapé']])+'</label><label class="pi-card-advanced">Organização das conquistas'+select('legend-format',[['vertical','Uma conquista por linha'],['compact','Separadas por ponto'],['text','Texto corrido'],['manual','Manual / texto original']])+'</label><label class="pi-card-advanced">Máximo de linhas'+select('legend-lines',[['auto','Automático (ajustar para caber)'],['1','1 linha'],['2','2 linhas'],['3','3 linhas'],['4','4 linhas']])+'</label>'+check('short-legend','Usar nomes curtos automaticamente')+check('footer-group','Agrupar legendas do rodapé por indicador')+'<small class="pi-card-advanced">Uma conquista por linha separa os títulos automaticamente. Use Enter para editar manualmente. Os valores não mudam.</small><div class="pi-card-metric-head pi-card-advanced"><span></span><span>Rótulo</span><span>Valor</span><span>Ordem</span></div><div data-card-metrics>'+fields+'</div>',true)
+ +detail('Informações','<label>Período<select data-card-period>'+cardPeriods(p).map(r=>'<option value="'+safe(r.label)+'">'+safe(r.label)+'</option>').join('')+'</select></label><label>Fases'+select('stage',[['all','Campeonato completo'],['final','Só finais (quando disponível)']])+'</label><small data-card-stage-note hidden></small><label>Formato'+select('format',Object.entries(CARD_FORMATS).map(([k,f])=>[k,f.label]))+'</label><label>Nome no card<input data-card-name maxlength="60" value="'+safe(p.name)+'"></label>'+textInput('heading','Título da seção',50,'Automático')+textInput('subtitle','Subtítulo',70,'Ex.: Lenda do competitivo')+'<label>Período da carreira'+select('span-mode',[['none','Oculto'],['auto','Anos registrados'],['custom','Personalizado']])+'</label><label data-card-span-custom hidden>Período personalizado<input data-card-span maxlength="30"></label><label>Equipe'+select('team',[['auto','Equipe atual (se confirmada)'],['none','Sem equipe'],['period','Equipe da edição'],['custom','Personalizar']])+'</label><label data-card-team-custom hidden>Nome da equipe<input data-card-team-name maxlength="65"></label><small data-card-team-status></small>',true)
+ +detail('Desempenho por competição',check('comp-table','Mostrar tabela por competição')+'<div class="pi-card-comp" data-card-comp-box hidden>'+check('comp-final','Mostrar também a linha da final')+'<fieldset><legend>Colunas</legend>'+COMP_COLUMNS.map(([id,label])=>check('col-'+id,label,id!=='assists')).join('')+'</fieldset><fieldset><legend>Competições</legend><div class="pi-card-scope-actions"><button type="button" data-card-comp-all>Todas</button><button type="button" data-card-comp-none>Limpar</button></div><div data-card-comp-list></div></fieldset></div>',true)
+ +detail('Indicadores e conquistas',check('compact-damage','Dano abreviado (312k)',true)+'<p>Marque os indicadores que deseja incluir. Dados indisponíveis aparecem como —.</p><label>Legendas das conquistas'+select('legend-mode',[['none','Sem legendas'],['inline','Abaixo do indicador'],['footer','No rodapé']])+'</label><label class="pi-card-advanced">Organização das conquistas'+select('legend-format',[['vertical','Uma conquista por linha'],['compact','Separadas por ponto'],['text','Texto corrido'],['manual','Manual / texto original']])+'</label><label class="pi-card-advanced">Máximo de linhas'+select('legend-lines',[['auto','Automático (ajustar para caber)'],['1','1 linha'],['2','2 linhas'],['3','3 linhas'],['4','4 linhas']])+'</label>'+check('short-legend','Usar nomes curtos automaticamente')+check('footer-group','Agrupar legendas do rodapé por indicador')+'<small class="pi-card-advanced">Uma conquista por linha separa os títulos automaticamente. Use Enter para editar manualmente. Os valores não mudam.</small><div class="pi-card-metric-head pi-card-advanced"><span></span><span>Rótulo</span><span>Valor</span><span>Ordem</span></div><div data-card-metrics>'+fields+'</div>',true)
  +detail('Foto','<label>Foto só para este card<input type="file" data-card-photo accept="image/png,image/jpeg,image/webp,image/avif"></label><button type="button" data-card-photo-reset>Usar foto do perfil</button>'+ '<label>Tamanho da foto'+select('photo-size',[['auto','Automático'],['large','Grande'],['medium','Média'],['small','Pequena'],['none','Sem foto']])+'</label><label>Posição da foto'+select('photo-position',[['auto','Automática'],['center','Centro'],['left','Esquerda'],['right','Direita']])+'</label>'+range('scale','Escala da foto (%)',50,200,100)+range('x','Posição horizontal',-70,70,0)+range('y','Posição vertical',-70,70,0)+range('fade','Degradê inferior (%)',0,100,100))
  +detail('Aparência','<label>Estilo visual'+select('style',Object.entries(CARD_STYLES).map(([k,v])=>[k,v.label]))+'</label><label>Fundo'+select('background-mode',[['gradient','Degradê diagonal'],['vertical','Degradê vertical'],['horizontal','Degradê horizontal'],['spotlight','Iluminação central'],['split','Duas cores em blocos'],['editorial','Recorte editorial'],['solid','Cor lisa']])+'</label><label class="pi-card-advanced">Imagem de fundo<input type="file" data-card-background-photo accept="image/png,image/jpeg,image/webp,image/avif"></label><button class="pi-card-advanced" type="button" data-card-background-reset>Remover imagem de fundo</button>'+range('background-dim','Escurecer imagem de fundo (%)',0,90,45)+'<label>Cor de destaque'+select('color-mode',[['auto','Automática'],['custom','Personalizar']])+'</label><input type="color" data-card-color value="#208aaa" aria-label="Cor de destaque" hidden><label>Segunda cor do fundo<input type="color" data-card-background value="#10161c"></label><label>Cor do painel<input type="color" data-card-paper value="#f2f0e7"></label>'+range('name-size','Tamanho do nickname',66,180,157)+check('watermark','Nickname em marca d’água',true)+check('crest-watermark','Escudo grande transparente')+check('team-logo','Escudo da equipe')+check('event-logo','Logo da competição')+'<label data-card-event-wrap hidden>Competição do escudo<select data-card-event><option value="">Selecionar</option>'+[...new Set(yearRows(p).map(r=>r.name))].map(n=>'<option value="'+safe(n)+'">'+safe(n)+'</option>').join('')+'</select></label>')
  +detail('Layout','<label>Colunas'+select('columns',[['0','Automático'],['1','1 coluna'],['2','2 colunas'],['3','3 colunas'],['4','4 colunas']])+'</label><label>Destaque principal<select data-card-highlight><option value="">Sem destaque</option>'+CARD_METRICS.map(([id,label])=>'<option value="'+id+'">'+safe(label)+'</option>').join('')+'</select></label><label>Segundo destaque<select data-card-highlight2><option value="">Sem destaque</option>'+CARD_METRICS.map(([id,label])=>'<option value="'+id+'">'+safe(label)+'</option>').join('')+'</select></label>'+check('numbers-only','Modo só números (sem rótulo quando não há legenda)')+check('separators','Mini divisórias entre linhas')+'<label>Rodapé'+select('footer-mode',[['normal','Normal'],['period','Recorte temporal'],['source','Fonte dos dados'],['minimal','Apenas endereço'],['center','Endereço centralizado'],['right','Endereço à direita'],['bar','Faixa de cor']])+'</label>'+textInput('footer','Rodapé personalizado',120,'Opcional')+'<small>O painel se ajusta à quantidade de indicadores. Prefira poucos destaques para preservar a foto.</small>');
  parent.insertAdjacentHTML('beforeend',section('Card do jogador','<div class="pi-controls pi-card-editor" data-edit-mode="simple">'+configHtml+'<button type="button" data-card-reset>Restaurar padrão</button><button type="button" data-card-preview>Ver prévia</button><button type="button" data-card-download disabled>Baixar PNG</button><button type="button" data-card-share hidden>Compartilhar</button></div><div class="pi-card-preview" hidden><img alt="Prévia do card do jogador"></div><p class="pi-card-status" role="status"></p>'));
  const panel=parent.lastElementChild;panel.id='player-card';const $=s=>panel.querySelector(s),get=k=>$('[data-card-'+k+']'),val=k=>get(k).value,on=k=>get(k).checked,period=get('period'),format=get('format'),preview=get('preview'),download=get('download'),shareButton=get('share'),box=$('.pi-card-preview'),image=box.querySelector('img'),status=$('[role=status]'),list=get('metrics'),teamMode=get('team');
- const settingKeys=['format','heading','team','color-mode','color','background','paper','scale','x','y','fade','name-size','watermark','team-logo','event-logo','columns','highlight','legend-mode','span-mode','subtitle','footer','event','style','legend-lines','legend-format','short-legend','footer-group','photo-size','photo-position','background-mode','crest-watermark','highlight2','numbers-only','separators','footer-mode','background-dim'];
- let result=null,url=null,photoURL=null,backgroundURL=null,extra={},extraKey='';let scopes={};
+ const settingKeys=['stage','comp-table','comp-final',...COMP_COLUMNS.map(([id])=>'col-'+id),'compact-damage','format','heading','team','color-mode','color','background','paper','scale','x','y','fade','name-size','watermark','team-logo','event-logo','columns','highlight','legend-mode','span-mode','subtitle','footer','event','style','legend-lines','legend-format','short-legend','footer-group','photo-size','photo-position','background-mode','crest-watermark','highlight2','numbers-only','separators','footer-mode','background-dim'];
+ let result=null,url=null,photoURL=null,backgroundURL=null,extra={},extraKey='';let scopes={},compPick=null;
  const actions=document.createElement('div');actions.className='pi-card-preview-actions';box.append(actions);actions.append(download,shareButton);
  const editor=panel.querySelector('.pi-card-editor'),modeHelp=get('mode-help');
  // Hide advanced controls without resetting their values, even when a model is loaded.
@@ -668,8 +779,17 @@ function share(parent,p,{standalone=false}={}){
  const checkedRows=()=>[...list.children].filter(row=>row.querySelector('input[type=checkbox]').checked);
  const activeIds=()=>checkedRows().map(row=>row.dataset.cardMetric);
  const autoSpan=()=>{const years=(selected().rows||[]).map(r=>r.year).filter(Number.isInteger);return years.length?(Math.min(...years)===Math.max(...years)?String(years[0]):Math.min(...years)+'–'+Math.max(...years)):''};
- const scopeKey=()=>JSON.stringify([selected().label,activeIds().sort().map(id=>[id,scopes[id]??null])]);
- const detailData=()=>cardMetricDetails(selected(),latestTitles,scopes,extraKey===scopeKey()?extra:{});
+ const scopeKey=()=>JSON.stringify([selected().label,val('stage'),activeIds().sort().map(id=>[id,scopes[id]??null])]);
+ const detailData=()=>{const data=cardStageDetails(selected(),latestTitles,scopes,extraKey===scopeKey()?extra:{},val('stage'));if(on('compact-damage'))for(const id of ['damage','finalDamage'])data.values[id]=compactDamage(data.values[id]);return data;};
+ const compOptions=()=>[...new Map(competitionRows(p,selected(),{stage:val('stage')}).map(r=>[r.key,r.name]))];
+ const compTable=()=>on('comp-table')?{columns:COMP_COLUMNS.filter(([id])=>on('col-'+id)),rows:competitionRows(p,selected(),{stage:val('stage'),withFinal:on('comp-final'),pick:compPick})}:null;
+ function refreshComp(){
+  const options=compOptions(),finals=finalRowsOf(selected().rows).length,note=get('stage-note'),target=get('comp-list'),key=JSON.stringify(options);
+  note.hidden=val('stage')!=='final';note.textContent=finals?finals+(finals===1?' final com números registrados':' finais com números registrados')+' neste período. Títulos e participações continuam do período inteiro.':'Este período ainda não tem números separados da final.';
+  get('comp-box').hidden=!on('comp-table');get('comp-final').disabled=val('stage')==='final'||!finals;
+  if(target.dataset.key!==key){target.dataset.key=key;target.innerHTML=options.length?options.map(([k,name])=>'<label class="pi-card-check"><input type="checkbox" data-card-comp-pick value="'+safe(k)+'"> '+safe(name)+'</label>').join(''):'<small>Sem números por competição neste período.</small>';}
+  for(const cb of target.querySelectorAll('[data-card-comp-pick]'))cb.checked=!compPick||compPick.includes(cb.value);
+ }
  const selectedScopeOptions=()=>cardScopeOptions(selected(),latestTitles);
  function refreshScope(row,options){
   const id=row.dataset.cardMetric,box=row.querySelector('[data-card-scope]'),toggle=row.querySelector('[data-card-scope-toggle]'),selection=scopes[id],picked=selection==null?options:options.filter(o=>selection.includes(o.key));
@@ -684,15 +804,15 @@ function share(parent,p,{standalone=false}={}){
   for(const cb of target.querySelectorAll('[data-card-edition]'))cb.checked=selection==null||selection.includes(cb.value);
  }
  async function loadCardExtras(choice,ids){
-  const result={all:await cardExtra(p,choice,ids.filter(id=>scopes[id]==null))};
-  await Promise.all(ids.filter(id=>scopes[id]!=null&&['bestDay','bestDrop','runnersUp','podiums','finals','teamPlacement','editionRankKills','editionRankMatches','editionRankAvg'].includes(id)).map(async id=>{const scoped=cardScopedPeriod(choice,latestTitles,scopes[id]);result[id]=await cardExtra(p,scoped.period,[id]);}));
+  const result={all:await cardExtra(p,choice,ids.filter(id=>scopes[id]==null),val('stage'))};
+  await Promise.all(ids.filter(id=>scopes[id]!=null&&['bestDay','bestDrop','bestMap','bestPlacement','runnersUp','podiums','finals','teamPlacement','editionRankKills','editionRankMatches','editionRankAvg'].includes(id)).map(async id=>{const scoped=cardScopedPeriod(choice,latestTitles,scopes[id]);result[id]=await cardExtra(p,scoped.period,[id],val('stage'));}));
   return result;
  }
  const automaticLegend=(id,original)=>formatCardLegend(id,original,{mode:val('legend-format'),short:on('short-legend')});
  function refresh(){
   const {values,legends}=detailData(),scopeOptions=selectedScopeOptions();
   for(const row of list.children){const id=row.dataset.cardMetric;refreshScope(row,scopeOptions);row.querySelector('[data-card-value]').placeholder=values[id]??'—';row.querySelector('[data-card-simple-value]').textContent=row.querySelector('[data-card-value]').value.trim()||values[id]||'—';row.querySelector('.pi-card-simple-name').textContent=row.querySelector('[data-card-label]').value.trim()||CARD_METRICS.find(x=>x[0]===id)[1];const original=legends[id]||'';row.querySelector('[data-card-legend]').placeholder=automaticLegend(id,original)||'Automática';row.querySelector('[data-card-legend-original]').textContent=original?'Original: '+original:'Sem legenda automática';row.querySelector('[data-card-legend-original]').title=original;row.querySelector('.pi-card-legend-row').hidden=!row.querySelector('input[type=checkbox]').checked;}
-  get('team-custom').hidden=teamMode.value!=='custom';get('color').hidden=val('color-mode')!=='custom';get('span-custom').hidden=val('span-mode')!=='custom';get('event-wrap').hidden=!on('event-logo');
+  refreshComp();get('team-custom').hidden=teamMode.value!=='custom';get('color').hidden=val('color-mode')!=='custom';get('span-custom').hidden=val('span-mode')!=='custom';get('event-wrap').hidden=!on('event-logo');
   get('team-status').textContent=team()?'Equipe no card: '+team():'O card ficará sem nome de equipe.';
   for(const out of panel.querySelectorAll('[data-card-output]'))out.value=val(out.dataset.cardOutput);
  }
@@ -704,14 +824,15 @@ function share(parent,p,{standalone=false}={}){
   try{
    await enrich(p);await window.CFF_LOAD_PLAYER_TITLES?.();if(!queue.current(token))return;syncCardPeriods();
    const choice=selected(),ids=activeIds(),key=scopeKey();
+   if(on('comp-table'))await loadTimeline().catch(()=>{});if(!queue.current(token))return;
    if(extraKey!==key){const nextExtra=await loadCardExtras(choice,ids);if(!queue.current(token))return;extra=nextExtra;extraKey=key;}
    refresh();
    const {values,legends,captions,partial}=detailData(),metrics=checkedRows().map(row=>{const id=row.dataset.cardMetric;return{id,label:row.querySelector('[data-card-label]').value.trim()||CARD_METRICS.find(x=>x[0]===id)[1],value:row.querySelector('[data-card-value]').value.trim()||values[id]||'—',weight:row.querySelector('[data-card-weight]').value,scope:captions[id]?'Recorte: '+captions[id]:'',legend:row.querySelector('[data-card-no-legend]').checked?'':formatCardLegend(id,legends[id],{mode:val('legend-format'),short:on('short-legend'),manual:row.querySelector('[data-card-legend]').value})}});
-   const next=await createCard(p,{...choice,partial:choice.partial||partial},format.value==='story',parent,{format:format.value,backgroundPhoto:backgroundURL,backgroundDim:val('background-dim'),name:val('name'),heading:val('heading'),team:team(),color:val('color-mode')==='custom'?val('color'):null,photo:photoURL,metrics,legendMode:val('legend-mode'),legendLines:val('legend-lines'),legendFormat:val('legend-format'),style:val('style'),photoSize:val('photo-size'),photoPosition:val('photo-position'),backgroundMode:val('background-mode'),crestWatermark:on('crest-watermark'),highlight2:val('highlight2'),numbersOnly:on('numbers-only'),separators:on('separators'),footerMode:val('footer-mode'),footerGroup:on('footer-group'),columns:val('columns'),highlight:val('highlight'),scale:val('scale'),x:val('x'),y:val('y'),fade:val('fade'),nameSize:val('name-size'),background:val('background'),paper:val('paper'),subtitle:val('subtitle'),careerSpan:val('span-mode')==='auto'?autoSpan():val('span-mode')==='custom'?val('span'):'',footer:val('footer'),watermark:on('watermark'),teamLogo:on('team-logo'),eventLogo:on('event-logo'),event:val('event')|| (choice.rows?.length===1?choice.rows[0].name:'')});
+   const next=await createCard(p,{...choice,partial:choice.partial||partial},format.value==='story',parent,{format:format.value,backgroundPhoto:backgroundURL,backgroundDim:val('background-dim'),name:val('name'),heading:val('heading'),team:team(),color:val('color-mode')==='custom'?val('color'):null,photo:photoURL,metrics,table:compTable(),stageFinal:val('stage')==='final',compactDamage:on('compact-damage'),legendMode:val('legend-mode'),legendLines:val('legend-lines'),legendFormat:val('legend-format'),style:val('style'),photoSize:val('photo-size'),photoPosition:val('photo-position'),backgroundMode:val('background-mode'),crestWatermark:on('crest-watermark'),highlight2:val('highlight2'),numbersOnly:on('numbers-only'),separators:on('separators'),footerMode:val('footer-mode'),footerGroup:on('footer-group'),columns:val('columns'),highlight:val('highlight'),scale:val('scale'),x:val('x'),y:val('y'),fade:val('fade'),nameSize:val('name-size'),background:val('background'),paper:val('paper'),subtitle:val('subtitle'),careerSpan:val('span-mode')==='auto'?autoSpan():val('span-mode')==='custom'?val('span'):'',footer:val('footer'),watermark:on('watermark'),teamLogo:on('team-logo'),eventLogo:on('event-logo'),event:val('event')|| (choice.rows?.length===1?choice.rows[0].name:'')});
    if(!queue.current(token))return;const nextURL=URL.createObjectURL(next.blob);
    try{const decoded=new Image();decoded.src=nextURL;await decoded.decode();if(!queue.current(token)){URL.revokeObjectURL(nextURL);return;}}catch(error){URL.revokeObjectURL(nextURL);throw error;}
    const previousURL=url;url=nextURL;image.src=url;box.hidden=false;result=next;if(previousURL)URL.revokeObjectURL(previousURL);
-   download.disabled=false;shareButton.disabled=false;try{shareButton.hidden=!navigator.canShare?.({files:[new File([next.blob],next.filename,{type:'image/png'})]});}catch{}status.textContent=next.truncated?'Prévia pronta. Uma legenda não coube: escolha quebra automática, menos colunas ou rodapé.':next.warning?'Prévia pronta. Layout denso: considere reduzir os indicadores.':'Prévia pronta.';
+   download.disabled=false;shareButton.disabled=false;try{shareButton.hidden=!navigator.canShare?.({files:[new File([next.blob],next.filename,{type:'image/png'})]});}catch{}status.textContent=val('stage')==='final'&&!finalRowsOf(choice.rows).length?'Este período ainda não tem números separados da final. Escolha outro período ou o campeonato completo.':next.hiddenRows?'Prévia pronta. '+(next.hiddenRows===1?'1 competição não coube':next.hiddenRows+' competições não couberam')+': use o formato Story, desmarque competições ou reduza os indicadores.':next.truncated?'Prévia pronta. Uma legenda não coube: escolha quebra automática, menos colunas ou rodapé.':next.warning?'Prévia pronta. Layout denso: considere reduzir os indicadores.':'Prévia pronta.';
   }catch(e){if(queue.current(token))status.textContent='Não foi possível atualizar a prévia. '+(e.message||'Tente novamente.')+(url?' A imagem anterior foi mantida.':'');}finally{if(queue.current(token))box.setAttribute('aria-busy','false');}
  }
  function dirty(){if(panel.open)schedule();else refresh();}
@@ -719,11 +840,14 @@ function share(parent,p,{standalone=false}={}){
  function capture(){return {settings:Object.fromEntries(settingKeys.map(k=>[k,get(k).type==='checkbox'?on(k):val(k)])),metrics:[...list.children].map(row=>({id:row.dataset.cardMetric,checked:row.querySelector('input[type=checkbox]').checked,label:row.querySelector('[data-card-label]').value,weight:row.querySelector('[data-card-weight]').value,hideLegend:row.querySelector('[data-card-no-legend]').checked}))};}
  function applyModel(m){
   for(const k of settingKeys){const v=m.settings[k]??defaults.settings[k],el=get(k);if(v===undefined)continue;if(el.type==='checkbox')el.checked=!!v;else{el.value=v;if(el.tagName==='SELECT'&&el.selectedIndex<0)el.value=defaults.settings[k];}}
-  scopes={};list.innerHTML=fields;for(const item of m.metrics){const row=[...list.children].find(r=>r.dataset.cardMetric===item.id);if(!row)continue;row.querySelector('input[type=checkbox]').checked=!!item.checked;row.querySelector('[data-card-label]').value=String(item.label||CARD_METRICS.find(x=>x[0]===item.id)[1]).slice(0,45);row.querySelector('[data-card-no-legend]').checked=!!item.hideLegend;row.querySelector('[data-card-weight]').value=['normal','large','small'].includes(item.weight)?item.weight:'normal';list.append(row);}
+  scopes={};compPick=null;list.innerHTML=fields;for(const item of m.metrics){const row=[...list.children].find(r=>r.dataset.cardMetric===item.id);if(!row)continue;row.querySelector('input[type=checkbox]').checked=!!item.checked;row.querySelector('[data-card-label]').value=String(item.label||CARD_METRICS.find(x=>x[0]===item.id)[1]).slice(0,45);row.querySelector('[data-card-no-legend]').checked=!!item.hideLegend;row.querySelector('[data-card-weight]').value=['normal','large','small'].includes(item.weight)?item.weight:'normal';list.append(row);}
   if(val('team')==='custom')get('team').value='auto';if(val('span-mode')==='custom')get('span-mode').value='auto';get('name').value=p.name;get('span').value='';get('team-name').value='';dirty();
  }
  const defaults=capture();
- get('preset').onchange=()=>{const model=CARD_PRESETS[val('preset')];if(!model)return;const settings={...defaults.settings,format:val('format'),style:model.style||'classic','legend-mode':model.legend||'none',highlight:model.highlight||'',...model.settings},ordered=[...model.ids,...CARD_METRICS.map(x=>x[0]).filter(id=>!model.ids.includes(id))];applyModel({settings,metrics:ordered.map(id=>({id,checked:model.ids.includes(id),label:CARD_METRICS.find(x=>x[0]===id)[1]}))});};
+ get('preset').onchange=()=>{const model=CARD_PRESETS[val('preset')];if(!model)return;
+  // A carreira inteira não cabe bem na tabela: o modelo começa pela temporada mais recente.
+  if(model.settings?.['comp-table']&&period.value==='Carreira'){const latest=cardPeriods(p).find(r=>r.year&&(model.settings.stage!=='final'||finalRowsOf(r.rows).length));if(latest)period.value=latest.label;}
+  const settings={...defaults.settings,format:val('format'),style:model.style||'classic','legend-mode':model.legend||'none',highlight:model.highlight||'',...model.settings},ordered=[...model.ids,...CARD_METRICS.map(x=>x[0]).filter(id=>!model.ids.includes(id))];applyModel({settings,metrics:ordered.map(id=>({id,checked:model.ids.includes(id),label:CARD_METRICS.find(x=>x[0]===id)[1]}))});};
  get('smart').onclick=async()=>{await window.CFF_LOAD_PLAYER_TITLES?.();const {values}=detailData();const key=Number(values.worldWins)>0||Number(values.collective)>=2?'trophies':Number(values.worlds)>0?'history':Number(values.kills?.replace(/\./g,''))>=1000?'record':'stats';get('preset').value=key;get('preset').onchange();};
  get('model').onchange=()=>{if(val('model')==='')return;const model=cardModels()[Number(val('model'))];if(model){get('model-name').value=model.name;get('preset').value='';applyModel(model);}};
  get('save-model').onclick=()=>{const name=val('model-name').trim();if(!name){status.textContent='Informe o nome do modelo.';return;}try{const all=cardModels().filter(m=>m.name!==name);all.unshift({name,...capture()});localStorage.setItem(CARD_MODEL_KEY,JSON.stringify(all.slice(0,20)));modelsUI();get('model').value='0';status.textContent='Modelo salvo neste navegador.';}catch{status.textContent='Não foi possível salvar o modelo no navegador.';}};
@@ -731,6 +855,8 @@ function share(parent,p,{standalone=false}={}){
  panel.addEventListener('input',e=>{if(e.target.matches('textarea,input:not([type=file]):not([type=checkbox])')&&!e.target.matches('[data-card-model-name]'))dirty()});
  panel.addEventListener('change',e=>{
   if(e.target.matches('[data-card-edition]')){const row=e.target.closest('[data-card-metric]'),id=row.dataset.cardMetric,options=selectedScopeOptions(),chosen=[...row.querySelectorAll('[data-card-edition]:checked')].map(c=>c.value);scopes[id]=chosen.length===options.length?null:chosen;dirty();return;}
+  if(e.target.matches('[data-card-comp-pick]')){const all=[...panel.querySelectorAll('[data-card-comp-pick]')],chosen=all.filter(c=>c.checked).map(c=>c.value);compPick=chosen.length===all.length?null:chosen;}
+  if(e.target===period||e.target===get('stage')){compPick=null;}
   if(e.target===period){scopes={};}
   if(e.target===teamMode&&teamMode.value==='custom')setMode('advanced');if(e.target.matches('select,input[type=checkbox]')&&!e.target.matches('[data-card-preset],[data-card-model]'))dirty()});
  list.addEventListener('click',e=>{const row=e.target.closest('[data-card-metric]');if(!row)return;
@@ -748,6 +874,7 @@ function share(parent,p,{standalone=false}={}){
  get('photo').onchange=e=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=e.target.files[0]?URL.createObjectURL(e.target.files[0]):null;dirty()};
  get('photo-reset').onclick=()=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;get('photo').value='';dirty()};
  get('reset').onclick=()=>{get('preset').value='';get('model').value='';applyModel(defaults);period.value='Carreira';if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;get('photo').value='';if(backgroundURL)URL.revokeObjectURL(backgroundURL);backgroundURL=null;get('background-photo').value='';dirty()};
+ get('comp-all').onclick=()=>{compPick=null;dirty()};get('comp-none').onclick=()=>{compPick=[];dirty()};
  preview.onclick=()=>schedule(true);
  download.onclick=()=>{if(!result||!url)return;const a=document.createElement('a');a.href=url;a.download=result.filename;a.click()};
  shareButton.onclick=async()=>{if(!result)return;try{await navigator.share({files:[new File([result.blob],result.filename,{type:'image/png'})],title:p.name+' · Central Free Fire'});}catch(e){if(e.name!=='AbortError')status.textContent='Não foi possível compartilhar. Use Baixar PNG.';}};
@@ -789,7 +916,7 @@ function mount(parent,p,teamHref){
  analysisPanel(parent,p);comparison(parent,p);share(parent,p);profileNavigation(parent);
 }
 function mountCard(parent,p,teamHref){cover(parent,p);career=null;latestTitles=[];active={parent,p,teamHref};return share(parent,p,{standalone:true});}
-window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardTeamNames,recordedCareerTeams,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,buildCardRanks,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(placementKey(edition,team)),label:placementLabels.get(edition)?.get(placementKey(edition,team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setAmateurs(rows){amateurs=rows;updateTimeline()},setCareer(person){
+window.CFF_PROFILE_INSIGHTS={mount,mountCard,analyze,registerTimelineResults,timelinePlacement,timelineTable,confirmedCardTeam,cardValues,cardDetails,cardTeamNames,recordedCareerTeams,cardLayout,cardDimensions,cardScopeOptions,cardScopedPeriod,cardMetricDetails,cardStageDetails,cardFinalPeriod,competitionRows,compactDamage,buildCardRanks,shortCardLegend,formatCardLegend,cardLegendLines,fitCardLegend,cardPreviewQueue,placementFor:(edition,team)=>({position:placements.get(edition)?.get(placementKey(edition,team)),label:placementLabels.get(edition)?.get(placementKey(edition,team)),logo:timelineLogos.get(clubKey(team))}),setTitles(rows){latestTitles=rows;updateTimeline();active?.refreshCard?.()},setAmateurs(rows){amateurs=rows;updateTimeline()},setCareer(person){
  if(!active||career===person)return;
  career=person;updateTimeline();active.refreshCard?.();
 }};

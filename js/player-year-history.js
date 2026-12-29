@@ -158,5 +158,5 @@
    next.querySelector('[data-year-stage="'+stage+'"]')?.focus({preventScroll:true});
   });
  }
- window.CFF_PLAYER_YEAR_HISTORY=Object.freeze({collect,content,markup,attach,yearFor});
+ window.CFF_PLAYER_YEAR_HISTORY=Object.freeze({collect,loadFirstSplit,content,markup,attach,yearFor});
 })();
