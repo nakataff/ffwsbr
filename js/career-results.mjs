@@ -52,7 +52,7 @@ export function coachSummary(records){
 }
 function resultLabel(record){
  const stages=record.event?.stages||[],stage=finalStage(record)||stages.at(-1);
- if(!stage)return 'Resultado ainda não cadastrado';
+ if(!stage)return record.competition.result||'Resultado ainda não cadastrado';
  if(stage.champion&&stage.finished)return 'Campeão · '+stage.label;
  return (stage.position?stage.position+'º · ':'')+stage.label+(stage.finished?'':' · Parcial');
 }

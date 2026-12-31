@@ -18,6 +18,21 @@
       "linkLabel": "Ver a Série B da LBFF 8"
     },
     {
+      "id": "2026-12-31-abas-jogador-coach",
+      "date": "2026-12-31",
+      "category": "Jogadores",
+      "kind": "feature",
+      "title": "Carreiras de jogador e coach em abas separadas",
+      "summary": "Quem jogou e depois foi para a comissão técnica, ou o contrário, agora tem uma aba para cada função no perfil.",
+      "items": [
+        "O perfil abre na função mais recente.",
+        "Abates e quedas ficam na aba de jogador. Títulos, passagens e resultados aparecem na função em que aconteceram.",
+        "O perfil do LUUUKING passou a mostrar também os números dele como jogador."
+      ],
+      "url": "/jogador.html?id=azay",
+      "linkLabel": "Ver um exemplo"
+    },
+    {
       "id": "2026-12-31-will-separado",
       "date": "2026-12-31",
       "category": "Jogadores",
