@@ -10,3 +10,6 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--bg
 @media(max-width:1000px) and (min-width:769px){.mercado-card{grid-template-columns:56px 88px minmax(120px,1fr) minmax(160px,auto) 60px;padding:12px;gap:8px}.mercado-club{width:70px}.mercado-club-name{max-width:70px}.mercado-card-name{font-size:.9rem}.mercado-status-label{font-size:.64rem}}
 @media(max-width:760px){.mercado-page{padding:22px 12px 90px}.mercado-filter-chip{font-size:.68rem;padding:8px 11px}.mercado-header{padding-bottom:18px}.mercado-subtitle{font-size:.77rem;line-height:1.6}.filters label{font-size:.8rem}.filters select{width:100%}.mercado-card-info{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.mercado-card,.mercado-filter-chip,.vote-btn{transition:none}.mercado-card:hover{transform:none}}
+
+/* A lista já nasce alta: quando os cards chegam, o que vem abaixo não pula. */
+.mercado-list:not(:has(.mercado-card)):not(:has(#mercado-filter-empty)){min-height:90vh}

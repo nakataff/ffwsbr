@@ -163,3 +163,6 @@
 .trx .trx-hero,.trx .trx-section.trx-feature{border-left-color:#2a374b}
 .trx .pan-record-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 @media(max-width:760px){.trx .pan-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Alturas guardadas até os dados chegarem, para nada pular. */
+.trx-nav-groups:empty{min-height:45px}.trx-nav-subtabs:empty{min-height:46px}.trx-filters>div:empty{min-height:62px}.rx-hero-links:not(:has(>:not([hidden]))){min-height:31px}.rx-hero-score:empty{min-height:85px}
+@media(max-width:600px){.trx-hero:has(>.rx-hero-score:empty)>div:not(.rx-hero-score){flex:1 1 200px;min-width:0}.trx-hero:has(>.rx-hero-score:empty) h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}

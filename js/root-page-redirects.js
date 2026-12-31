@@ -23,5 +23,10 @@
     if(url)location.replace(url);
   }
   redirect();
+  // Aba aberta direto pelo endereço: o CSS já guarda o lugar do botão Voltar e da trilha.
+  if(/^\/(?:index\.html)?$/.test(location.pathname)&&/^#(?:ffws-br-s2|ffws-global-2026)-/.test(location.hash)){
+    const root=document.documentElement;root.dataset.cffSecao='';
+    setTimeout(()=>root.removeAttribute('data-cff-secao'),8000); // se a aba não abrir, a home volta a aparecer
+  }
   window.addEventListener('hashchange',redirect);
 })();

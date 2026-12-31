@@ -8,6 +8,8 @@ if(isChatPageAllowed()&&document.documentElement.dataset.cffChat!=='off'&&docume
 function mountChat(){
  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/global-chat.css?v='+VERSION;document.head.append(css);
  const host=document.createElement('div');host.id='cff-global-chat';
+ // Sem o estilo, o botão aparecia solto no fim da página e pulava para o lugar.
+ host.style.visibility='hidden';css.onload=css.onerror=()=>{host.style.visibility='';};
  host.innerHTML=`<button type="button" class="cff-chat-launch" aria-label="Abrir chat global" aria-expanded="false" aria-controls="cff-chat-panel">${icon}<span>Chat global</span></button>
  <section id="cff-chat-panel" class="cff-chat-panel" role="dialog" aria-modal="false" aria-labelledby="cff-chat-title" hidden>
  <header class="cff-chat-head"><div class="cff-chat-brand">${icon}<div><small>COMUNIDADE CENTRAL</small><h2 id="cff-chat-title">Chat global</h2></div></div><div class="cff-chat-head-tools"><button type="button" data-chat-personalize aria-label="Personalizar meu chat" title="Minha aparência">⚙</button><button type="button" class="cff-chat-close" aria-label="Fechar chat">×</button></div></header>
