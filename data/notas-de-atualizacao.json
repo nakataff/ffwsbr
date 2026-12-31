@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+      "id": "2026-12-31-serie-b-nos-perfis",
+      "date": "2026-12-31",
+      "category": "Jogadores",
+      "kind": "feature",
+      "title": "Série B aparece no perfil dos jogadores",
+      "summary": "Quem jogou a Série B da LBFF de 2020 agora tem a campanha, o título e o MVP no perfil.",
+      "items": [
+        "A tabela Carreira mostra a colocação da equipe ou a fase em que ela parou.",
+        "Título e MVP aparecem como LBFF Série B, separados da LBFF principal.",
+        "Abates e quedas ficam vazios, porque a fonte não informa os números de cada jogador."
+      ],
+      "url": "/jogador.html?id=azay",
+      "linkLabel": "Ver um exemplo"
+    },
+    {
       "id": "2026-12-31-lbff-serie-b-2020-perfis",
       "date": "2026-12-31",
       "category": "Campeonatos",

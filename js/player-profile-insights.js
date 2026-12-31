@@ -169,7 +169,7 @@ async function loadTimeline(){
 function leagueOrder(name){
  const lbff=name?.match(/^LBFF\s*(\d+)/i);
  if(lbff)return ({1:2020.08,2:2020.32,3:2020.76,4:2021.20,5:2021.55,6:2021.77,7:2022.28,8:2022.77,9:2023.60})[Number(lbff[1])]||0;
- const historical={'FFWS 2019':2019.87,'FFWS 2021 Singapura':2021.41,'FFWS 2022 Sentosa':2022.39,'Copa FF 2022':2022.50,'FFWS 2022 Bangkok':2022.90,'FFWS 2023':2023.90,'FFWS Global Finals 2024':2024.90,'FFWS Global Finals 2025':2025.87,'FFWS Global Finals 2026':2026.90};if(historical[name])return historical[name];
+ const historical={'LBFF Série B 2020':2020.80,'FFWS 2019':2019.87,'FFWS 2021 Singapura':2021.41,'FFWS 2022 Sentosa':2022.39,'Copa FF 2022':2022.50,'FFWS 2022 Bangkok':2022.90,'FFWS 2023':2023.90,'FFWS Global Finals 2024':2024.90,'FFWS Global Finals 2025':2025.87,'FFWS Global Finals 2026':2026.90};if(historical[name])return historical[name];
  const wb=name?.match(/^WB\s*(20\d\d).*?[FS]\s*(\d+)/i);
  if(wb)return Number(wb[1])+Number(wb[2])/10;const laff=name?.match(/^LAFF\s*(20\d\d).*?S\s*(\d+)/i);if(laff)return Number(laff[1])+Number(laff[2])/10+.05;const y=name?.match(/20\d\d/);return y?Number(y[0])+.12:0;
 }
@@ -196,7 +196,8 @@ function careerPlacement(p,row){
  const known=timelinePlacement(row),world=p.global2026?.result;
  if(known.position){const note=known.label.replace(/^ lugar/,'').replace(/[()]/g,'').trim();return {place:known.position+'º',note:note==='na final'?'':note.replace(/^na /,'')};}
  if(/Global Finals 2026/.test(row.name)&&world){const stage={lastChance:'repescagem',classificatoria:'fase 1',segundaFase:'fase 2'}[world.stage];return world.champion?{place:'1º'}:world.position?{place:world.position+'º',note:world.stage==='final'?'':stage||''}:{place:'—',note:world.label};}
- return {place:'—'};
+ const stopped=String(row.result||'').match(/^Parou na (Fase \d)$/);
+ return stopped?{place:'—',note:stopped[1].toLowerCase()}:{place:'—'};
 }
 /* Amadores entram na mesma tabela; sem campeonato oficial, a lista já abre completa. */
 let amateurs=[],amateurScope='';
@@ -395,7 +396,7 @@ function recordedCareerTeams(p,person){
 function cardPeriods(p,person=career){
  const rows=yearRows(p),years=[...new Set(rows.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a);
  const aggregate=(label,selected)=>{const sum=k=>selected.some(r=>r[k]!=null)?selected.reduce((n,r)=>n+(r[k]??0),0):null;const pairs=selected.filter(r=>Number.isFinite(r.kills)&&r.matches>0);return {label,rows:selected,kills:sum('kills'),matches:sum('matches'),damage:sum('damage'),assists:sum('assists'),avg:pairs.length?pairs.reduce((n,r)=>n+r.kills,0)/pairs.reduce((n,r)=>n+r.matches,0):null,partial:selected.some(r=>r.kills==null||r.matches==null)}};
- return [{...(rows.length?aggregate('Carreira',rows):{label:'Carreira',rows:[],...p.allTime}),teamHistory:recordedCareerTeams(p,person)},...years.map((y,i)=>{const now=aggregate('Temporada '+y,rows.filter(r=>r.year===y)),before=years.slice(i+1).map(v=>({year:v,avg:cardTotals(rows.filter(r=>r.year===v)).avg})).find(v=>v.avg!=null);return {...now,year:y,previous:before||null};}),...rows.map(r=>({...aggregate(r.name,[r]),team:r.team})),...[['LBFF (todas as edições)',rows.filter(r=>/^LBFF\b/i.test(r.name))],['WB (todos os splits)',rows.filter(r=>/^WB\b|^FFWS Brasil\b|^FFWS BR\b/i.test(r.name))],['LBFF + WB (carreira nacional)',rows.filter(r=>/^LBFF\b|^WB\b|^FFWS Brasil\b|^FFWS BR\b/i.test(r.name))]].filter(([,r])=>r.length).map(([label,r])=>aggregate(label,r))];
+ return [{...(rows.length?aggregate('Carreira',rows):{label:'Carreira',rows:[],...p.allTime}),teamHistory:recordedCareerTeams(p,person)},...years.map((y,i)=>{const now=aggregate('Temporada '+y,rows.filter(r=>r.year===y)),before=years.slice(i+1).map(v=>({year:v,avg:cardTotals(rows.filter(r=>r.year===v)).avg})).find(v=>v.avg!=null);return {...now,year:y,previous:before||null};}),...rows.map(r=>({...aggregate(r.name,[r]),team:r.team})),...[['LBFF (todas as edições)',rows.filter(r=>/^LBFF\b(?! S[eé]rie B)/i.test(r.name))],['WB (todos os splits)',rows.filter(r=>/^WB\b|^FFWS Brasil\b|^FFWS BR\b/i.test(r.name))],['LBFF + WB (carreira nacional)',rows.filter(r=>/^LBFF\b(?! S[eé]rie B)|^WB\b|^FFWS Brasil\b|^FFWS BR\b/i.test(r.name))]].filter(([,r])=>r.length).map(([label,r])=>aggregate(label,r))];
 }
 function cardDetails(period,titles=[],extra={}){
  const rows=period.rows||[],keys=new Set(rows.map(r=>cardScopeKey(r.name))),year=period.label.match(/^Temporada (\d{4})$/)?.[1];

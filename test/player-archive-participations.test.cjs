@@ -44,3 +44,13 @@ test('TATU13 retains seven national editions alongside LAFF without duplicate to
 test('profile team count combines registered player tenures with known competition teams, not staff roles',()=>{const window={};vm.runInNewContext(fs.readFileSync('js/player-profile-insights.js','utf8'),{window});const api=window.CFF_PROFILE_INSIGHTS,p=read('player-data/basic/laff-2026-s1.json').players.tatu13,history=api.recordedCareerTeams(p,{tenures:[{role:'coach',teamName:'Staff only'},{role:'player',teamName:'TEAM SOLID'}]});const rows=[{name:'LAFF 2026 S1',team:'XLD GAMING'}];const d=api.cardDetails({label:'Carreira',rows,teamHistory:history});assert.equal(d.values.teams,'7');assert(!d.legends.teams.includes('Staff only'));assert.equal(api.cardDetails({label:'LBFF 5',rows:[{name:'LBFF 5',team:''}],teamHistory:history}).values.teams,'—');});
 
 test('player card edition ranks use the complete national archive and do not attach ambiguous aliases',()=>{const window={};vm.runInNewContext(fs.readFileSync('js/player-profile-insights.js','utf8'),{window});const api=window.CFF_PROFILE_INSIGHTS,base=read('lbffData.json'),idx=read('player-data/aliases.json'),current=read('ffws-br-2026-s2/hall-player-stats.json');const ranks=api.buildCardRanks({id:'tatu13',name:'TATU13'},base,current,idx,'LBFF 8');assert.equal(ranks.kills,12);assert.equal(api.buildCardRanks({id:'tatu13',name:'TATU13'},base,current,idx,'LAFF 2026 S1'),null);const ambiguous={players:[{id:'a',name:'X',aliases:['X7']},{id:'b',name:'Y',aliases:['X7']}]};assert.equal(api.buildCardRanks({id:'a',name:'X'},{X7:{'LBFF 5':{k:20,q:4}}},{players:{}},ambiguous,'LBFF 5'),null);});
+
+test('Série B results and titles reach only the confirmed players, apart from the main LBFF',()=>{
+ const archive=read('player-data/archive-participations.json').players,titles=read('player-data/titles-local.json'),d=read('novos-torneios/lbff-serie-b-2020.json');
+ const linked=d.teams.items.flatMap(t=>t.p).map(p=>p.personId).filter(id=>id&&!id.startsWith('staff-')).sort();
+ assert.deepEqual(Object.keys(archive).filter(id=>archive[id].some(r=>r.eventId===d.id)).sort(),linked);
+ const row=id=>archive[id].find(r=>r.eventId===d.id);
+ assert.equal(row('azay').result,'1º lugar da equipe');assert.equal(row('marreta').result,'Parou na Fase 2');assert(linked.every(id=>row(id).kills===null));
+ assert(titles.collective.find(x=>x.event===d.name).playerIds.includes('azay'));assert.equal(titles.individual.find(x=>x.event===d.name).playerId,'caue');
+ const P=require('../js/perfil-competicoes.js');assert.equal(P.eventName(d.name),d.name);assert.equal(P.eventHref(d.name),'/lbff-serie-b-2020/');assert.equal(P.tier(d.name),'B-Tier');assert.equal(P.eventId('LBFF 4'),'lbff-4');
+});
