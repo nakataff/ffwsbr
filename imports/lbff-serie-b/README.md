@@ -26,6 +26,19 @@ Código das páginas da Liquipedia Free Fire (CC BY-SA 3.0) enviado pelo adminis
 - O Mitomvp da Civil é o MitoMVP10 (INTZ), confirmado pelo administrador.
 - Técnicos ligados ganham `role` em `archive-participations.json`; sem `role`, a pessoa foi jogadora.
 
+### Respostas do administrador (31/12/2026)
+
+- **Confirmadas:** HAK (Sintonia como "Éo H4K", Cruzeiro, DT Gamers, ORN e Invictus); STARK7/STARK10 (SEVEN TV); Trap7 e XTRAP7;
+  México (W7M, Jaguares, Team One, Tropicaos); Araujo da Alt, da Mansão Rei e da Civil; IsackSR; DRK10; SÓPAPAI e PORCÃO (Stars Horizon);
+  CORUJA e LopesXL (Imortal Force); MITOmvp do Flamengo MDL.
+- **Ele acha que sim, e foram ligadas:** Legit; RAUL, BRABO e BUENO da NewX; Brenin7 (Amazon e Intense); ARRUDA (Xisde e FURIA).
+- O PUTSGRILO do Flamengo (LBFF 6) é coach/analista, embora inscrito como jogador.
+- A Civis e a Tropa das Séries B são as equipes que já existem no site.
+- O WILL da Golpistas na LAFF 2025 S1 é o Will da LOUD (`personId` em `laff-2025-s1-finals.json`).
+- **Não ligar:** WILL777 (Medellín), STARK (Jaguars) e o Nickz7 da ORN e da E1. O NICKZ da LOUD e o Nickz7 da Mia Corp são pessoas diferentes.
+- **Não perguntadas, seguem sem ligação:** HakSete (E1), Brabo (Bonde), PORCAO7 (Verum), ARAÚJOrj (Flamengo MDL) e Brenin7 (Ninjas e Konoha).
+- HAK aparece em dois elencos da LBFF 7 e Araujo em dois da LBFF 6. O perfil mostra só o primeiro da fonte.
+
 ## Identidades respondidas pelo administrador (30/12/2026)
 
 Confirmadas: as que estão em `people` no manifesto. Valem para esta edição; nas próximas, confira o time antes de repetir.

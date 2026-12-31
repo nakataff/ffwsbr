@@ -2,7 +2,7 @@
 // Explicit roster IDs first; fallback only to unique Brazilian nickname + matching recorded team.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-function build(aliases,passagens,teamAliases,archives,staffIds=[]){
+function build(aliases,passagens,teamAliases,archives,staffIds=[],laff=null){
  const key=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ø/g,'o').replace(/[^a-z0-9]/g,'');
  const club=new Map();for(const [name,list] of Object.entries(teamAliases))for(const v of [name,...list])club.set(key(v),key(name));
  const ck=s=>club.get(key(s))||key(s);
@@ -33,9 +33,15 @@ function build(aliases,passagens,teamAliases,archives,staffIds=[]){
    }
   }
  }
+ // LAFF 2025 S1: só entra quem tem `personId` confirmado na planilha da edição.
+ const groups=[...laff?.stages?.groups?.teams||[]].sort((a,b)=>b.points-a.points);
+ for(const p of (laff?.players||[]).filter(p=>p.personId&&ids.has(p.personId))){
+  const rank=groups.findIndex(t=>ck(t.team)===ck(p.team))+1,final=(laff.teams||[]).findIndex(t=>ck(t.team)===ck(p.team))+1;
+  (out.players[p.personId]||(out.players[p.personId]=[])).push({eventId:'laff-2025-s1',edition:laff.competition,year:2025,team:p.team,...(final||rank?{result:(final||rank)+'º lugar da equipe'}:{}),status:'Elenco registrado',kills:p.kills,matches:p.matches,damage:null,assists:null});
+ }
  return out;
 }
 const archives=fs.readdirSync(path.join(root,'novos-torneios')).filter(n=>/^(ffws-|copa-ff-|lbff-serie-b-|lbff-acesso-).*\.json$/.test(n)&&n!=='copa-ff-2026.json').sort().map(n=>read('novos-torneios/'+n));
-const data=build(read('player-data/aliases.json'),read('player-data/passagens.json'),read('team-aliases.json'),archives,read('functions/career-staff-history.json').people.map(p=>p.id));
+const data=build(read('player-data/aliases.json'),read('player-data/passagens.json'),read('team-aliases.json'),archives,read('functions/career-staff-history.json').people.map(p=>p.id),read('laff-2025-s1-finals.json'));
 const output=JSON.stringify(data)+'\n',target=path.join(root,'player-data/archive-participations.json');
 if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==output)throw Error('Regenerate archive participations');}else fs.writeFileSync(target,output);

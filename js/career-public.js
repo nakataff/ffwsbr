@@ -127,7 +127,7 @@ export function withArchiveRows(p,rows=[]){
 }
 /* The career page has no player profile behind it, so it reads the archived editions itself. */
 async function loadArchive(){
- try{const response=await fetch('/player-data/archive-participations.json?v=20261231-series-b2',{signal:AbortSignal.timeout(6000)});return response.ok?(await response.json()).players||{}:{};}catch{return {};}
+ try{const response=await fetch('/player-data/archive-participations.json?v=20261231-series-b3',{signal:AbortSignal.timeout(6000)});return response.ok?(await response.json()).players||{}:{};}catch{return {};}
 }
 function careerPageRows(p,rows=[]){
  // Athletes already registered centrally keep that history; the statistics page lists the rest.
