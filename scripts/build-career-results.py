@@ -229,6 +229,26 @@ def build():
                 assert not stage.get('champion') or stage.get('isFinal') and stage['finished']
             entry['players']=team.get('players',[]);entry['staff']=team.get('staff',[])
 
+    # Old LBFF/WB tables have no team kills. The player ranking gives the total, but only when the
+    # registered appearances fill all four places in every match of that team's campaign.
+    def player_kills(cid, rows):
+        found=collections.defaultdict(lambda:[0,0])
+        for team,kills,matches in rows:
+            if team and key(team) in names:found[tid(team)][0]+=kills;found[tid(team)][1]+=matches
+        full=collections.Counter(m//4 for _,m in found.values() if m%4==0)
+        known=sorted(n for n,count in full.items() if count>1)
+        for ident,(kills,appearances) in found.items():
+            entry=teams.get(ident,{}).get(cid);matches=round(appearances/4)
+            if not entry or matches not in known or abs(appearances-matches*4)>1:continue
+            if any(s['isFinal'] for s in entry['stages']) and matches!=known[-1]:continue
+            if kills<sum(s.get('kills',0) for s in entry['stages']):raise ValueError('Player kills below team kills: '+cid+' '+ident)
+            entry['totals']=dict(kills=kills,matches=matches)
+    for path in sorted((ROOT/'novos-torneios/abates').glob('*.json')):
+        data=json.loads(path.read_text());cid=path.stem.replace('-','') if path.stem.startswith('lbff') else 'ffwsbr'+path.stem[3:].replace('-','')
+        player_kills(cid,[(r[3],r[4],r[5]) for r in data['rows']])
+        for i,_ in enumerate(data.get('stages',[])):
+            player_kills(f'{cid}s{i+1}',[(r[3],*s[i]) for r,s in zip(data['rows'],data['split']) if s[i]])
+
     files = {}; manifest = dict(schema=1, aliases={}, teams={})
     for ident, events in sorted(teams.items()):
         content = packed(dict(teamId=ident, editions=sorted(events.values(), key=lambda e:(e['year'],e['id']))))

@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+     "id": "2026-12-31-aba-coach",
+     "date": "2026-12-31",
+     "category": "Jogadores",
+     "kind": "improvement",
+     "title": "Aba de coach com a cara da aba de jogador",
+     "summary": "A carreira na comissão técnica agora usa o mesmo topo, as mesmas abas e a mesma tabela por ano do jogador.",
+     "items": [
+      "No lugar dos números individuais entram abates, quedas, média e booyahs do time.",
+      "A tabela inclui os títulos que antes só apareciam na lista de conquistas.",
+      "Dá para abrir cada campeonato e ver os números do time por fase.",
+      "Onde não há registro completo aparece um traço."
+     ]
+    },
+    {
      "id": "2026-12-31-fotos-mercado",
      "date": "2026-12-31",
      "category": "Mercado da Bala",

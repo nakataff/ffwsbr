@@ -39,7 +39,7 @@ async function fixture(person,fetcher){
  const client=await import('../js/career-client.mjs'),dom=new JSDOM('<main id="root"></main>',{url:'https://centralfreefire.com.br/test',runScripts:'outside-only'}),w=dom.window,calls=[];
  Object.assign(w,{esc:client.esc,ROLES:client.ROLES,STATUSES:client.STATUSES,teamHref:client.teamHref,personHref:client.personHref,periodLabel:client.periodLabel,careerTrail:client.careerTrail,orderedTenures:client.orderedTenures,competitionPeriodLabel:client.competitionPeriodLabel,tenureCards:client.tenureCards,
   readCareer:async()=>({person}),AbortSignal,fetch:async(url,options)=>{calls.push(String(url));return fetcher?fetcher(url,options):{ok:true,json:async()=>read(String(url).split('?')[0].replace(/^\//,''))};}});
- w.eval(fs.readFileSync(path.join(root,'js/team-identity-history.js'),'utf8'));w.eval(fs.readFileSync(path.join(root,'js/career-results.mjs'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,'')+'\nwindow.mountCoachResults=mountCoachResults;');
+ w.eval(fs.readFileSync(path.join(root,'js/team-identity-history.js'),'utf8'));w.eval(fs.readFileSync(path.join(root,'js/career-results.mjs'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,'')+'\nwindow.mountCoachResults=mountCoachResults;window.mountCoachProfile=mountCoachProfile;');
  return {w,calls,dom,body:w.document.querySelector('#root'),close:()=>w.close()};
 }
 test('results download only associated teams once, filter locally and preserve roster escaping and missing data',async()=>{
@@ -88,5 +88,29 @@ test('profile tabs fetch only relevant static files on demand, share downloads a
   await click('awards');assert.equal(f.calls.length,2);assert.equal(f.body.querySelector('[data-profile-panel=awards] .career-results-metrics strong').textContent,'1');
   await click('career');assert.equal(f.calls.length,2);assert(f.body.querySelector('[data-profile-panel=competitions]').hidden);
   const tab=f.body.querySelector('[data-profile-tab=career]');tab.dispatchEvent(new f.w.KeyboardEvent('keydown',{key:'Home',bubbles:true}));assert.equal(f.body.querySelector('[data-profile-tab=overview]').getAttribute('aria-selected'),'true');
+ }finally{f.close();}
+});
+
+test('team totals need every stage, never double count and never turn missing data into zero',async()=>{
+ const m=await import('../js/career-results.mjs');
+ const s=(id,kills,booyahs,matches)=>({id,label:id,finished:true,...(kills==null?{}:{kills}),...(booyahs==null?{}:{booyahs}),matches});
+ assert.deepEqual(m.teamTotals({stages:[s('knockout',100,3,24),s('knockout-week1',60,2,12),s('final',20,1,7)]}),{kills:120,matches:31,booyahs:4});
+ assert.deepEqual(m.teamTotals({stages:[s('groups'),s('final',44,1,8)],totals:{kills:322,matches:80}}),{kills:322,matches:80,booyahs:null});
+ assert.deepEqual(m.teamTotals({stages:[s('groups'),s('final',44,1,8)]}),{kills:null,matches:null,booyahs:null});
+ for(const id of Object.keys(manifest.teams))for(const e of snapshot(id).editions)if(e.totals)assert(e.totals.kills>=e.stages.reduce((n,x)=>n+(x.kills||0),0),id+' '+e.id);
+});
+test('the coach profile uses the player sections, one line per title and team numbers in the header',async()=>{
+ const p={id:'l',tenures:[tenure({teamId:'magicsquad',teamName:'MAGIC SQUAD',role:'head_coach',competitions:[{id:'lbff8',name:'LBFF 8',family:'LBFF'},{id:'ffws2023',name:'FFWS 2023',family:'MUNDIAL'}]})]};
+ const f=await fixture(p);try{
+  f.w.eval(fs.readFileSync(path.join(root,'js/perfil-competicoes.js'),'utf8'));
+  f.body.innerHTML='<section class="profile-hero"><div class="perfil-resumo"></div></section><div data-coach-profile><div data-coach-career></div></div><section id="profile-trophies-section"></section>';
+  const panel=f.body.querySelector('[data-coach-profile]'),titles=[{event:'FFWS 2023',team:'MAGIC SQUAD',date:'2023-11-26'},{event:'Copa FF 2023',team:'MAGIC SQUAD',date:'2023-03-25'}];
+  await f.w.mountCoachProfile(panel,p,{titles});await f.w.mountCoachProfile(panel,p,{titles});
+  const rows=[...panel.querySelectorAll('.perfil-carreira-time tbody tr:not(.perfil-ano)')].map(r=>[...r.cells].map(c=>c.textContent));
+  assert.deepEqual(rows.map(r=>r[3]),['1º','1º','2º']);assert.deepEqual(rows.map(r=>r[4]),['262','—','322']);assert.equal(rows[2][7],'—');
+  assert.equal(f.body.querySelectorAll('[data-coach-stat]').length,2);assert.equal(f.body.querySelector('[data-coach-stat] strong').textContent,'584');
+  assert.deepEqual([...panel.querySelectorAll('.perfil-abas a')].map(a=>a.textContent),['Carreira','Desempenho','Títulos']);
+  panel.querySelectorAll('[data-coach-season]')[1].click();panel.querySelector('[data-coach-stage="1"]').click();
+  assert(panel.querySelector('.player-season-panel').textContent.includes('44'));assert.equal(f.calls.length,2);
  }finally{f.close();}
 });
