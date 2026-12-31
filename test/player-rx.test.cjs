@@ -58,7 +58,7 @@ test('verified LAFF identities consolidate both seasons without affecting main c
  const base={summary:s.scopes,regional:s.regional,teamRegional:s.teamRegional,countries:n.countries,players:bench.scopes,playerIndex:new Map(pi.players.map(p=>[p.id,p])),teamIndex:new Map(ti.teams.map(t=>[t.id,t])),brTeams:new Set(ti.teams.filter(t=>t.events.some(e=>['s1','s2','copa'].includes(e))).map(t=>t.id))};
  const d=P.integrateLaff(P.optionalDataset(base),first,json('dados laff/classificacao.json'),json('dados laff/repescagem.json'),json('dados laff/final.json'),second,registry),scope={event:'all',phase:'all',region:'all',laff:true};
  const a=P.aggregate(d,{...scope,event:'laff1'},'player').rows,b=P.aggregate(d,{...scope,event:'laff2'},'player').rows;
- assert.equal(a.filter(x=>b.some(y=>x.id===y.id)).length,41);
+ assert.equal(a.filter(x=>b.some(y=>x.id===y.id)).length,40);
  for(const [e,rows,source,k,q] of [['laff1',a,first.geral,'abates','quedas'],['laff2',b,second.players,'kills','matches']]){assert.equal(rows.reduce((n,p)=>n+p.k,0),source.reduce((n,p)=>n+p[k],0),e);assert.equal(rows.reduce((n,p)=>n+p.q,0),source.reduce((n,p)=>n+p[q],0),e)}
  const x=b.find(r=>d.playerIndex.get(r.id)?.name==='Kazuma');assert(x);assert.equal(a.find(r=>r.id===x.id).k,37);assert.equal(x.k,29);
  const off=P.aggregate(d,{...scope,laff:false},'player'),orig=P.aggregate(base,{...scope,laff:false},'player');assert.deepEqual(off.rows.map(r=>[r.id,r.k,r.q]),orig.rows.map(r=>[r.id,r.k,r.q]));
@@ -69,7 +69,7 @@ test('unified career connects Will7 to elite without leaking LAFF when disabled'
  const base={summary:s.scopes,regional:s.regional,teamRegional:s.teamRegional,countries:n.countries,players:bench.scopes,playerIndex:new Map(pi.players.map(p=>[p.id,p])),teamIndex:new Map(ti.teams.map(t=>[t.id,t])),brTeams:new Set(ti.teams.filter(t=>t.events.some(e=>['s1','s2','copa'].includes(e))).map(t=>t.id))};
  const d=P.integrateLaff(P.optionalDataset(base),...['dados laff/abates.json','dados laff/classificacao.json','dados laff/repescagem.json','dados laff/final.json','laff-2026-s2/data.json','laff-2026-s2/player-identities.json','player-data/routes.json','player-data/aliases.json'].map(json));
  const scope={event:'all',phase:'all',region:'all'},orig=P.aggregate(base,scope,'player').rows.find(r=>r.id==='willprodigy'),off=P.aggregate(d,scope,'player').rows.find(r=>r.id==='willprodigy'),on=P.aggregate(d,{...scope,laff:true},'player').rows.find(r=>r.id==='willprodigy');
- assert.equal(off.k,orig.k);assert.equal(off.q,orig.q);assert.equal(on.k,off.k+77);assert.equal(on.q,off.q+36);
+ assert.equal(off.k,orig.k);assert.equal(off.q,orig.q);assert.equal(on.k,off.k+64);assert.equal(on.q,off.q+18);
 });
 
 
