@@ -233,6 +233,20 @@
     };
   }
 
+  // O Cloudinary busca o link sozinho: serve para sites que não deixam o navegador recortar a foto.
+  async function uploadFromUrl(url, tags = 'centralfreefire') {
+    const settings = getSettings();
+    if (!settings.cloudName || !settings.uploadPreset) throw new Error('Configure o Cloud Name e o Upload Preset antes de enviar.');
+    const form = new FormData();
+    form.append('file', url);
+    form.append('upload_preset', settings.uploadPreset);
+    form.append('tags', tags);
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(settings.cloudName)}/image/upload`, { method: 'POST', body: form });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.secure_url) throw new Error(data?.error?.message || 'Falha ao copiar a imagem do link.');
+    return { url: optimizedCloudinaryUrl(data.secure_url), originalUrl: data.secure_url };
+  }
+
   function setStatus(box, text, type = '') {
     if (!box) return;
     box.textContent = text || '';
@@ -467,7 +481,7 @@
   }
 
   // The upload API is also consumed by the authenticated careers editor.
-  window.CFF_ADMIN_IMAGE_UPLOAD = {uploadFile,optimizeImage,getSettings,saveSettings,optimizedCloudinaryUrl};
+  window.CFF_ADMIN_IMAGE_UPLOAD = {uploadFile,uploadFromUrl,optimizeImage,getSettings,saveSettings,optimizedCloudinaryUrl};
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
