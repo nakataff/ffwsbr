@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+      "id": "2026-12-31-will-separado",
+      "date": "2026-12-31",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "Will e WILL7 em perfis separados",
+      "summary": "O Will da LOUD e o WILL7 (WillProdigy) são jogadores diferentes, e a LAFF 2026 S1 estava no perfil errado.",
+      "items": [
+        "A campanha da LAFF 2026 S1 pela DR3 PIT agora está no perfil do Will.",
+        "O Will ganhou a passagem pela Civis na LAFF 2025 e deixou de usar a foto do WILL7.",
+        "O perfil do WILL7 segue com GOD, Civis e Vision STCZ."
+      ],
+      "url": "/jogador/will",
+      "linkLabel": "Ver o perfil do Will"
+    },
+    {
       "id": "2026-12-31-acesso-lbff-4",
       "date": "2026-12-31",
       "category": "Campeonatos",

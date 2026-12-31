@@ -388,6 +388,7 @@ as fotos locais existentes foram preservadas.
 | Caminho | O que procurar |
 | --- | --- |
 | `player-data/routes.json` e `aliases.json` | Identidades/rotas e aliases de jogadores |
+| `laff-2026-s2/player-identities.json` | Vínculos entre LAFF S1, S2 e Elite. `rejected` guarda pares conferidos como pessoas diferentes: WILL777 (DR3 PIT) é o `will` da LOUD, não o `willprodigy`/WILL7 |
 | `player-data/photo-map.json` | Fotos locais por nickname normalizado |
 | `player-photos/s2/` | Fotos da S2 já disponíveis; não baixar novamente sem necessidade |
 | `player-data/s2/{equipe}.json` | Perfil por equipe. Pode ter snapshots antigos, então conferir `updatedAt` |

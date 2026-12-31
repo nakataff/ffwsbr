@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-31",
   "links": [
     {
       "s1": {
@@ -448,18 +448,6 @@
     },
     {
       "s1": {
-        "name": "WILL777",
-        "team": "DR3 PIT"
-      },
-      "s2": {
-        "name": "WILL7",
-        "team": "VISION STCZ",
-        "uid": "201709837"
-      },
-      "status": "confirmado"
-    },
-    {
-      "s1": {
         "name": "seven7zk",
         "team": "CPT VOX"
       },
@@ -531,24 +519,44 @@
         "uid": "147670629"
       },
       "status": "rejeitado"
+    },
+    {
+      "s1": {
+        "name": "WILL777",
+        "team": "DR3 PIT"
+      },
+      "s2": {
+        "name": "WILL7",
+        "team": "VISION STCZ",
+        "uid": "201709837"
+      },
+      "status": "rejeitado"
     }
   ],
   "crossProfiles": [
     {
       "canonicalId": "willprodigy",
-      "redirectIds": [
-        "will777"
-      ],
+      "redirectIds": [],
       "uid": "201709837",
       "aliases": [
         "WillProdigy",
-        "WILL777",
         "WILL7"
       ],
       "status": "confirmed",
       "teamByEdition": {
         "LBFF 9": "GOD ESPORTS"
       }
+    },
+    {
+      "canonicalId": "will",
+      "redirectIds": [
+        "will777"
+      ],
+      "aliases": [
+        "Will",
+        "WILL777"
+      ],
+      "status": "confirmed"
     },
     {
       "canonicalId": "r7",
