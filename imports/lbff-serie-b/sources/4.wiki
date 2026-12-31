@@ -1,0 +1,812 @@
+{{DISPLAYTITLE:Liga Brasileira de Free Fire - Series B 2021 Stage 1}}
+{{Infobox league
+|liquipediatier=3
+|name=Liga Brasileira de Free Fire - Series B 2021 Stage 1
+|shortname=2021 Stage 1
+|tickername=LBFF B 2021 Stage 1
+|series=Liga Brasileira de Free Fire Series B |abbreviation=LBFF B
+|image=Liga Brasileira de Free Fire Series B allmode.png
+|icon=Liga Brasileira de Free Fire Series B allmode.png
+|organizer=Garena
+|organizer2=LNK|organizer2-link=https://lnkgaming.gg/
+|garena-sponsored=true
+|type=Online
+|country=Brazil
+|sdate=2021-02-11 |edate=2021-03-28
+|web=https://serieb.ffesports.com.br/
+|twitter=FFesportsBR
+|youtube=freefirebrasilyt
+|instagram=ffesportsbr
+|facebook=FreeFireEsportsBR
+|team_number=36
+|previous=Liga_Brasileira_de_Free_Fire/2020/Series_B{{!}}2020
+|next=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2{{!}}2021 Stage 2
+}}
+
+'''LBFF Series B''' is the second division of the [[Liga Brasileira de Free Fire]] series.
+
+'''2021 Stage 1''' serves as a qualification event into [[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_2|Series A - 2021 Stage 2]].
+
+==About==
+===Format===
+* '''Phase One:''''' February 11th - 25th, 2021
+** 36 teams:
+*** {{Bgcolortext|stay|Top 14 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_B/2020|Series B 2020]]
+*** {{Bgcolortext|stayup|Top 12 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C 2020 - Stage 2]]
+*** {{Bgcolortext|staydown|Bottom 8 teams}} from [[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Promotion|Promotion 2021 Stage 1]]
+*** {{Bgcolortext|staydown|Bottom 2 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_A/2020/Stage_3|Series A - 2020 Stage 3]] 
+*** Teams are divided into 3 groups of 12.
+** 6 matches. ''(All groups will not play against each other)''
+** Groups are re-ordered after Week 3 for Phase Two based on each team's placements. 
+** {{bgcolortext|up|Top 6 teams of each group}} advance to Phase Two
+<div style="margin-top:12px"></div>
+* '''Phase Two:''''' March 4th - 18th, 2021
+** 18 teams, divided into 3 groups of 6.
+** Each group play 12 matches.
+** {{Bgcolortext|up|Top 4 teams of each group}} advance to ''Finals''.
+<div style="margin-top:12px"></div>
+* '''Finals:''''' March 28th, 2021
+** 12 teams.
+** 6 matches.
+<br/>
+{{Points12}}
+
+===Allocations===
+* {{Bgcolortext|up|'''Top 2 teams'''}} qualify to {{LeagueIconSmall/liga brasileira de free fire|}} '''[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_2|LBFF Series A 2021 - Stage 2]]'''
+* {{Bgcolortext|stayup|'''3rd - 10th placed teams'''}} enters '''[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|LBFF 2021 Stage 2 - Promotion Series]]'''
+* {{Bgcolortext|stay|'''11th - 24th placed teams'''}} secured spots to {{LeagueIconSmall/liga brasileira de free fire series b|}} '''[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|LBFF 2021 Series B - Stage 2]]'''
+* {{Bgcolortext|down|'''Bottom 4 teams of each group of Phase One'''}} are relegated to {{LeagueIconSmall/liga brasileira de free fire series c|}} '''[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|LBFF Series C 2021 - Stage 2]]'''
+
+==Prize Pool==
+{{TeamPrizePool|prizesummary=false|cutafter=10
+|qualifies1=Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_2 |qualifies1name=Series A
+|qualifies2=Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|qualifies2name=Promotion
+|qualifies3=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2 |qualifies3name=next season
+|qualifies4=Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2 |qualifies4name=Series C
+|{{Slot|qualified1=y|{{Opponent|team solid}} }}
+|{{Slot|qualified1=y|{{Opponent|nitroxx esports}} }}
+|{{Slot|qualified2=y|{{Opponent|newx}} }}
+|{{Slot|qualified2=y|{{Opponent|Amazon Cripz}} }}
+|{{Slot|qualified2=y|{{Opponent|ck elite}} }}
+|{{Slot|qualified2=y|{{Opponent|lg}} }}
+|{{Slot|qualified2=y|{{Opponent|team checkmat}} }}
+|{{Slot|qualified2=y|{{Opponent|w7m gaming}} }}
+|{{Slot|qualified2=y|{{Opponent|vincit gaming}} }}
+|{{Slot|qualified2=y|{{Opponent|alt gamers management}} }}
+|{{Slot|qualified3=y|{{Opponent|k9 (mobile)}} }}
+|{{Slot|qualified3=y|{{Opponent|up gaming (mobile)}} }}
+|{{Slot|qualified3=y
+	|{{Opponent|ddc}}
+	|{{Opponent|bounce}}
+	|{{Opponent|ninjas (mobile)}}
+	}}
+|{{Slot|qualified3=y
+	|{{Opponent|jaguares esports}}
+	|{{Opponent|imperial e-sports}}
+	|{{Opponent|golden vulpes}}
+	}}
+|{{Slot|date=2021-02-25|qualified3=y
+	|{{Opponent|hazmat gaming}}
+	|{{Opponent|dt gamers}}
+	|{{Opponent|verum e-sports}}
+	}}
+|{{Slot|date=2021-02-25|qualified3=y
+	|{{Opponent|team sintonia}}
+	|{{Opponent|civis}}
+	|{{Opponent|tg gamers (mobile)}}
+	}}
+|{{Slot|date=2021-02-25|qualified4=y
+	|{{Opponent|tropa (mobile)}}
+	|{{Opponent|breakmen}}
+	|{{Opponent|e-galo}}
+	}}
+|{{Slot|date=2021-02-25|qualified4=y
+	|{{Opponent|c2n esports}}
+	|{{Opponent|mansão rei}}
+	|{{Opponent|stars esports}}
+	}}
+|{{Slot|date=2021-02-25|qualified4=y
+	|{{Opponent|águia corp e-sports}}
+	|{{Opponent|betel e-sports}}
+	|{{Opponent|montycitywar}}
+	}}
+|{{Slot|date=2021-02-25|qualified4=y
+	|{{Opponent|fuego e-sports}}
+	|{{Opponent|tgs elite}}
+	|{{Opponent|garotos elite}}
+	}}
+|adjacentContent=
+	{{AwardPrizePool
+	|{{Slot|award=MVP (Most Kills)|{{Opponent|VITINxp|flag=br|team=team solid}} }}
+	}}
+}}
+
+==Participants==
+{{TeamCardToggleButton|tcht=230}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=Team Solid
+|p1=VITINxp|p1flag=br
+|p2=GOHAN oN|p2flag=br
+|p3=QUALYxv|p3flag=br
+|p4=MAROTO7|p4flag=br
+|p5=PecX|p5flag=br
+|p6=NEYZZIN|p6flag=br
+|c=CROFT|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+|inotes={{NoteBig
+|n1=November 24th - [[Konoha e-Sports]] signed by '''Team Solid'''<ref name="ts debut">{{cite web|url=https://www.instagram.com/p/CIEsi9YnwPm/|title=FF SALVE TROPINHA! |author='''Team Solid'''|date=2020-11-24}}</ref>
+|n2=December 6th - Signed [[NEYZZIN]]. <ref>{{cite web|url=https://www.instagram.com/p/CIbB1TvnvLj/|title=FF É com muita alegria que anunciamos nossa LINE UP DE FREE FIRE!!|date=2020-12-06|author=|publisher=Team Solid}}</ref>
+|n3=February 4th - Sign [[MAROTO7]]. [[GUSTAAA]] leaves. <ref>{{cite web|url=https://www.youtube.com/watch?v=6Ii_dr6uFi4|title=VAMOS JOGAR A LBFF DIRETO DA GH | TEAM SOLID|date=2021-02-04|author=|publisher=Team Solid}}</ref>
+}}
+}}
+{{TeamCard
+|team=Golden Vulpes
+|p1=KVFIRE|p1flag=br
+|p2=Kaika|p2flag=br
+|p3=Pissi|p3flag=br
+|p4=XPROMP|p4flag=br
+|p5=Slow9|p5flag=br
+|c=Diablo|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+}}
+{{TeamCard
+|team=Alt Gamers Management
+|p1=SAVITAR|p1flag=br|p1link=SAVITAR (Mobile Player)
+|p2=ÂNGELO|p2flag=br|p2link=Ângelo7
+|p3=LUIGNET|p3flag=br
+|p4=DZNKILL|p4flag=br
+|p5=|p5flag=br
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+}}
+{{TeamCard
+|team=Imperial e-Sports
+|p1=BRUNOxD|p1flag=br
+|p2=IGOR3|p2flag=br
+|p3=CRIA10x$|p3flag=br
+|p4=JAPAXL|p4flag=br
+|p5=COFRIN|p5flag=br
+|p6=DestroiX|p6flag=br
+|c=JAMPS|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+|inotes={{NoteBig
+|n1=October 26th - '''[[Imperial e-Sports]]''' release [[PICOLYxD]] and [[BRN7]].
+|n2=[[COFRIN]] and [[DestroiX]] join. [[JAMPS]] joins as coach
+}}
+}}
+{{TeamCard
+|team=Nitroxx eSports
+|p1=CHINÊS|p1flag=br
+|p2=JHzz|p2flag=br
+|p3=ROMEUXX|p3flag=br
+|p4=BONZAI22|p4flag=br
+|p5=SPIL|p5flag=br
+|p6=VICTOR7
+|p7=TURKILL|p7flag=br
+|p8=MELIODAS|p8flag=br
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+|inotes={{NoteBig
+|n1=November - '''Nitroxx eSports''' released the roster.
+|n2=February 7th - Sign roster of [[RyZe eSports]]. <ref name="chinesnitrox">{{cite web|url=https://www.instagram.com/p/CLAGoG2JaSX/|title=Nosso novo Player @chinesff_|language={{Flag|br}} Portuguese|publisher=NITROXX E-SPORTS|author=|date=2021-02-07}}</ref> <ref name="jhzznitrox">{{cite web|url=https://www.instagram.com/p/CLAH3F2J1y7/|title=Nosso novo Pro Player @jhzz.op|language={{Flag|br}} Portuguese|publisher=NITROXX E-SPORTS|author=|date=2021-02-07}}</ref> <ref name="romeunitrox">{{cite web|url=https://www.instagram.com/p/CLAJLx8JVH_/|title=Esse é o romeuzito, anota a placa é o trem @romeuxx.ff|language={{Flag|br}} Portuguese|publisher=NITROXX E-SPORTS|author=|date=2021-02-07}}</ref> <ref name="bonzainitrox">{{cite web|url=https://www.instagram.com/p/CLAJqGxpK1s/|title=Nosso novo Player @bonzai22_ muito bomzinho ele|language={{Flag|br}} Portuguese|publisher=NITROXX E-SPORTS|author=|date=2021-02-07}}</ref> <ref name="spilnitrox">{{cite web|url=https://www.instagram.com/p/CLAeDsDJvdR/|title=Esse é o @spil_ff , uma das novas contratacoes para a nossa equipe do frifas|language={{Flag|br}} Portuguese|publisher=NITROXX E-SPORTS|author=|date=2021-02-07}}</ref> Sign [[VICTOR7]] <ref name="victornitrox">{{cite web|url=https://www.instagram.com/p/CLAekbLpsGa/|title=Esse é o @ff.viictoor7 nossa nova contratacão e veio pra dá muita bala nessa LBFF B|language={{Flag|br}} Portuguese|publisher=NITROXX E-SPORTS|author=|date=2021-02-07}}</ref>
+}}
+}}
+{{TeamCard
+|team=ÁGUIA CORP E-SPORTS
+|p1=Avenger|p1flag=br|p1link=Avenger (Brazilian Player)
+|p2=Henry7|p2flag=br
+|p3=COALA|p3flag=br
+|p4=RANHOS|p4flag=br
+|p5=Hancock|p5flag=br
+|p6=LUCENA22|p6flag=br
+|p7=Trash|p7flag=br
+|p8=|p8flag=br
+|c=Panther|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+}}
+{{TeamCard
+|team=Team Checkmat
+|p1=DOUGZ|p1flag=br
+|p2=GENEZINx|p2flag=br
+|p3=MATUTO7|p3flag=br
+|p4=Marlinho|p4flag=br
+|p5=BENIGNO|p5flag=br
+|p6=CADU|p6flag=br
+|p7=Dimlk|p7flag=br
+|c=VitorFF|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+}}
+{{TeamCard
+|team=Up Gaming
+|link=Up Gaming (Mobile)
+|p1=NEGO|p1flag=br
+|p2=VISAO|p2flag=br
+|p3=guizL|p3flag=br
+|p4=SALAHXL|p4flag=br
+|p5=GUSTA7|p5flag=br
+|p6=Caio|p6flag=br
+|c=REINER|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+}}
+{{TeamCard
+|team=C2N eSports
+|p1=Dhymy7|p1flag=br
+|p2=FallenX|p2flag=br
+|p3=WENDEL7|p3flag=br
+|p4=YURY7|p4flag=br
+|p5=FAMOUS|p5flag=br
+|p6=Hudson|p6flag=br
+|p7=Joel|p7flag=br
+|c=OLIVER|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+|inotes={{NoteBig
+|n1=February 10th - Sign [[Dhymy7]], [[FallenX]], [[WENDEL7]], [[YURY7]], [[FAMOUS]], [[Hudson]] and [[Joel]]. Sign [[OLIVER]] as coach<ref name="c2ndebut"> {{cite web|url=https://www.instagram.com/p/CLHve0Knh9D/|title=Podem dar as boas vindas para os capitães da nossa tropa!|language={{Flag|br}} Portuguese|publisher=C2N eSports|author=|date=2021-02-10}}</ref>
+}}
+}}
+{{TeamCard
+|team=CK ELITE
+|p1=SAIMONrx|p1flag=br
+|p2=RAYOLᵃʷᵐ|p2link=RAYOL|p2flag=br
+|p3=MILHO  XL|p3flag=br
+|p4=PREGUIÇA|p4flag=br
+|p5=GUIGAsx|p5flag=br
+|p6=killedX|p6flag=br
+|p7=UCHOAsx|p7flag=br
+|p8=SANTIAGO|p8flag=br
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+}}
+{{TeamCard
+|team=Civis
+|p1=BALAO|p1flag=br
+|p2=HEITOR|p2flag=br
+|p3=YODA|p3flag=br
+|p4=yFell|p4flag=br
+|p5=GøkuG0D|p5flag=br
+|p6=BOB7|p6flag=br
+|c=Ninjaxl|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+}}
+{{TeamCard
+|team=Hazmat Gaming
+|p1=CROSS|p1flag=br
+|p2=BLAZE|p2flag=br
+|p3=JOKERPÔ|p3flag=br
+|p4=SALLES|p4flag=br
+|p5=VicthuGV|p5flag=br
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+|inotes={{NoteBig
+|n1=[[Line Maximus]] signed by [[Hazmat Gaming]]. [[JOKERPA]] leaves.<ref name="maxhzt"> {{cite web|url=https://www.instagram.com/p/CLE3RuphRDM/|title=Um novo começo, uma nova casa, uma nova jornada, e o mesmo sonho!|language={{Flag|br}} Portuguese|publisher=HAZMAT|author=|date=2021-02-09}}</ref>
+}}
+}}
+{{TeamCard
+|team=DT GAMERS
+|p1=HUNTER|p1link=HUNTER (Brazilian Player)|p1flag=br
+|p2=Chriz sz|p2flag=br
+|p3=ONYX|p3flag=br
+|p4=BARCELØS|p4flag=br
+|p5=|p5flag=br
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+
+}}
+{{TeamCard
+|team=Fuego e-Sports
+|p1=KANTx|p1flag=br
+|p2=Dann|p2flag=br
+|p3=GORDIN|p3flag=br
+|p4=gagão|p4flag=br
+|p5=DAVZIN|p5flag=br
+|c=SABOTA|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2020|2020]]
+}}
+{{TeamCard
+|team=K9
+|link=K9 (Mobile)
+|notes=1
+|p1=Cauã|p1flag=br
+|p2=Phelps|p2flag=br
+|p3=Fantasma|p3flag=br
+|p4=Legit|p4flag=br
+|p5=Goiás|p5flag=br
+|c=Itz|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_A/2020/Stage_3|Series A - 2021 Stage 3]]
+
+}}
+{{TeamCard
+|team=Los Grandes
+|p1=BIRI|p1flag=br
+|p2=Biel7|p2flag=br
+|p3=MAMUTEZL
+|p4=RafaX
+|p5=duzzX|p5flag=br
+|c=NACHOS|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_A/2020/Stage_3|Series A - 2021 Stage 3]]
+
+|inotes={{NoteBig
+|n1=October 26th - '''[[Los Grandes]]''' release [[LEALS]], [[VitinnN]], [[VnzinnN]] and [[MAYKY01]]. <ref>{{cite web|url=https://twitter.com/losgrandesff/status/1320889278264709124|title=Como parte da reformulação da nossa line para a Série B da LBFF, comunicamos que apenas os jogadores RafaX e Mamute permaneceram em relação a line anterior.|date=2020-10-26|author=|publisher=Los Grandes}}</ref>
+|n2=January 22nd - Signed [[BIRI]] <ref name="biri in">{{cite web|url=https://www.instagram.com/p/CKWmuctMpTI/|title=O primeiro anunciado do nosso competitivo mobile é @biriff_ . |publisher=Los Grandes|author=|date=2021-01-22}}</ref>
+|n3=January 23rd - Signed [[duzzX]]<ref name="duzzX in">{{cite web|url=https://www.instagram.com/p/CKaEVk6sTee/|title=A pedido da torcida, não conseguimos segurar o anúncio até amanhã !!! Campeão que fala neh @el_duzzx ? Bem-vindo brabo|publisher=Los Grandes|author=|date=2021-01-23}}</ref> and [[Biel7]] <ref name="biel7 in">{{cite web|url=https://twitter.com/losgrandesff/status/1353011227962859520|title=Nosso linha de frente chegouuuuu! Biel, seja muito bem vindo!|publisher=Los Grandes|author=|date=2021-01-23}}</ref>
+}}
+}}
+{{TeamCard
+|team=NewX Gaming
+|p1=NEPHIRO|p1flag=br
+|p2=GUSTA|p2flag=br
+|p3=RAUL|p3flag=br
+|p4=BRABO|p4flag=br
+|p5=BUENO|p5flag=br
+|c=KROATA|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=November 19th - '''[[NewX Gaming]]''' released [[Argonot]]. <ref name="3 out">{{cite web|url=https://tropafreefire.com.br/noticia/mudanca-jogadores-newx-gaming/|title=Argonot, Raposo e Porcão deixam equipe da NewX Gaming|date=2020-11-26|author=[[Filipe Carbone]]|publisher=Tropa Free Fire}}</ref>
+|n2=November 26th - '''[[NewX Gaming]]''' released [[Raposo]] and [[PORCÃO]]. <ref name="3 out"/>
+|n3=December 16th - '''[[PSILVA]]''' left the team. <ref>{{cite web|url=https://tropafreefire.com.br/noticia/psilva-deixa-newx-gaming/|title=PSILVA deixa NewX Gaming|date=2020-12-18|author=[[Filipe Carbone]]|publisher=Tropa Free Fire}}</ref>
+|n4=February 3rd - [[Froyd]] signed by [[Jaguares eSports]] <ref name="semxorojaguares"/>
+|n5=February 7th - Sign [[GUSTA]] <ref name="gustain">{{cite web|url=https://www.instagram.com/p/CLAV1HYAqqm/|title=É com muito prazer que anunciamos nosso primeiro jogador @ffgusta.xt .|date=2021-02-07|publisher=NewX Gaming}}</ref>
+|n6=February 8th - Sign [[RAUL]] <ref name="raulin">{{cite web|url=https://www.instagram.com/p/CLC6c8zACyD/|title=É com muito prazer que anunciamos nosso segundo jogador @raulzn.ff |date=2021-02-08|publisher=NewX Gaming}}</ref>
+|n7=February 9th - Sign [[BRABO]] <ref name="braboin">{{cite web|url=https://www.instagram.com/p/CLFf240gGUe/|title=Ele que subiu diretamente da base, vem sendo destaque de alguns Campeonatos renomados. Apresento à vocês @brabo_awp |date=2021-02-09|publisher=NewX Gaming}}</ref>
+|n8=February 10th - Sign [[BUENO]] <ref name="buenoin">{{cite web|url=https://www.instagram.com/p/CLIEAz3gDF1/|title=E para agregar nosso elenco na linha de frente, apresentamos à vocês @bueno_op .|date=2021-02-10|publisher=NewX Gaming}}</ref>
+}}
+}}
+{{TeamCard
+|team=Garotos Elite
+|p1=CRAZY|p1flag=br
+|p2=DOURADO|p2flag=br
+|p3=Ga244|p3flag=br
+|p4=TioYang|p4flag=br
+|p5=hax8|p5flag=br
+|p6=MICROP|p6flag=br
+|p7=MURINGA|p7flag=br
+|p8=Insano|p8flag=br
+|c=MUSSAS|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=Stars Esports
+|p1=Gusta|p1flag=br
+|p2=AKASHI|p2flag=br
+|p3=3RUIVOx|p3flag=br
+|p4=Mayer|p4flag=br
+|p5=XGLOCK|p5flag=br
+|p6=ONYX77|p6flag=br
+|c=GALO|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=February 7th - [[LINCOM9]] signed by [[VINCIT Gaming]]<ref name="vincit022021"/>
+}}
+}}
+{{TeamCard
+|team=VINCIT Gaming
+|p1=Vinni|p1flag=br
+|p2=Guuh
+|p3=WITALO.7|p3flag=br
+|p4=LINCOM9|p4flag=br
+|p5=BALÃO oN|p5flag=br
+|p6=BROCO
+|p7=FOGO|p7flag=br
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=November 14th - '''[[VINCIT Gaming]]''' release [[NEYZZIN]], [[VITINN7]] and [[MAROTO7]].
+|n2=February 7th - Roster is officially announced without [[DADDY7]] and [[COREA7]]. [[Guuh]], [[WITALO.7]], [[BROCO]], [[LINCOM9]], [[FOGO]] and [[BALÃO oN]] join. <ref name="vincit022021">{{cite web|url=https://www.instagram.com/p/CLAKC5BnA7z/|title=É @igota.22 e @pepperff8 vocês estavam certos!|language={{Flag|br}} Portuguese|publisher=VINCIT Gaming|author=|date=2021-02-07}}</ref>
+}}
+}}
+{{TeamCard
+|team=Mansão Rei
+|class=Mansão Rei
+|image=Mansão_Rei.png
+|p1=PHELIPE|p1flag=br
+|p2=reidohs|p2flag=br
+|p3=FLASH|p3flag=br
+|p4=LAURA|p4flag=br
+|p5=|p5flag=br
+|c=Malibu|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=February 17th - [[Malibu]] joins as coach. <ref name="Malibuin">{{cite web|url=https://www.instagram.com/p/CLZwhNYB4px/|title=É com imenso prazer que anunciamos nosso novo Coach competitivo @malibuxff|language={{Flag|br}} Portuguese|publisher=Mansão Rei|author=|date=2021-02-17}}</ref>
+|n2=February 19th - Release the roster. Sign [[PHELIPE]], [[reidohs]], [[FLASH]] and [[LAURA]] <ref name="mrnew">{{cite web|url=https://www.instagram.com/p/CLdTybOBXhe/|title=A ESPERA ACABOU!!|language={{Flag|br}} Portuguese|publisher=Mansão Rei|author=|date=2021-02-19}}</ref>
+}}
+}}
+{{TeamCard
+|team=Tropa
+|link=Tropa (Mobile)
+|p1=SANNT21|p1flag=br
+|p2=VnzinnN
+|p3=VitinnN
+|p4=RAG|p4flag=br
+|p5=papaXI$$|p5flag=br
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=VERUM E-SPORTS
+|p1=LuizTREM|p1flag=br
+|p2=SANTS.op|p2flag=br
+|p3=FABRI21|p3flag=br
+|p4=indra|p4flag=br
+|p5=ROFF|p5flag=br
+|p6=VITOR S|p6flag=br
+|c=Pirueta|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=January 20th - [[RUSH]] signed by [[Santos e-Sports]]. <ref name="frg san">{{cite web|url=https://twitter.com/SantosFCeSports/status/1351948408634961920|title=[FF] ENTÃO ANUNCIEI|language={{Flag|br}} Portuguese|publisher=Santos|author=|date=2021-01-20}}</ref>
+|n2=February 7th - [[WITALO.7]] signed by [[VINCIT Gaming]]<ref name="vincit022021"/>
+}}
+}}
+{{TeamCard
+|team=Bounce
+|p1=Tedzin|p1flag=br
+|p2=NatanX|p2flag=br
+|p3=Gteco|p3flag=br
+|p4=DIDI_75|p4flag=br
+|p5=Snow|p5flag=br
+|p6=Lima11|p6flag=br 
+|c=DUUGS|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=February 5th - [[TRIPLOx]] signed by [[e-Galo]]<ref name="triploxgaloin"/>
+|n2=February 7th - [[BALÃO oN]] signed by [[VINCIT Gaming]]<ref name="vincit022021"/>
+|n3=February 8th - [[NANDO9]] signed by [[e-Galo]]<ref name="nando9galoin"/>
+|n4=February 10th - [[VALLESKA]] and [[DIELZN]] leave. Sign [[Tedzin]], [[NatanX]] and [[Gteco]] <ref name="bouncefeb21">{{cite web|url=https://twitter.com/be_bounce/status/1359617660565258243/photo/1|title=SEM MISTÉRIO! Apresentamos a vocês a nossa nova LINE MOBILE DE FREE FIRE|publisher=Bounce|date=2021-02-10}}</ref>
+}}
+}}
+{{TeamCard
+|team=e-Galo
+|p1=VINNIXL
+|p2=Yago|p2flag=br
+|p3=Lucky|p3flag=br
+|p4=TRIPLOx|p4flag=br
+|p5=NANDO9|p5flag=br
+|c=S1NK|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+|inotes={{NoteBig
+|n1=December - [[BERNA]] left the team.
+|n2=February 5th - Sign [[TRIPLOx]]<ref name="triploxgaloin">{{cite web|url=https://www.instagram.com/p/CK7XxFKsJzK/|title=Fala tropinha!! Mais um player desbloqueado pra vocês, o Triplo X @_fftriplox|publisher=e-Galo Oficial|date=2021-02-05}}</ref>.
+|n3=February 8th - Sign [[NANDO9]]<ref name="nando9galoin">{{cite web|url=https://www.instagram.com/p/CLCppBlsh1q/|title=E ae tropa!! Mais uma novidade pra voces! Anuncio agora o Nando9 @_ffnando9|publisher=e-Galo Oficial|date=2021-02-08}}</ref> and [[Nappon]]<ref name="nappongaloin">{{cite web|url=https://www.instagram.com/p/CLDIeY-MG7C/|title=Fala tropa!! Acharam que eu tinha parado com as novidades por hoje? Vem aí ele, o fera Nappon @napponxl|publisher=e-Galo Oficial|date=2021-02-08}}</ref>
+|n4=February 9th - Sign [[Lucky]]<ref name="luckygaloin">{{cite web|url=https://www.instagram.com/p/CLFSRPBM_Ko/|title=Fala tropa da massa!! Não para de chegar novidade por aqui!|publisher=e-Galo Oficial|date=2021-02-09}}</ref> and [[VINNIXL]]<ref name="vinnigaloin">{{cite web|url=https://www.instagram.com/p/CLFtpYKsNyW/|title=E ae tropinha, beleza?!! O deu a louca no Galo hoje, mais uma novidade pra vocês!!|publisher=e-Galo Oficial|date=2021-02-09}}</ref>
+|n5=[[GFX]], [[GUIIH7]], [[ALVES7]], [[ANON]] and [[MADEUS]] leave
+|n6=February 16th - [[Nappon]] leaves </ref><ref name="nappongaloout">{{cite web|url=https://www.instagram.com/p/CLFtpYKsNyW/|title=Fala tropa! Gostaríamos de comunicar que infelizmente o player Nappon @napponxl decidiu deixar o nosso time hoje.|publisher=e-Galo Oficial|date=2021-02-16}}</ref>
+}}
+}}
+{{TeamCard
+|team=Team Sintonia
+|p1=Éo H4K|p1flag=br|p1link=HAK
+|p2=EO LIPE|p2flag=br
+|p3=DIONx|p3flag=br
+|p4=GOHAN|p4flag=br
+|p5=DANILO|p5flag=br
+|p6=diniz.av|p6flag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+|inotes={{NoteBig
+|n1=[[SINTONIA ALFA]] rebrands as [[Team Sintonia]].
+|n2=Sign [[diniz.av]]<ref name="dinizin">{{cite web|url=https://www.instagram.com/p/CK-zBsfhrfg/|title=Boa madrugada tropinha, vamos de novo contratado? Campeão do campeonato oficial da Garena TAÇA DAS FAVELAS, o STN DINIZ ( SUPORTE ) @diniz.av , agora faz parte do nosso time e representara a Sintonia na LBFF|publisher=Team Sintonia|date=2021-02-07}}</ref>.
+}}
+}}
+{{TeamCard
+|team=W7M Gaming
+|p1=ISACKSR|p1flag=br
+|p2=DORITO|p2flag=br
+|p3=MEXICOx|p3flag=br
+|p4=BIXOPAIA|p4flag=br
+|p5=STRONG|p5flag=br
+|p6=THZX|p6flag=br
+|c=Dilonss|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+|inotes={{NoteBig
+|n1=February 1st - [[LINE SKY]] signed by [[W7M Gaming]]<ref name="w7msky">{{cite web|url=https://www.instagram.com/p/CKwI6K7Ayxu/|title=NOVIDADE INSANA|publisher=W7M Gaming|date=2021-02-01}}</ref>.
+}}
+}}
+{{TeamCard
+|team=DDC
+|p1=DEP91|p1flag=br
+|p2=TIAGOx|p2flag=br
+|p3=INSANO|p3flag=br
+|p4=BRUNOx|p4flag=br
+|p5=Aline|p5flag=br
+|p6=BIRINEUx|p6flag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+}}
+{{TeamCard
+|team=Breakmen
+|p1=DARKTSS|p1flag=br
+|p2=HENDER|p2flag=br
+|p3=Lucas7|p3flag=br
+|p4=MZ|p4flag=br
+|p5=PENEDOt|p5flag=br
+|c=Marands|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+|inotes={{NoteBig
+|n1=February 18th - [[01pires]] leaves<ref name="piresout">{{cite web|url=https://twitter.com/01piresff/status/1362221015418482691|title=Por uma escolha minha, não irei jogar mais a série B|publisher=01pires|date=2021-02-18}}</ref>.
+}}
+}}
+{{TeamCard
+|team=Ninjas
+|link=Ninjas (Mobile)
+|p1=QUEIJO7|p1flag=br
+|p2=Brenin7|p2flag=br
+|p3=VITOR77|p3flag=br
+|p4=HAZZ77|p4flag=br
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+}}
+{{TeamCard
+|team=MontyCityWar
+|p1=zFURY|p1flag=br
+|p2=GZINN7|p2flag=br
+|p3=HZINNXL|p3flag=br
+|p4=AZINN|p4flag=br
+|p5=DALUZ|p5flag=br
+|p6=Kadu|p6flag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+|inotes={{NoteBig
+|n1=January 31st - Announced partnership between [[R3 ESPORTES]] and [[MontyCityWar]]. <ref name="r3monty">{{cite web|url=https://www.instagram.com/montycitywar/|title=É com grande prazer que venho anúnciar a parceria da R3 SPORTS com a MONTYCITYWAR para a disputa da LBFF série B|publisher=MontyCityWar|date=2021-01-31}}</ref>
+|n2=[[Kadu]] and [[PSILVA]] join
+|n3=February 18th - [[PSILVA]] leaves <ref name="psilvaout">{{cite web|url=https://ffesportsnews.com.br/2021/02/19/lbff-serie-b-psilva-deixa-a-montycitywar-e-dispara-apoio-quase-zero-da-organizacao/|title=LBFF Série B: Psilva deixa a Montycitywar e dispara: “Apoio quase zero da organização”|publisher=Free Fire Esports News|date=2021-02-18}}</ref>
+}}
+}}
+{{TeamCard
+|team=BETEL E-SPORTS
+|p1=FIRE7|p1flag=br
+|p2=xZEQUI|p2flag=br
+|p3=MENOR|p3flag=br
+|p4=GREGO|p4flag=br
+|p5=|p5flag=br
+|c=Alemão33|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+|inotes={{NoteBig
+|n1=[[FAMIL1A 171]] rebrands as [[BETEL E-SPORTS]]<ref name="familiabetel">{{inside source|person=Alemão33|date=2021-01-28}}</ref> 
+}}
+}}
+{{TeamCard
+|team=TGS Elite
+|p1=ALVE$7|p1flag=br
+|p2=ELTINN7|p2flag=br
+|p3=Jhonny7i|p3flag=br
+|p4=GUIIH7|p4flag=br
+|p5=|p5flag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+}}
+{{TeamCard
+|team=Amazon Cripz
+|p1=LILRES|p1flag=br
+|p2=DARK7|p2flag=br
+|p3=RODIGAUM|p3flag=br
+|p4=PROZIN|p4flag=br|p4link=PROZIN (Mobile Player)
+|p5=MASTER51|p5flag=br
+|p6=Vgdelas|p6flag=br
+|p7=Salles|p7flag=br
+|p8=MAYKY01|p8flag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+}}
+{{TeamCard
+|team=Jaguares eSports
+|p1=INVSIBLE|p1flag=br
+|p2=RBN011|p2flag=br
+|p3=FELIX|p3flag=br
+|p4=Froyd|p4flag=br
+|p5=X4nd|p5flag=br
+|c=CAPONE|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+|inotes={{NoteBig
+|n1=February 3rd - [[SemXoro Team]] signed by [[Jaguares eSports]]. Sign [[X4nd]] and [[Froyd]]. Sign [[CAPONE]] as coach. [[LUAN02]], [[FARIASBB]], [[RD 157]], [[STRONG]] and [[GUIIH7]] leave.  <ref name="semxorojaguares">{{cite web|url=https://www.instagram.com/p/CK2fZVvHwS0/|title=A tropa de Free Fire chegou!|publisher=Jaguares|date=2021-02-03}}</ref>
+}}
+}}
+{{TeamCard
+|team=TG Gamers
+|link=TG Gamers (Mobile)
+|p1=dafac7|p1flag=br
+|p2=Pedro7|p2flag=br
+|p3=PETECO|p3flag=br
+|p4=VM|p4flag=br
+|p5=Lonely|p5flag=br
+|c=Andrade|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2020/Stage_2|Series C]]
+}}
+{{TeamCard columns end}}
+
+{{NoteBig
+|n1=January 13th - [[KaBuM! e-Sports]] withdraw of Free Fire scene <ref name="kabum out">{{cite web|url=https://ffesportsnews.com.br/2021/01/13/apos-mais-de-um-ano-kabum-esports-anuncia-saida-do-cenario-competitivo-de-free-fire/|title=Após mais de um ano, KaBuM! Esports anuncia saída do cenário competitivo de Free Fire|language={{Flag|br}} Portuguese|publisher=Free Fire Esports News|author=|date=2021-01-13}}</ref>
+}}
+
+==Results==
+===Phase One===
+{{Legend|up=y|stay=y|down=y
+|uptitle=Advanced to '''[[#Phase_Two|Phase Two]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|next stage]]'''
+|downtitle=Relegated to '''[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C]]'''
+}}
+{{Bracket|Bracket/4-2Q-2-1Q|id=lbffb121p1
+|R1M1header=Phase One - Group A
+|R1M2header=Phase One - Group B
+|R1M3header=Phase One - Group C
+|R1M1={{Match|finished=true|showgamedetails=false|bg=1-6=up,7-8=stay,9-12=down
+	|map1={{Map|date=2021-02-11 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/hliPY3j1jlc}}
+	|map2={{Map|date=2021-02-18 17:00 {{Abbr/BRT}} |finished=true|vod=}}
+	|map3={{Map|date=2021-02-25 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/zlFsQ8rMS6Y}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (2 matches).
+	|opponent1={{TeamOpponent|newx					|m1={{MS|p=28}}	|m2={{MS|p=31}}	|m3={{MS|p=31}} }}
+	|opponent2={{TeamOpponent|ninjas (mobile)		|m1={{MS|p=21}}	|m2={{MS|p=24}}	|m3={{MS|p=18}} }}
+	|opponent3={{TeamOpponent|Amazon Cripz			|m1={{MS|p=25}}	|m2={{MS|p=16}}	|m3={{MS|p=18}} }}
+	|opponent4={{TeamOpponent|vincit gaming			|m1={{MS|p=16}}	|m2={{MS|p=26}}	|m3={{MS|p=14}} }}
+	|opponent5={{TeamOpponent|ck elite				|m1={{MS|p=28}}	|m2={{MS|p=3 }}	|m3={{MS|p=20}} }}
+	|opponent6={{TeamOpponent|team checkmat			|m1={{MS|p=2 }}	|m2={{MS|p=19}}	|m3={{MS|p=30}} }}
+	|opponent7={{TeamOpponent|hazmat gaming			|m1={{MS|p=26}}	|m2={{MS|p=7 }}	|m3={{MS|p=12}} }}
+	|opponent8={{TeamOpponent|team sintonia			|m1={{MS|p=10}}	|m2={{MS|p=8 }}	|m3={{MS|p=26}} }}
+	|opponent9={{TeamOpponent|tropa (mobile)		|m1={{MS|p=10}}	|m2={{MS|p=26}}	|m3={{MS|p=3 }} }}
+	|opponent10={{TeamOpponent|c2n esports			|m1={{MS|p=13}}	|m2={{MS|p=13}}	|m3={{MS|p=6 }} }}
+	|opponent11={{TeamOpponent|águia corp e-sports	|m1={{MS|p=7 }}	|m2={{MS|p=9 }}	|m3={{MS|p=12}} }}
+	|opponent12={{TeamOpponent|fuego e-sports		|m1={{MS|p=13}}	|m2={{MS|p=5 }}	|m3={{MS|p=2 }} }}
+	}}
+|R1M2={{Match|finished=true|showgamedetails=false|bg=1-6=up,7-8=stay,9-12=down
+	|map1={{Map|date=2021-02-11 17:40 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/hliPY3j1jlc}}
+	|map2={{Map|date=2021-02-18 17:40 {{Abbr/BRT}} |finished=true|vod=}}
+	|map3={{Map|date=2021-02-25 17:40 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/zlFsQ8rMS6Y}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (2 matches).
+	|opponent1={{TeamOpponent|lg					|m1={{MS|p=34}}	|m2={{MS|p=34}}	|m3={{MS|p=23}} }}
+	|opponent2={{TeamOpponent|alt gamers management	|m1={{MS|p=36}}	|m2={{MS|p=29}}	|m3={{MS|p=9 }} }}
+	|opponent3={{TeamOpponent|golden vulpes			|m1={{MS|p=23}}	|m2={{MS|p=21}}	|m3={{MS|p=16}} }}
+	|opponent4={{TeamOpponent|imperial e-sports		|m1={{MS|p=26}}	|m2={{MS|p=12}}	|m3={{MS|p=21}} }}
+	|opponent5={{TeamOpponent|jaguares esports		|m1={{MS|p=8 }}	|m2={{MS|p=36}}	|m3={{MS|p=3 }} }}
+	|opponent6={{TeamOpponent|up gaming (mobile)	|m1={{MS|p=7 }}	|m2={{MS|p=14}}	|m3={{MS|p=24}} }}
+	|opponent7={{TeamOpponent|dt gamers				|m1={{MS|p=6 }}	|m2={{MS|p=10}}	|m3={{MS|p=23}} }}
+	|opponent8={{TeamOpponent|civis					|m1={{MS|p=9 }}	|m2={{MS|p=13}}	|m3={{MS|p=16}} }}
+	|opponent9={{TeamOpponent|breakmen				|m1={{MS|p=4 }}	|m2={{MS|p=7 }}	|m3={{MS|p=24}} }}
+	|opponent10={{TeamOpponent|mansão rei			|m1={{MS|p=17}}	|m2={{MS|p=4 }}	|m3={{MS|p=9 }} }}
+	|opponent11={{TeamOpponent|betel e-sports		|m1={{MS|p=14}}	|m2={{MS|p=3 }}	|m3={{MS|p=12}} }}
+	|opponent12={{TeamOpponent|tgs elite			|m1={{MS|p=7 }}	|m2={{MS|p=11}}	|m3={{MS|p=10}} }}
+	}}
+|R1M3={{Match|finished=true|showgamedetails=false|bg=1-6=up,7-8=stay,9-12=down
+	|map1={{Map|date=2021-02-11 18:20 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/hliPY3j1jlc}}
+	|map2={{Map|date=2021-02-18 18:20 {{Abbr/BRT}} |finished=true|vod=}}
+	|map3={{Map|date=2021-02-25 18:20 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/zlFsQ8rMS6Y}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (2 matches).
+	|opponent1={{TeamOpponent|nitroxx esports	|m1={{MS|p=29}}	|m2={{MS|p=36}}	|m3={{MS|p=26}} }}
+	|opponent2={{TeamOpponent|team solid		|m1={{MS|p=14}}	|m2={{MS|p=19}}	|m3={{MS|p=24}} }}
+	|opponent3={{TeamOpponent|k9 (mobile)		|m1={{MS|p=21}}	|m2={{MS|p=15}}	|m3={{MS|p=19}} }}
+	|opponent4={{TeamOpponent|w7m gaming		|m1={{MS|p=3 }}	|m2={{MS|p=34}}	|m3={{MS|p=17}} }}
+	|opponent5={{TeamOpponent|bounce			|m1={{MS|p=21}}	|m2={{MS|p=11}}	|m3={{MS|p=19}} }}
+	|opponent6={{TeamOpponent|ddc				|m1={{MS|p=30}}	|m2={{MS|p=2 }}	|m3={{MS|p=16}} }}
+	|opponent7={{TeamOpponent|verum e-sports	|m1={{MS|p=17}}	|m2={{MS|p=12}}	|m3={{MS|p=16}} }}
+	|opponent8={{TeamOpponent|tg gamers (mobile)|m1={{MS|p=17}}	|m2={{MS|p=15}}	|m3={{MS|p=13}} }}
+	|opponent9={{TeamOpponent|e-galo			|m1={{MS|p=8 }}	|m2={{MS|p=23}}	|m3={{MS|p=11}} }}
+	|opponent10={{TeamOpponent|stars esports	|m1={{MS|p=19}}	|m2={{MS|p=4 }}	|m3={{MS|p=13}} }}
+	|opponent11={{TeamOpponent|montycitywar		|m1={{MS|p=1 }}	|m2={{MS|p=11}}	|m3={{MS|p=15}} }}
+	|opponent12={{TeamOpponent|garotos elite	|m1={{MS|p=13}}	|m2={{MS|p=7 }}	|m3={{MS|p=1 }} }}
+	}}
+}}
+
+===Phase Two===
+{{Legend|up=y|stay=y
+|uptitle=Advanced to '''[[#Finals|Finals]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|next stage]]'''
+}}
+{{Bracket|Bracket/4-2Q-2-1Q|id=lbffb121p2
+|R1M1header=Phase Two - Group A
+|R1M2header=Phase Two - Group B
+|R1M3header=Phase Two - Group C
+|R1M1={{Match|finished=true|showgamedetails=false|bg=1-4=up,5-6=stay
+	|map1={{Map|date=2021-03-04 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/hliPY3j1jlc}}
+	|map2={{Map|date=2021-03-11 17:00 {{Abbr/BRT}} |finished=true|vod=}}
+	|map3={{Map|date=2021-03-18 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/zlFsQ8rMS6Y}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (4 matches per team).
+	|opponent1={{TeamOpponent|newx					|startingpoints=90 |m1={{MS|p=46}} |m2={{MS|p=27}} |m3={{MS|p=43}} }}
+	|opponent2={{TeamOpponent|vincit gaming			|startingpoints=56 |m1={{MS|p=36}} |m2={{MS|p=34}} |m3={{MS|p=39}} }}
+	|opponent3={{TeamOpponent|k9 (mobile)			|startingpoints=55 |m1={{MS|p=28}} |m2={{MS|p=27}} |m3={{MS|p=49}} }}
+	|opponent4={{TeamOpponent|alt gamers management	|startingpoints=74 |m1={{MS|p=40}} |m2={{MS|p=12}} |m3={{MS|p=22}} }}
+	|opponent5={{TeamOpponent|ddc					|startingpoints=48 |m1={{MS|p=11}} |m2={{MS|p=48}} |m3={{MS|p=25}} }}
+	|opponent6={{TeamOpponent|jaguares esports		|startingpoints=47 |m1={{MS|p=37}} |m2={{MS|p=22}} |m3={{MS|p=22}} }}
+	}}
+|R1M2={{Match|finished=true|showgamedetails=false|bg=1-4=up,5-6=stay
+	|map1={{Map|date=2021-03-04 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/hliPY3j1jlc}}
+	|map2={{Map|date=2021-03-11 17:00 {{Abbr/BRT}} |finished=true|vod=}}
+	|map3={{Map|date=2021-03-18 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/zlFsQ8rMS6Y}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (4 matches per team).
+	|opponent1={{TeamOpponent|lg				|startingpoints=91 |m1={{MS|p=44}} |m2={{MS|p=59}}	|m3={{MS|p=29}} }}
+	|opponent2={{TeamOpponent|team solid		|startingpoints=57 |m1={{MS|p=36}} |m2={{MS|p=61}}	|m3={{MS|p=57}} }}
+	|opponent3={{TeamOpponent|Amazon Cripz		|startingpoints=59 |m1={{MS|p=27}} |m2={{MS|p=33}}	|m3={{MS|p=52}} }}
+	|opponent4={{TeamOpponent|team checkmat		|startingpoints=51 |m1={{MS|p=22}} |m2={{MS|p=51}}	|m3={{MS|p=37}} }}
+	|opponent5={{TeamOpponent|bounce			|startingpoints=51 |m1={{MS|p=48}} |m2={{MS|p=13}}	|m3={{MS|p=24}} }}
+	|opponent6={{TeamOpponent|imperial e-sports	|startingpoints=59 |m1={{MS|p=11}} |m2={{MS|p=34}}	|m3={{MS|p=25}} }}
+	}}
+|R1M3={{Match|finished=true|showgamedetails=false|bg=1-4=up,5-6=stay
+	|map1={{Map|date=2021-03-04 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/hliPY3j1jlc}}
+	|map2={{Map|date=2021-03-11 17:00 {{Abbr/BRT}} |finished=true|vod=}}
+	|map3={{Map|date=2021-03-18 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/zlFsQ8rMS6Y}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (4 matches per team).
+	|opponent1={{TeamOpponent|nitroxx esports	|startingpoints=91 |m1={{MS|p=48}} |m2={{MS|p=39}}	|m3={{MS|p=21}} }}
+	|opponent2={{TeamOpponent|ck elite			|startingpoints=51 |m1={{MS|p=41}} |m2={{MS|p=37}}	|m3={{MS|p=36}} }}
+	|opponent3={{TeamOpponent|up gaming (mobile)|startingpoints=45 |m1={{MS|p=37}} |m2={{MS|p=41}}	|m3={{MS|p=29}} }}
+	|opponent4={{TeamOpponent|w7m gaming		|startingpoints=54 |m1={{MS|p=47}} |m2={{MS|p=14}}	|m3={{MS|p=26}} }}
+	|opponent5={{TeamOpponent|ninjas (mobile)	|startingpoints=63 |m1={{MS|p=7 }} |m2={{MS|p=22}}	|m3={{MS|p=23}} }}
+	|opponent6={{TeamOpponent|golden vulpes		|startingpoints=60 |m1={{MS|p=20}} |m2={{MS|p=10}}	|m3={{MS|p=23}} }}
+	}}
+}}
+
+===Finals===
+{{Legend|up=y|stayup=y|stay=y
+|uptitle=Qualified for '''[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_2|Series A]]'''
+|stayuptitle=Qualified for '''[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|next stage]]'''
+}}
+{{Bracket|Bracket/2|id=lbffb121fl
+|R1M1header=Finals
+|R1M1={{Match|finished=true|bg=1-2=up,3-10=stayup,11-12=stay
+	|p_kill=1 |p1=12 |p2=9 |p3=8 |p4=7 |p5=6 |p6=5 |p7=4 |p8=3 |p9=2 |p10=1 |p11=0 |p12=0
+	|map1={{Map|date=2021-03-28 17:00 {{Abbr/BRT}} |finished=true|map=Bermuda	|vod=https://youtu.be/9eowHbFV-H4}}
+	|map2={{Map|date=2021-03-28 17:30 {{Abbr/BRT}} |finished=true|map=Purgatory	|vod=https://youtu.be/9eowHbFV-H4}}
+	|map3={{Map|date=2021-03-28 18:00 {{Abbr/BRT}} |finished=true|map=Kalahari	|vod=https://youtu.be/9eowHbFV-H4}}
+	|map4={{Map|date=2021-03-28 18:30 {{Abbr/BRT}} |finished=true|map=Kalahari	|vod=https://youtu.be/9eowHbFV-H4}}
+	|map5={{Map|date=2021-03-28 19:00 {{Abbr/BRT}} |finished=true|map=Purgatory	|vod=https://youtu.be/9eowHbFV-H4}}
+	|map6={{Map|date=2021-03-28 19:30 {{Abbr/BRT}} |finished=true|map=Bermuda	|vod=https://youtu.be/9eowHbFV-H4}}
+	|opponent1={{TeamOpponent|newx					|m1={{MS|4|7}} |m2={{MS|7|0}} |m3={{MS|3|5}} |m4={{MS|12|1}}|m5={{MS|5|8}} |m6={{MS|2|8}} }}
+	|opponent2={{TeamOpponent|vincit gaming			|m1={{MS|1|4}} |m2={{MS|12|0}}|m3={{MS|4|2}} |m4={{MS|7|0}} |m5={{MS|12|0}}|m6={{MS|8|1}} }}
+	|opponent3={{TeamOpponent|k9 (mobile)			|m1={{MS|12|0}}|m2={{MS|9|0}} |m3={{MS|12|0}}|m4={{MS|5|3}} |m5={{MS|11|7}}|m6={{MS|12|2}} }}
+	|opponent4={{TeamOpponent|alt gamers management |m1={{MS|7|2}} |m2={{MS|8|1}} |m3={{MS|6|5}} |m4={{MS|9|2}} |m5={{MS|9|0}} |m6={{MS|7|0}} }}
+	|opponent5={{TeamOpponent|lg					|m1={{MS|9|1}} |m2={{MS|2|6}} |m3={{MS|9|10}}|m4={{MS|6|2}} |m5={{MS|3|7}} |m6={{MS|10|3}} }}
+	|opponent6={{TeamOpponent|team solid			|m1={{MS|2|6}} |m2={{MS|4|7}} |m3={{MS|2|10}}|m4={{MS|1|9}} |m5={{MS|4|2}} |m6={{MS|5|0}} }}
+	|opponent7={{TeamOpponent|Amazon Cripz			|m1={{MS|11|4}}|m2={{MS|11|1}}|m3={{MS|1|8}} |m4={{MS|3|0}} |m5={{MS|7|0}} |m6={{MS|1|11}} }}
+	|opponent8={{TeamOpponent|team checkmat			|m1={{MS|8|0}} |m2={{MS|6|7}} |m3={{MS|7|2}} |m4={{MS|4|6}} |m5={{MS|6|0}} |m6={{MS|4|4}} }}
+	|opponent9={{TeamOpponent|nitroxx esports		|m1={{MS|5|1}} |m2={{MS|1|6}} |m3={{MS|5|3}} |m4={{MS|2|8}} |m5={{MS|2|4}} |m6={{MS|3|2}} }}
+	|opponent10={{TeamOpponent|ck elite				|m1={{MS|3|7}} |m2={{MS|3|4}} |m3={{MS|8|0}} |m4={{MS|10|1}}|m5={{MS|1|11}}|m6={{MS|9|0}} }}
+	|opponent11={{TeamOpponent|up gaming (mobile)	|m1={{MS|10|0}}|m2={{MS|10|0}}|m3={{MS|10|0}}|m4={{MS|11|2}}|m5={{MS|10|4}}|m6={{MS|11|2}} }}
+	|opponent12={{TeamOpponent|w7m gaming			|m1={{MS|6|5}} |m2={{MS|5|2}} |m3={{MS|11|0}}|m4={{MS|8|4}} |m5={{MS|8|0}} |m6={{MS|6|4}} }}
+	}}
+}}
+
+==Broadcast==
+===Talents===
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Interviewer
+|b1=Uma Noob|b1flag=br
+}}
+{{box|break}}
+{{BroadcasterCard
+|position=Analysts & Commentator
+|b1=Sugames|b1name=Suellen Lima|b1flag=br
+|b2=Carlos Andrade|b2flag=br
+}}
+{{box|end}}
+
+===Streams===
+{{Streams |lang1=br |1youtube1=e-SporTV |youtube1=Free Fire Brazil |stream1=https://booyah.live/freefirebr}}
+
+==References==
+{{Reflist}}
+{{FFLBFF Navbox|show_sb=true}}

@@ -47,10 +47,16 @@ test('player card edition ranks use the complete national archive and do not att
 
 test('Série B results and titles reach only the confirmed players, apart from the main LBFF',()=>{
  const archive=read('player-data/archive-participations.json').players,titles=read('player-data/titles-local.json'),d=read('novos-torneios/lbff-serie-b-2020.json');
- const linked=d.teams.items.flatMap(t=>t.p).map(p=>p.personId).filter(id=>id&&!id.startsWith('staff-')).sort();
+ const linked=d.teams.items.flatMap(t=>t.p).map(p=>p.personId).filter(Boolean).sort();
  assert.deepEqual(Object.keys(archive).filter(id=>archive[id].some(r=>r.eventId===d.id)).sort(),linked);
  const row=id=>archive[id].find(r=>r.eventId===d.id);
  assert.equal(row('azay').result,'1º lugar da equipe');assert.equal(row('marreta').result,'Parou na Fase 2');assert(linked.every(id=>row(id).kills===null));
  assert(titles.collective.find(x=>x.event===d.name).playerIds.includes('azay'));assert.equal(titles.individual.find(x=>x.event===d.name).playerId,'caue');
  const P=require('../js/perfil-competicoes.js');assert.equal(P.eventName(d.name),d.name);assert.equal(P.eventHref(d.name),'/lbff-serie-b-2020/');assert.equal(P.tier(d.name),'B-Tier');assert.equal(P.eventId('LBFF 4'),'lbff-4');
+});
+test('técnicos das Séries B e dos Acessos ficam marcados com a função da edição',()=>{
+ const archive=read('player-data/archive-participations.json').players,row=(id,event)=>archive[id].filter(r=>r.eventId===event).map(r=>r.role||'player');
+ assert.deepEqual([row('vazily','lbff-acesso-5'),row('vazily','lbff-acesso-6'),row('staff-history-correia','lbff-serie-b-8')],[['player'],['coach'],['player','analyst']]);
+ assert(!archive.salles.some(r=>r.eventId==='lbff-serie-b-2020'));
+ for(const [id,event] of [['azay','lbff-serie-b-7'],['vitinxp','lbff-serie-b-4'],['joao7','lbff-serie-b-8']])assert(archive[id].some(r=>r.eventId===event&&r.result==='1º lugar da equipe'));
 });

@@ -171,14 +171,14 @@
     /* Filtros: só os que a edição consegue responder. */
     const select=(name,label,all,options)=>options.length>1?`<div class="s1fix-filter"><label for="${key}-${name}">${label}</label><select id="${key}-${name}" data-tn-filtro="${name}"><option value="">${all}</option>${options.map(([v,text])=>`<option value="${esc(v)}"${String(f[name]||'')===String(v)?' selected':''}>${esc(text)}</option>`).join('')}</select></div>`:'';
     const dayLabel=d=>'Dia '+d+(t.days[d-1]?' · '+t.days[d-1].slice(5).split('-').reverse().join('/'):'');
-    const isWeek=/^Semana/.test(t.rounds[0]||''),isDay=/^Dia/.test(t.rounds[0]||'');
+    const isWeek=/^Semana/.test(t.rounds[0]||''),isDay=/^Dia/.test(t.rounds[0]||''),isParts=t.rounds[0]==='Colocação'; // colocação + abates: partes da soma, não fases
     const filters=byMatch&&t.maps.length?[select('dia','Dia','Todos os dias',t.days.map((_,i)=>[i+1,dayLabel(i+1)])),
         select('mapa','Mapa','Todos os mapas',[...new Set(t.maps.map(m=>m.map).filter(Boolean))].map(m=>[m,m])),
         select('queda','Queda','Todas as quedas',t.maps.filter(m=>(!f.dia||m.day===+f.dia)&&(!f.mapa||m.map===f.mapa)).map(m=>[m.n,[t.days.length>1&&'D'+m.day,'Q'+(t.days.length>1?m.q:m.n),m.map].filter(Boolean).join(' • ')]))]
-      :!byMatch&&t.rounds.length>1?[weeks?select('semana','Semana','Todas as semanas',Array.from({length:weeks},(_,i)=>[i+1,'Semana '+(i+1)])):'',
+      :!byMatch&&!isParts&&t.rounds.length>1?[weeks?select('semana','Semana','Todas as semanas',Array.from({length:weeks},(_,i)=>[i+1,'Semana '+(i+1)])):'',
         select('rodada',isWeek?'Semana':isDay?'Dia':'Fase',isWeek?'Todas as semanas':isDay?'Todos os dias':'Todas as fases',t.rounds.map((name,i)=>[i+1,name]).filter((_,i)=>!f.semana||Math.floor(i/t.weekDays)===+f.semana-1))]:[];
     const games=byMatch&&t.maps.length?picked.length:t.played.length,vod=picked.length===1&&filtered?picked[0].vod:'';
-    const side=vod?`<a class="tn-link" href="${esc(vod)}" target="_blank" rel="noopener">Assistir à queda ↗</a>`:games?plural(games,'queda','quedas'):t.rounds.length>1?plural(roundsOpen.length,isWeek?'semana':isDay?'dia':'fase',isWeek?'semanas':isDay?'dias':'fases'):'';
+    const side=vod?`<a class="tn-link" href="${esc(vod)}" target="_blank" rel="noopener">Assistir à queda ↗</a>`:games?plural(games,'queda','quedas'):t.rounds.length>1&&!isParts?plural(roundsOpen.length,isWeek?'semana':isDay?'dia':'fase',isWeek?'semanas':isDay?'dias':'fases'):'';
     const kills=showKills?sum(rows.map(r=>r.kills)):null;
     const cards=metrics([['Quedas'+(filtered?' exibidas':''),games],['Equipes',rows.length],['Abates',kills],
       ['Champion Rush',champion&&rush?.threshold?rush.threshold+' PTS':null],[isWeek?'Semanas':'Dias da fase',t.rounds.length>1&&(isWeek||isDay)?t.rounds.length:t.days.length>1?t.days.length:null],

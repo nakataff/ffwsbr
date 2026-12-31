@@ -2,12 +2,12 @@
 // Explicit roster IDs first; fallback only to unique Brazilian nickname + matching recorded team.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-function build(aliases,passagens,teamAliases,archives){
+function build(aliases,passagens,teamAliases,archives,staffIds=[]){
  const key=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ø/g,'o').replace(/[^a-z0-9]/g,'');
  const club=new Map();for(const [name,list] of Object.entries(teamAliases))for(const v of [name,...list])club.set(key(v),key(name));
  const ck=s=>club.get(key(s))||key(s);
  const names=new Map(),ids=new Set(aliases.players.map(p=>p.id));for(const p of aliases.players){if(p.id==='n-a')continue;for(const n of [p.name,...(p.aliases||[])]){const k=key(n);if(!k)continue;if(!names.has(k))names.set(k,new Set());names.get(k).add(p.id)}}
- const out={schema:1,players:{}};
+ const staff=new Set(staffIds),out={schema:1,players:{}};
  for(const d of archives){
   if(d.status!=='OFICIAL'||!['MUNDIAL','COPA_FF','LBFF_SERIE_B'].includes(d.family))continue;
   const name=d.family==='COPA_FF'?'Copa FF '+d.year:d.name;
@@ -20,16 +20,22 @@ function build(aliases,passagens,teamAliases,archives){
    for(const p of t.p||[]){
     if(p.r&&p.r!=='player'||p.t&&p.t!=='player')continue;
     let id=p.personId;if(!id&&d.confirmedLinksOnly)continue;
-    if(id&&!ids.has(id))continue;
+    if(id&&!ids.has(id)&&!staff.has(id))continue;
     if(!id){if(String(p.f||'').toLowerCase()!=='br')continue;const matches=names.get(key(p.n));if(matches?.size!==1)continue;id=[...matches][0];const hist=passagens.players[id];if(!hist||![hist.currentTeam,...(hist.history||[]).map(x=>x.team)].some(v=>v&&ck(v)===ck(team)))continue;}
     const rows=out.players[id]||(out.players[id]=[]);if(rows.some(x=>x.eventId===d.id))continue;
     rows.push({eventId:d.id,edition:name,year:d.year,team,...(rank?{result:rank+'º lugar da equipe'}:last?{result:'Parou na '+last}:{}),status:'Elenco registrado',kills:null,matches:null,damage:null,assists:null});
+   }
+   // Comissão só com ligação confirmada; `role` diz que não foi como jogador.
+   for(const p of d.confirmedLinksOnly?t.s||[]:[]){
+    const id=p.personId,role=p.r||'coach';if(!id||!(ids.has(id)||staff.has(id)))continue;
+    const rows=out.players[id]||(out.players[id]=[]);if(rows.some(x=>x.eventId===d.id&&x.role===role))continue;
+    rows.push({eventId:d.id,edition:name,year:d.year,team,role,...(rank?{result:rank+'º lugar da equipe'}:last?{result:'Parou na '+last}:{}),status:'Comissão registrada',kills:null,matches:null,damage:null,assists:null});
    }
   }
  }
  return out;
 }
 const archives=fs.readdirSync(path.join(root,'novos-torneios')).filter(n=>/^(ffws-|copa-ff-|lbff-serie-b-|lbff-acesso-).*\.json$/.test(n)&&n!=='copa-ff-2026.json').sort().map(n=>read('novos-torneios/'+n));
-const data=build(read('player-data/aliases.json'),read('player-data/passagens.json'),read('team-aliases.json'),archives);
+const data=build(read('player-data/aliases.json'),read('player-data/passagens.json'),read('team-aliases.json'),archives,read('functions/career-staff-history.json').people.map(p=>p.id));
 const output=JSON.stringify(data)+'\n',target=path.join(root,'player-data/archive-participations.json');
 if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==output)throw Error('Regenerate archive participations');}else fs.writeFileSync(target,output);

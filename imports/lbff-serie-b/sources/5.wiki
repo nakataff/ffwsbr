@@ -1,0 +1,807 @@
+{{DISPLAYTITLE:Liga Brasileira de Free Fire - Series B 2021 Stage 2}}
+{{Infobox league
+|liquipediatier=3
+|name=Liga Brasileira de Free Fire - Series B 2021 Stage 2
+|shortname=2021 Stage 2
+|tickername=LBFF B 2021 Stage 2
+|series=Liga Brasileira de Free Fire Series B |abbreviation=LBFF B
+|image=Liga Brasileira de Free Fire Series B allmode.png
+|icon=Liga Brasileira de Free Fire Series B allmode.png
+|organizer=Garena
+|sponsor=
+|garena-sponsored=true
+|type=Online
+|country=Brazil
+|sdate=2021-06-10 |edate=2021-07-25
+|web=
+|rulebook=https://www.ffesports.com.br/wp-content/uploads/2021/06/Regulamento-LBFF-Serie-B-2021.pdf
+|twitter=FFesportsBR
+|youtube=
+|instagram=ffesportsbr
+|facebook=FreeFireEsportsBR
+|team_number=36
+|previous=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1{{!}}2021 Stage 1
+|next=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3{{!}}2021 Stage 3
+}}
+
+'''LBFF Series B''' is the second division of the [[Liga Brasileira de Free Fire]] series.
+
+'''2021 Stage 2''' serves as a qualification event into [[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_3|Series A - 2021 Stage 3]].
+
+==About==
+===Format===
+* '''Phase One:''''' June 10th - 24th, 2021
+** 36 teams:
+*** {{Bgcolortext|stay|Top 14 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Series B - 2021 Stage 1]]
+*** {{Bgcolortext|stayup|Top 12 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - 2021 Stage 1]]
+*** {{Bgcolortext|staydown|Bottom 8 teams}} from [[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion 2021 Stage 2]]
+*** {{Bgcolortext|staydown|Bottom 2 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_1|Series A - 2021 Stage 1]] 
+*** Teams are divided into 3 groups of 12.
+** 6 matches. ''(All groups will not play against each other)''
+** Groups are re-ordered after Week 3 for Phase Two based on each team's placements. 
+** {{Bgcolortext|up|Top 6 teams of each group}} advance to Phase Two
+<div style="margin-top:12px"></div>
+* '''Phase Two:''''' July 1st - 15th, 2021
+** 18 teams, divided into 3 groups of 6.
+** Each group play 12 matches.
+** {{Bgcolortext|up|Top 12 teams}} advance to ''Finals''.
+<div style="margin-top:12px"></div>
+* '''Finals:''''' July 24th, 2021
+** 12 teams.
+** ''Top 10 teams from Phase Two are also granted headstart points based on their placement
+** 9 matches.
+<br/>
+{{Points12}}
+
+===Allocations===
+* {{Bgcolortext|up|'''Top 2 teams'''}} qualify to {{LeagueIconSmall/liga brasileira de free fire|}} '''[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_3|LBFF Series A 2021 - Stage 3]]'''
+* {{Bgcolortext|stayup|'''3rd - 10th placed teams'''}} enters '''[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|LBFF 2021 Stage 3 - Promotion Series]]'''
+* {{Bgcolortext|stay|'''11th - 24th placed teams'''}} secured spots to {{LeagueIconSmall/liga brasileira de free fire series b|}} '''[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|LBFF 2021 Series B - Stage 3]]'''
+* {{Bgcolortext|down|'''Bottom 4 teams of each group of Phase One'''}} are relegated to {{LeagueIconSmall/liga brasileira de free fire series c|}} '''[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|LBFF Series C 2021 - Stage 3]]'''
+
+==Prize Pool==
+{{TeamPrizePool|prizesummary=false|cutafter=10
+|qualifies1=Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_3 |qualifies1name=Series A
+|qualifies2=Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|qualifies2name=Promotion
+|qualifies3=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3 |qualifies3name=next season
+|qualifies4=Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3 |qualifies4name=Series C
+|{{Slot|qualified1=y|{{Opponent|W7M Gaming}} }}
+|{{Slot|qualified1=y|{{Opponent|bd}} }}
+|{{Slot|qualified2=y|{{Opponent|Alt Gamers Management}} }}
+|{{Slot|qualified2=y|{{Opponent|team sintonia}} }}
+|{{Slot|qualified2=y|{{Opponent|civis}} }}
+|{{Slot|qualified2=y|{{Opponent|Amazon Cripz}} }}
+|{{Slot|qualified2=y|{{Opponent|Voltz Gaming}} }}
+|{{Slot|qualified2=y|{{Opponent|newx}} }}
+|{{Slot|qualified2=y|{{Opponent|Imortal Force}} }}
+|{{Slot|qualified2=y|{{Opponent|equipe x (lbff)}} }}
+|{{Slot|qualified3=y|{{Opponent|Hazmat Gaming}} }}
+|{{Slot|qualified3=y|{{Opponent|MEDELLÍN (Mobile)}} }}
+
+|{{Slot|qualified3=y|{{Opponent|Havan Liberty}} }}
+|{{Slot|qualified3=y|{{Opponent|Legends Gaming}} }}
+|{{Slot|qualified3=y|{{Opponent|fla}} }}
+|{{Slot|qualified3=y|{{Opponent|Ceará eSports}} }}
+|{{Slot|qualified3=y|{{Opponent|VERUM E-SPORTS}} }}
+|{{Slot|qualified3=y|{{Opponent|Oz Trutas}} }}
+
+|{{Slot|qualified3=y|date=2021-06-24
+	|{{Opponent|Imperial e-Sports}}
+	|{{Opponent|Jaguars}}
+	|{{Opponent|DT GAMERS}}
+	}}
+|{{Slot|qualified3=y|date=2021-06-24
+	|{{Opponent|RIO GAMING}}
+	|{{Opponent|Jaguares eSports}}
+	|{{Opponent|BASED}}
+	}}
+|{{Slot|qualified4=y|date=2021-06-24
+	|{{Opponent|VINCIT Gaming}}
+	|{{Opponent|Bounce}}
+	|{{Opponent|Konoha e-Sports}}
+	}}
+|{{Slot|qualified4=y|date=2021-06-24
+	|{{Opponent|FΛNIT Gaming}}
+	|{{Opponent|red}}
+	}}
+|{{Slot|qualified4=y|date=2021-06-24
+	|{{Opponent|Neverest Esports}}
+	|{{Opponent|VIBE TEAM GG}}
+	|{{Opponent|Stars Horizon}}
+	}}
+|{{Slot|qualified4=y|date=2021-06-24
+	|{{Opponent|Esquadrão}}
+	|{{Opponent|PRO BRAZIL ELITE}}
+	|{{Opponent|SEVEN ELITE}}
+	}}
+|{{Slot|date=2021-06-24|dq=true|{{Opponent|baze}} }}
+}}
+
+==Participants==
+{{TeamCardToggleButton|tcht=250|playerinfo=true}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=VERUM E-SPORTS
+|p1=LUFFYXX|p1flag=br
+|p2=Mec|p2flag=br
+|p3=Lincom|p3flag=br
+|p4=Witalo|p4flag=br
+|p5=Vitin|p5flag=br
+|p6=Jow|p6flag=br
+|p7=Manuel|p7flag=br
+|c=Pirueta|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+|inotes={{NoteBig
+|n1=March 24th - [[LuizTREM]], [[SANTS.op]], [[FABRI21]], [[ROFF]] and [[indra]] left the team.
+}}
+}}
+{{TeamCard
+|team=Imortal Force
+|p1=GUH7|p1flag=br
+|p2=CORUJA|p2flag=br
+|p3=GABESHOW|p3flag=br
+|p4=juninmvp|p4flag=br
+|p5=LopesXL|p5flag=br
+|c=Foxrico|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+}}
+{{TeamCard
+|team=Hazmat Gaming
+|p1=CROSS|p1flag=br
+|p2=BLAZE|p2flag=br
+|p3=JOKERPÔ|p3flag=br
+|p4=SALLES|p4flag=br
+|p5=VicthuGV|p5flag=br
+|p6=Roff|p6flag=br
+|p7=Dragon|p7flag=br
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+}}
+{{TeamCard
+|team=Team Sintonia
+|p1=Éo H4K|p1flag=br|p1link=HAK
+|p2=yDavi|p2flag=br
+|p3=GUIFOX|p3flag=br
+|p4=Marreta98|p4flag=br
+|p5=Gohan|p5flag=br
+|p6=Lipe|p6flag=br
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+}}
+{{TeamCard
+|team=DT GAMERS
+|p1=MECZIN|p1flag=br
+|p2=BARCELOS|p2flag=br
+|p3=Truta_exe|p3flag=br
+|p4=PHELPS9|p4flag=br
+|p5=FIXA
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+}}
+{{TeamCard
+|team=Civis
+|p1=TOCAO7|p1flag=br
+|p2=HEITOR|p2flag=br
+|p3=PIVET77|p3flag=br
+|p4=AKSSIN|p4flag=br
+|p5=bieelzn|p5flag=br
+|p6=VINIZZ|p6flag=br
+|p7=VENUZZ|p7flag=br
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+}}
+{{TeamCard
+|team=Neverest Esports
+|link=Neverest Esports (Mobile)
+|p1=Birineu|p1flag=br
+|p2=Tiago3|p2flag=br
+|p3=Dep91|p3flag=br
+|p4=Samuelxis|p4flag=br
+|p5=Itachi|p5flag=br
+|p6=Lençoll7|p6flag=br
+|c=LAGA HAIRON
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+|inotes={{NoteBig
+|n1=June 9th - Signed [[Birineu]], [[Tiago3]], [[Dep91]], [[Samuelxis]], [[Itachi]], [[Lencoll7]]. [[LAGA HAIRON]] joins as coach. <ref name="NRE">{{cite web|url=https://www.instagram.com/p/CP6lkWNpy4P/|title=PEGA ESSA LINE PESADA!🔥 |publisher=Neverest Esports |date=2021-06-09}}</ref>
+}}
+}}
+{{TeamCard
+|team=Jaguares eSports
+|p1=INVISIBLE|p1flag=br
+|p2=RBN011|p2flag=br
+|p3=Deley|p3flag=br
+|p4=México|p4flag=br
+|p5=THZX|p5flag=br
+|c=Sena|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+|inotes={{NoteBig
+|n1=May 8th - Signed [[Deley]] and [[México]]. <ref name="deleyandmexicojoinjgg">{{cite web|url=https://www.instagram.com/p/COnluvch703/|title=Já tem jogadores entrando campeões!! 🐆 |publisher=Jaguares |date=2021-05-08}}</ref>
+|n2=May 17th - Signed [[THZX]]. <ref name="thzjoinjgg">{{cite web|url=https://www.instagram.com/p/CO_L7g1rXVs/|title=Novidades Y novidades por aquii!! 🐆 |publisher=Jaguares |date=2021-05-17}}</ref> 
+}}
+}}
+{{TeamCard
+|team=Bounce
+|p1=Gteco|p1flag=br
+|p2=Japaxl|p2flag=br
+|p3=F4NT|p3flag=br
+|p4=WIZE|p4flag=br
+|c=DIEFF7x|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+|inotes={{NoteBig
+|n1=April 9th - [[Tedzin]] left the team.
+|n2=May 11th - [[NatanX]] and [[DIDI_75]] left the team. <ref name="natdidilv">{{cite web|url=https://www.instagram.com/p/COvtXLRrYfL/|title=@didi75.ff e @natanxff_ , vocês são 2 jogadores incríveis, e são mais incríveis ainda como pessoa! |publisher=Bounce |date=2021-05-11}}</ref>
+|n3=June 04th - Signed [[Japaxl]] <ref name="japajoinbnc">{{cite web|url=https://www.instagram.com/p/CPrCDR3rC6v/|title=Bem-vindo à Bounce, @ff_japaxl7! |publisher=Bounce |date=2021-06-04}}</ref>
+|n4=June 08th - Signed [[Wize]] <ref name="japaxljoinbnc">{{cite web|url=https://www.instagram.com/p/CP35ptKH5E9//|title=Wize é de gang, Seu bonde me vê eles dão meia volta, a presença incomoda Esses caras só fala só fala e não troca |publisher=Bounce |date=2021-06-08}}</ref>
+}}
+}}
+{{TeamCard
+|team=Imperial e-Sports
+|p1=Horus|p1flag=br
+|p2=SPEED47|p2flag=br
+|p3=CRIA10x$|p3flag=br
+|p4=LOVATEK7|p4flag=br
+|p5=COFRIN|p5flag=br
+|c=JAMPS|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+|inotes={{NoteBig
+|n1=April 9th - [[JAPAXL]] left the team. <ref name="japaoutimp">{{cite web|url=https://www.instagram.com/p/CN5fwNWL2bo/|title=Hoje se encerra minha jornada na @imperialesportsbr |publisher=JapaXL|date=2021-04-20}}</ref>
+}}
+}}
+{{TeamCard
+|team=Havan Liberty
+|p1=Natan|p1flag=br
+|p2=AKASHI4|p2flag=br
+|p3=FeatZIN|p3flag=br
+|p4=Antunes22|p4flag=br
+|c=VALLESKA|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+|inotes={{NoteBig
+|n1=June 9th - Signed [[Natan]], [[AKASHI4]], [[FeatZIN]], [[Antunes22]]. [[VALLESKA]] joins as coach. <ref name="Havan">{{cite web|url=https://www.instagram.com/p/CP6o_uvBzFK/|title=Free Fire Atenção a tropa Liberty tá ON! 🤫 |publisher=Havan Liberty|date=2021-06-09}}</ref>
+}}
+}}
+{{TeamCard
+|team=Esquadrão
+|p1=Michael|p1flag=br
+|p2=Nego|p2flag=br
+|p3=Jotta|p3flag=br
+|p4=Vinha|p4flag=br
+|p5=Sond|p5flag=br
+|c=Az|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+|inotes={{NoteBig
+|n1=April 20th - [[Golden Vulpes]] rebranded to [[Esquadrão Golden Bahia]] <ref name="bahiagolden">{{cite web|url=https://www.esporteclubebahia.com.br/esports/|title=Esquadrão Golden é a equipe oficial do Bahia|language={{Flag|br}} Portuguese|publisher=EC Bahia|author=|date=2021-04-21}}</ref>
+|n2=June 9th - Signed [[Michael]], [[nego]], [[Jotta]], [[Vinha]], [[Sond]]. [[Az]] joins as coach. <ref name="Esquadrao">{{cite web|url=https://www.instagram.com/p/CP6raU9gKZ7/|title=Só o BOOYAH nos interessa!|language={{Flag|br}} Portuguese|publisher=Esquadrao Golden|author=|date=2021-06-09}}</ref>
+}}
+}}
+{{TeamCard
+|team=Stars Horizon
+|p1=SÓPAPAI|p1flag=br
+|p2=Caduzera|p2flag=br
+|p3=CRIA22|p3flag=br
+|p4=VINI|p4flag=br
+|p5=ROROcrl|p5flag=br
+|p6=RuanZ|p6flag=br
+|p7=PORCÃO|p7flag=br
+|c=Bruno Rangel|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+|inotes={{NoteBig
+|n1=June 4th - Signed [[PORCÃO]], [[RuanZ]], [[ROROcrl]], [[VINI]], [[CRIA22]], [[Caduzera]] and [[SÓPAPAI]]. [[Bruno Rangel]] joins as coach. <ref name="Stars">{{cite web|url=https://www.instagram.com/p/CPt0u9cHByR/|title=Nosso último player vocês pediram muito |publisher=Stars Horizon|date=2021-06-04}}</ref>
+}}
+}}
+{{TeamCard
+|team=Konoha e-Sports
+|p1=Brenin7|p1flag=br
+|p2=Six7|p2flag=br
+|p3=Vitor7|p3flag=br
+|p4=Queijo7|p4flag=br
+|p5=Indra7|p5flag=br
+|p6=Snow|p6flag=br
+|c=Vinicrz7|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_1|Stage 1]]
+
+}}
+{{TeamCard
+|team=Flamengo Esports
+|p1=TKSHY13
+|p2=LEE|p2flag=br
+|p3=Dexter|p3flag=br
+|p4=Morato|p4flag=br
+|p5=Alemão|p5flag=br
+|p6=Madanza|p6flag=br
+|p7=KaueLOK
+|c=Satie|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_1|Series A - Stage 1]]
+
+|inotes={{NoteBig
+|n1=March 16th - [[TTT]] leaves <ref name="tttout">{{cite web|url=https://twitter.com/flaesports/status/1371903142556807177|title=O Flamengo Esports comunica que um processo de reestruturação no projeto de Free Fire já está em curso.|language={{Flag|br}} Portuguese|publisher=Flamengo Esports|author=|date=2021-03-16}}</ref>
+|n2=April 22nd - [[Raposo]] became an influencer <ref name="raposoinf">{{cite web|url=https://www.instagram.com/p/CN-EGMBDZS4/ |title=Ele está de volta e tem um recado para a Nação.|language={{Flag|br}} Portuguese|publisher=Flamengo Esports|author=|date=2021-04-22}}</ref>
+|n3=June 2nd - Signed [[Dexter]], [[Morato]], [[Alemão]], [[Madanza]] and [[KaueLOK]]. [[Satie]] joins as coach <ref name="Fla">{{cite web|url=https://www.instagram.com/p/CPokC_JD4wg/ |title=É a Tropa! Exxxxquece... #RenascimentoRubroNegro #GoFLA|language={{Flag|br}} Portuguese|publisher=Flamengo Esports|author=|date=2021-06-02}}</ref>
+}}
+}}
+{{TeamCard
+|team=RED Canids
+|p1=MMHATX|p1flag=br
+|p2=MAYKY01|p2flag=br
+|p3=MISTICO|p3flag=br
+|p4=BIRINO|p4flag=br
+|p5=Alok10
+|c=Gaara|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_1|Series A - Stage 1]]
+
+|inotes={{NoteBig
+|n1=March 22nd - [[Wanheda]]<ref name="wanhedaoutred">{{cite web|url=https://twitter.com/wanhedams/status/1374045862456922118|title=Meu sincero agradecimento pela equipe da @REDCanids |publisher=Wanheda|date=2021-03-22}}</ref> and [[DEXTER]]<ref name="dexteroutred">{{cite web|url=https://twitter.com/dexterlok/status/1374058012994834435|title=Sou muito grato pelo tempo que fiquei na @REDCanids aprendi muito cm eles.|publisher=Dexter|date=2021-03-22}}</ref> leave.
+|n2=March 23rd - [[ChefãoZp]], [[Alemão]], [[MADANZA]] and [[Morato]] leave <ref name="reddb">{{cite web|url=https://twitter.com/REDCanids/status/1374507361671421957|title=Hoje nos despedimos dos lobos que passaram pela Matilha e deixaram sua marca. Foram bons tempos juntos e que, agora, tomam caminhos diferentes. |publisher=RED Canids|date=2021-03-23}}</ref>
+|n3=May 10th - Signed [[MAYKY01]], [[MISTICO]], [[BIRINO]] and [[Alok10]]. [[Gaara]] joins as coach <ref name="redsb">{{cite web|url=https://twitter.com/REDCanids/status/1391809536068136964 |title=Vocês pediram, nós trouxemos |publisher=RED Canids|date=2021-05-10}}</ref>
+}}
+}}
+{{TeamCard
+|team=Black Dragons e-Sports
+|p1=Nappon|p1flag=br
+|p2=BROCO|p2flag=br
+|p3=Bob7|p3flag=br
+|p4=VINNIXL|p4flag=br
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=May 1st - Coach [[Stark]] leaves .<ref name="starkbdout">{{cite web|url=https://www.instagram.com/p/COV0qS4L0JS/ |title=Boa tarde, venho através desta comunicar o meu desligamento como Head Coach da BlackDragons |language={{Flag|br}} Portuguese |publisher=Stark |author=|date=2021-05-01}}</ref>
+|n2=May 4th - [[Jubinha]], [[Phoenix23]], [[PEDRO.RS]] and [[YAN7]] leave.<ref name="may4out">{{cite web|url=https://twitter.com/blackdragonsBR/status/1389643163804049410 |title=Hoje damos adeus e nos despedimos da nossa line de Free Fire. |language={{Flag|br}} Portuguese |publisher=BD |author=|date=2021-05-04}}</ref>
+|n3=June 9th - Signed [[BROCO]], [[Bob7]] and [[Vinnxl]].<ref name="BD">{{cite web|url=https://www.instagram.com/p/CP6prS5L_nW/ |title=Hoje, apresentamos a nossa line oficial de Free Fire  |language={{Flag|br}} Portuguese |publisher=BD |author=|date=2021-06-09}}</ref>
+}}
+}}
+{{TeamCard
+|team=NewX Gaming
+|p1=ANJIM|p1flag=br
+|p2=GUSTA|p2flag=br
+|p3=RAUL|p3flag=br
+|p4=BRABO|p4flag=br
+|p5=BUENO|p5flag=br
+|p6=Proxx7|p6flag=br
+|c=KROATA|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=May 28th - Signed [[ANJIM]]. <ref name="Anjo">{{cite web|url=https://www.instagram.com/p/CPbtC8EgPGS/ |title=É com um enorme prazer que viemos anunciar o nosso mais novo CAPITÃO @ffanjo . |language={{Flag|br}} Portuguese|publisher=NEWxGAMING|author=|date=2021-05-28}}</ref>
+|n2=June 4th - [[NEPHIRO]] became an influencer <ref name="Nephiro">{{cite web|url=https://www.instagram.com/p/CPtmxU3D3je/ |title=Falaa tropa, tem novidade chegando aqui e olhem só!!!!! |language={{Flag|br}} Portuguese|publisher=NEWxGAMING|author=|date=2021-06-02}}</ref>
+}}
+}}
+{{TeamCard
+|team=Amazon Cripz
+|p1=Salles|p1flag=br
+|p2=DIDI_75|p2flag=br
+|p3=Master|p3flag=br
+|p4=PROZIN|p4flag=br|p4link=PROZIN (Mobile Player)
+|p5=Dieln7|p5flag=br
+|c=Apache|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=May 15th - Signed [[DIELN7]] <ref name="acz">{{cite web|url=https://www.instagram.com/p/CO6R6tqLM7-/ |title=Um bom filho à casa retorna. |language={{Flag|br}} Portuguese|publisher=Amazon Cripz|author=|date=2021-05-15}}</ref>
+|n2=June 7th - Signed [[Didi]] <ref name="anuncioacz">{{cite web|url=https://www.instagram.com/p/CP0v0pSnxu4/ |title=Conheçam nossa Line-up oficial da LBFF @ffesportsbr . |language={{Flag|br}} Portuguese|publisher=Amazon Cripz|author=|date=2021-06-07}}</ref>
+}}
+}}
+{{TeamCard
+|team=Voltz Gaming
+|p1=SAIMONrx|p1flag=br
+|p2=SANTIAGO|p2flag=br
+|p3=MILHO  XL|p3flag=br
+|p4=PREGUIÇA|p4flag=br
+|p5=GUIGA|p5flag=br
+|p6=KILEDy|p6flag=br
+|p7=UCHOAsx|p7flag=br
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=May 17th - [[CK ELITE]] announced partnership with [[Voltz Gaming]] <ref name="ckvoltz">{{cite web|url=https://www.instagram.com/p/CO_u6llnynH/ |title=E chegou a hora de revelar a notícia que todos estavam esperando! |language={{Flag|br}} Portuguese|publisher=CK Elite|author=|date=2021-05-17}}</ref>
+}}
+}}
+{{TeamCard
+|team=Ceará eSports
+|p1=DougZ|p1flag=br
+|p2=Dimlk|p2flag=br
+|p3=MATUTO7|p3flag=br
+|p4=Marlinho|p4flag=br
+|p5=BENIGNO|p5flag=br
+|p6=DGK|p6flag=br
+|p7=Bruno7W|p7flag=br
+|c=GENEZINx|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=May 17th - [[Team Checkmat]] signed by [[Ceará eSports]] <ref name="cearackm">{{cite web|url=https://www.instagram.com/p/CO_ZqOJt3pq/ |title=É check mat! |language={{Flag|br}} Portuguese|publisher=Ceará eSports|author=|date=2021-05-18}}</ref>
+}}
+}}
+{{TeamCard
+|team=W7M Gaming
+|p1=Legit|p1flag=br
+|p2=Cauã|p2flag=br
+|p3=D2|p3flag=br
+|p4=STRONG|p4flag=br
+|p5=DORITO|p5flag=br
+|p6=RIGBY|p6flag=br
+|c=S1NK|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=June 8th - Signed [[D2]] and [[Cauã]]. [[S1NK]] joins as coach. <ref name="W7M">{{cite web|url=https://www.instagram.com/tv/CP3JuSDg3SE/?utm_medium=copy_link |title=Sejam bem-vindos à Família! |language={{Flag|br}} Portuguese|publisher=W7M Gaming|author=|date=2021-06-08}}</ref>
+}}
+}}
+{{TeamCard
+|team=VINCIT Gaming
+|p1=Vinni|p1flag=br
+|p2=RANHOS|p2flag=br
+|p3=PISS1|p3flag=br
+|p4=MAYER|p4flag=br
+|p5=KVFIRE|p5flag=br
+|p6=costaffx|p6flag=br
+|p7=ALONE92|p7flag=br
+|p8=Aun
+|c=Lenda|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=May 14th - Roster dismissed, with the exception of [[Vinni]] <ref name="vgm">{{cite web|url=https://www.instagram.com/p/CO3ne4Dr8-O/ |title=Ninguém se acostuma, mas quase sempre as despedidas são necessárias! |language={{Flag|br}} Portuguese|publisher=VINCIT Free Fire|author=|date=2021-05-14}}</ref>
+|n2=June 7th - Signed [[RANHOS]], [[PISS1]], [[MAYER]], [[KVFIRE]], [[costaffx]] and [[ALONE92]]. <ref name="anuncioline">{{cite web|url=https://www.instagram.com/p/CP1X9YILQtv/ |title=Eles estão na pista, mas agora correm pela VG! |language={{Flag|br}} Portuguese|publisher=VINCIT Free Fire|author=|date=2021-06-07}}</ref>
+}}
+}}
+{{TeamCard
+|team=Alt Gamers Management
+|p1=Trap7|p1flag=br
+|p2=Faker7|p2flag=br
+|p3=Araujo13|p3flag=br
+|p4=Hyuga7|p4flag=br
+|p5=GUAXA
+|p6=HENDER
+|p7=Lenno
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=FΛNIT Gaming
+|p1=Trap47|p1flag=br
+|p2=kauan33|p2flag=br
+|p3=VINNI20|p3flag=br
+|p4=LUANx7|p4flag=br
+|p5=GUH_zL|p5flag=br
+|p6=IAN444|p6flag=br
+|c=Luke|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+|inotes={{NoteBig
+|n1= June 3rd - Signed [[GUH_zl]], [[LUANx7]], [[kauan33]] and [[Trap47]]. <ref name="Fanit">{{cite web|url=https://www.instagram.com/p/CPrQW9FL6_H/|title=Temos o prazer de apresentar a vocês ele o Gustavo Silva Lima |publisher=FANIT Gaming|date=2021-06-03}}</ref>
+}}
+}}
+{{TeamCard
+|team=Equipe X
+|link=Equipe X (LBFF)
+|p1=Angelo7|p1flag=br|p1link=Ângelo7
+|p2=DZNKILL|p2flag=br
+|p3=Brenin7|p3flag=br
+|p4=Debbs|p4flag=br
+|p5=Ldiaas17|p5flag=br
+|c=Reiner|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+}}
+{{TeamCard
+|team=Baze
+|p1=Isacksr|p1flag=br
+|p2=Carioca|p2flag=br
+|p3=zTrash|p3flag=br
+|p4=MAXSWELL|p4flag=br
+|p5=BIXOPAIA|p5flag=br
+|p6=Weedzão|p6flag=br
+|c=Bodão|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+}}
+{{TeamCard
+|team=MEDELLÍN
+|link=MEDELLÍN (Mobile)
+|p1=GARCIA7|p1flag=br
+|p2=WILL777|p2flag=br
+|p3=FALLENX|p3flag=br
+|p4=LG66|p4flag=br
+|p5=GKZINN|p5flag=br
+|p6=Rynut|p6flag=br
+|p7=ZIKKA|p7flag=br
+|p8=01pires|p8flag=br
+|c=Andrade|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+}}
+{{TeamCard
+|team=SEVEN ELITE
+|p1=GB7|p1flag=br
+|p2=GS7|p2flag=br
+|p3=RF7|p3flag=br
+|p4=Luiz9|p4flag=br
+|p5=NK9|p5flag=br
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+|inotes={{NoteBig
+|n1=June 9th - Signed [[RF7]]. <ref name="Seven">{{cite web|url=https://www.instagram.com/p/CP6zxGsLAzT/|title=LINE OFICIAL! 🔥🐊 |publisher=SEVEN GAMING|date=2021-06-09}}</ref>
+}}
+}}
+{{TeamCard
+|team=Jaguars
+|p1=Harz|p1flag=br
+|p2=Taco|p2flag=br
+|p3=Davi|p3flag=br
+|p4=Auac|p4flag=br
+|p5=STARK|p5flag=br
+|c=Allan10|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+|inotes={{NoteBig
+|n1=June 09th - Signed [[Harz]], [[Taco]], [[Davi]], [[Auac]] and [[STARK]]. [[Allan10]] joins as coach <ref name="JGS">{{cite web|url=https://www.instagram.com/p/CP4akTugpuC/|title=LINE OFICIAL - LBFF |publisher=Jaguars |date=2021-06-09}}</ref>
+}}
+}}
+{{TeamCard
+|team=BASED
+|p1=ALEMÃO|p1flag=br
+|p2=GlacTv7|p2flag=br
+|p3=MiranDa7|p3flag=br
+|p4=ALEQZIN7|p4flag=br
+|c=FB|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+}}
+{{TeamCard
+|team=VIBE TEAM GG
+|p1=RYAN444|p1flag=br
+|p2=oNeweraBB|p2flag=br
+|p3=Argonot|p3flag=br
+|p4=MESSI|p4flag=br
+|p5=COALAx|p5flag=br
+|p6=SNIPER|p6flag=br|p6link=SNIPER (Brazilian Player)
+|c=King|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+|inotes={{NoteBig
+|n1=May 15th - Signed [[Argonot]], [[RYAN444]] and [[COALAx]]. <ref name="Vibe">{{cite web|url=https://www.instagram.com/p/COtV8LVrdxn/|title=@argonotoficial o famoso rei da M1014 agora é nosso novo contratado da VIBE TEAM |publisher=VIBE TEAM |date=2021-06-10}}</ref>
+}}
+}}
+{{TeamCard
+|team=Oz Trutas
+|p1=Hawking|p1flag=br
+|p2=FOOXY Tá!|p2flag=br
+|p3=ALPHA|p3flag=br
+|p4=Ventura|p4flag=br
+|c=Jaum|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+|inotes={{NoteBig
+|n1=June 8th - [[Jaum]] joins as coach. <ref name="Trutas">{{cite web|url=https://www.instagram.com/p/CP4GniIjaXI/|title=Apresento a vocês o nosso coach oficial @coach_jaum da LBFF |publisher=OZ TRUTAS |date=2021-06-08}}</ref>
+}}
+}}
+{{TeamCard
+|team=Legends Gaming
+|p1=DANNI7|p1flag=br
+|p2=Luizz10|p2flag=br
+|p3=J4PA|p3flag=br
+|p4=JORGERA3|p4flag=br
+|p5=|p5flag=
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+}}
+{{TeamCard
+|team=RIO GAMING
+|p1=CADU R17|p1flag=br
+|p2=Cubano|p2flag=br
+|p3=replayX3|p3flag=br
+|p4=Pedrinn|p4flag=br
+|p5=Fantoch|p5flag=br
+|p6=Steel7|p6flag=br
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+}}
+{{TeamCard
+|team=PRO BRAZIL ELITE
+|p1=Alencar|p1flag=br
+|p2=LAMPIAO|p2flag=br
+|p3=Dozim|p3flag=br
+|p4=Arthur|p4flag=br
+|p5=Renato7|p5flag=br
+|p6=PETECO|p6flag=br
+|c=Samuel|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_1|Series C - Stage 1]]
+|inotes={{NoteBig
+|n1=May 16th - Signed [[Alencar]] and [[Dozim]]. [[Samuel]] joins as coach. <ref name="ProBr">{{cite web|url=https://www.instagram.com/p/CPBL9yOB6Ho/|title=O famoso rei da Double Vector |publisher=PRO BRAZIL |date=2021-06-10}}</ref>
+}}
+}}
+{{TeamCard columns end}}
+
+{{NoteBig
+|n1='''[[Baze]]''' is disqualified from LBFF. <ref>{{cite web|url=https://www.ffesports.com.br/2021/07/15/comunicado-serie-c-desclassificacao-baze-e-suspensao-de-jogadores/ |date=2021-07-15 |title=Comunicado - Desclassificação BAZE e suspensão de jogadores |publisher=[[Garena]]}}</ref>
+}}
+
+==Results==
+===Phase One===
+{{Legend|up=y|stay=y|down=y
+|uptitle=Advanced to '''[[#Phase_Two|Phase Two]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|next stage]]'''
+|downtitle=Relegated to '''[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C]]'''
+}}
+{{Bracket|Bracket/4-2Q-2-1Q|id=lbffb221p1
+|R1M1header=Phase One - Group A
+|R1M2header=Phase One - Group B
+|R1M3header=Phase One - Group C
+|R1M1={{Match|finished=true|showgamedetails=false|bg=1-6=up,7-8=stay,9-12=down
+	|map1={{Map|date=2021-06-10 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/pwr9Wo6OX5k}}
+	|map2={{Map|date=2021-06-17 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/W-Za9U1AgEQ}}
+	|map3={{Map|date=2021-06-24 17:00 {{Abbr/BRT}} |finished=true|vod=https://youtu.be/5l0q6ABfwTQ}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (2 matches).
+	|opponent1={{TeamOpponent |bd						|m1={{MS|p=41}}	|m2={{MS|p=25}}	|m3={{MS|p=23}}	}}
+	|opponent2={{TeamOpponent |Civis					|m1={{MS|p=4 }}	|m2={{MS|p=37}}	|m3={{MS|p=36}}	}}
+	|opponent3={{TeamOpponent |W7M Gaming				|m1={{MS|p=13}}	|m2={{MS|p=19}}	|m3={{MS|p=30}}	}}
+	|opponent4={{TeamOpponent |Legends Gaming			|m1={{MS|p=34}}	|m2={{MS|p=9 }}	|m3={{MS|p=18}}	}}
+	|opponent5={{TeamOpponent |Oz Trutas				|m1={{MS|p=26}}	|m2={{MS|p=20}}	|m3={{MS|p=12}}	}}
+	|opponent6={{TeamOpponent |Havan Liberty			|m1={{MS|p=18}}	|m2={{MS|p=15}}	|m3={{MS|p=13}}	}}
+	|opponent7={{TeamOpponent |Imperial e-Sports		|m1={{MS|p=7 }}	|m2={{MS|p=13}}	|m3={{MS|p=23}}	}}
+	|opponent8={{TeamOpponent |rio gaming				|m1={{MS|p=4 }}	|m2={{MS|p=31}}	|m3={{MS|p=1 }}	}}
+	|opponent9={{TeamOpponent |VINCIT Gaming			|m1={{MS|p=21}}	|m2={{MS|p=6 }}	|m3={{MS|p=4 }}	}}
+	|opponent10={{TeamOpponent|FΛNIT Gaming				|m1={{MS|p=16}}	|m2={{MS|p=1 }}	|m3={{MS|p=12}}	}}
+	|opponent11={{TeamOpponent|Neverest Esports (Mobile)|m1={{MS|p=9 }}	|m2={{MS|p=5 }}	|m3={{MS|p=12}}	}}
+	|opponent12={{TeamOpponent|esquadrão				|m1={{MS|p=3 }}	|m2={{MS|p=15}}	|m3={{MS|p=5 }}	}}
+	}}
+|R1M2={{Match|finished=true|showgamedetails=false|bg=1-6=up,7-8=stay,9-12=down
+	|map1={{Map|date=2021-06-10 18:00 {{Abbr/BRT}}|finished=true|vod=https://youtu.be/pwr9Wo6OX5k}}
+	|map2={{Map|date=2021-06-17 18:00 {{Abbr/BRT}}|finished=true|vod=https://youtu.be/W-Za9U1AgEQ}}
+	|map3={{Map|date=2021-06-24 18:00 {{Abbr/BRT}}|finished=true|vod=https://youtu.be/5l0q6ABfwTQ}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (2 matches).
+	|opponent1={{TeamOpponent |team sintonia		|m1={{MS|p=18}}	|m2={{MS|p=21}}	|m3={{MS|p=31}}	}}
+	|opponent2={{TeamOpponent |flamengo esports		|m1={{MS|p=22}}	|m2={{MS|p=21}}	|m3={{MS|p=25}}	}}
+	|opponent3={{TeamOpponent |hazmat gaming		|m1={{MS|p=15}}	|m2={{MS|p=13}}	|m3={{MS|p=37}}	}}
+	|opponent4={{TeamOpponent |alt gamers management|m1={{MS|p=16}}	|m2={{MS|p=30}}	|m3={{MS|p=13}}	}}
+	|opponent5={{TeamOpponent |medellín				|m1={{MS|p=23}}	|m2={{MS|p=25}}	|m3={{MS|p=7 }}	}}
+	|opponent6={{TeamOpponent |voltz gaming			|m1={{MS|p=20}}	|m2={{MS|p=27}}	|m3={{MS|p=1 }}	}}
+	|opponent7={{TeamOpponent |jaguars				|m1={{MS|p=8 }}	|m2={{MS|p=8 }}	|m3={{MS|p=29}}	}}
+	|opponent8={{TeamOpponent |jaguares esports		|m1={{MS|p=10}}	|m2={{MS|p=22}}	|m3={{MS|p=10}}	}}
+	|opponent9={{TeamOpponent |bounce				|m1={{MS|p=19}}	|m2={{MS|p=1 }}	|m3={{MS|p=21}}	}}
+	|opponent10={{TeamOpponent|baze					|m1={{MS|p=16}}	|m2={{MS|p=11}}	|m3={{MS|p=5 }}	}}
+	|opponent11={{TeamOpponent|vibe team gg			|m1={{MS|p=25}}	|m2={{MS|p=2 }}	|m3={{MS|p=0 }}	}}
+	|opponent12={{TeamOpponent|pro brazil elite		|m1={{MS|p=4 }}	|m2={{MS|p=10}}	|m3={{MS|p=12}}	}}
+	}}
+|R1M3={{Match|finished=true|showgamedetails=false|bg=1-6=up,7-8=stay,9-12=down
+	|map1={{Map|date=2021-06-10 19:00 {{Abbr/BRT}}|finished=true|vod=https://youtu.be/pwr9Wo6OX5k}}
+	|map2={{Map|date=2021-06-17 19:00 {{Abbr/BRT}}|finished=true|vod=https://youtu.be/W-Za9U1AgEQ}}
+	|map3={{Map|date=2021-06-24 19:00 {{Abbr/BRT}}|finished=true|vod=https://youtu.be/5l0q6ABfwTQ}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (2 matches).
+	|opponent1={{TeamOpponent |newx gaming		|m1={{MS|p=33}}	|m2={{MS|p=28}}	|m3={{MS|p=33}}	}}
+	|opponent2={{TeamOpponent |Amazon Cripz		|m1={{MS|p=32}}	|m2={{MS|p=19}}	|m3={{MS|p=31}}	}}
+	|opponent3={{TeamOpponent |imortal force	|m1={{MS|p=8 }}	|m2={{MS|p=35}}	|m3={{MS|p=17}}	}}
+	|opponent4={{TeamOpponent |equipe x (lbff)	|m1={{MS|p=23}}	|m2={{MS|p=16}}	|m3={{MS|p=18}}	}}
+	|opponent5={{TeamOpponent |verum e-sports	|m1={{MS|p=16}}	|m2={{MS|p=16}}	|m3={{MS|p=25}}	}}
+	|opponent6={{TeamOpponent |ceará esports	|m1={{MS|p=12}}	|m2={{MS|p=21}}	|m3={{MS|p=13}}	}}
+	|opponent7={{TeamOpponent |dt gamers		|m1={{MS|p=14}}	|m2={{MS|p=28}}	|m3={{MS|p=4 }}	}}
+	|opponent8={{TeamOpponent |based			|m1={{MS|p=15}}	|m2={{MS|p=3 }}	|m3={{MS|p=23}}	}}
+	|opponent9={{TeamOpponent |konoha e-sports	|m1={{MS|p=18}}	|m2={{MS|p=6 }}	|m3={{MS|p=10}}	}}
+	|opponent10={{TeamOpponent|red canids		|m1={{MS|p=13}}	|m2={{MS|p=12}}	|m3={{MS|p=6 }}	}}
+	|opponent11={{TeamOpponent|stars horizon	|m1={{MS|p=5 }}	|m2={{MS|p=8 }}	|m3={{MS|p=9 }}	}}
+	|opponent12={{TeamOpponent|seven elite		|m1={{MS|p=4 }}	|m2={{MS|p=5 }}	|m3={{MS|p=7 }}	}}
+	}}
+}}
+
+===Phase Two===
+{{GroupDraw3x6 |title=Phase Two Group Draw
+|g1t1=bd |g1t2=fla |g1t3=Imortal Force |g1t4=Legends Gaming |g1t5=MEDELLÍN (Mobile) |g1t6=Ceará eSports
+|g2t1=team sintonia |g2t2=Amazon Cripz |g2t3=W7M Gaming |g2t4=Alt Gamers Management |g2t5=VERUM E-SPORTS |g2t6=Havan Liberty
+|g3t1=newx |g3t2=civis |g3t3=Hazmat Gaming |g3t4=equipe x (lbff) |g3t5=Oz Trutas |g3t6=Voltz Gaming
+}}
+{{Legend|up=y|stay=y
+|uptitle=Advanced to '''[[#Finals|Finals]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|next stage]]'''
+}}
+{{Bracket|Bracket/2|id=lbffb221p2
+|R1M1header=Phase Two
+|R1M1={{Match|finished=true|showgamedetails=false|bg=1-12=up,13-18=stay
+	|map1={{Map|date=2021-07-01 17:00 {{Abbr/BRT}}|finished=true|vod=https://youtu.be/K2RFtCWq70o}}
+	|map2={{Map|date=2021-07-08 17:00 {{Abbr/BRT}}|finished=true|vod=https://youtu.be/QtHj1f9_lm8}}
+	|map3={{Map|date=2021-07-15 17:00 {{Abbr/BRT}}|finished=true|vod=https://youtu.be/CR1f_jyzSZs}}
+	|comment=Each match represents a week. A week represents the result of 1 game day (4 matches).
+	|opponent1={{TeamOpponent |civis				|startingpoints=77 |m1={{MS|p=60}}	|m2={{MS|p=63}}	|m3={{MS|p=59}}	}}
+	|opponent2={{TeamOpponent |Amazon Cripz			|startingpoints=82 |m1={{MS|p=41}}	|m2={{MS|p=43}}	|m3={{MS|p=48}}	}}
+	|opponent3={{TeamOpponent |newx					|startingpoints=94 |m1={{MS|p=40}}	|m2={{MS|p=28}}	|m3={{MS|p=41}}	}}
+	|opponent4={{TeamOpponent |W7M Gaming			|startingpoints=62 |m1={{MS|p=39}}	|m2={{MS|p=36}}	|m3={{MS|p=47}}	}}
+	|opponent5={{TeamOpponent |Imortal Force		|startingpoints=60 |m1={{MS|p=32}}	|m2={{MS|p=44}}	|m3={{MS|p=46}}	}}
+	|opponent6={{TeamOpponent |bd					|startingpoints=89 |m1={{MS|p=13}}	|m2={{MS|p=45}}	|m3={{MS|p=26}}	}}
+	|opponent7={{TeamOpponent |Hazmat Gaming		|startingpoints=65 |m1={{MS|p=36}}	|m2={{MS|p=37}}	|m3={{MS|p=34}}	}}
+	|opponent8={{TeamOpponent |Alt Gamers Management|startingpoints=59 |m1={{MS|p=39}}	|m2={{MS|p=37}}	|m3={{MS|p=29}}	}}
+	|opponent9={{TeamOpponent |Team Sintonia		|startingpoints=70 |m1={{MS|p=36}}	|m2={{MS|p=32}}	|m3={{MS|p=25}}	}}
+	|opponent10={{TeamOpponent|equipe x (lbff)		|startingpoints=57 |m1={{MS|p=42}}	|m2={{MS|p=42}}	|m3={{MS|p=17}}	}}
+	|opponent11={{TeamOpponent|Voltz Gaming			|startingpoints=48 |m1={{MS|p=54}}	|m2={{MS|p=18}}	|m3={{MS|p=33}}	}}
+	|opponent12={{TeamOpponent|MEDELLÍN (Mobile)	|startingpoints=55 |m1={{MS|p=29}}	|m2={{MS|p=18}}	|m3={{MS|p=47}}	}}
+	|opponent13={{TeamOpponent|Havan Liberty		|startingpoints=46 |m1={{MS|p=46}}	|m2={{MS|p=20}}	|m3={{MS|p=29}}	}}
+	|opponent14={{TeamOpponent|Legends Gaming		|startingpoints=61 |m1={{MS|p=18}}	|m2={{MS|p=17}}	|m3={{MS|p=41}}	}}
+	|opponent15={{TeamOpponent|fla					|startingpoints=68 |m1={{MS|p=7 }}	|m2={{MS|p=34}}	|m3={{MS|p=15}}	}}
+	|opponent16={{TeamOpponent|Ceará eSports		|startingpoints=46 |m1={{MS|p=19}}	|m2={{MS|p=24}}	|m3={{MS|p=35}}	}}
+	|opponent17={{TeamOpponent|VERUM E-SPORTS		|startingpoints=57 |m1={{MS|p=12}}	|m2={{MS|p=22}}	|m3={{MS|p=25}}	}}
+	|opponent18={{TeamOpponent|Oz Trutas			|startingpoints=58 |m1={{MS|p=14}}	|m2={{MS|p=12}}	|m3={{MS|p=8 }}	}}
+	}}
+}}
+
+===Finals===
+{| class="wikitable collapsible collapsed" style="text-align:center;"
+! colspan="2"| Headstart Points
+|-
+! width="265px"| Team
+! width="90px" | Points
+|-
+| align="left"| {{Team|civis}}					|| 12
+|-
+| align="left"| {{Team|Amazon Cripz}}			|| 9
+|-
+| align="left"| {{Team|newx}}					|| 8
+|-
+| align="left"| {{Team|W7M Gaming}}				|| 7
+|-
+| align="left"| {{Team|Imortal Force}}			|| 6
+|-
+| align="left"| {{Team|bd}}						|| 5
+|-
+| align="left"| {{Team|Hazmat Gaming}}			|| 4
+|-
+| align="left"| {{Team|Alt Gamers Management}}	|| 3
+|-
+| align="left"| {{Team|team sintonia}}			|| 2
+|-
+| align="left"| {{Team|equipe x (lbff)}}		|| 1
+|}
+{{box|start|padding=1em}}
+{{FfaStandings|title=Overall Standings
+|round1={{Round|title=Total|started=true|finished=true}}
+|{{TeamOpponent|W7M Gaming|r1=109}}
+|{{TeamOpponent|bd|r1=87}}
+|{{TeamOpponent|Alt Gamers Management|r1=87}}
+|{{TeamOpponent|team sintonia|r1=85}}
+|{{TeamOpponent|civis|r1=85}}
+|{{TeamOpponent|Amazon Cripz|r1=80}}
+|{{TeamOpponent|Voltz Gaming|r1=77}}
+|{{TeamOpponent|newx|r1=76}}
+|{{TeamOpponent|Imortal Force|r1=67}}
+|{{TeamOpponent|equipe x (lbff)|r1=64}}
+|{{TeamOpponent|Hazmat Gaming|r1=53}}
+|{{TeamOpponent|MEDELLÍN (Mobile)|r1=52}}
+}}
+{{box|break}}
+{{Legend|up=y|stayup=y|stay=y
+|uptitle=Qualified for '''[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_3|Series A]]'''
+|stayuptitle=Qualified for '''[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|next stage]]'''
+}}
+{{box|end}}
+
+==Broadcast==
+===Talents===
+{{BroadcasterCard
+|position=Caster
+|b1=Sugames|b1name=Suellen Lima|b1flag=br
+|b2=Carlos Andrade|b2flag=br
+}}
+
+===Streams===
+{{Streams|lang1=br |youtube1=Free Fire Brazil |stream1=https://booyah.live/freefirebr}}
+
+==References==
+{{Reflist}}
+{{FFLBFF Navbox|show_sb=true}}

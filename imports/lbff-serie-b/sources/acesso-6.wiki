@@ -1,0 +1,326 @@
+{{DISPLAYTITLE:Liga Brasileira de Free Fire 2021: Promotion - Stage 3}}
+{{Tabs static
+|name1=Stage 3A 2021|link1=Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A
+|name2=Stage 3B 2021|link2=Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B
+|name3=Promotion|link3=Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion
+|name4=Stage 2A 2021|link4=Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A
+|name5=Stage 2B 2021|link5=Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B
+}}
+{{Infobox league
+|liquipediatier=2|liquipediatiertype=Qualifier
+|name=Liga Brasileira de Free Fire 2021: Promotion - Stage 3
+|shortname=LBFF 2021 Stage 3 Promotion
+|tickername=LBFF 2021 Stage 3 Promotion
+|series=LBFF Promotion
+|image=Liga Brasileira de Free Fire logo.png
+|icon=LBFF icon.png
+|organizer=Garena
+|sponsor=
+|type=
+|country=Brazil
+|format=
+|date=2021-07-31
+|web=https://www.ffesports.com.br/
+|bracket=
+|rulebook=https://www.ffesports.com.br/wp-content/uploads/2021/01/Regulamento-LBFF-2021-v-1.0.pdf
+|twitter=FFesportsBR
+|youtube=freefirebrasilyt
+|booyah=freefirebr
+|instagram=ffesportsbr
+|facebook=FreeFireEsportsBR
+|team_number=12
+}}
+
+<p style="max-width:990px; padding-top:15px">'''LBFF 2021 Stage 3 Promotion''' is the relegation of the LBFF. 4 Serie A teams and 8 Serie B teams compete for 4 Serie A spots in the next stage. </p>
+
+==About==
+===Broadcast Talent===
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Stage Host
+|b1=
+}}
+{{box|end}}
+
+===Format===
+* '''Promotion Series 2021 - Stage 3''': ''July 31st, {{Flag|br}} Online''
+**8 from [[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B|Stage 2B]]
+**4 from [[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A|Stage 2A]]
+*** 9 matches
+*** {{bgcolortext|up|Top 4}} qualified for '''Series A'''
+*** {{bgcolortext|down|Bottom 8}} qualified for '''Series B'''
+
+===Prize Pool===
+{{prize pool start team |points=seed|cutafter=4|noprize=true}}
+{{prize pool slot team |place=1 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A|Stage 3A - 2021]] |sanreal }}
+{{prize pool slot team |place=2 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A|Stage 3A - 2021]] |voltz gaming }}
+{{prize pool slot team |place=3 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A|Stage 3A - 2021]] |Amazon Cripz}}
+{{prize pool slot team |place=4 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A|Stage 3A - 2021]] |equipe x (lbff)}}
+{{prize pool slot team |place=5 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B - 2021]] |liquid }}
+{{prize pool slot team |place=6 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B - 2021]] |civis }}
+{{prize pool slot team |place=7 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B - 2021]] |imortal force }}
+{{prize pool slot team |place=8 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B - 2021]] |intz }}
+{{prize pool slot team |place=9 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B - 2021]] |newx }}
+{{prize pool slot team |place=10 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B - 2021]] |alt gamers management }}
+{{prize pool slot team |place=11 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B - 2021]] |team sintonia }}
+{{prize pool slot team |place=12 |points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B - 2021]] |pain }}
+{{Prize pool end}}
+
+==Participants==
+{{TeamCardToggleButton}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=INTZ
+|p1=Aranha
+|p2=Lukaskn
+|p3=ITALO.$ |p3flag=br
+|p4=Guerra|p4flag=br
+|p5=Ruivo|p5flag=br
+|c=VAZILY|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A|Stage 2A]]
+|players=9
+}}
+{{TeamCard
+|team=Santos/Real
+|p1=PHELIPE|p1flag=br
+|p2=FON|p2flag=br
+|p3=RUSH|p3flag=br
+|p4=Duduffx|p4flag=br
+|p5=LuckyGOD|p5flag=br
+|p6=MCMAELLEN|p6flag=br
+|p7=AUTOBOOT
+|p8=TATU13|p8flag=br
+|p9=VM7|p9flag=br
+|c=Profeta|cflag=br
+|players=9
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A|Stage 2A]]
+}}
+{{TeamCard
+|team=Team Liquid
+|p1=LUUUKING
+|p2=Boss
+|p3=LukasTD
+|p4=mvR
+|p5=PEU
+|p6=PEDRO.RS
+|c=Souto
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A|Stage 2A]]
+|players=9
+}}
+{{TeamCard
+|team=paiN Gaming
+|p1=BLACK00
+|p2=stiqzL|p2flag=br
+|p3=KAYKE
+|p4=RiccK
+|p5=LEAL7
+|c=Metal
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A|Stage 2A]]
+|players=9
+}}
+{{TeamCard
+|team=Alt Gamers Management
+|p1=Trap7|p1flag=br
+|p2=Faker7|p2flag=br
+|p3=Araujo|p3flag=br
+|p4=Hyuga7|p4flag=br
+|players=9
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B|Stage 2B]]
+}}
+{{TeamCard
+|team=Team Sintonia
+|p1=Éo H4K|p1flag=br|p1link=HAK
+|p2=yDavi|p2flag=br
+|p3=GUIFOX|p3flag=br
+|p4=Marreta98|p4flag=br
+|p5=Gohan|p5flag=br
+|p6=Lipe|p6flag=br
+|c=|cflag=br
+|players=9
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B|Stage 2B]]
+}}
+{{TeamCard
+|team=Civis
+|p1=TOCAO7|p1flag=br
+|p2=HEITOR|p2flag=br
+|p3=PIVET77|p3flag=br
+|p4=AKSSIN|p4flag=br
+|p5=bieelzn|p5flag=br
+|p6=VINIZZ|p6flag=br
+|p7=VENUZZ|p7flag=br
+|c=|cflag=br
+|players=9
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B|Stage 2B]]
+}}
+{{TeamCard
+|team=Amazon Cripz
+|p1=Salles|p1flag=br
+|p2=DIDI_75|p2flag=br
+|p3=Master|p3flag=br
+|p4=PROZIN|p4flag=br|p4link=PROZIN (Mobile Player)
+|p5=DielN7|p5flag=br
+|c=Apache|cflag=br
+|players=9
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B|Stage 2B]]
+}}
+{{TeamCard
+|team=Voltz Gaming
+|p1=SAIMONrx|p1flag=br
+|p2=SANTIAGO|p2flag=br
+|p3=MILHO  XL|p3flag=br
+|p4=PREGUIÇA|p4flag=br
+|p5=GUIGAsx|p5flag=br
+|p6=killedX|p6flag=br
+|p7=UCHOAsx|p7flag=br
+|c=|cflag=br
+|players=9
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B|Stage 2B]]
+}}
+{{TeamCard
+|team=NewX Gaming
+|p1=ANJIM|p1flag=br
+|p2=GUSTA|p2flag=br
+|p3=RAUL|p3flag=br
+|p4=BRABO|p4flag=br
+|p5=BUENO|p5flag=br
+|c=KROATA|cflag=br
+|players=9
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B|Stage 2B]]
+}}
+{{TeamCard
+|team=Imortal Force
+|p1=GUH7|p1flag=br
+|p2=CORUJA|p2flag=br
+|p3=GABESHOW|p3flag=br
+|p4=juninmvp|p4flag=br
+|p5=LopesXL|p5flag=br
+|c=Foxrico|cflag=br
+|players=9
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B|Stage 2B]]
+}}
+{{TeamCard
+|team=Equipe X
+|link=Equipe X (LBFF)
+|p1=Angelo7|p1flag=br
+|p2=DZNKILL|p2flag=br
+|p3=Brenin7|p3flag=br
+|p4=Debbs|p4flag=br
+|p5=Ldiaas17|p5flag=br
+|c=Reiner|cflag=br
+|players=9
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B|Stage 2B]]
+}}
+{{TeamCard columns end}}
+
+==Results==
+{{box|start|padding=2em}}
+{{league standings start |title=Standings |rounds=9 |points-only=true
+|details1={{MatchSummary
+	|date=July 31, 2021 - 13:00 {{Abbr/BRT}} |finished=true
+	|map=Purgatory
+	|teamfirst=liquid
+	|teamsecond=imortal force
+	|teamthird=voltz gaming
+	|youtube=Free Fire Brazil
+	|vod=https://youtu.be/IsCDjcWqONg?t=1669
+	}}
+|details2={{MatchSummary
+	|date=July 31, 2021 - 13:30 {{Abbr/BRT}} |finished=true
+	|map=Kalahari
+	|teamfirst=civis
+	|teamsecond=team sintonia
+	|teamthird=voltz gaming
+	|youtube=Free Fire Brazil
+	|vod=https://youtu.be/IsCDjcWqONg?t=3665
+	}}
+|details3={{MatchSummary
+	|date=July 31, 2021 - 14:00 {{Abbr/BRT}} |finished=true
+	|map=Bermuda
+	|teamfirst=voltz gaming
+	|teamsecond=civis
+	|teamthird=sanreal
+	|youtube=Free Fire Brazil
+	|vod=https://youtu.be/IsCDjcWqONg?t=5125
+	}}
+|details4={{MatchSummary
+	|date=July 31, 2021 - 14:30 {{Abbr/BRT}} |finished=true
+	|map=Purgatory
+	|teamfirst=sanreal
+	|teamsecond=liquid
+	|teamthird=civis
+	|youtube=Free Fire Brazil
+	|vod=https://youtu.be/IsCDjcWqONg?t=7104
+	}}
+|details5={{MatchSummary
+	|date=July 31, 2021 - 15:00 {{Abbr/BRT}} |finished=true
+	|map=Kalahari
+	|teamfirst=sanreal
+	|teamsecond=equipe x (lbff)
+	|teamthird=liquid
+	|youtube=Free Fire Brazil
+	|vod=https://youtu.be/IsCDjcWqONg?t=8715
+	}}
+|details6={{MatchSummary
+	|date=July 31, 2021 - 15:30 {{Abbr/BRT}} |finished=true
+	|map=Bermuda
+	|teamfirst=imortal force
+	|teamsecond=voltz gaming
+	|teamthird=intz
+	|youtube=Free Fire Brazil
+	|vod=https://youtu.be/IsCDjcWqONg?t=10588
+	}}
+|details7={{MatchSummary
+	|date=July 31, 2021 - 16:00 {{Abbr/BRT}} |finished=true
+	|map=Purgatory
+	|teamfirst=Amazon Cripz
+	|teamsecond=imortal force
+	|teamthird=alt gamers management
+	|youtube=Free Fire Brazil
+	|vod=https://youtu.be/IsCDjcWqONg?t=12592
+	}}
+|details8={{MatchSummary
+	|date=July 31, 2021 - 16:30 {{Abbr/BRT}} |finished=true
+	|map=Kalahari
+	|teamfirst=equipe x (lbff)
+	|teamsecond=team sintonia
+	|teamthird=alt gamers management
+	|youtube=Free Fire Brazil
+	|vod=https://youtu.be/IsCDjcWqONg?t=14197
+	}}
+|details9={{MatchSummary
+	|date=July 31, 2021 - 17:00 {{Abbr/BRT}} |finished=true
+	|map=Bermuda
+	|teamfirst=imortal force
+	|teamsecond=liquid
+	|teamthird=Amazon Cripz
+	|youtube=Free Fire Brazil
+	|vod=https://youtu.be/IsCDjcWqONg?t=15580
+	}}
+}}
+{{league standings slot2|team=intz|results=P-9, P-1, P-9, P-0, P-10, P-14, P-10, P-4, P-6|bg=down}}
+{{league standings slot2|team=sanreal|results=P-11, P-3, P-15, P-26, P-25, P-11, P-4, P-5, P-4|bg=up}}
+{{league standings slot2|team=liquid|results=P-17, P-3, P-1, P-12, P-12, P-2, P-10, P-6, P-17|bg=down}}
+{{league standings slot2|team=pain|results=P-0, P-6, P-10, P-3, P-6, P-1, P-4, P-1, P-4|bg=down}}
+{{league standings slot2|team=alt gamers management|results=P-2, P-4, P-4, P-7, P-9, P-1, P-11, P-12, P-1|bg=down}}
+{{league standings slot2|team=team sintonia|results=P-5, P-15, P-4, P-1, P-0, P-2, P-0, P-18, P-1|bg=down}}
+{{league standings slot2|team=civis|results=P-8, P-21, P-19, P-11, P-3, P-6, P-1, P-6, P-3|bg=down}}
+{{league standings slot2|team=Amazon Cripz|results=P-5, P-12, P-10, P-3, P-1, P-10, P-21, P-10, P-12|bg=up}}
+{{league standings slot2|team=voltz gaming|results=P-14, P-13, P-22, P-9, P-6, P-15, P-2, P-1, P-7|bg=up}}
+{{league standings slot2|team=newx|results=P-1, P-10, P-2, P-8, P-3, P-8, P-7, P-11, P-10|bg=down}}
+{{league standings slot2|team=imortal force|results=P-0, P-0, P-0, P-8, P-6, P-23, P-18, P-1, P-21|bg=down}}
+{{league standings slot2|team=equipe x (lbff)|results=P-8, P-0, P-1, P-11, P-16, P-4, P-9, P-22, P-10|bg=up}}
+{{league standings end2}}
+<br>
+{{NoteBig
+|n1=July 31th - '''[[Imortal Force]]''' lost all points of Round 1 (16), 2 (5) and 3 (2). <ref>{{cite web|url=https://www.ffesports.com.br/2021/07/31/comunicado-3/|date=2021-07-31|title=Comunicado LBFF – Dedução de pontos da equipe Imortal Force|language={{Flag|br}} Portuguese|trans_title=LBFF Press Release - Team Imortal Force Points Deduction|publisher=FF Esports |author=Garena Brasil}}</ref>
+}}
+{{box|end}}
+
+==Additional Content==
+===Streams===
+{{Streams
+|lang1=br |youtube1=Free Fire Brazil |stream1=https://booyah.live/studio/124616
+}}
+
+==References==
+{{Reflist}}

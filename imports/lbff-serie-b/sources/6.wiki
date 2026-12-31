@@ -1,0 +1,926 @@
+{{DISPLAYTITLE:Liga Brasileira de Free Fire - Series B 2021 Stage 3}}
+{{Tabs static
+|name1=Overview	|link1=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3
+|name2=Week 1	|link2=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3/Week_1
+|name3=Week 2	|link3=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3/Week_2
+|name4=Week 3	|link4=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3/Week_3
+|name5=Week 4	|link5=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3/Week_4
+|name6=Week 5	|link6=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3/Week_5
+}}
+{{Infobox league
+|liquipediatier=3
+|name=Liga Brasileira de Free Fire - Series B 2021 Stage 3
+|shortname=2021 Stage 3
+|tickername=LBFF B 2021 Stage 3
+|series=Liga Brasileira de Free Fire Series B |abbreviation=LBFF B
+|image=Liga Brasileira de Free Fire Series B allmode.png
+|icon=Liga Brasileira de Free Fire Series B allmode.png
+|organizer=Garena
+|sponsor=
+|garena-sponsored=true
+|type=Online
+|country=Brazil
+|format=
+|localcurrency=BRL |prizepool=40,000
+|sdate=2021-08-31 |edate=2021-10-23
+|web=
+|rulebook=https://www.ffesportsbr.com.br/wp-content/uploads/2021/08/Regulamento-LBFF-Serie-B-1-1.pdf
+|bracket=
+|twitter=FFesportsBR
+|youtube=c/FreeFireBrasilyt
+|instagram=ffesportsbr
+|facebook=FreeFireEsportsBR
+|team_number=36
+|previous=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2{{!}}2021 Stage 2
+|next=Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_1{{!}}2022 Stage 1
+}}
+
+'''LBFF Series B''' is the second division of the [[Liga Brasileira de Free Fire]] series.
+
+'''2021 Stage 3''' serves as a qualification event into [[Liga_Brasileira_de_Free_Fire/Series_A/2022/Stage_1|Series A - 2022 Stage 1]].
+
+==About==
+===Format===
+* '''Group Stage:''''' August 31st - September 30th, 2021
+** 36 teams:
+*** {{Bgcolortext|stay|Top 14 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Series B - 2021 Stage 2]]
+*** {{Bgcolortext|stayup|Top 12 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - 2021 Stage 2]]
+*** {{Bgcolortext|staydown|Bottom 8 teams}} from [[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion 2021 Stage 3]]
+*** {{Bgcolortext|staydown|Bottom 2 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_2|Series A - 2021 Stage 2]] 
+** Teams are divided into 6 groups of 6.
+** League Round Robin - Each team play 30 matches total across 15 matchdays.
+** {{bgcolortext|up|Top 18 teams}} advance to ''Semi-Finals''.
+<div style="margin-top:12px"></div>
+* '''Semi-Finals:''''' October 5th - 21st, 2021
+** 18 teams, divided into 3 groups of 6.
+** Each team play 36 matches.
+** {{Bgcolortext|up|Top 12 teams}} advance to ''Finals''.
+<div style="margin-top:12px"></div>
+* '''Finals:''''' October 23rd, 2021
+** 12 teams.
+** 9 matches.
+<br/>
+{{Points12}}
+
+===Allocations===
+* {{Bgcolortext|up|'''Top 2 teams'''}} qualify to {{LeagueIconSmall/liga brasileira de free fire|}} '''[[Liga_Brasileira_de_Free_Fire/Series_A/2022/Stage_1|LBFF Series A 2022 - Stage 1]]'''
+* {{Bgcolortext|stayup|'''3rd - 10th placed teams'''}} enters '''[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|LBFF 2022 Stage 1 - Promotion Series]]'''
+* {{Bgcolortext|stay|'''11th - 24th placed teams'''}} secured spots to {{LeagueIconSmall/liga brasileira de free fire series b|}} '''[[Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_1|LBFF Series B 2022 - Stage 1]]'''
+
+==Prize Pool==
+R$40,000 {{Abbr/BRL}} (≃ $7,077 {{Abbr/USD}}) is given to the champion team.
+{{TeamPrizePool|prizesummary=false|cutafter=10
+|qualifies1=Liga_Brasileira_de_Free_Fire/Series_A/2022/Stage_1 |qualifies1name=Series A
+|qualifies2=Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|qualifies2name=Promotion
+|qualifies3=Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_1 |qualifies3name=next season
+|{{Slot|qualified1=y|localprize=40 ,000|{{Opponent|Vasco eSports}} }}
+|{{Slot|qualified1=y|{{Opponent|Meninos da Vila}} }}
+|{{Slot|qualified2=y|{{Opponent|seven tv}} }}
+|{{Slot|qualified2=y|{{Opponent|mansão rei}} }}
+|{{Slot|qualified2=y|{{Opponent|NoPing VPN}} }}
+|{{Slot|qualified2=y|{{Opponent|Havan Liberty}} }}
+|{{Slot|qualified2=y|{{Opponent|TROPA DO BRUXO E-SPORTS}} }}
+|{{Slot|qualified2=y|{{Opponent|team feon}} }}
+|{{Slot|qualified2=y|{{Opponent|god}} }}
+|{{Slot|qualified2=y|{{Opponent|pain}} }}
+|{{Slot|qualified3=y|{{Opponent|Imortal Force}} }}
+|{{Slot|qualified3=y|{{Opponent|Botafogo eSports}} }}
+|{{Slot|qualified3=y|date=2021-10-21|{{Opponent|liquid}} }}
+|{{Slot|qualified3=y|date=2021-10-21|{{Opponent|CIVIL E-SPORTS}} }}
+|{{Slot|qualified3=y|date=2021-10-21|{{Opponent|newx}} }}
+|{{Slot|qualified3=y|date=2021-10-21|{{Opponent|intz}} }}
+|{{Slot|qualified3=y|date=2021-10-21|{{Opponent|cruzeiro}} }}
+|{{Slot|qualified3=y|date=2021-10-21|{{Opponent|M2 GAMING}} }}
+|{{Slot|qualified3=y|date=2021-09-30|{{Opponent|team sintonia}} }}
+|{{Slot|qualified3=y|date=2021-09-30|{{Opponent|Team Checkmat}} }}
+|{{Slot|qualified3=y|date=2021-09-30|{{Opponent|Legends Gaming}} }}
+|{{Slot|qualified3=y|date=2021-09-30|{{Opponent|tropicaos}} }}
+|{{Slot|qualified3=y|date=2021-09-30|{{Opponent|t1}} }}
+|{{Slot|qualified3=y|date=2021-09-30|{{Opponent|Stars Esports}} }}
+|{{Slot|date=2021-09-30|{{Opponent|K9 (Mobile)}} }}
+|{{Slot|date=2021-09-30|{{Opponent|f stream}} }}
+|{{Slot|date=2021-09-30|{{Opponent|inco gaming}} }}
+|{{Slot|date=2021-09-30|{{Opponent|VERUM E-SPORTS}} }}
+|{{Slot|date=2021-09-30|{{Opponent|civis}} }}
+|{{Slot|date=2021-09-30|{{Opponent|ANTISOCIAL TEAM}} }}
+|{{Slot|date=2021-09-30|{{Opponent|fla}} }}
+|{{Slot|date=2021-09-30|{{Opponent|OWLS ELITE}} }}
+|{{Slot|date=2021-09-30|{{Opponent|RIO GAMING}} }}
+|{{Slot|date=2021-09-30|{{Opponent|Imperial e-Sports}} }}
+|{{Slot|date=2021-09-30|{{Opponent|Hazmat Gaming}} }}
+|{{Slot|dq=true|date=2021-09-09|{{Opponent|MDL eSports}} }}
+|adjacentContent=
+	{{AwardPrizePool
+	|{{Slot|award=MVP (Most Kills)|{{Opponent|HENDER|flag=br|team=vasco}} }}
+	}}
+}}
+
+==Participants==
+{{TeamCardToggleButton|tcht=250}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=Imperial e-Sports
+|p1=VINIZz|p1flag=br
+|p2=LOVATEK7|p2flag=br
+|p3=PLACE7|p3flag=br
+|p4=Denizn|p4flag=br
+|p5=lorinzz9|p5flag=br
+|p6=|p6flag=
+|p7=|p7flag=
+|c=Jamps|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=iNCO Gaming
+|p1=Harz|p1flag=br
+|p2=Taco|p2flag=br
+|p3=Davi|p3flag=br
+|p4=AUAC|p4flag=br
+|p5=LuizNJ|p5flag=br
+|c=Pirueta|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=Cruzeiro eSports
+|p1=Limazz7|p1flag=br
+|p2=duzz|p2flag=br
+|p3=HAK|p3flag=br
+|p4=TRUTA|p4flag=br
+|p5=HUNTER|p5link=HUNTER (Brazilian Player)|p5flag=br
+|c=WALTERXL|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=RIO GAMING
+|p1=DUDU7|p1flag=br
+|p2=CH7|p2flag=br
+|p3=CUBANOX|p3flag=br
+|p4=RUHANX|p4flag=br
+|p5=STEEL7|p5flag=br
+|p6=BR4BO77x|p6flag=br
+|p7=CHAVÃO|p7flag=br
+|p8=Cadu.r17|p8flag=br
+|c=ReplayZada|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=CIVIL E-SPORTS
+|p1=INVISIBLE|p1flag=br
+|p2=HYUGA7|p2flag=br
+|p3=Araujo13|p3flag=br
+|p4=FÉLIXz7|p4flag=br
+|p5=FAKER7|p5flag=br
+|p6=Addy7|p6flag=br
+|p7=Menor10|p7flag=br
+|p8=NACOTS|p8flag=br
+|c=SENA|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=NoPing VPN
+|p1=LUUUKING
+|p2=JhonX|p2flag=br
+|p3=kakaX|p3flag=br
+|p4=haaxszz|p4flag=br
+|p5=NandoX|p5flag=br
+|p6=Lipaulo|p6flag=br
+|p7=|p7flag=
+|c=Izuki|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=Meninos da Vila
+|p1=Duduffx|p1flag=br
+|p2=LuckyGOD|p2flag=br
+|p3=Yann7|p3flag=br
+|p4=Vettex|p4flag=br
+|p5=HONEY|p5flag=br
+|p6=oJhow|p6flag=br
+|p7=Nicolas9|p7flag=br
+|c=LIPÃO|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=VERUM E-SPORTS
+|p1=Panda9|p1flag=br
+|p2=HGE 1v4|p2flag=br
+|p3=ZIKKA7|p3flag=br
+|p4=LINCOM9|p4flag=br
+|p5=VNICIUS7|p5flag=br
+|p6=ROBERTY7|p6flag=br
+|c=DANIEL|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=Team Checkmat
+|p1=MESSI sx|p1flag=br
+|p2=costaffx|p2flag=br
+|p3=GENEZIN|p3flag=br
+|p4=BENIGNO7|p4flag=br
+|p5=SPY|p5flag=br
+|p6=DougZ|p6flag=br
+|p7=MARLINHO|p7flag=br
+|p8=oBRUNO7w|p8flag=br
+|c=MYUKI|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=Flamengo Esports
+|p1=Shedow7|p1flag=br
+|p2=Alemão
+|p3=KaueLOK
+|p4=Morato
+|p5=LEE|p5flag=br
+|p6=DEXTER
+|p7=MADANZA
+|p8=TKSHY13
+|c=PUTSGRILO|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=Legends Gaming
+|p1=MASKARA|p1flag=br
+|p2=MudinhoJ|p2flag=br
+|p3=JV77|p3flag=br
+|p4=guhzxl|p4flag=br
+|p5=VITTIN|p5flag=br
+|p6=Tomaz|p6flag=br
+|p7=DANNII|p7flag=br
+|p8=JORGERA|p8flag=br
+|c=klaus|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=Havan Liberty
+|p1=Drzzy|p1flag=br
+|p2=Azay|p2flag=br
+|p3=KBÇÃO
+|p4=YDAVI|p4flag=br
+|p5=HYPE|p5flag=br
+|c=ad4mzera|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=Hazmat Gaming
+|p1=Mayky|p1flag=br
+|p2=Victhugv|p2flag=br
+|p3=Salles99|p3flag=br
+|p4=Roff|p4flag=br
+|p5=DRAGØN|p5flag=br
+|p6=JOKERPÔ|p6flag=br
+|p7=vg z|p7flag=br
+|c=|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard
+|team=God E-Sports
+|p1=JuninXL|p1flag=br
+|p2=Marreta|p2flag=br
+|p3=MIGUELx|p3flag=br
+|p4=Mike|p4flag=br
+|p5=PATO
+|c=Ninja|cflag=br|clink=Ninja (Brazilian Coach)
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_2|Series A - Stage 2]]
+}}
+{{TeamCard
+|team=Team One
+|p1=Gotten|p1flag=br
+|p2=THZX|p2flag=br
+|p3=mexico|p3flag=br
+|p4=VTRX|p4flag=br
+|p5=Tocão7|p5flag=br
+|c=Dilon|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_2|Series A - Stage 2]]
+}}
+{{TeamCard
+|team=Team Liquid
+|p1=PEDRO.RS
+|p2=Boss
+|p3=bzn|p3flag=br
+|p4=TRIPLOx|p4flag=br
+|p5=Acassin|p5flag=br
+|c=Souto
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=Civis
+|p1=Venuzz|p1flag=br
+|p2=Pradie|p2flag=br
+|p3=Goiás7|p3flag=br
+|p4=Phelps|p4flag=br
+|p5=ADL|p5flag=br
+|p6=XZZUI|p6flag=br
+|p7=JUNINX|p7flag=br
+|p8=NITNDO|p8flag=br
+|c=BERLIM|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=Imortal Force
+|p1=GABESHOW|p1flag=br
+|p2=Deusking|p2flag=br
+|p3=CORUJA|p3flag=br
+|p4=LopesXL|p4flag=br
+|p5=GUH7|p5flag=br
+|p6=|p6flag=
+|p7=|p7flag=
+|c=RANGEL|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=INTZ
+|p1=Aranha|p1flag=br
+|p2=LukasTD
+|p3=Geerty
+|p4=ITALO.$|p4flag=br
+|p5=Ruivo|p5flag=br
+|c=Gago|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=NewX Gaming
+|p1=Gabriel7|p1flag=br
+|p2=Porcão|p2flag=br
+|p3=Maroto|p3flag=br
+|p4=Negoo|p4flag=br
+|p5=Guerra|p5flag=br
+|c=VALLESKA|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=TROPA DO BRUXO E-SPORTS
+|p1=XGUAXA7|p1flag=br
+|p2=BUENO|p2flag=br
+|p3=DANXL7|p3flag=br
+|p4=XTRAP7|p4flag=br
+|p5=xMEC7|p5flag=br
+|c=BIA|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=Team Sintonia
+|p1=DINIZ11|p1flag=br
+|p2=MATH7|p2flag=br
+|p3=PROXX7|p3flag=br
+|p4=CORTAT21|p4flag=br
+|p5=NEAL7|p5flag=br
+|c=GALO|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=paiN Gaming
+|p1=ROCKsx|p1flag=br
+|p2=Lipking|p2flag=br
+|p3=LEAL7
+|p4=Zetsu9|p4flag=br
+|p5=GUIFOX|p5flag=br
+|c=Metal
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=SEVEN TV
+|p1=Arthur|p1flag=br
+|p2=Jow|p2flag=br
+|p3=Melo|p3flag=br
+|p4=STARK7|p4flag=br
+|p5=Vitin9|p5flag=br
+|c=Allan|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=Stars Esports
+|p1=Akashi4|p1flag=br
+|p2=GustavoW|p2flag=br
+|p3=xGlock|p3flag=br
+|p4=KaweX|p4flag=br
+|p5=LUIZNXT9|p5flag=br
+|p6=KOMANx|p6flag=br
+|c=ONYX77|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=Mansão Rei
+|p1=Araujo|p1flag=br
+|p2=DragoonX|p2flag=br
+|p3=Ygoorzn|p3flag=br
+|p4=Souza7|p4flag=br
+|p5=Laura9|p5flag=br
+|c=VINYCRZ7|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=K9
+|link=K9 (Mobile)
+|p1=NetoLD|p1flag=br
+|p2=NERD21|p2flag=br
+|p3=Wolf|p3flag=br
+|p4=LIPEXZ|p4flag=br
+|p5=YunoKing|p5flag=br
+|p6=LOIROrj|p6flag=br
+|p7=R1|p7flag=br
+|p8=SHISUImdm|p8flag=br
+|c=P!TBULL|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=ANTISOCIAL TEAM
+|p1=juninmvp |p1flag=br
+|p2=SANTIAGO|p2flag=br
+|p3=AVENGED|p3flag=br
+|p4=DaCoro|p4flag=br
+|p5=WENDEL|p5flag=br
+|p6=R4KZ|p6flag=br
+|p7=Gohan10|p7flag=br
+|c=Kael|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=Botafogo eSports
+|p1=Lucas|p1flag=br
+|p2=Jimmy|p2flag=br
+|p3=TMZK|p3flag=br
+|p4=Pandorinha|p4flag=br
+|p5=Sanji|p5flag=br
+|p6=MavilX|p6flag=br
+|c=AndréX|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=Team Feon
+|p1=IGZINN
+|p2=ISOPOR21|p2flag=br
+|p3=Gmxx|p3flag=br
+|p4=wize|p4flag=br
+|p5=Jhone7|p5flag=br
+|p6=LEE|p6flag=br
+|c=BARRILXT|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=TROPICAOS
+|p1=Gteco|p1flag=br
+|p2=Japaxl|p2flag=br
+|p3=F4NT|p3flag=br
+|p4=mvzada|p4flag=br
+|p5=VN10|p5flag=br
+|c=DIEFF7x|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=Vasco eSports
+|p1=CHUCKY|p1flag=br
+|p2=EASY|p2flag=br
+|p3=LENNO|p3flag=br
+|p4=HENDER|p4flag=br
+|p5=Lamarck|p5flag=br
+|c=VRM|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=OWLS ELITE
+|p1=LuizinX|p1flag=br
+|p2=Guuh
+|p3=Pedro7|p3flag=br
+|p4=Miltu87|p4flag=br
+|p5=Felp7|p5flag=br
+|p6=SabotXD|p6flag=br
+|p7=|p7flag=
+|c=STORM|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=M2 GAMING
+|p1=Ander22|p1flag=br
+|p2=VBS|p2flag=br
+|p3=SLOW9|p3flag=br
+|p4=Gregon7|p4flag=br
+|p5=ArionLok|p5flag=br
+|p6=SIXX6|p6flag=br
+|p7=GHCOACH7|p7flag=br
+|p8=CHEFF|p8flag=br
+|c=Victória|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard
+|team=F STREAM
+|p1=Eduarda|p1flag=br
+|p2=RYAN444|p2flag=br
+|p3=REIZÃO|p3flag=br
+|p4=Japa04
+|p5=FIXA
+|p6=Biel7|p6flag=br
+|p7=KAWÃ|p7flag=br
+|p8=MADUx|p8flag=br
+|c=LC|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_2|Series C - Stage 2]]
+}}
+{{TeamCard columns end}}
+
+===Disqualified Teams===
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=MDL eSports
+|p1=BIRINO|p1flag=br
+|p2=FallenX|p2flag=br
+|p3=LG6|p3flag=br
+|p4=Rynut|p4flag=br
+|p5=PETECO|p5flag=br
+|p6=GKZINN7|p6flag=br
+|p7=isp77|p7flag=br
+|c=ANDRADE|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_2|Stage 2]]
+}}
+{{TeamCard columns end}}
+{{NoteBig|n1=September 9th - [[MDL eSports]] and their players are suspended indefinitely from LBFF series. <ref name="suspension1">{{cite web|url=https://www.ffesportsbr.com.br/2021/09/09/comunicado-suspensao-2/ |date=2021-09-09 |title=Comunicado - Suspensão |publisher=[[Garena]]}}</ref>}}
+
+==Results==
+===Group Stage===
+<div style="table-responsive">
+{| class="wikitable" style="text-align:left; margin-top:0px"
+! colspan="6"| Group Stage Group Draw
+|-
+! width="190px"| Group A
+! width="190px"| Group B
+! width="190px"| Group C
+! width="190px"| Group D 
+! width="190px"| Group E 
+! width="190px"| Group F  
+|-
+| {{TeamShort|liquid}} 
+| {{TeamShort|intz}}   
+| {{TeamShort|pain}}
+| {{TeamShort|god}} 
+| {{TeamShort|t1}}   
+| {{TeamShort|Imortal Force}}
+|-
+| {{TeamShort|newx}} 
+| {{TeamShort|Team Sintonia}}   
+| {{TeamShort|Hazmat Gaming}}
+| <s>{{TeamShort|MDL eSports}}</s>
+| {{TeamShort|Havan Liberty}}   
+| {{TeamShort|Legends Gaming}}
+|-
+| {{TeamShort|fla}} 
+| {{TeamShort|Team Checkmat}}   
+| {{TeamShort|VERUM E-SPORTS}}
+| {{TeamShort|Cruzeiro eSports}} 
+| {{TeamShort|Imperial e-Sports}}   
+| {{TeamShort|CIVIL E-SPORTS}}
+|-
+| {{TeamShort|RIO GAMING}} 
+| {{TeamShort|OWLS ELITE}}   
+| {{TeamShort|Stars Esports}}
+| {{TeamShort|Mansão Rei}} 
+| {{TeamShort|M2 GAMING}}   
+| {{TeamShort|TROPICAOS}}
+|-
+| {{TeamShort|iNCO Gaming}} 
+| {{TeamShort|TROPA DO BRUXO E-SPORTS}}   
+| {{TeamShort|Team Feon}}
+| {{TeamShort|ANTISOCIAL TEAM}} 
+| {{TeamShort|Meninos da Vila}}   
+| {{TeamShort|F STREAM}}
+|-
+| {{TeamShort|SEVEN TV}} 
+| {{TeamShort|Botafogo eSports}}   
+| {{TeamShort|civis}}
+| {{TeamShort|Vasco eSports}} 
+| {{TeamShort|K9 (Mobile)}}   
+| {{TeamShort|NoPing VPN}}
+|}</div>
+{{Legend|up=y|stay=y|down=y|dq=y
+|uptitle=Advanced to '''[[#Semi-Finals|Semi-Finals]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_1|next stage]]'''
+}}
+{{FfaStandings|title=Group Stage Standings|import=false|bg=1-18=up,19-24=stay,36=dq
+|round1={{Round |title=Day 1 |started=true|finished=true}}
+|round2={{Round |title=Day 2 |started=true|finished=true}}
+|round3={{Round |title=Day 3 |started=true|finished=true}}
+|round4={{Round |title=Day 4 |started=true|finished=true}}
+|round5={{Round |title=Day 5 |started=true|finished=true}}
+|round6={{Round |title=Day 6 |started=true|finished=true}}
+|round7={{Round |title=Day 7 |started=true|finished=true}}
+|round8={{Round |title=Day 8 |started=true|finished=true}}
+|round9={{Round |title=Day 9 |started=true|finished=true}}
+|round10={{Round|title=Day 10|started=true|finished=true}}
+|round11={{Round|title=Day 11|started=true|finished=true}}
+|round12={{Round|title=Day 12|started=true|finished=true}}
+|round13={{Round|title=Day 13|started=true|finished=true}}
+|round14={{Round|title=Day 14|started=true|finished=true}}
+|round15={{Round|title=Day 15|started=true|finished=true}}
+|{{TeamOpponent|liquid                 |r1=43 |r2=0  |r3=0  |r4=61 |r5=0  |r6=0  |r7=54 |r8=0  |r9=0  |r10=46 |r11=0  |r12=0  |r13=53  |r14=0  |r15=0 }}
+|{{TeamOpponent|newx                   |r1=43 |r2=0  |r3=0  |r4=68 |r5=0  |r6=0  |r7=41 |r8=0  |r9=0  |r10=72 |r11=0  |r12=0  |r13=49  |r14=0  |r15=0 }}
+|{{TeamOpponent|fla                    |r1=27 |r2=0  |r3=0  |r4=44 |r5=0  |r6=0  |r7=34 |r8=0  |r9=0  |r10=57 |r11=0  |r12=0  |r13=32  |r14=0  |r15=0 }}
+|{{TeamOpponent|RIO GAMING             |r1=36 |r2=0  |r3=0  |r4=41 |r5=0  |r6=0  |r7=46 |r8=0  |r9=0  |r10=21 |r11=0  |r12=0  |r13=29  |r14=0  |r15=0 }}
+|{{TeamOpponent|iNCO Gaming            |r1=56 |r2=0  |r3=0  |r4=39 |r5=0  |r6=0  |r7=34 |r8=0  |r9=0  |r10=46 |r11=0  |r12=0  |r13=27  |r14=0  |r15=0 }}
+|{{TeamOpponent|seven tv               |r1=35 |r2=0  |r3=0  |r4=49 |r5=0  |r6=0  |r7=46 |r8=0  |r9=0  |r10=58 |r11=0  |r12=0  |r13=53  |r14=0  |r15=0 }}
+|{{TeamOpponent|intz                   |r1=38 |r2=0  |r3=0  |r4=0  |r5=61 |r6=0  |r7=0  |r8=54 |r9=0  |r10=0  |r11=43 |r12=0  |r13=0   |r14=71 |r15=0 }}
+|{{TeamOpponent|Team Sintonia          |r1=51 |r2=0  |r3=0  |r4=0  |r5=53 |r6=0  |r7=0  |r8=37 |r9=0  |r10=0  |r11=47 |r12=0  |r13=0   |r14=46 |r15=0 }}
+|{{TeamOpponent|Team Checkmat          |r1=75 |r2=0  |r3=0  |r4=0  |r5=25 |r6=0  |r7=0  |r8=38 |r9=0  |r10=0  |r11=30 |r12=0  |r13=0   |r14=58 |r15=0 }}
+|{{TeamOpponent|OWLS ELITE             |r1=50 |r2=0  |r3=0  |r4=0  |r5=43 |r6=0  |r7=0  |r8=30 |r9=0  |r10=0  |r11=45 |r12=0  |r13=0   |r14=22 |r15=0 }}
+|{{TeamOpponent|TROPA DO BRUXO E-SPORTS|r1=62 |r2=0  |r3=0  |r4=0  |r5=59 |r6=0  |r7=0  |r8=83 |r9=0  |r10=0  |r11=67 |r12=0  |r13=0   |r14=77 |r15=0 }}
+|{{TeamOpponent|Botafogo eSports       |r1=47 |r2=0  |r3=0  |r4=0  |r5=65 |r6=0  |r7=0  |r8=46 |r9=0  |r10=0  |r11=39 |r12=0  |r13=0   |r14=42 |r15=0 }}
+|{{TeamOpponent|pain                   |r1=0  |r2=57 |r3=0  |r4=66 |r5=0  |r6=0  |r7=0  |r8=0  |r9=43 |r10=0  |r11=0  |r12=59 |r13=0   |r14=50 |r15=0 }}
+|{{TeamOpponent|Hazmat Gaming          |r1=0  |r2=24 |r3=0  |r4=24 |r5=0  |r6=0  |r7=0  |r8=0  |r9=35 |r10=0  |r11=0  |r12=26 |r13=0   |r14=33 |r15=0 }}
+|{{TeamOpponent|VERUM E-SPORTS         |r1=0  |r2=28 |r3=0  |r4=62 |r5=0  |r6=0  |r7=0  |r8=0  |r9=50 |r10=0  |r11=0  |r12=42 |r13=0   |r14=18 |r15=0 }}
+|{{TeamOpponent|Stars Esports          |r1=0  |r2=50 |r3=0  |r4=31 |r5=0  |r6=0  |r7=0  |r8=0  |r9=48 |r10=0  |r11=0  |r12=32 |r13=0   |r14=55 |r15=0 }}
+|{{TeamOpponent|team feon              |r1=0  |r2=46 |r3=0  |r4=67 |r5=0  |r6=0  |r7=0  |r8=0  |r9=29 |r10=0  |r11=0  |r12=60 |r13=0   |r14=54 |r15=0 }}
+|{{TeamOpponent|civis                  |r1=0  |r2=24 |r3=0  |r4=35 |r5=0  |r6=0  |r7=0  |r8=0  |r9=48 |r10=0  |r11=0  |r12=41 |r13=0   |r14=52 |r15=0 }}
+|{{TeamOpponent|god                    |r1=0  |r2=51 |r3=0  |r4=0  |r5=0  |r6=69 |r7=71 |r8=0  |r9=0  |r10=0  |r11=72 |r12=0  |r13=0   |r14=0  |r15=63}}
+|{{TeamOpponent|MDL eSports            |r1=0  |r2=0  |r3=0  |r4=0  |r5=0  |r6=0  |r7=0  |r8=0  |r9=0  |r10=0  |r11=0  |r12=0  |r13=0   |r14=0  |r15=0 }}
+|{{TeamOpponent|cruzeiro               |r1=0  |r2=43 |r3=0  |r4=0  |r5=0  |r6=37 |r7=50 |r8=0  |r9=0  |r10=0  |r11=51 |r12=0  |r13=0   |r14=0  |r15=66}}
+|{{TeamOpponent|Mansão Rei             |r1=0  |r2=59 |r3=0  |r4=0  |r5=0  |r6=60 |r7=62 |r8=0  |r9=0  |r10=0  |r11=57 |r12=0  |r13=0   |r14=0  |r15=38}}
+|{{TeamOpponent|ANTISOCIAL TEAM        |r1=0  |r2=49 |r3=0  |r4=0  |r5=0  |r6=24 |r7=47 |r8=0  |r9=0  |r10=0  |r11=37 |r12=0  |r13=0   |r14=0  |r15=40}}
+|{{TeamOpponent|Vasco eSports          |r1=0  |r2=80 |r3=0  |r4=0  |r5=0  |r6=80 |r7=83 |r8=0  |r9=0  |r10=0  |r11=82 |r12=0  |r13=0   |r14=0  |r15=56}}
+|{{TeamOpponent|t1                     |r1=0  |r2=0  |r3=49 |r4=0  |r5=29 |r6=0  |r7=0  |r8=0  |r9=53 |r10=44 |r11=0  |r12=0  |r13=0   |r14=0  |r15=44}}
+|{{TeamOpponent|Havan Liberty          |r1=0  |r2=0  |r3=45 |r4=0  |r5=65 |r6=0  |r7=0  |r8=0  |r9=63 |r10=50 |r11=0  |r12=0  |r13=0   |r14=0  |r15=71}}
+|{{TeamOpponent|Imperial e-Sports      |r1=0  |r2=0  |r3=18 |r4=0  |r5=38 |r6=0  |r7=0  |r8=0  |r9=46 |r10=30 |r11=0  |r12=0  |r13=0   |r14=0  |r15=38}}
+|{{TeamOpponent|m2 gaming              |r1=0  |r2=0  |r3=41 |r4=0  |r5=57 |r6=0  |r7=0  |r8=0  |r9=38 |r10=67 |r11=0  |r12=0  |r13=0   |r14=0  |r15=48}}
+|{{TeamOpponent|Meninos da Vila        |r1=0  |r2=0  |r3=60 |r4=0  |r5=61 |r6=0  |r7=0  |r8=0  |r9=64 |r10=62 |r11=0  |r12=0  |r13=0   |r14=0  |r15=43}}
+|{{TeamOpponent|K9 (Mobile)            |r1=0  |r2=0  |r3=41 |r4=0  |r5=24 |r6=0  |r7=0  |r8=0  |r9=62 |r10=38 |r11=0  |r12=0  |r13=0   |r14=0  |r15=50}}
+|{{TeamOpponent|Imortal Force          |r1=0  |r2=0  |r3=81 |r4=0  |r5=0  |r6=62 |r7=0  |r8=68 |r9=0  |r10=0  |r11=0  |r12=70 |r13=107 |r14=0  |r15=0 }}
+|{{TeamOpponent|legends gaming         |r1=0  |r2=0  |r3=41 |r4=0  |r5=0  |r6=83 |r7=0  |r8=29 |r9=0  |r10=0  |r11=0  |r12=45 |r13=26  |r14=0  |r15=0 }}
+|{{TeamOpponent|CIVIL E-SPORTS         |r1=0  |r2=0  |r3=66 |r4=0  |r5=0  |r6=45 |r7=0  |r8=43 |r9=0  |r10=0  |r11=0  |r12=67 |r13=51  |r14=0  |r15=0 }}
+|{{TeamOpponent|tropicaos              |r1=0  |r2=0  |r3=36 |r4=0  |r5=0  |r6=37 |r7=0  |r8=59 |r9=0  |r10=0  |r11=0  |r12=39 |r13=52  |r14=0  |r15=0 }}
+|{{TeamOpponent|F STREAM               |r1=0  |r2=0  |r3=47 |r4=0  |r5=0  |r6=21 |r7=0  |r8=54 |r9=0  |r10=0  |r11=0  |r12=36 |r13=57  |r14=0  |r15=0 }}
+|{{TeamOpponent|NoPing VPN             |r1=0  |r2=0  |r3=63 |r4=0  |r5=0  |r6=39 |r7=0  |r8=41 |r9=0  |r10=0  |r11=0  |r12=68 |r13=43  |r14=0  |r15=0 }}
+}}
+
+===Semi-Finals===
+<div style="table-responsive">
+{| class="wikitable" style="text-align:left; margin-top:0px"
+! colspan="3"| Semi-Finals Group Draw
+|-
+! width="315px"| Group A
+! width="315px"| Group B
+! width="315px"| Group C
+|-
+| {{Team|Imortal Force}} 
+| {{Team|Vasco eSports}}   
+| {{Team|TROPA DO BRUXO E-SPORTS }}
+|-
+| {{Team|god}} 
+| {{Team|Havan Liberty}}   
+| {{Team|meninos da vila}}
+|-
+| {{Team|Mansão Rei}} 
+| {{Team|pain}}   
+| {{Team|newx}}
+|-
+| {{Team|CIVIL E-SPORTS}} 
+| {{Team|intz}}   
+| {{Team|liquid}}
+|-
+| {{Team|team feon}} 
+| {{Team|NoPing VPN}}   
+| {{Team|M2 GAMING}}
+|-
+| {{Team|cruzeiro}} 
+| {{Team|seven tv}}   
+| {{Team|Botafogo eSports}}
+|}</div>
+{{Legend|up=y|stay=y
+|uptitle=Advanced to '''[[#Grand_Finals|Grand Finals]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_1|next stage]]'''
+}}
+{{Bracket|Bracket/2|id=lbffb321sf
+|R1M1header=Semi-Finals
+|R1M1={{Match|finished=true|showgamedetails=false|bg=1-12=up,13-18=stay
+	|youtube=Free Fire Brazil
+	|map1={{Map|date=2021-10-05 18:00 {{Abbr/BRT}}|finished=true|group=AB|vod=https://youtu.be/I-q4akKV07I}}
+	|map2={{Map|date=2021-10-06 18:00 {{Abbr/BRT}}|finished=true|group=BC|vod=https://youtu.be/MNenv7EfviU}}
+	|map3={{Map|date=2021-10-07 18:00 {{Abbr/BRT}}|finished=true|group=AC|vod=}}
+	|map4={{Map|date=2021-10-12 18:00 {{Abbr/BRT}}|finished=true|group=|vod=}}
+	|map5={{Map|date=2021-10-13 18:00 {{Abbr/BRT}}|finished=true|group=|vod=}}
+	|map6={{Map|date=2021-10-14 18:00 {{Abbr/BRT}}|finished=true|group=AB|vod=}}
+	|map7={{Map|date=2021-10-19 18:00 {{Abbr/BRT}}|finished=true|group=AC|vod=https://youtu.be/Kikm3xJcLOs}}
+	|map8={{Map|date=2021-10-20 18:00 {{Abbr/BRT}}|finished=true|group=AB|vod=https://youtu.be/UQDIRIUXHqU}}
+	|map9={{Map|date=2021-10-21 18:00 {{Abbr/BRT}}|finished=true|group=BC|vod=https://youtu.be/KoWIm5HQgyE}}
+	|comment=Each match represents a matchday. A matchday represents the results of 6 matches.
+	|opponent1={{TeamOpponent |NoPing VPN
+		|m1={{MS|p=63}} |m2={{MS|p=78}} |m3={{MS|p=0 }} |m4={{MS|p=36}} |m5={{MS|p=0 }}
+		|m6={{MS|p=85}} |m7={{MS|p=0 }} |m8={{MS|p=76}} |m9={{MS|p=50}}
+		}}
+	|opponent2={{TeamOpponent |Vasco eSports
+		|m1={{MS|p=77}} |m2={{MS|p=55}} |m3={{MS|p=0 }} |m4={{MS|p=60}} |m5={{MS|p=0 }}
+		|m6={{MS|p=43}} |m7={{MS|p=0 }} |m8={{MS|p=91}} |m9={{MS|p=44}}
+		}}
+	|opponent3={{TeamOpponent |Imortal Force
+		|m1={{MS|p=76}} |m2={{MS|p=0 }} |m3={{MS|p=82}} |m4={{MS|p=0 }} |m5={{MS|p=38}}
+		|m6={{MS|p=33}} |m7={{MS|p=84}} |m8={{MS|p=37}} |m9={{MS|p=0 }}
+		}}
+	|opponent4={{TeamOpponent |Meninos da Vila
+		|m1={{MS|p=0 }} |m2={{MS|p=61}} |m3={{MS|p=50}} |m4={{MS|p=51}} |m5={{MS|p=44}}
+		|m6={{MS|p=0 }} |m7={{MS|p=58}} |m8={{MS|p=0 }} |m9={{MS|p=81}}
+		}}
+	|opponent5={{TeamOpponent |pain
+		|m1={{MS|p=72}} |m2={{MS|p=61}} |m3={{MS|p=0 }} |m4={{MS|p=53}} |m5={{MS|p=0 }}
+		|m6={{MS|p=39}} |m7={{MS|p=0 }} |m8={{MS|p=46}} |m9={{MS|p=74}}
+		}}
+	|opponent6={{TeamOpponent |SEVEN TV
+		|m1={{MS|p=45}} |m2={{MS|p=48}} |m3={{MS|p=0 }} |m4={{MS|p=68}} |m5={{MS|p=0 }}
+		|m6={{MS|p=63}} |m7={{MS|p=0 }} |m8={{MS|p=50}} |m9={{MS|p=60}}
+		}}
+	|opponent7={{TeamOpponent |TROPA DO BRUXO E-SPORTS
+		|m1={{MS|p=0 }} |m2={{MS|p=30}} |m3={{MS|p=58}} |m4={{MS|p=53}} |m5={{MS|p=59}}
+		|m6={{MS|p=0 }} |m7={{MS|p=88}} |m8={{MS|p=0 }} |m9={{MS|p=36}}
+		}}
+	|opponent8={{TeamOpponent |god
+		|m1={{MS|p=44}} |m2={{MS|p=0 }} |m3={{MS|p=48}} |m4={{MS|p=0 }} |m5={{MS|p=53}}
+		|m6={{MS|p=56}} |m7={{MS|p=42}} |m8={{MS|p=67}} |m9={{MS|p=0 }}
+		}}
+	|opponent9={{TeamOpponent |Botafogo eSports
+		|m1={{MS|p=0 }} |m2={{MS|p=40}} |m3={{MS|p=55}} |m4={{MS|p=77}} |m5={{MS|p=56}}
+		|m6={{MS|p=0 }} |m7={{MS|p=42}} |m8={{MS|p=0 }} |m9={{MS|p=20}}
+		}}
+	|opponent10={{TeamOpponent|Mansão Rei
+		|m1={{MS|p=26}} |m2={{MS|p=0 }} |m3={{MS|p=41}} |m4={{MS|p=0 }} |m5={{MS|p=64}}
+		|m6={{MS|p=49}} |m7={{MS|p=59}} |m8={{MS|p=48}} |m9={{MS|p=0 }}
+		}}
+	|opponent11={{TeamOpponent|team feon
+		|m1={{MS|p=21}} |m2={{MS|p=0 }} |m3={{MS|p=39}} |m4={{MS|p=0 }} |m5={{MS|p=65}}
+		|m6={{MS|p=37}} |m7={{MS|p=61}} |m8={{MS|p=62}} |m9={{MS|p=0 }}
+		}}
+	|opponent12={{TeamOpponent|Havan Liberty
+		|m1={{MS|p=52}} |m2={{MS|p=53}} |m3={{MS|p=0 }} |m4={{MS|p=45}} |m5={{MS|p=0 }}
+		|m6={{MS|p=40}} |m7={{MS|p=0 }} |m8={{MS|p=40}} |m9={{MS|p=41}}
+		}}
+	|opponent13={{TeamOpponent|liquid
+		|m1={{MS|p=0 }} |m2={{MS|p=42}} |m3={{MS|p=47}} |m4={{MS|p=56}} |m5={{MS|p=42}}
+		|m6={{MS|p=0 }} |m7={{MS|p=37}} |m8={{MS|p=0 }} |m9={{MS|p=44}}
+		}}
+	|opponent14={{TeamOpponent|CIVIL E-SPORTS
+		|m1={{MS|p=34}} |m2={{MS|p=0 }} |m3={{MS|p=47}} |m4={{MS|p=0 }} |m5={{MS|p=36}}
+		|m6={{MS|p=64}} |m7={{MS|p=34}} |m8={{MS|p=31}} |m9={{MS|p=0 }}
+		}}
+	|opponent15={{TeamOpponent|newx
+		|m1={{MS|p=0 }} |m2={{MS|p=37}} |m3={{MS|p=34}} |m4={{MS|p=31}} |m5={{MS|p=48}}
+		|m6={{MS|p=0 }} |m7={{MS|p=27}} |m8={{MS|p=0 }} |m9={{MS|p=55}}
+		}}
+	|opponent16={{TeamOpponent|intz
+		|m1={{MS|p=38}} |m2={{MS|p=23}} |m3={{MS|p=0 }} |m4={{MS|p=45}} |m5={{MS|p=0 }}
+		|m6={{MS|p=40}} |m7={{MS|p=0 }} |m8={{MS|p=17}} |m9={{MS|p=52}}
+		}}
+	|opponent17={{TeamOpponent|cruzeiro
+		|m1={{MS|p=32}} |m2={{MS|p=0 }} |m3={{MS|p=48}} |m4={{MS|p=0 }} |m5={{MS|p=30}}
+		|m6={{MS|p=28}} |m7={{MS|p=50}} |m8={{MS|p=21}} |m9={{MS|p=0 }}
+		}}
+	|opponent18={{TeamOpponent|m2 gaming
+		|m1={{MS|p=0 }} |m2={{MS|p=53}} |m3={{MS|p=32}} |m4={{MS|p=19}} |m5={{MS|p=50}}
+		|m6={{MS|p=0 }} |m7={{MS|p=11}} |m8={{MS|p=0 }} |m9={{MS|p=33}}
+		}}
+	}}
+}}
+
+===Grand Finals===
+{| class="wikitable collapsible collapsed" style="text-align:center"
+! colspan="2"| Grand Finals Headstart Points
+|-
+! width="315px"| Team
+! width="100px"| Points
+|-
+| align="left"| {{Team|NoPing VPN}}					|| 12
+|-
+| align="left"| {{Team|Vasco eSports}}				|| 9
+|-
+| align="left"| {{Team|Imortal Force}}				|| 8
+|-
+| align="left"| {{Team|meninos da vila}}			|| 7
+|-
+| align="left"| {{Team|pain}}						|| 6
+|-
+| align="left"| {{Team|seven tv}}					|| 5
+|-
+| align="left"| {{Team|TROPA DO BRUXO E-SPORTS}}	|| 4
+|-
+| align="left"| {{Team|god}}						|| 3
+|-
+| align="left"| {{Team|Botafogo eSports}}			|| 2
+|-
+| align="left"| {{Team|Mansão Rei}}					|| 1
+|}
+{{Legend|up=y|stayup=y|stay=y
+|uptitle=Qualified for '''[[Liga_Brasileira_de_Free_Fire/Series_A/2022/Stage_1|Series A]]'''
+|stayuptitle=Qualified for '''[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_1|next stage]]'''
+}}
+{{Bracket|Bracket/2|id=lbffb321gf
+|R1M1header=Grand Finals
+|R1M1={{Match|finished=true|bg=1-2=up,3-10=stayup,11-12=stay
+	|youtube=Free Fire Brazil
+	|p_kill=1 |p1=12 |p2=9 |p3=8 |p4=7 |p5=6 |p6=5 |p7=4 |p8=3 |p9=2 |p10=1 |p11=0 |p12=0
+	|map1={{Map|date=2021-10-23 13:00 {{Abbr/BRT}}|finished=true|map=Purgatory	|vod=https://youtu.be/gVESqOFkKKg}}
+	|map2={{Map|date=2021-10-23 13:30 {{Abbr/BRT}}|finished=true|map=Kalahari	|vod=https://youtu.be/gVESqOFkKKg}}
+	|map3={{Map|date=2021-10-23 14:00 {{Abbr/BRT}}|finished=true|map=Bermuda	|vod=https://youtu.be/gVESqOFkKKg}}
+	|map4={{Map|date=2021-10-23 14:30 {{Abbr/BRT}}|finished=true|map=Purgatory	|vod=https://youtu.be/gVESqOFkKKg}}
+	|map5={{Map|date=2021-10-23 15:00 {{Abbr/BRT}}|finished=true|map=Kalahari	|vod=https://youtu.be/gVESqOFkKKg}}
+	|map6={{Map|date=2021-10-23 15:30 {{Abbr/BRT}}|finished=true|map=Bermuda	|vod=https://youtu.be/gVESqOFkKKg}}
+	|map7={{Map|date=2021-10-23 16:00 {{Abbr/BRT}}|finished=true|map=Purgatory	|vod=https://youtu.be/gVESqOFkKKg}}
+	|map8={{Map|date=2021-10-23 16:30 {{Abbr/BRT}}|finished=true|map=Kalahari	|vod=https://youtu.be/gVESqOFkKKg}}
+	|map9={{Map|date=2021-10-23 17:00 {{Abbr/BRT}}|finished=true|map=Bermuda	|vod=https://youtu.be/gVESqOFkKKg}}
+	|opponent1={{TeamOpponent|NoPing VPN				|p1changes=12
+		|m1={{MS|10|2}} |m2={{MS|1|9}} |m3={{MS|2|10}} |m4={{MS|7|1}} |m5={{MS|4|3}}
+		|m6={{MS|7|2}} |m7={{MS|10|3}} |m8={{MS|7|1}} |m9={{MS|11|0}}
+		}}
+	|opponent2={{TeamOpponent|Vasco eSports				|startingpoints=9
+		|m1={{MS|7|0}} |m2={{MS|4|8}} |m3={{MS|3|7}} |m4={{MS|4|1}} |m5={{MS|1|10}}
+		|m6={{MS|2|10}} |m7={{MS|5|4}} |m8={{MS|8|3}} |m9={{MS|10|0}}
+		}}
+	|opponent3={{TeamOpponent|Imortal Force	|startingpoints=8	|placement=11
+		|m1={{MS|2|1}} |m2={{MS|11|1}} |m3={{MS|7|1}} |m4={{MS|2|12}} |m5={{MS|10|1}}
+		|m6={{MS|8|2}} |m7={{MS|12|0}} |m8={{MS|12|1}} |m9={{MS|9|1}}
+		}}
+	|opponent4={{TeamOpponent|Meninos da Vila			|startingpoints=7
+		|m1={{MS|9|0}} |m2={{MS|8|6}} |m3={{MS|11|4}} |m4={{MS|1|4}} |m5={{MS|6|3}}
+		|m6={{MS|3|6}} |m7={{MS|1|7}} |m8={{MS|4|2}} |m9={{MS|8|2}}
+		}}
+	|opponent5={{TeamOpponent|pain						|startingpoints=6
+		|m1={{MS|8|3}} |m2={{MS|9|2}} |m3={{MS|10|1}} |m4={{MS|11|0}} |m5={{MS|7|3}}
+		|m6={{MS|10|3}} |m7={{MS|4|10}} |m8={{MS|11|0}} |m9={{MS|5|4}}
+		}}
+	|opponent6={{TeamOpponent|seven tv		|startingpoints=5	|placement=3
+		|m1={{MS|3|9}} |m2={{MS|3|0}} |m3={{MS|6|0}} |m4={{MS|3|2}} |m5={{MS|5|4}}
+		|m6={{MS|9|0}} |m7={{MS|3|4}} |m8={{MS|2|6}} |m9={{MS|4|2}}
+		}}
+	|opponent7={{TeamOpponent|TROPA DO BRUXO E-SPORTS	|startingpoints=4
+		|m1={{MS|5|2}} |m2={{MS|2|5}} |m3={{MS|8|0}} |m4={{MS|9|1}} |m5={{MS|8|4}}
+		|m6={{MS|6|1}} |m7={{MS|7|3}} |m8={{MS|9|1}} |m9={{MS|1|11}}
+		}}
+	|opponent8={{TeamOpponent|god						|startingpoints=3
+		|m1={{MS|6|8}} |m2={{MS|12|1}} |m3={{MS|12|0}} |m4={{MS|12|2}} |m5={{MS|2|11}}
+		|m6={{MS|4|2}} |m7={{MS|11|0}} |m8={{MS|5|2}} |m9={{MS|3|7}}
+		}}
+	|opponent9={{TeamOpponent|Botafogo eSports			|startingpoints=2
+		|m1={{MS|11|0}} |m2={{MS|6|1}} |m3={{MS|4|10}} |m4={{MS|10|1}} |m5={{MS|3|0}}
+		|m6={{MS|12|0}} |m7={{MS|8|1}} |m8={{MS|10|1}} |m9={{MS|12|0}}
+		}}
+	|opponent10={{TeamOpponent|Mansão Rei				|startingpoints=1
+		|m1={{MS|1|8}} |m2={{MS|10|0}} |m3={{MS|9|0}} |m4={{MS|6|4}} |m5={{MS|11|1}}
+		|m6={{MS|1|4}} |m7={{MS|2|4}} |m8={{MS|3|7}} |m9={{MS|6|4}}
+		}}
+	|opponent11={{TeamOpponent|Team Feon
+		|m1={{MS|4|4}} |m2={{MS|5|1}} |m3={{MS|1|15}} |m4={{MS|8|1}} |m5={{MS|12|0}}
+		|m6={{MS|11|0}} |m7={{MS|9|3}} |m8={{MS|6|1}} |m9={{MS|2|7}}
+		}}
+	|opponent12={{TeamOpponent|Havan Liberty
+		|m1={{MS|12|0}} |m2={{MS|7|4}} |m3={{MS|5|1}} |m4={{MS|5|7}} |m5={{MS|9|0}}
+		|m6={{MS|5|5}} |m7={{MS|6|2}} |m8={{MS|1|15}} |m9={{MS|7|2}}
+		}}
+	}}
+}}
+
+==Broadcast==
+===Talents===
+{{BroadcasterCard
+|position=Caster
+|b1=Sugames|b1name=Suellen Lima|b1flag=br
+|b2=Carlos Andrade|b2flag=br
+|b3=Tawna|b3name=Carol Oliveira|b3flag=br
+|b4=Uma Noob|b4flag=br
+|b5=Marcelo Ferrantini|b5flag=br
+|b6=Carol Bombshell|b6flag=br
+|b7=Acelora|b7flag=br
+|b8=Luis Folha|b8name=Luis Meyet|b8flag=br
+|b9=MurilloShooow
+}}
+
+===Streams===
+{{Streams|lang1=br |youtube1=Free Fire Brazil |stream1=https://booyah.live/freefirebr}}
+
+==References==
+{{Reflist}}
+{{FFLBFF Navbox|show_sb=true}}
