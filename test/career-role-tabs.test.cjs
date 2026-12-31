@@ -6,7 +6,7 @@ async function page(person,html,options){
  const client=await import('../js/career-client.mjs'),dom=new JSDOM('<main id="root">'+html+'</main>',{url:'https://centralfreefire.com.br/test',runScripts:'outside-only'}),w=dom.window;
  Object.assign(w,{...client,readCareer:async()=>({person}),AbortSignal,fetch:async()=>({ok:false})});
  const source=fs.readFileSync(path.join(root,'js/career-public.js'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,'').replace(/await import\('\.\/career-results\.mjs\?v=[^']+'\)/g,'{mountCoachResults(){}}');
- w.eval(source+'\nwindow.careerRoles=careerRoles;window.titleRole=titleRole;');
+ w.eval(source+'\nwindow.careerRoles=careerRoles;window.titleRole=titleRole;window.withArchiveRows=withArchiveRows;');
  const body=w.document.querySelector('#root');await w.mountPersonCareer(body,{id:person.id},options);
  return {w,body,tabs:()=>[...body.querySelectorAll('[data-career-role-tab]')].map(b=>b.dataset.careerRoleTab+':'+b.getAttribute('aria-pressed'))};
 }
@@ -38,4 +38,14 @@ test('the career page switches role and unmarked coach titles follow the registe
  f.body.querySelector('[data-career-role-tab=player]').click();assert(f.body.textContent.includes('CARREIRA DE JOGADOR'));assert(!f.body.querySelector('[data-profile-tab=competitions]'));
  const p=azay();assert.equal(f.w.titleRole({kind:'Coletivo',type:'Campeão',team:'AFROGAMES',event:'WB 2026 S2'},p),'staff');
  assert.equal(f.w.titleRole({kind:'Individual',type:'Seleção LBFF (Coach)',team:'T1'},p),'staff');assert.equal(f.w.titleRole({kind:'Coletivo',type:'Campeão',team:'OUTRA'},p),'player');
+});
+test('staff-only pages read archived editions, join the same team and gain the player tab',async()=>{
+ const row=(eventId,edition,role,result)=>({eventId,edition,year:2022,team:'MIBR',result,...(role?{role}:{})});
+ const person={id:'staff-x',name:'X',kind:'staff',current:[],availability:'unknown',tenures:[t('m','analyst','MIBR',{order:1,...edition('lbff9','LBFF 9',2023)})]};
+ const archive=Promise.resolve({'staff-x':[row('lbff-serie-b-7','LBFF Série B 7','','Parou na Semifinal'),row('lbff-serie-b-8','LBFF Série B 8','analyst','1º lugar da equipe')]});
+ const f=await page(person,'',{standalone:true,archive});assert.deepEqual(f.tabs(),['staff:true','player:false']);
+ assert.equal(f.body.querySelectorAll('.career-pro-tenure').length,1);assert(f.body.textContent.includes('LBFF Série B 8'));assert(!f.body.textContent.includes('LBFF Série B 7'));
+ f.body.querySelector('[data-career-role-tab=player]').click();assert(f.body.textContent.includes('LBFF Série B 7'));assert(!f.body.querySelector('.career-pro-stats-link'));
+ const results=await import('../js/career-results.mjs'),joined=f.w.withArchiveRows(person,(await archive)['staff-x']);
+ assert.equal(results.coachSummary(results.linkCoachResults(joined,{aliases:{},teams:{}},new Map())).titles,1);
 });
