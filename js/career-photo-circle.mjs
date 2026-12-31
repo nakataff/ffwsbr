@@ -29,9 +29,9 @@ export function drawCircle(canvas,image,frame,{guide=false}={}){
  ctx.fillStyle='#102033';ctx.fillRect(0,0,size,size);paint();ctx.restore();
  if(guide){ctx.beginPath();ctx.arc(size/2,size/2,size/2-2,0,Math.PI*2);ctx.lineWidth=4;ctx.strokeStyle='#00c8ff';ctx.stroke();}
 }
-export function mountCirclePhoto(form,{saved='',upload,onChange=()=>{}}){
+export function mountCirclePhoto(form,{saved='',upload,copyLink,onChange=()=>{}}){
  const host=form.querySelector('[data-career-photo-shape]'),input=form.elements.photo,previous=parseCirclePhoto(saved);
- let frame={...(previous?.frame||DEFAULT_FRAME)},image=null,request=0,baked=previous?{key:'',url:saved}:null;
+ let lastSource=input.value.trim(),frame={...(previous?.frame||DEFAULT_FRAME)},image=null,request=0,baked=previous?{key:'',url:saved}:null;
  host.innerHTML=`<fieldset class="career-photo-shape"><legend>Formato da foto</legend>
   <div class="career-shape-options"><label><input type="radio" name="photoShape" value="normal"${previous?'':' checked'}> <span><strong>Normal</strong><small>Para foto com fundo transparente</small></span></label><label><input type="radio" name="photoShape" value="circle"${previous?' checked':''}> <span><strong>Em círculo</strong><small>Para foto comum, com fundo</small></span></label></div>
   <p class="career-hint" data-circle-empty hidden>Envie ou escolha uma foto acima para enquadrar.</p>
@@ -49,18 +49,29 @@ export function mountCirclePhoto(form,{saved='',upload,onChange=()=>{}}){
   frame={...frame,...next};frame.zoom=between(frame.zoom,1,MAX_ZOOM);
   const a=cropArea(image.naturalWidth,image.naturalHeight,frame);frame.x=a.x;frame.y=a.y;draw();onChange();
  }
+ async function open(source,crop){const next=new Image();if(crop)next.crossOrigin='anonymous';next.src=new URL(source,location.origin+'/').href;await next.decode();return next;}
  async function load(){
   const current=++request,source=input.value.trim(),on=active();image=null;
   editor.hidden=!on||!source;form.classList.toggle('has-circle-photo',!editor.hidden);
   q('[data-circle-empty]').hidden=!on||!!source;if(editor.hidden)return;
   stage.getContext('2d')?.clearRect(0,0,stage.width,stage.height);status.textContent='Carregando a foto…';
-  const next=new Image();next.crossOrigin='anonymous';
-  try{next.src=new URL(source,location.origin+'/').href;await next.decode();}
-  catch{if(current===request)status.textContent='Não consegui abrir esta foto para recortar. Envie o arquivo pelo botão acima.';return;}
+  let next;
+  try{next=await open(source,true);}
+  catch{
+   // O link pode abrir normalmente e mesmo assim não deixar recortar: usa uma cópia no Cloudinary.
+   try{
+    if(!/^https:\/\//i.test(source)||!copyLink)throw Error();
+    await open(source,false);if(current!==request)return;
+    status.textContent='Copiando a foto do link…';
+    const copy=(await copyLink(source)).url;if(current!==request)return;
+    next=await open(copy,true);if(current!==request)return;
+    input.value=lastSource=copy;
+   }catch(error){if(current===request)status.textContent='Não consegui abrir esta foto para recortar. '+(error?.message&&error.name==='Error'?error.message+' ':'')+'Confira o link ou envie o arquivo pelo botão acima.';return;}
+  }
   if(current!==request)return;image=next;draw();
  }
- let source=input.value.trim();
- const sourceChanged=()=>{const value=input.value.trim();if(value===source)return;source=value;frame={...DEFAULT_FRAME};load();};
+ let typing;
+ const sourceChanged=()=>{const value=input.value.trim();if(value===lastSource)return;lastSource=value;frame={...DEFAULT_FRAME};image=null;++request;clearTimeout(typing);typing=setTimeout(load,350);};
  input.addEventListener('input',sourceChanged);input.addEventListener('change',sourceChanged);
  host.querySelectorAll('[name=photoShape]').forEach(r=>r.addEventListener('change',()=>{onChange();load();}));
  zoom.addEventListener('input',()=>change({zoom:Number(zoom.value)}));
