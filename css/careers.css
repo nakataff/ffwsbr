@@ -336,3 +336,9 @@
 .perfil-topo-jogador .profile-photo-wrap:has(.profile-photo[src*="#circulo="]){display:grid;align-self:center;align-items:center}
 .perfil-topo-jogador .profile-photo[src*="#circulo="]{box-sizing:border-box;height:auto;aspect-ratio:1;border:3px solid #208aaa;border-radius:50%;object-fit:cover;object-position:center}
 .career-member-card>img[src*="#circulo="]{height:48px;border-radius:50%;object-fit:cover;object-position:center}
+
+/* Nome completo e idade (js/career-person-bio.mjs). */
+.career-social-grid label{align-content:start}
+.career-bio-paste{display:block;margin-top:14px}.career-bio-status{margin:8px 0 0;color:#9fdcff;font-size:13px}.career-bio-status:empty{display:none}
+.career-pro-bio{margin:0 0 10px;color:#cfe0f3;font-size:15px;font-weight:600;line-height:1.35}
+.career-bio{margin:2px 0 6px;color:#cfe0f3;font-size:.95rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
