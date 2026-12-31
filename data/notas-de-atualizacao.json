@@ -3,6 +3,36 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+      "id": "2026-12-31-abas-jogador-coach",
+      "date": "2026-12-31",
+      "category": "Jogadores",
+      "kind": "feature",
+      "title": "Carreiras de jogador e coach em abas separadas",
+      "summary": "Quem jogou e depois foi para a comissão técnica, ou o contrário, agora tem uma aba para cada função no perfil.",
+      "items": [
+        "O perfil abre na função mais recente.",
+        "Abates e quedas ficam na aba de jogador. Títulos, passagens e resultados aparecem na função em que aconteceram.",
+        "O perfil do LUUUKING passou a mostrar também os números dele como jogador."
+      ],
+      "url": "/jogador.html?id=azay",
+      "linkLabel": "Ver um exemplo"
+    },
+    {
+      "id": "2026-12-31-will-separado",
+      "date": "2026-12-31",
+      "category": "Jogadores",
+      "kind": "fix",
+      "title": "Will e WILL7 em perfis separados",
+      "summary": "O Will da LOUD e o WILL7 (WillProdigy) são jogadores diferentes, e a LAFF 2026 S1 estava no perfil errado.",
+      "items": [
+        "A campanha da LAFF 2026 S1 pela DR3 PIT agora está no perfil do Will.",
+        "O Will ganhou a passagem pela Civis na LAFF 2025 e deixou de usar a foto do WILL7.",
+        "O perfil do WILL7 segue com GOD, Civis e Vision STCZ."
+      ],
+      "url": "/jogador/will",
+      "linkLabel": "Ver o perfil do Will"
+    },
+    {
       "id": "2026-12-31-acesso-lbff-4",
       "date": "2026-12-31",
       "category": "Campeonatos",

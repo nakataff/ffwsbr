@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const storage='cff-laff-identity-review-v1',hints={'kazumawp':['kazuma'],'isopor21':['iso21'],'santsx':['santsx11'],'vtnn10':['vtn10'],'will777':['will7'],'seven7zk':['seven7z'],'nice67':['nice69'],'knk1ng7':['knkng','thk1ng7'],'easy':['azy'],'diking':['rdzzking'],'kauan7':['luan7']};
+const storage='cff-laff-identity-review-v1',hints={'kazumawp':['kazuma'],'isopor21':['iso21'],'santsx':['santsx11'],'vtnn10':['vtn10'],'seven7zk':['seven7z'],'nice67':['nice69'],'knk1ng7':['knkng','thk1ng7'],'easy':['azy'],'diking':['rdzzking'],'kauan7':['luan7']};
 let a=[],b=[],exact=[],pending=[],bad=[],decisions={};try{decisions=JSON.parse(localStorage.getItem(storage)||'{}')||{}}catch{}
 const key1=p=>p.name+'|'+p.team,key2=p=>p.uid?'uid:'+p.uid:p.name+'|'+p.team;
 const save=()=>{try{localStorage.setItem(storage,JSON.stringify(decisions));$('notice').textContent='Decisões salvas neste navegador. Exporte o JSON para aplicar no site.'}catch{$('notice').textContent='Não foi possível salvar no navegador; exporte o JSON.'}};
