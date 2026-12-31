@@ -103,7 +103,11 @@ grava `totals` com a soma dos jogadores em `novos-torneios/abates/`, somente qua
 as participações registradas preenchem as quatro vagas em todas as quedas do time.
 Os títulos da lista de conquistas sem edição vinculada à passagem também entram na tabela.
 Participação em parte da edição aparece na tabela, mas não soma no topo.
-`/carreira.html` mantém o desenho próprio.
+`/carreira.html` leva quem tem passagem de comissão para `/jogador.html`. Quem só existe no
+cadastro central (`registerStaffRoute` em `js/player-page.min.js`) abre ali sem Raio-X nem card,
+e seus títulos só contam nas equipes das próprias passagens. Quem é só jogador continua em `/carreira.html`.
+Comissão confirmada pelo administrador, sem fonte no arquivo do campeonato, fica em
+`player-data/staff/verified-coaching-competitions.json`.
 
 ## Próximos mundiais
 

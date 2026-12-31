@@ -120,10 +120,10 @@ test('LUUUKING championship history and awards include verified coaching years w
  const j=JSON.parse(fs.readFileSync(require.resolve('../player-data/titles-local.json'),'utf8'));
  const collective=j.collective.filter(x=>(x.players||[]).some(name=>name.toLowerCase()==='luuuking'));
  const personal=j.individual.filter(x=>x.player?.toLowerCase()==='luuuking');
- assert.equal(collective.length,11);
+ assert.equal(collective.length,12);
  assert.equal(personal.length,6);
  assert.equal(new Set(collective.map(x=>x.event+'|'+x.team)).size,collective.length);
- for(const event of ['LBFF 1','FFWS 2023','WB 2024','FFWS Global Finals 2024','WB 2025 S2','WB 2026 S2','C.O.P.A. Free Fire 2025','C.O.P.A. Free Fire 2026']){
+ for(const event of ['LBFF 1','FFWS 2023','WB 2024','FFWS Global Finals 2024','WB 2025 S2','FFWS Global Finals 2026','WB 2026 S2','C.O.P.A. Free Fire 2025','C.O.P.A. Free Fire 2026']){
   assert(collective.some(x=>x.event===event),event);
  }
  assert(collective.find(x=>x.event==='LBFF 1').type==='Campeão');

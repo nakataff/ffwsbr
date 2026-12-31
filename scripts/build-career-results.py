@@ -249,6 +249,12 @@ def build():
         for i,_ in enumerate(data.get('stages',[])):
             player_kills(f'{cid}s{i+1}',[(r[3],*s[i]) for r,s in zip(data['rows'],data['split']) if s[i]])
 
+    # Coaching staff confirmed one by one, for editions whose own source lists only the players.
+    for person in read('player-data/staff/verified-coaching-competitions.json')['entries']:
+        entry=teams.get(tid(person['team']),{}).get(key(person['edition']))
+        if entry and key(person['name']) not in [key(p['name']) for p in entry['staff']]:
+            entry['staff'].append(dict(name=person['name'],role=person['role']))
+
     files = {}; manifest = dict(schema=1, aliases={}, teams={})
     for ident, events in sorted(teams.items()):
         content = packed(dict(teamId=ident, editions=sorted(events.values(), key=lambda e:(e['year'],e['id']))))

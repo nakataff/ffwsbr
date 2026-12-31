@@ -319,17 +319,6 @@
         ]
       },
       {
-        "id": "putsgrilo",
-        "name": "PUTSGRILO",
-        "photo": "silhueta.webp",
-        "cargo": "analyst",
-        "hasProfile": true,
-        "isCurrent": false,
-        "editions": [
-          "LBFF 9"
-        ]
-      },
-      {
         "id": "renan-staff",
         "name": "Renan",
         "photo": "silhueta.webp",
@@ -343,6 +332,17 @@
           "WB 2025 S2",
           "FFWS Global Finals 2025",
           "EWC 2026"
+        ]
+      },
+      {
+        "id": "putsgrilo",
+        "name": "PUTSGRILO",
+        "photo": "silhueta.webp",
+        "cargo": "analyst",
+        "hasProfile": true,
+        "isCurrent": false,
+        "editions": [
+          "LBFF 9"
         ]
       },
       {
@@ -651,7 +651,7 @@
       "place": "2º",
       "source": "novos-torneios/ffws-2025.json",
       "url": "/index.html?torneio=ffws-2025#outros-torneios",
-      "kills": 346
+      "kills": 243
     },
     {
       "torneio": "FFWS BR 2025 S2",
