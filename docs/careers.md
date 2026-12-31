@@ -204,3 +204,7 @@ Os lotes de chegadas cadastrados na versão anterior, que geravam um card por pe
 No Cadastro da pessoa, **Formato da foto** oferece *Normal* (fundo transparente) e *Em círculo* (foto comum). A foto pode ser um link, um arquivo enviado ou uma do repositório; se o site do link não permite recorte, o editor usa uma cópia no Cloudinary. No círculo, arraste para escolher o foco e use **Aproximar** (também roda do mouse, dois dedos ou teclado). Ao salvar, `js/career-photo-circle.mjs` recorta a foto no navegador, com cantos transparentes, e envia o recorte ao Cloudinary; por isso ele funciona em qualquer página, no Mercado e nos cards, sem mudança no Worker.
 
 O campo `photo` guarda `recorte.webp#circulo=x_y_zoom_original`. A parte depois do `#` serve para reabrir o enquadramento e para o CSS (`img[src*="#circulo="]`, em `css/careers.css`). Não use vírgulas nela: os cards coletivos do Mercado separam as fotos por vírgula. Salvar sem mexer na foto não envia outra imagem. Teste: `test/career-photo-circle.test.mjs`.
+
+## Foto na barra de pesquisa
+
+As buscas mostram primeiro `search-index-lite.json`. Quem está nele com `silhueta.webp` ganha a foto do cadastro central quando a resposta de `/careers/search` chega (cerca de meio segundo depois). Em `js/public-shell.min.js` essa consulta só acontece se faltar o nome ou a foto; em `js/search-fast.min.js` (home) ela já acontecia.

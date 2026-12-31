@@ -155,3 +155,13 @@ test('the ALPHA7 history counts every WB once, including 2026 S2',()=>{
   assert.equal(p.kills,sum('kills')+s2[p.id].kills,p.id);assert.equal(p.matches,sum('matches')+s2[p.id].matches,p.id);
  }
 });
+
+test('both searches fill a missing photo from the careers register and draw circle photos round',async()=>{
+ const photo='https://res.cloudinary.com/demo/image/upload/v1/caue.webp#circulo=0.5_0.35_1_a',all=bars(q=>q==='caue'?[{id:'caue',name:'CAUE',kind:'player',status:'free_agent',photo}]:[]);
+ try{for(const [w,input,box] of all){
+  type(w,input,'caue');await sleep(550);
+  assert.equal(found(w,box).filter(id=>id==='caue').length,1);
+  const image=[...w.document.querySelectorAll('img')].find(img=>img.getAttribute('src')===photo);
+  assert(image);assert.equal(image.style.borderRadius,'50%');
+ }}finally{all.forEach(([w])=>w.close());}
+});
