@@ -198,3 +198,9 @@ Os lotes de chegadas cadastrados na versão anterior, que geravam um card por pe
 - `GET /careers/amateurs` devolve a lista inteira, com cache de 15 s no navegador. O Worker só a remonta quando um torneio, pessoa ou equipe muda (`version` junta os dois contadores); fora isso lê duas linhas. Os nomes seguem o cadastro atual.
 - `js/amateur-tournaments.mjs` lê a lista uma vez por página e entrega as linhas para a tabela Carreira do jogador (`CFF_PROFILE_INSIGHTS.setAmateurs`) e para Resultados da equipe (`CFF_TEAM_RESULTS.setAmateurs`), que têm o filtro oficiais (padrão), amadores e todos. A Carreira do jogador é dividida por ano e tem um filtro com os anos que existem na lista. Perfis sem essas tabelas mantêm a seção própria. Também monta a aba **Amadores** de Outros torneios (`/index.html?amador=ID#outros-torneios`). Ao voltar para uma aba aberta há mais de 30 s, confere de novo e atualiza a seção sem recarregar; no navegador do administrador, o aviso é imediato (`BroadcastChannel` `cff-amadores`).
 - Testes: `functions/test/career-amateurs.test.cjs`, `test/amateur-tournaments.test.cjs` e `test/admin-amadores.test.cjs`.
+
+## Foto em círculo
+
+No Cadastro da pessoa, **Formato da foto** oferece *Normal* (fundo transparente) e *Em círculo* (foto comum). No círculo, arraste para escolher o foco e use **Aproximar** (também roda do mouse, dois dedos ou teclado). Ao salvar, `js/career-photo-circle.mjs` recorta a foto no navegador, com cantos transparentes, e envia o recorte ao Cloudinary; por isso ele funciona em qualquer página, no Mercado e nos cards, sem mudança no Worker.
+
+O campo `photo` guarda `recorte.webp#circulo=x_y_zoom_original`. A parte depois do `#` serve para reabrir o enquadramento e para o CSS (`img[src*="#circulo="]`, em `css/careers.css`). Não use vírgulas nela: os cards coletivos do Mercado separam as fotos por vírgula. Salvar sem mexer na foto não envia outra imagem. Teste: `test/career-photo-circle.test.mjs`.

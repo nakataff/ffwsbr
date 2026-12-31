@@ -3,6 +3,18 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+     "id": "2026-12-31-foto-em-circulo",
+     "date": "2026-12-31",
+     "category": "Jogadores",
+     "kind": "feature",
+     "title": "Perfis com foto em círculo",
+     "summary": "Jogadores e membros da comissão agora podem ter foto comum, com fundo, mostrada em círculo no perfil.",
+     "items": [
+      "A novidade ajuda a dar rosto a quem já se aposentou e não tem foto recortada de boa qualidade.",
+      "As fotos com fundo transparente continuam iguais."
+     ]
+    },
+    {
      "id": "2026-12-31-will-will7-laff-2025",
      "date": "2026-12-31",
      "category": "Jogadores",
