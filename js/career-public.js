@@ -1,7 +1,7 @@
 import './career-team-identities.mjs?v=20261021-team-eras-v1';
 import {readCareer,esc,ROLES,STATUSES,tenureCards,careerTrail,personHref,teamHref,periodLabel,orderedTenures,competitionPeriodLabel} from './career-client.mjs?v=20261018-career-chronology-v2';
 const loaded=new WeakMap();
-function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261213-social-icons-v2';link.dataset.careerStyle='1';document.head.append(link);}
+function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261231-funcoes';link.dataset.careerStyle='1';document.head.append(link);}
 function currentHtml(p){return p.current.length?p.current.map(t=>`<a href="${teamHref(t.teamPageName||t.teamName)}">${esc(t.teamName)}</a><span class="career-current-role"> · ${esc(ROLES[t.role]||t.role)}</span>`).join(' · '):p.availability==='free_agent'?`Sem equipe / F/A${p.freeAgentSince?.date?' · desde '+esc(periodLabel(p.freeAgentSince)):''}`:p.availability==='retired'?'Aposentado':'Vínculo atual a confirmar';}
 const trail=p=>careerTrail(p,{resolveLogo:(name,logo,managed)=>managed?logo:window.cffResolveTeamLogo?.(name,logo)||logo||'escudo.webp'});
 function hideLegacy(node){if(!node.hidden)node.hidden=true;if(node.dataset.careerHidden!=='1')node.dataset.careerHidden='1';}
@@ -24,14 +24,103 @@ const careerSocialLinks=person=>{
   return '<a href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer nofollow" aria-label="'+esc(label)+' de '+esc(person.name)+'" title="'+esc(label)+'"><img src="/assets/social/'+key+'.webp" width="28" height="28" alt="" aria-hidden="true" decoding="async"></a>';
  }).filter(Boolean).join('');
 };
+/* Quem já foi jogador e comissão ganha uma aba por função; a mais recente abre primeiro. */
+const isStaffRole=role=>!!role&&role!=='player';
+const roleKey=role=>isStaffRole(role)?'staff':'player';
+const plainKey=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const chosenRole=new WeakMap(),roleClicks=new WeakSet();
+function tenureEnd(t){
+ const years=text=>String(text||'').match(/\b20\d{2}\b/)?.[0]||'';
+ return [t.end?.date,t.start?.date,years(t.end?.edition),years(t.start?.edition),...(t.competitions||[]).map(c=>c.period?.endDate||String(c.period?.year||'')||years(c.name))].filter(Boolean).sort().at(-1)||'';
+}
+export function careerRoles(p,profile=null){
+ const rows=orderedTenures(p),of=role=>rows.filter(t=>roleKey(t.role)===role),staff=of('staff'),player=of('player');
+ const editions=profile?window.CFF_PLAYER_YEAR_HISTORY?.collect(profile)||[]:[];
+ if(!staff.length||!player.length&&!editions.length)return null;
+ const active=new Set((p.current||[]).map(t=>t.id)),current=rows.filter(t=>active.has(t.id)).at(-1);
+ let latest=current&&roleKey(current.role);
+ if(!latest){
+  const staffEnd=staff.map(tenureEnd).sort().at(-1),playerEnd=[...player.map(tenureEnd),...editions.map(r=>String(r.year||''))].sort().at(-1)||'';
+  // A year alone does not say which came first inside that year: the registered order decides.
+  const a=staffEnd.slice(0,4),b=playerEnd.slice(0,4);
+  latest=a!==b?(a>b?'staff':'player'):roleKey(rows.at(-1).role);
+ }
+ const labels=[...new Set(staff.map(t=>t.role))];
+ const label=labels.some(r=>/coach/.test(r))?'Coach':labels.length===1&&labels[0]!=='other'?ROLES[labels[0]]||'Comissão técnica':'Comissão técnica';
+ const lastTeam=list=>list.at(-1)?.teamName||'';
+ const tabs=[{id:'staff',label,team:lastTeam(staff)},{id:'player',label:'Jogador',team:lastTeam(player)}];
+ if(latest==='player')tabs.reverse();
+ return {latest,tabs};
+}
+function roleView(p,role,latest){
+ const keep=t=>roleKey(t.role)===role;
+ return {...p,tenures:(p.tenures||[]).filter(keep),current:(p.current||[]).filter(keep),availability:role===latest?p.availability:'unknown',careerRole:role,whole:p};
+}
+function roleTabs(roles,role){return `<nav class="career-role-tabs" data-career-role-tabs aria-label="Função na carreira">${roles.tabs.map(t=>`<button type="button" data-career-role-tab="${t.id}" aria-pressed="${t.id===role}"><strong>${esc(t.label)}</strong>${t.team?`<small>${esc(t.team)}</small>`:''}</button>`).join('')}</nav>`;}
+function bindRoleTabs(root,redraw){
+ if(roleClicks.has(root))return;roleClicks.add(root);
+ root.addEventListener('cff:titles',redraw);
+ root.addEventListener('click',event=>{
+  const button=event.target.closest('[data-career-role-tab]');if(!button)return;
+  const role=button.dataset.careerRoleTab;chosenRole.set(root,{key:loaded.get(root)?.key,role});redraw();
+  root.querySelector(`[data-career-role-tab="${role}"]`)?.focus({preventScroll:true});
+ });
+}
+const selectedRole=(root,roles)=>{const saved=chosenRole.get(root);return saved&&saved.key===loaded.get(root)?.key?saved.role:roles.latest;};
+/* Title sheets mark coaches only sometimes; otherwise the registered passage in that team decides. */
+export function titleRole(title,p){
+ if(/coach|t[eé]cnic|analist|manager|treinador/i.test(title.type||''))return 'staff';
+ if(title.kind==='Individual')return 'player';
+ const team=plainKey(title.team),rows=(p.tenures||[]).filter(t=>!t.deleted&&team&&plainKey(t.teamName)===team);
+ const event=v=>plainKey(v).replace(/^ffwsbr(?:asil)?/,'wb');
+ const exact=rows.filter(t=>(t.competitions||[]).some(c=>event(c.name)===event(title.event)));
+ const roles=new Set((exact.length?exact:rows).map(t=>roleKey(t.role)));
+ return roles.has('staff')&&!roles.has('player')?'staff':'player';
+}
+function filterTitles(root,p,role){
+ const cards=[...root.querySelectorAll('.trophy-card[data-title-kind]')],section=root.querySelector('#profile-trophies-section');
+ if(!cards.length){if(section)delete section.dataset.careerRoleEmpty;return;}
+ const count={Coletivo:0,Individual:0};
+ for(const card of cards){const d=card.dataset,show=!role||titleRole({kind:d.titleKind,type:d.titleType,team:d.titleTeam,event:d.titleEvent},p)===role;card.hidden=!show;if(show)count[d.titleKind]++;}
+ root.querySelectorAll('.trophy-year').forEach(year=>{year.hidden=!year.querySelector('.trophy-card:not([hidden])');});
+ if(section){if(count.Coletivo+count.Individual)delete section.dataset.careerRoleEmpty;else section.dataset.careerRoleEmpty='1';}
+ for(const [selector,value] of [['[data-title-collective] strong',count.Coletivo],['[data-title-individual] strong',count.Individual]])root.querySelectorAll(selector).forEach(node=>{if(node.textContent!==String(value))node.textContent=String(value);});
+}
+function applyRoleTabs(root,p,roles,role){
+ let holder=root.querySelector(':scope>[data-career-role-holder]');
+ if(!roles){holder?.remove();if(root.dataset.careerRole){delete root.dataset.careerRole;filterTitles(root,p,'');}return;}
+ if(!holder){holder=document.createElement('div');holder.dataset.careerRoleHolder='1';root.prepend(holder);}
+ setHtml(holder,roleTabs(roles,role));
+ if(root.dataset.careerRole!==role)root.dataset.careerRole=role;
+ root.dataset.careerRoleLatest=String(role===roles.latest);
+ filterTitles(root,p,role);
+ const panel=root.querySelector(':scope>[data-career-results]'),titles=root.querySelector(':scope>#profile-trophies-section');
+ if(panel&&titles&&panel.nextElementSibling!==titles)titles.before(panel);
+ if(panel&&role==='staff'&&!panel.dataset.roleOpened){panel.dataset.roleOpened='1';panel.open=true;}
+}
+/* The S2 staff import keeps the edition only as the entry label; it is a registered participation. */
+function withRegisteredStaffEdition(p){
+ if(verifiedStaffCache.has(p))return verifiedStaffCache.get(p);
+ const missing=t=>/^staff-s2-tenure-/.test(t.id||'')&&isStaffRole(t.role)&&t.competitionMode==='records'&&!t.competitions?.length&&t.start?.edition==='WB 2026 S2';
+ const result=(p.tenures||[]).some(missing)?{...p,tenures:p.tenures.map(t=>missing(t)?{...t,competitions:[{id:'ffwsbr2026s2',name:'FFWS BR 2026 S2',family:'FFWS_BR',period:{year:2026,startDate:'2026-08-01',endDate:'2026-10-11'},source:'site'}]}:t)}:p;
+ verifiedStaffCache.set(p,result);return result;
+}
+const verifiedStaffCache=new WeakMap();
+function withArchiveStaff(p,rows=[]){
+ const extra=rows.filter(r=>!(p.tenures||[]).some(t=>isStaffRole(t.role)&&(t.competitions||[]).some(c=>c.id===r.eventId||plainKey(c.name)===plainKey(r.edition))));
+ return extra.length?{...p,tenures:[...(p.tenures||[]),...extra.map(r=>({id:'archive-'+r.eventId,teamName:r.team,teamPageName:r.team,role:r.role,status:'ended',start:{},end:{},competitions:[{id:r.eventId,name:r.edition,family:/^LBFF/i.test(r.edition)?'LBFF':'OUTROS',period:{year:Number(r.year)||undefined},result:r.result}]}))]}:p;
+}
 const plurality=(count,singular,plural)=>count===1?singular:plural;
 function standalonePerson(p){
+ const whole=p.whole||p;
  const all=orderedTenures(p,{newestFirst:true});
  const current=new Set((p.current||[]).map(t=>t.id)),teams=new Set(all.map(t=>t.teamId||t.teamName));
  const editions=new Set(all.flatMap(t=>(t.competitions||[]).map(c=>c.id||c.name)));
  const staff=all.some(t=>t.role&&t.role!=='player');
- const role=ROLES[p.current?.[0]?.role||all[0]?.role||p.defaultRole]||(p.kind==='staff'?'Comissão técnica':'Jogador');
- const status=p.availability==='free_agent'?'Sem equipe / F/A':p.availability==='retired'?'Aposentado':p.current?.length?p.current.map(t=>t.teamName).join(' · '):'Equipe a confirmar';
+ const role=ROLES[p.current?.[0]?.role||(p.careerRole==='player'?'player':all[0]?.role)||p.defaultRole]||(p.kind==='staff'?'Comissão técnica':'Jogador');
+ const status=whole.availability==='free_agent'?'Sem equipe / F/A':whole.availability==='retired'?'Aposentado':p.current?.length?p.current.map(t=>t.teamName).join(' · '):whole.current?.length?'Hoje: '+whole.current.map(t=>t.teamName+' · '+(ROLES[t.role]||t.role)).join(' · '):'Equipe a confirmar';
+ const eyebrow=p.careerRole==='player'?'CARREIRA DE JOGADOR':p.careerRole==='staff'||p.kind==='staff'?'COMISSÃO TÉCNICA':'CARREIRA PROFISSIONAL';
+ const statsLink=all.some(t=>t.role==='player')&&!/^(?:person|staff)-/.test(p.id)?`<p class="career-pro-stats-link"><a href="/jogador.html?id=${encodeURIComponent(p.id)}">Estatísticas da carreira como jogador ↗</a></p>`:'';
  const present=all.map(t=>{
   const active=current.has(t.id),team=t.teamName||'Equipe a confirmar';
   const logo=knownImage(t.logoManaged?t.logo:window.cffResolveTeamLogo?.(team,t.logo)||t.logo||'escudo.webp');
@@ -41,10 +130,10 @@ function standalonePerson(p){
  const latest=all.filter(t=>t.competitions?.length).slice(0,2);
  const socialLinks=careerSocialLinks(p);
  return `<div class="career-pro-profile${p.kind==='staff'?' is-staff':''}">
- <section class="career-pro-hero" aria-label="Identificação de ${esc(p.name)}"><div class="career-pro-portrait"><img src="${esc(knownImage((p.photo&&p.photo!=='silhueta.webp'?p.photo:(staff?window.cffCoachPhoto?.(p.name,p.photo):p.photo))||p.photo))}" alt="Foto de ${esc(p.name)}" onerror="this.onerror=null;this.src='/silhueta.webp'" decoding="async"></div><div class="career-pro-heading"><span class="career-pro-eyebrow">${p.kind==='staff'?'COMISSÃO TÉCNICA':'CARREIRA PROFISSIONAL'}</span><h1>${esc(p.name)}</h1><p class="career-pro-role">${esc(role)}</p>${p.playerRetired?'<span class="career-pro-ex-player">Ex-jogador</span>':''}<span class="career-pro-availability"><span aria-hidden="true"></span>${esc(status)}</span>${p.availability==='free_agent'&&p.freeAgentSince?.date?`<p class="career-pro-since">Desde ${esc(periodLabel(p.freeAgentSince))}</p>`:''}${socialLinks?`<div class="career-pro-socials" role="group" aria-label="Redes sociais">${socialLinks}</div>`:''}</div></section>
+ <section class="career-pro-hero" aria-label="Identificação de ${esc(p.name)}"><div class="career-pro-portrait"><img src="${esc(knownImage((p.photo&&p.photo!=='silhueta.webp'?p.photo:(staff?window.cffCoachPhoto?.(p.name,p.photo):p.photo))||p.photo))}" alt="Foto de ${esc(p.name)}" onerror="this.onerror=null;this.src='/silhueta.webp'" decoding="async"></div><div class="career-pro-heading"><span class="career-pro-eyebrow">${eyebrow}</span><h1>${esc(p.name)}</h1><p class="career-pro-role">${esc(role)}</p>${p.playerRetired?'<span class="career-pro-ex-player">Ex-jogador</span>':''}<span class="career-pro-availability"><span aria-hidden="true"></span>${esc(status)}</span>${p.availability==='free_agent'&&p.freeAgentSince?.date?`<p class="career-pro-since">Desde ${esc(periodLabel(p.freeAgentSince))}</p>`:''}${socialLinks?`<div class="career-pro-socials" role="group" aria-label="Redes sociais">${socialLinks}</div>`:''}</div></section>
  <nav class="career-profile-tabs" role="tablist" aria-label="Dados do perfil">${[['overview','Resumo'],['career','Carreira'],...(staff?[['competitions','Competições'],['awards','Conquistas']]:[])].map(([id,label],i)=>`<button type="button" role="tab" id="career-tab-${id}" aria-controls="career-panel-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-profile-tab="${id}">${label}</button>`).join('')}</nav>
- <section id="career-panel-overview" role="tabpanel" aria-labelledby="career-tab-overview" data-profile-panel="overview"><section class="career-pro-metrics" aria-label="Histórico completo"><div><strong>${teams.size}</strong><span>Equipes</span></div><div><strong>${all.length}</strong><span>Passagens</span></div><div><strong>${editions.size}</strong><span>Edições vinculadas</span></div></section><section class="career-pro-history"><div class="career-pro-section-title"><div><span class="career-pro-eyebrow">TRAJETÓRIA</span><h2>Passagens por equipes</h2></div></div><div class="career-trail">${trail(p)}</div></section>${latest.length?`<section class="career-overview-editions"><div class="career-pro-section-title"><h2>Competições registradas</h2>${staff?'<button type="button" data-open-profile-tab="competitions">Ver resultados ↗</button>':''}</div>${latest.map(t=>`<div class="career-overview-row"><strong>${esc(t.teamName)}</strong><span>${t.competitions.slice(-3).map(c=>esc(c.name)).join(' · ')}${t.competitions.length>3?` · +${t.competitions.length-3}`:''}</span></div>`).join('')}</section>`:'<p class="career-pro-muted">O histórico será completado conforme as participações forem vinculadas.</p>'}</section>
- <section id="career-panel-career" role="tabpanel" aria-labelledby="career-tab-career" data-profile-panel="career" hidden><div class="career-pro-section-title"><h2>Histórico de equipes</h2><span>Mais recente primeiro</span></div>${present||'<p class="career-pro-empty">Nenhuma passagem cadastrada.</p>'}${all.some(t=>t.role==='player')&&!p.id.startsWith('person-')?`<p class="career-pro-stats-link"><a href="/jogador.html?id=${encodeURIComponent(p.id)}">Estatísticas da carreira como jogador ↗</a></p>`:''}</section>
+ <section id="career-panel-overview" role="tabpanel" aria-labelledby="career-tab-overview" data-profile-panel="overview"><section class="career-pro-metrics" aria-label="Histórico completo"><div><strong>${teams.size}</strong><span>Equipes</span></div><div><strong>${all.length}</strong><span>Passagens</span></div><div><strong>${editions.size}</strong><span>Edições vinculadas</span></div></section><section class="career-pro-history"><div class="career-pro-section-title"><div><span class="career-pro-eyebrow">TRAJETÓRIA</span><h2>Passagens por equipes</h2></div></div><div class="career-trail">${trail(p)}</div></section>${latest.length?`<section class="career-overview-editions"><div class="career-pro-section-title"><h2>Competições registradas</h2>${staff?'<button type="button" data-open-profile-tab="competitions">Ver resultados ↗</button>':''}</div>${latest.map(t=>`<div class="career-overview-row"><strong>${esc(t.teamName)}</strong><span>${t.competitions.slice(-3).map(c=>esc(c.name)).join(' · ')}${t.competitions.length>3?` · +${t.competitions.length-3}`:''}</span></div>`).join('')}</section>`:'<p class="career-pro-muted">O histórico será completado conforme as participações forem vinculadas.</p>'}${p.careerRole==='player'?statsLink:''}</section>
+ <section id="career-panel-career" role="tabpanel" aria-labelledby="career-tab-career" data-profile-panel="career" hidden><div class="career-pro-section-title"><h2>Histórico de equipes</h2><span>Mais recente primeiro</span></div>${present||'<p class="career-pro-empty">Nenhuma passagem cadastrada.</p>'}${statsLink}</section>
  ${staff?['competitions','awards'].map(id=>`<section id="career-panel-${id}" role="tabpanel" aria-labelledby="career-tab-${id}" data-profile-panel="${id}" hidden><div class="career-pro-section-title"><div><span class="career-pro-eyebrow">COMISSÃO TÉCNICA</span><h2>${id==='awards'?'Conquistas e finais':'Resultados por competição'}</h2></div></div><div class="career-results career-results-tab" data-career-results="${id}"><div data-career-results-body></div></div></section>`).join(''):''}
  </div>`;
 }
@@ -59,7 +148,7 @@ function bindProfileTabs(root,p){
   if(!['competitions','awards'].includes(id))return;
   const panel=root.querySelector(`[data-career-results="${id}"]`);
   panel.querySelector('[data-career-results-body]').innerHTML||= '<p role="status">Carregando resultados…</p>';
-  try{const module=await import('./career-results.mjs?v=20261021-team-eras-v1');if(panel.isConnected)await module.mountCoachResults(panel,p,{awards:id==='awards'});}
+  try{const module=await import('./career-results.mjs?v=20261231-funcoes');if(panel.isConnected)await module.mountCoachResults(panel,p,{awards:id==='awards'});}
   catch{panel.querySelector('[data-career-results-body]').innerHTML='<p>Não foi possível carregar os resultados.</p><button type="button" data-open-profile-tab="'+id+'">Tentar novamente</button>';}
  };
  root.onclick=event=>{const button=event.target.closest('[data-profile-tab],[data-open-profile-tab]');if(button)choose(button.dataset.profileTab||button.dataset.openProfileTab);};
@@ -78,7 +167,7 @@ function attachCoachResults(root,p,standalone){
  if(standalone){const anchor=root.querySelector('.career-pro-history');anchor.after(panel);}else root.append(panel);
  panel.addEventListener('toggle',async()=>{
   if(!panel.open||panel.dataset.loading==='1')return;panel.dataset.loading='1';
-  try{const module=await import('./career-results.mjs?v=20261021-team-eras-v1');if(panel.isConnected)await module.mountCoachResults(panel,p);}
+  try{const module=await import('./career-results.mjs?v=20261231-funcoes');if(panel.isConnected)await module.mountCoachResults(panel,p);}
   catch{delete panel.dataset.loading;panel.querySelector('[data-career-results-body]').textContent='Resultados indisponíveis. Feche e abra esta seção para tentar novamente.';}
  });
 }
@@ -157,13 +246,13 @@ export function savePlayerHeroCache(id,p,now=Date.now()){
  try{const entries=heroCacheEntries();entries[id]={id,at:now,person};const kept=Object.entries(entries).filter(([,e])=>e&&Number.isFinite(e.at)&&e.at<=now&&now-e.at<HERO_CACHE_TTL).sort((a,b)=>b[1].at-a[1].at).slice(0,HERO_CACHE_LIMIT);localStorage.setItem(HERO_CACHE_KEY,JSON.stringify(Object.fromEntries(kept)));}catch{}
 }
 
-function applyCareerIdentity(root,p){
+function applyCareerIdentity(root,p,roles=null,role=''){
  if(!p.managed){root.querySelector('[data-career-current]')?.remove();applyProfileSocialLinks(root,p);return null;}
  if(root.dataset.careerManaged!=='1')root.dataset.careerManaged='1';
- const kicker=root.querySelector('.profile-kicker,.cff-player-hero-kicker');const label=p.current.length?(p.current.some(t=>t.role!=='player')?'COMISSÃO TÉCNICA':'JOGADOR EM ATIVIDADE'):p.availability==='free_agent'?'SEM EQUIPE / F/A':p.availability==='retired'?'APOSENTADO':'EQUIPE A CONFIRMAR';if(kicker&&kicker.textContent!==label)kicker.textContent=label;
+ const kicker=root.querySelector('.profile-kicker,.cff-player-hero-kicker');const label=roles&&role!==roles.latest?(role==='player'?'CARREIRA DE JOGADOR':'COMISSÃO TÉCNICA'):p.current.length?(p.current.some(t=>t.role!=='player')?'COMISSÃO TÉCNICA':'JOGADOR EM ATIVIDADE'):p.availability==='free_agent'?'SEM EQUIPE / F/A':p.availability==='retired'?'APOSENTADO':'EQUIPE A CONFIRMAR';if(kicker&&kicker.textContent!==label)kicker.textContent=label;
  root.querySelectorAll('.profile-team,.profile-team-logo,.cff-player-hero-team-btn,.cff-player-hero-team-orbit,.cff-rosterless-badge,#pp-team,.profile-teammates:not([data-career-teammates]),#pp-teammates-section').forEach(hideLegacy);
  if(!p.current.length)root.querySelectorAll('.profile-badge').forEach(node=>{if(/^(titular|reserva|capitão|saiu)$/i.test(node.textContent.trim()))hideLegacy(node);});
- let current=root.querySelector('[data-career-current]');if(!current){current=document.createElement('div');current.dataset.careerCurrent='1';current.className='career-inline-current';const header=root.querySelector('.profile-identity,.cff-player-hero-content,.player-profile-header');(header||root).append(current);}setHtml(current,currentHtml(p)+(p.playerRetired?'<span class="career-pro-ex-player">Ex-jogador · carreira como atleta encerrada</span>':''));
+ let current=root.querySelector('[data-career-current]');if(!current){current=document.createElement('div');current.dataset.careerCurrent='1';current.className='career-inline-current';const header=root.querySelector('.profile-identity,.cff-player-hero-content,.player-profile-header');(header||root).append(current);}setHtml(current,(roles&&role!==roles.latest&&p.current.length?'<span class="career-current-role">Hoje: </span>':'')+currentHtml(p)+(p.playerRetired?'<span class="career-pro-ex-player">Ex-jogador · carreira como atleta encerrada</span>':''));
  applyProfileSocialLinks(root,p);
  return current;
 }
@@ -176,24 +265,27 @@ export function applyCachedPlayerHero(root,p){
 }
 /* Junta o cadastro de carreira com o registro da LAFF do perfil. */
 export function careerForProfile(p,profile,teammates=[]){
- p=correctedPublicCareer(p);if(profile?.laffRegistration&&p.affiliationSource!=='laffRegistration'){const reg=profile.laffRegistration,manual=p.affiliationSource==='manual',manualDate=[p.freeAgentSince?.date,...(p.current||[]).map(t=>t.start?.date)].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')).sort().at(-1)||new Date(p.affiliationChangedAt||p.lastChangedAt||p.updatedAt||0).toISOString().slice(0,10),keep=(manual&&manualDate>=reg.observedAt)||(!manual&&Number((p.affiliationEdition||'').match(/20\d{2}/)?.[0])>2026);const tenures=[...(p.tenures||[])];for(const c of Object.values(profile.laffCompetitions||{})){const found=tenures.find(t=>t.teamName?.toLowerCase()===c.team.toLowerCase()&&(t.competitions||[]).some(x=>x.name===c.name));if(!found)tenures.push({id:'record-'+c.key,teamName:c.team,teamPageName:c.team,role:'player',status:c.key==='laff-2026-s2'&&!keep?'active':'ended',start:{edition:c.name},end:{},competitions:[{name:c.name}],logo:c.key==='laff-2026-s2'?reg.logo:undefined,order:tenures.length+1})}const current=keep?p.current:tenures.filter(t=>t.teamName?.toLowerCase()===reg.team.toLowerCase()&&(t.competitions||[]).some(c=>c.name==='LAFF 2026 S2')).slice(-1);p={...p,name:profile.name,tenures,current,managed:true,availability:keep?p.availability:'active',teammates:keep?p.teammates:teammates.map(t=>({...t,role:'player'}))};}
+ p=withArchiveStaff(withRegisteredStaffEdition(correctedPublicCareer(p)),profile?.staffEditions);if(profile?.laffRegistration&&p.affiliationSource!=='laffRegistration'){const reg=profile.laffRegistration,manual=p.affiliationSource==='manual',manualDate=[p.freeAgentSince?.date,...(p.current||[]).map(t=>t.start?.date)].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')).sort().at(-1)||new Date(p.affiliationChangedAt||p.lastChangedAt||p.updatedAt||0).toISOString().slice(0,10),keep=(manual&&manualDate>=reg.observedAt)||(!manual&&Number((p.affiliationEdition||'').match(/20\d{2}/)?.[0])>2026);const tenures=[...(p.tenures||[])];for(const c of Object.values(profile.laffCompetitions||{})){const found=tenures.find(t=>t.teamName?.toLowerCase()===c.team.toLowerCase()&&(t.competitions||[]).some(x=>x.name===c.name));if(!found)tenures.push({id:'record-'+c.key,teamName:c.team,teamPageName:c.team,role:'player',status:c.key==='laff-2026-s2'&&!keep?'active':'ended',start:{edition:c.name},end:{},competitions:[{name:c.name}],logo:c.key==='laff-2026-s2'?reg.logo:undefined,order:tenures.length+1})}const current=keep?p.current:tenures.filter(t=>t.teamName?.toLowerCase()===reg.team.toLowerCase()&&(t.competitions||[]).some(c=>c.name==='LAFF 2026 S2')).slice(-1);p={...p,name:profile.name,tenures,current,managed:true,availability:keep?p.availability:'active',teammates:keep?p.teammates:teammates.map(t=>({...t,role:'player'}))};}
  return p;
 }
 function applyPerson(root,p,{standalone=false}={}){
  const profile=window.CFF_ACTIVE_PLAYER_PROFILE,owner=!standalone&&profile?.id===root.dataset.careerPersonId?profile:null;
  p=careerForProfile(p,owner,window.CFF_ACTIVE_LAFF_TEAMMATES||[]);
- if(standalone){document.title=p.name+' · Carreira | Central Free Fire';setHtml(root,standalonePerson(p));bindProfileTabs(root,p);return;}
+ const roles=careerRoles(p,owner),role=roles?selectedRole(root,roles):'',view=roles?roleView(p,role,roles.latest):p;
+ if(roles)bindRoleTabs(root,()=>{const entry=loaded.get(root);if(!entry?.person)return;applyPerson(root,entry.person,{standalone});if(standalone)amateurs().then(m=>loaded.get(root)===entry&&m?.mountPerson(root,entry.person,{standalone}));});
+ if(standalone){document.title=p.name+' · Carreira | Central Free Fire';setHtml(root,(roles?roleTabs(roles,role):'')+standalonePerson(view));bindProfileTabs(root,view);return;}
  const portrait=root.querySelector('.profile-photo'),savedPhoto=careerProfilePhoto(p)||portrait?.dataset.careerBasePhoto;if(portrait&&savedPhoto&&portrait.src!==savedPhoto)portrait.src=savedPhoto;
  window.CFF_PROFILE_INSIGHTS?.setCareer(p);
  // Preserve the existing section and its position, replacing only the old list.
  root.querySelectorAll('[data-career-person-history]').forEach(node=>node.remove());
  let list=root.querySelector('#profile-team-history,#pp-team-history-container,[data-career-history-list]');
  if(!list){let panel=root.querySelector('[data-career-history-panel]');if(!panel){panel=document.createElement('section');panel.className='profile-section career-compact-section';panel.dataset.careerHistoryPanel='1';panel.innerHTML='<div class="profile-section-head"><h2>Passagens por equipes</h2></div><div data-career-history-list></div>';root.append(panel);}list=panel.querySelector('[data-career-history-list]');}
- if(!list.classList.contains('career-trail'))list.classList.add('career-trail');setHtml(list,trail(p));
+ if(!list.classList.contains('career-trail'))list.classList.add('career-trail');setHtml(list,trail(view));
  const legacySection=list.closest('.profile-section');for(const node of [list,legacySection])if(node){if(node.hidden)node.hidden=false;if(node.hasAttribute('data-career-hidden'))node.removeAttribute('data-career-hidden');}
- let competitions=root.querySelector('[data-career-competitions-panel]');const competitionHtml=competitionDetails(p);if(competitionHtml){if(!competitions){competitions=document.createElement('div');competitions.dataset.careerCompetitionsPanel='1';list.after(competitions);}setHtml(competitions,competitionHtml);}else competitions?.remove();
+ let competitions=root.querySelector('[data-career-competitions-panel]');const competitionHtml=competitionDetails(view);if(competitionHtml){if(!competitions){competitions=document.createElement('div');competitions.dataset.careerCompetitionsPanel='1';list.after(competitions);}setHtml(competitions,competitionHtml);}else competitions?.remove();
  attachCoachResults(root,p,false);
- const current=applyCareerIdentity(root,p);
+ applyRoleTabs(root,p,roles,role);
+ const current=applyCareerIdentity(root,p,roles,role);
  if(root.id==='player-root'&&root.dataset.careerPersonId)savePlayerHeroCache(root.dataset.careerPersonId,p);
  if(!current)return;
  let teammates=root.querySelector('[data-career-teammates]');const peers=p.current.length?(p.teammates||[]):[];
