@@ -101,7 +101,7 @@ function applyRoleTabs(root,p,roles,role){
 /* The S2 staff import keeps the edition only as the entry label; it is a registered participation. */
 function withRegisteredStaffEdition(p){
  if(verifiedStaffCache.has(p))return verifiedStaffCache.get(p);
- const missing=t=>/^staff-s2-tenure-/.test(t.id||'')&&isStaffRole(t.role)&&t.competitionMode==='records'&&!t.competitions?.length&&t.start?.edition==='WB 2026 S2';
+ const missing=t=>/\/Brazil\/2026\/Split_2$/.test(t.source||'')&&isStaffRole(t.role)&&t.competitionMode==='records'&&!t.competitions?.length&&t.start?.edition==='WB 2026 S2';
  const result=(p.tenures||[]).some(missing)?{...p,tenures:p.tenures.map(t=>missing(t)?{...t,competitions:[{id:'ffwsbr2026s2',name:'FFWS BR 2026 S2',family:'FFWS_BR',period:{year:2026,startDate:'2026-08-01',endDate:'2026-10-11'},source:'site'}]}:t)}:p;
  verifiedStaffCache.set(p,result);return result;
 }

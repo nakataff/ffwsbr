@@ -49,3 +49,7 @@ test('staff-only pages read archived editions, join the same team and gain the p
  const results=await import('../js/career-results.mjs'),joined=f.w.withArchiveRows(person,(await archive)['staff-x']);
  assert.equal(results.coachSummary(results.linkCoachResults(joined,{aliases:{},teams:{}},new Map())).titles,1);
 });
+test('a staff passage imported from the WB 2026 S2 roster counts that edition, whatever its record id',async()=>{
+ const person={id:'p',name:'P',kind:'player',current:[],availability:'active',tenures:[t('seed-p-2','head_coach','TEAM SOLID',{order:1,competitionMode:'records',source:'https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2026/Split_2',start:{edition:'WB 2026 S2'}})]};
+ assert((await page(person,'',{standalone:true})).body.textContent.includes('FFWS BR 2026 S2'));
+});
