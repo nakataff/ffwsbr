@@ -56,7 +56,15 @@
   const logo=name=>[name,SAME[norm(name)]].filter(Boolean).map(n=>window.cffResolveGlobalTeamLogo?.(n,date())||window.cffFindTeamLogo?.(n)).find(Boolean)||'';
   const src=v=>/^(https?:|\/)/.test(v)?v:'/'+v;
   const crest=(name,size=28)=>`<img src="${esc(src(logo(name)||'escudo.webp'))}" data-team-logo="${esc(name)}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
-  const teamCell=(name,badge='')=>`<a class="s1fix-team-btn" href="${esc(teamHref(name))}">${crest(name)}<span>${esc(name)}</span>${badge}</a>`;
+  /* Na Série B só há link para perfis conferidos: nicks e nomes repetidos são comuns e levariam à pessoa errada. */
+  const strict=()=>data?.confirmedLinksOnly===true;
+  const teamLink=name=>strict()&&!data.teams.items.some(t=>t.profile&&norm(t.n)===norm(official(name)))?'':teamHref(name);
+  const teamCell=(name,badge='')=>{const href=teamLink(name),tag=href?'a':'span';return `<${tag} class="s1fix-team-btn"${href?` href="${esc(href)}"`:''}>${crest(name)}<span>${esc(name)}</span>${badge}</${tag}>`;};
+  const personLink=(name,team)=>{
+    if(!strict())return playerHref(data.playerLinks?.[name]||name,team);
+    const id=data.teams.items.find(t=>norm(t.n)===norm(team))?.p.find(p=>norm(p.n)===norm(name))?.personId;
+    return id?'/jogador.html?id='+encodeURIComponent(id):'';
+  };
 
   /* ---- Peças da página ---- */
   const hero=(title,text='')=>`<section class="s1fix-hero"><h1>${esc(title)}</h1>${text?`<p>${esc(text)}</p>`:''}</section>`;
@@ -192,7 +200,7 @@
   let ranking=null;
   const loadRanking=()=>ranking||(ranking=(async()=>{
     const own=data.playerRanking?.rows?.length?data.playerRanking:data.individualRanking?.rows?.length?data.individualRanking:null;
-    return own||(/^(wb|lbff)-/.test(id)?optional('/novos-torneios/abates/'+id+'.json'):null);
+    return own||(/^(wb|lbff)-\d/.test(id)?optional('/novos-torneios/abates/'+id+'.json'):null);
   })());
   function playerRows(table){
     const at=name=>table.cols.indexOf(name);
@@ -224,16 +232,16 @@
     const loose=v=>norm(v).replace(/0/g,'o').replace(/\d+/g,'');
     const card=t=>{
       const own=stats.filter(p=>teamKey(p.team)===teamKey(t.n));
-      return {name:t.n,logo:logo(t.n),logoName:t.n,date:date(),href:teamHref(t.n),sub:(t.group||t.g)?'Grupo '+String(t.group||t.g).replace(/^grupo\s+/i,''):'',
+      return {name:t.n,logo:logo(t.n),logoName:t.n,date:date(),href:teamLink(t.n),still:!teamLink(t.n),sub:(t.group||t.g)?'Grupo '+String(t.group||t.g).replace(/^grupo\s+/i,''):'',
         players:(t.p||[]).map(p=>{
           const row=own.find(r=>!used.has(r)&&norm(r.name)===norm(p.n))||own.find(r=>!used.has(r)&&(norm(r.link)===norm(p.n)||loose(r.name)===loose(p.n)));if(row)used.add(row);
-          return {name:p.n,href:p.personId?'/jogador.html?id='+encodeURIComponent(p.personId):playerHref(row?.link||p.l||data.playerLinks?.[p.n]||p.n,t.n),country:p.f||'',flag:/^[a-z]{2}$/i.test(p.f||'')?'/flag/'+p.f.toLowerCase()+'.webp':'',role:p.r,kills:row?.kills||0,matches:row?.matches||0};
+          return {name:p.n,...(strict()&&!p.personId?{still:true,homonym:true}:{}),href:p.personId?'/jogador.html?id='+encodeURIComponent(p.personId):strict()?'':playerHref(row?.link||p.l||data.playerLinks?.[p.n]||p.n,t.n),country:p.f||'',flag:/^[a-z]{2}$/i.test(p.f||'')?'/flag/'+p.f.toLowerCase()+'.webp':'',role:p.r,kills:row?.kills||0,matches:row?.matches||0};
         }),
         staff:(t.s||[]).map(p=>({name:p.n||'Sem nome',role:STAFF[p.r]||(p.r&&!/^(other|staff)$/.test(p.r)?p.r:'Comissão'),href:p.personId?'/carreira.html?id='+encodeURIComponent(p.personId):''}))};
     };
     const teams=data.teams.items.map((t,i)=>[t,i]).sort((a,b)=>place(a[0])-place(b[0])||a[1]-b[1]).map(([t])=>card(t)),out=(data.withdrawnTeams||[]).map(card);
     await window.CFFElencos.ready();
-    node.innerHTML=shell(hero('Equipes',plural(teams.length,'equipe','equipes')+' • toque na equipe ou no jogador para abrir o perfil')+window.CFFElencos.grid(teams,{ctx:'torneio'})+(out.length?`<h2 class="tn-subtitulo">Classificadas que não disputaram</h2>`+window.CFFElencos.grid(out,{ctx:'torneio'}):''));
+    node.innerHTML=shell(hero('Equipes',plural(teams.length,'equipe','equipes')+(strict()?'':' • toque na equipe ou no jogador para abrir o perfil'))+window.CFFElencos.grid(teams,{ctx:'torneio'})+(out.length?`<h2 class="tn-subtitulo">Classificadas que não disputaram</h2>`+window.CFFElencos.grid(out,{ctx:'torneio'}):''));
   }
   const day=v=>v.slice(5).split('-').reverse().join('/');
   function renderDates(node){
@@ -257,8 +265,8 @@
     if(main.length)parts.push(panel('Prêmios individuais','',plural(main.length,'prêmio','prêmios'),`<div class="tn-premios">${main.map(a=>{
       const person=a.player&&!/^[—-]$/.test(a.player)?a.player:'',team=official(a.team||'');
       const photo=person?`<img src="${esc(window.CFFElencos.photo({name:person,country:data.region==='MUNDIAL'?countryOf(person):''},team))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='/silhueta.webp'">`:crest(team,56).replace('<img ','<img class="tn-escudo" ');
-      const href=person?playerHref(data.playerLinks?.[person]||person,team):teamHref(team);
-      return `<a class="tn-premio" href="${esc(href)}">${photo}<div><small>${esc(awardName(a.award))}</small><strong>${esc(person||team)}</strong>${person&&team?`<span>${crest(team,18)}${esc(team)}</span>`:''}${a.note?`<em>${esc(a.note)}</em>`:''}</div></a>`;}).join('')}</div>`));
+      const href=person?personLink(person,team):teamLink(team),tag=href?'a':'div';
+      return `<${tag} class="tn-premio"${href?` href="${esc(href)}"`:''}>${photo}<div><small>${esc(awardName(a.award))}</small><strong>${esc(person||team)}</strong>${person&&team?`<span>${crest(team,18)}${esc(team)}</span>`:''}${a.note?`<em>${esc(a.note)}</em>`:''}</div></${tag}>`;}).join('')}</div>`));
     if(paid.some(r=>r.prize!=='—'))parts.push(panel('Premiação por equipe','',esc(currency==='USD'?'Dólares':'Reais'),`<div class="s1fix-table-wrap"><table class="s1fix-table"><thead><tr><th>#</th><th style="text-align:left">Equipe</th><th>Prêmio</th></tr></thead><tbody>${paid.map((r,i)=>`<tr class="${i?'':'s1fix-champion-row'}"><td class="s1fix-rank ${i<3?'top':''}">${esc(r.pos)}º</td><td class="s1fix-team">${teamCell(r.name)}</td><td class="s1fix-points">${esc(r.prize)}</td></tr>`).join('')}</tbody></table></div>`));
     if(daily.length){
       const days=new Map();daily.forEach(a=>{const [,kind,n]=a.award.match(/^(MVP|MVA) Dia (\d+)$/);const row=days.get(n)||{date:a.date};row[kind]=a;days.set(n,row);});

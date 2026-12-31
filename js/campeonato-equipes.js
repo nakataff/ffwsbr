@@ -57,7 +57,7 @@
     const flag=p.flag?`<img class="elenco-bandeira" src="${esc(p.flag)}" alt="" loading="lazy" decoding="async">`:'';
     const inner=`<img class="elenco-foto" data-elenco-foto="${esc(JSON.stringify([p.name,p.country||'',team,p.photo||'',p.homonym?1:0]))}" src="${esc(photo(p,team))}" alt="" loading="lazy" decoding="async"><span class="elenco-nome"><strong>${esc(p.name)}</strong><small>${flag}${esc(line)}</small></span>${p.highlight?'<span class="elenco-destaque">Destaque</span>':''}`;
     const cls=`elenco-jogador${p.starter===false?' reserva':''}`;
-    return p.href?`<a class="${cls}" href="${esc(p.href)}">${inner}</a>`:`<button type="button" class="${cls}" data-elenco-jogador="${esc(p.link||p.name)}">${inner}</button>`;
+    return p.href?`<a class="${cls}" href="${esc(p.href)}">${inner}</a>`:p.still?`<div class="${cls}">${inner}</div>`:`<button type="button" class="${cls}" data-elenco-jogador="${esc(p.link||p.name)}">${inner}</button>`;
   }
   /* team:{name,logo,date,sub,href,players,staff}; ctx escolhe quem abre os perfis. */
   function card(team,{ctx='',cls='',headCls=''}={}){
@@ -65,7 +65,7 @@
     const count=starters&&starters+reserves===players.length?`${starters} ${starters===1?'titular':'titulares'} • ${reserves} ${reserves===1?'reserva':'reservas'}`:`${players.length} ${players.length===1?'jogador':'jogadores'}`;
     const head=`<img src="${esc(local(team.logo||CREST))}" data-team-logo="${esc(team.logoName||team.name)}"${team.date?` data-team-date="${esc(team.date)}"`:''} alt="" loading="lazy" decoding="async"><span><strong>${esc(team.name)}</strong>${team.sub?`<small>${esc(team.sub)}</small>`:''}<small>${count}</small></span>`;
     const headClass=`elenco-time ${headCls}`.trim();
-    return `<article class="elenco-card ${esc(cls)}" data-elenco="${esc(ctx)}" data-elenco-equipe="${esc(team.name)}">${team.href?`<a class="${headClass}" href="${esc(team.href)}">${head}</a>`:`<button type="button" class="${headClass}" data-elenco-time data-team="${esc(team.name)}">${head}</button>`}<div class="elenco-lista">${players.length?players.map(p=>playerRow(p,team.name)).join(''):'<p class="elenco-vazio">Elenco não informado.</p>'}</div>${team.staff?.length?`<details class="elenco-comissao"><summary>Comissão técnica • ${team.staff.length}</summary>${team.staff.map(p=>`<p>${p.href?`<a href="${esc(p.href)}">${esc(p.name)}</a>`:`<strong>${esc(p.name)}</strong>`}<span>${esc(p.role||'Comissão')}</span></p>`).join('')}</details>`:''}</article>`;
+    return `<article class="elenco-card ${esc(cls)}" data-elenco="${esc(ctx)}" data-elenco-equipe="${esc(team.name)}">${team.href?`<a class="${headClass}" href="${esc(team.href)}">${head}</a>`:team.still?`<div class="${headClass}">${head}</div>`:`<button type="button" class="${headClass}" data-elenco-time data-team="${esc(team.name)}">${head}</button>`}<div class="elenco-lista">${players.length?players.map(p=>playerRow(p,team.name)).join(''):'<p class="elenco-vazio">Elenco não informado.</p>'}</div>${team.staff?.length?`<details class="elenco-comissao"><summary>Comissão técnica • ${team.staff.length}</summary>${team.staff.map(p=>`<p>${p.href?`<a href="${esc(p.href)}">${esc(p.name)}</a>`:`<strong>${esc(p.name)}</strong>`}<span>${esc(p.role||'Comissão')}</span></p>`).join('')}</details>`:''}</article>`;
   }
   function grid(teams,options={}){
     // O mesmo nick em duas equipes da edição são duas pessoas: nenhuma recebe a foto da outra.

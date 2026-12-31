@@ -312,6 +312,12 @@ o ranking da WB 2025 S2 usa os abates da temporada inteira, porque o módulo só
 Links antigos (`/index.html?torneio=ID&aba=...`, `#ewc-*`, `#ffws-br-2025-s2-*`) são levados à página nova por
 `js/root-page-redirects.js`.
 
+**Série B da LBFF:** `imports/lbff-serie-b/` guarda o código da Liquipedia de cada edição e o `manifest.json` com fases, vagas,
+nomes de equipes e ligações de perfil já conferidas. `python3 scripts/build-lbff-serie-b.py [--check]` gera
+`novos-torneios/lbff-serie-b-*.json` e a lista `serieBEntries` do índice, separada de `files` para não entrar no Radar, nos
+títulos nem nos totais da LBFF. Rode depois `build-campeonatos.cjs` e `build-paginas-torneios.cjs`. Com `confirmedLinksOnly`,
+nick sem `personId` aparece sem link e sem foto: não ligar por semelhança, perguntar ao administrador.
+
 `js/campeonato-equipes.js` e `css/campeonato-equipes.css` montam o quadro de equipes (escudo, foto,
 função, titular/reserva, abates e destaque) dos arquivos em Outros torneios, da LAFF e da EWC; o Mundial
 2026 reaproveita as regras dentro dos próprios cartões. A foto vem da edição, depois do mapa por nick e,
