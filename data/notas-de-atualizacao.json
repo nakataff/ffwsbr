@@ -3,6 +3,19 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+     "id": "2026-12-31-pagina-comissao",
+     "date": "2026-12-31",
+     "category": "Jogadores",
+     "kind": "improvement",
+     "title": "Página nova para coaches e analistas",
+     "summary": "Toda a comissão técnica agora abre na mesma página dos jogadores, com títulos, carreira por ano e números do time.",
+     "items": [
+      "Renan, analista do Fluxo W7M, aparece com o nome certo e com todos os campeonatos ao lado do LUUUKING desde a LBFF 8.",
+      "O título do FFWS Global Finals 2026 entrou na carreira do LUUUKING e do Renan.",
+      "Os abates das equipes no FFWS Global Finals 2025 foram corrigidos: a primeira semana estava somada duas vezes."
+     ]
+    },
+    {
      "id": "2026-12-31-site-mais-leve",
      "date": "2026-12-31",
      "category": "Site",

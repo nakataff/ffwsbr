@@ -18,7 +18,8 @@ def edition_date(e,known=''):
     return e.get('endDate') or known or e.get('finalDate') or str(e.get('year') or '')
 def edition_kills(e):
     # Whole campaign; a phase without recorded kills would make the total misleading.
-    kills=[s.get('kills') for s in e['stages']]
+    # Knockout week 1 is already inside the general knockout table.
+    kills=[s.get('kills') for s in e['stages'] if s.get('id')!='knockout-week1']
     return sum(kills) if kills and all(k is not None for k in kills) else None
 
 def laff_routes(teams,routes):

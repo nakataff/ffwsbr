@@ -131,7 +131,7 @@
         "MT7",
         "Proxx7",
         "LUUUKING",
-        "Renan_Staff"
+        "Renan"
       ],
       "date": "2026-10-11",
       "source": "ffws-br-2026-s2/stages.json",
@@ -226,6 +226,146 @@
       ],
       "date": "2026-02-22",
       "source": "https://www.cnnbrasil.com.br/esportes/esports/fluxo-w7m-e-bicampeao-da-copa-free-fire-2026/"
+    },
+    {
+      "event": "FFWS Global Finals 2026",
+      "type": "Campeão (técnico)",
+      "team": "FLUXO W7M",
+      "players": [
+        "LUUUKING"
+      ],
+      "date": "2026-11-28",
+      "source": "Confirmado pelo administrador em 31/12/2026"
+    },
+    {
+      "event": "CPN Mobile 2023",
+      "type": "Campeão (analista)",
+      "team": "MAGIC SQUAD",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2023-03-02",
+      "source": "Confirmado pelo administrador em 31/12/2026"
+    },
+    {
+      "event": "C.O.P.A. Free Fire 2023",
+      "type": "Campeão (analista)",
+      "team": "MAGIC SQUAD",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2023-03-25",
+      "source": "Confirmado pelo administrador em 31/12/2026"
+    },
+    {
+      "event": "FFWS 2023",
+      "type": "Campeão (analista)",
+      "team": "MAGIC SQUAD",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2023-11-26",
+      "source": "novos-torneios/ffws-2023.json"
+    },
+    {
+      "event": "WB 2024",
+      "type": "Campeão (analista)",
+      "team": "FLUXO W7M",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2024-09-28",
+      "source": "novos-torneios/wb-2024.json"
+    },
+    {
+      "event": "FFWS Global Finals 2024",
+      "type": "Campeão (analista)",
+      "team": "FLUXO W7M",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2024-11-24",
+      "source": "novos-torneios/ffws-2024.json"
+    },
+    {
+      "event": "ESL Snapdragon Pro Series Season 5: Latin America Challenge",
+      "type": "Campeão (analista)",
+      "team": "FLUXO W7M",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2024-12-08",
+      "source": "Confirmado pelo administrador em 31/12/2026"
+    },
+    {
+      "event": "C.O.P.A. Free Fire 2025",
+      "type": "Campeão (analista)",
+      "team": "FLUXO W7M",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2025-02-23",
+      "source": "Confirmado pelo administrador em 31/12/2026"
+    },
+    {
+      "event": "WB 2025 S2",
+      "type": "Campeão (analista)",
+      "team": "FLUXO W7M",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2025-10-05",
+      "source": "Confirmado pelo administrador em 31/12/2026"
+    },
+    {
+      "event": "C.O.P.A. Free Fire 2026",
+      "type": "Campeão (analista)",
+      "team": "FLUXO W7M",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2026-02-22",
+      "source": "Confirmado pelo administrador em 31/12/2026"
+    },
+    {
+      "event": "FFWS Global Finals 2026",
+      "type": "Campeão (analista)",
+      "team": "FLUXO W7M",
+      "players": [
+        "Renan"
+      ],
+      "playerIds": [
+        "renan-staff"
+      ],
+      "date": "2026-11-28",
+      "source": "Confirmado pelo administrador em 31/12/2026"
     },
     {
       "event": "FFWS Global Finals 2026",

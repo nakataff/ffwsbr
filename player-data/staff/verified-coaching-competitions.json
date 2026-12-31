@@ -6,56 +6,144 @@
       "edition": "FFWS BR 2024",
       "team": "FLUXO W7M",
       "role": "head_coach",
-      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2024"
+      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2024",
+      "name": "LUUUKING"
     },
     {
       "personId": "luuuking",
       "edition": "FFWS Global Finals 2024",
       "team": "FLUXO W7M",
       "role": "head_coach",
-      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/2024"
+      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/2024",
+      "name": "LUUUKING"
     },
     {
       "personId": "luuuking",
       "edition": "FFWS BR 2025 S1",
       "team": "FLUXO W7M",
       "role": "head_coach",
-      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2025/Split_1"
+      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2025/Split_1",
+      "name": "LUUUKING"
     },
     {
       "personId": "luuuking",
       "edition": "FFWS BR 2025 S2",
       "team": "FLUXO W7M",
       "role": "head_coach",
-      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2025/Split_2"
+      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2025/Split_2",
+      "name": "LUUUKING"
     },
     {
       "personId": "luuuking",
       "edition": "FFWS Global Finals 2025",
       "team": "FLUXO W7M",
       "role": "head_coach",
-      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/2025"
+      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/2025",
+      "name": "LUUUKING"
     },
     {
       "personId": "luuuking",
       "edition": "FFWS BR 2026 S1",
       "team": "FLUXO W7M",
       "role": "head_coach",
-      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2026/Split_1"
+      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2026/Split_1",
+      "name": "LUUUKING"
     },
     {
       "personId": "luuuking",
       "edition": "EWC 2026",
       "team": "FLUXO W7M",
       "role": "head_coach",
-      "source": "https://liquipedia.net/freefire/Esports_World_Cup/2026"
+      "source": "https://liquipedia.net/freefire/Esports_World_Cup/2026",
+      "name": "LUUUKING"
     },
     {
       "personId": "luuuking",
       "edition": "FFWS BR 2026 S2",
       "team": "FLUXO W7M",
       "role": "head_coach",
-      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2026/Split_2"
+      "source": "https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2026/Split_2",
+      "name": "LUUUKING"
+    },
+    {
+      "personId": "luuuking",
+      "edition": "FFWS Global Finals 2026",
+      "team": "FLUXO W7M",
+      "role": "head_coach",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "LUUUKING"
+    },
+    {
+      "personId": "renan-staff",
+      "edition": "FFWS BR 2024",
+      "team": "FLUXO W7M",
+      "role": "analyst",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Renan"
+    },
+    {
+      "personId": "renan-staff",
+      "edition": "FFWS Global Finals 2024",
+      "team": "FLUXO W7M",
+      "role": "analyst",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Renan"
+    },
+    {
+      "personId": "renan-staff",
+      "edition": "FFWS BR 2025 S1",
+      "team": "FLUXO W7M",
+      "role": "analyst",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Renan"
+    },
+    {
+      "personId": "renan-staff",
+      "edition": "FFWS BR 2025 S2",
+      "team": "FLUXO W7M",
+      "role": "analyst",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Renan"
+    },
+    {
+      "personId": "renan-staff",
+      "edition": "FFWS Global Finals 2025",
+      "team": "FLUXO W7M",
+      "role": "analyst",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Renan"
+    },
+    {
+      "personId": "renan-staff",
+      "edition": "FFWS BR 2026 S1",
+      "team": "FLUXO W7M",
+      "role": "analyst",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Renan"
+    },
+    {
+      "personId": "renan-staff",
+      "edition": "EWC 2026",
+      "team": "FLUXO W7M",
+      "role": "analyst",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Renan"
+    },
+    {
+      "personId": "renan-staff",
+      "edition": "FFWS BR 2026 S2",
+      "team": "FLUXO W7M",
+      "role": "analyst",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Renan"
+    },
+    {
+      "personId": "renan-staff",
+      "edition": "FFWS Global Finals 2026",
+      "team": "FLUXO W7M",
+      "role": "analyst",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Renan"
     }
   ]
 }
