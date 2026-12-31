@@ -109,8 +109,16 @@ test('o card do Vasco recupera fotos de perfil mesmo quando a API só entrega si
   assert.equal(u.all('.mercado-card').length, 1);
   assert.deepEqual(u.all('.mercado-avatar-stack img').map(image => [image.alt,image.getAttribute('src')]), [
    ['RZN7','silhueta.webp'], ['Nice69','silhueta.webp'],
-   ['NEYAWP','player-photos/s2/neyawp.webp'], ['Brisa7','player-photos/s2/brisa7.webp']
+   ['NEYAWP','player-photos/thumbs/neyawp.webp'], ['Brisa7','player-photos/thumbs/brisa7.webp']
   ]);
+  // Sem a miniatura, a foto inteira entra no lugar; só depois a silhueta.
+  const photo=u.all('.mercado-avatar-stack img').find(image=>image.alt==='NEYAWP');
+  assert.equal(photo.getAttribute('loading'),'lazy');
+  const failed=()=>u.w.eval('(function(){'+photo.getAttribute('onerror')+'})').call(photo);
+  failed();
+  assert.equal(photo.getAttribute('src'),'player-photos/s2/neyawp.webp');
+  failed();
+  assert.equal(photo.getAttribute('src'),'silhueta.webp');
   u.w.renderMercado();
   u.w.renderMercado();
   const names=u.all('.mercado-player-name-list > :not(.mercado-name-sep)');
