@@ -69,6 +69,7 @@ test('different players with similar names stay separate',()=>{
  // Both played the EWC 2026: NICKZ for LOUD (br) and Nickz7 for Mia Corp (ve).
  const ewc=JSON.parse(read('player-data/ewc-2026-profile-stats.json')).players;
  assert.equal(ewc.nickz.team,'LOUD');assert.equal(ewc.nickz7.team,'Mia Corp');
+ assert.equal(players.find(x=>x.id==='nickz7').image,'silhueta.webp');
 });
 
 test('confirmed pairs share one profile and the old address still opens it',()=>{

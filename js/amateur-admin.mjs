@@ -1,5 +1,5 @@
 // admin-amadores: form with live preview, saved tournaments and in-page creation of missing profiles.
-import {esc,periodLabel,teamHref} from './career-client.mjs?v=20261018-career-chronology-v2';
+import {esc,periodLabel,teamHref} from './career-client.mjs?v=20261231-will7';
 import {average,personRow,playerHref,teamRow,tournamentCard,tournamentHref} from './amateur-tournaments.mjs?v=20261227-liquipedia-v1';
 const PUBLIC='https://cff-camp-notifications.nakataffb4.workers.dev/careers/amateurs',DRAFT='cff-amadores-rascunho';
 const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');

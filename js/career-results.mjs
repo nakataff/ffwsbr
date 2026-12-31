@@ -1,5 +1,5 @@
 import './team-identity-history.js?v=20261021-team-eras-v1';
-import {esc,ROLES,teamHref,periodLabel} from './career-client.mjs?v=20261018-career-chronology-v2';
+import {esc,ROLES,teamHref,periodLabel} from './career-client.mjs?v=20261231-will7';
 
 const BASE='/career-data/results/',requests=new Map(),mounted=new WeakMap();
 const key=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
