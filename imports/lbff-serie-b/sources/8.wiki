@@ -1,0 +1,716 @@
+{{DISPLAYTITLE:Liga Brasileira de Free Fire 2022: Stage 2 - Series B
+}}
+{{Infobox league
+|liquipediatier=2|liquipediatiertype=Qualifier
+|name=Liga Brasileira de Free Fire 2022: Stage 2 - Series B
+|shortname=LBFF 2022 Stage 2B
+|tickername=LBFF 2022 Stage 2B
+|series=LBFF B
+|image=LBFF B 2022 allmode.webp
+|icon=LBFF B 2022 allmode.webp
+|organizer=Garena
+|sponsor=[https://www.santander.com.br/ Santander]
+|garena-sponsored=true
+|type=Online
+|prizepool=
+|localcurrency=
+|country=Brazil
+|sdate=2022-08-30
+|edate=2022-10-22
+|web=https://www.ffesports.com.br/
+|rulebook=https://www.ffesportsbr.com.br/regulamento
+|twitter=FFesportsBR
+|tiktok=ffesportsbr
+|youtube=ffesportsbr
+|booyah=freefirebr
+|instagram=ffesportsbr
+|facebook=FreeFireEsportsBR
+|map1=Bermuda
+|map2=Kalahari
+|map3=Purgatory
+|map4=Alpine
+|team_number=36
+|previous=Liga Brasileira de Free Fire/2022/Stage 1/Series B{{!}}2022 Stage 1
+|next=Liga Brasileira de Free Fire/2023/Stage 1/Series B{{!}}2023 Stage 1
+}}
+
+==About==
+===Broadcast Talent===
+{{box|start|padding=2em}}
+{{BroadcasterCard
+|position=Caster
+|b1=|b1flag=|b1name=
+}}
+{{box|break|padding=2em}}
+{{BroadcasterCard
+|position=Analyst
+|b1=|b1flag=|b1name=
+}}
+{{box|break|padding=2em}}
+{{BroadcasterCard
+|position=Host
+|b1=|b1flag=|b1name=
+}}
+{{box|end|padding=2em}}
+
+===Format===
+* '''''Phase 1:''' August 30th - September 15th, 2022.
+**''Round Robin Format:'' 36 Teams are split into six groups of 6 teams
+**3 Weeks of League Play, each with 3 Days 
+***Each team plays 20 matches in total in the league, Tuesday, Wednesday and Thursday
+**'''''{{bgcolortext|up|Top 18}}''''' qualified for '''Phase 2'''
+<div style="margin-top:15px;"/>
+* '''''Phase 2:''' September 20th - October 6, 2022.
+**''Round Robin Format:'' 18 Teams are split into three groups of 6 teams
+**3 Weeks of League Play, each with 3 Days 
+***Each team plays 24 matches in total in the league, Tuesday, Wednesday and Thursday
+**'''''{{bgcolortext|up|Top 12}}''''' qualified for '''Final'''
+<div style="margin-top:15px;"/>
+* '''''Final:''' October 22th, 2022.
+**8 Matches - 12 Teams
+
+====Qualification====
+*'''''{{bgcolortext|stay|10th - 24th}}''''' from '''[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|2022 Stage 1B]]''' 
+*'''''{{bgcolortext|up|Top 12}}''''' from '''2022 Stage 1C'''
+*'''''{{bgcolortext|down|Bottom 8}}''''' from '''[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Promotion|Promotion Series]]'''
+*'''''{{bgcolortext|down|Bottom 2}}''''' from '''[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|2022 Stage 1A]]'''
+
+====Allocation====
+*'''''{{bgcolortext|up|Champion}}''''' qualified for '''[[Liga Brasileira de Free Fire/2023/Stage 1/Series A|LBFF 2023 Stage 1 Series A]]'''
+*'''''{{bgcolortext|stayup|2nd - 9th}}''''' entered '''[[Liga Brasileira de Free Fire/2023/Stage 1/Promotion|LBFF 2023 Stage 1 Promotion]]'''
+*'''''{{bgcolortext|stay|10th - 24th}}''''' secured spot in '''[[Liga Brasileira de Free Fire/2023/Stage 1/Series B|LBFF 2023 Stage 1 Series B]]'''
+*'''''{{bgcolortext|down|Bottom 12}}''''' relegated to '''LBFF 2023 Stage 1 Series C'''
+
+====Points Distribution====
+{{Points12}} 
+
+===Prize Pool===
+{{prize pool start team|points=seed|noprize=true}}
+{{prize pool slot team |place=1 |points=0|localprize=0|mibr}}
+{{prize pool slot team |place=2 |points=0|localprize=0|FLQ Esports}}
+{{prize pool slot team |place=3 |points=0|localprize=0|E1 SPORTS}}
+{{prize pool slot team |place=4 |points=0|localprize=0|INVICTUS E-SPORTS}}
+{{prize pool slot team |place=5 |points=0|localprize=0|acz}}
+{{prize pool slot team |place=6 |points=0|localprize=0|VERUM E-SPORTS}}
+{{prize pool slot team |place=7 |points=0|localprize=0|Flamengo MDL}}
+{{prize pool slot team |place=8 |points=0|localprize=0|F99 E-SPORTS (mobile)}}
+{{prize pool slot team |place=9 |points=0|localprize=0|Tribally E-sports}}
+{{prize pool slot team |place=10|points=0|localprize=0|intense game (mobile)}}
+{{prize pool slot team |place=11|points=0|localprize=0|xisde}}
+{{prize pool slot team |place=12|points=0|localprize=0|FΛNIT Gaming}}
+{{prize pool slot team |place=13|points=0|localprize=0|furia}}
+{{prize pool slot team |place=14|points=0|localprize=0|iNCO Gaming}}
+{{prize pool slot team |place=15|points=0|localprize=0|Trem10 (Mobile)}}
+{{prize pool slot team |place=16|points=0|localprize=0|Imortal Force}}
+{{prize pool slot team |place=17|points=0|localprize=0|Xland eSports}}
+{{prize pool slot team |place=18|points=0|localprize=0|FROSTBITE E-SPORTS}}
+{{prize pool slot team |place=19|points=0|localprize=0|Inter eSports}}
+{{prize pool slot team |place=20|points=0|localprize=0|intz}}
+{{prize pool slot team |place=21|points=0|localprize=0|KALF Gaming}}
+{{prize pool slot team |place=22|points=0|localprize=0|TEAM ANTI}}
+{{prize pool slot team |place=23|points=0|localprize=0|Base Esports}}
+{{prize pool slot team |place=24|points=0|localprize=0|RWM ESPORTS}}
+{{prize pool slot team |place=25|points=0|localprize=0|Rise Gaming}}
+{{prize pool slot team |place=26|points=0|localprize=0|empire dc}}
+{{prize pool slot team |place=27|points=0|localprize=0|DUX Invictus}}
+{{prize pool slot team |place=28|points=0|localprize=0|ADY Checkmat}}
+{{prize pool slot team |place=29|points=0|localprize=0|Coritiba oNe}}
+{{prize pool slot team |place=30|points=0|localprize=0|civis}}
+{{prize pool slot team |place=31|points=0|localprize=0|ALFA 34}}
+{{prize pool slot team |place=32|points=0|localprize=0|TLD Esports}}
+{{prize pool slot team |place=33|points=0|localprize=0|Legends Gaming}}
+{{prize pool slot team |place=34|points=0|localprize=0|strix (mobile)}}
+{{prize pool slot team |place=35|points=0|localprize=0|Complexo Jardim do Elba}}
+{{prize pool slot team |place=36|points=0|localprize=0|Alpha7 Esports}}
+{{Prize pool end}}
+
+===Awards===
+{{prize pool start award|noprize=true}}
+{{prize pool slot award|award=MVP (Most Kills)|NandoX|flag1=br|team1=E1 SPORTS}}
+{{Prize pool end}}
+
+==Participants==
+{{TeamCardToggleButton|tcht=220}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=Alpha7 Esports
+|p1=CHÉFIN FÉ|p1flag=br
+|p2=HamymqzL|p2flag=br
+|p3=Shun|p3flag=br
+|p4=NUKE9|p4flag=br
+|p5=KMS.zn|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Base Esports
+|p1=DEXTER|p1flag=br
+|p2=NEGØØ22|p2flag=br
+|p3=SEMNOME|p3flag=br
+|p4=Morato
+|p5=NEAL|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Xisde
+|p1=Ângelo7|p1flag=br
+|p2=LUIGNET|p2flag=br
+|p3=Azay|p3flag=br
+|p4=Luckygod!|p4flag=br
+|p5=Dan03|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Civis
+|p1=P.Vfeio|p1flag=br
+|p2=BIG|p2flag=br
+|p3=SILVA7|p3flag=br
+|p4=SWAGG7|p4flag=br
+|p5=KBELIN|p5flag=br
+|p6=Jv7|p6flag=br
+|p7=ÉoLUAN|p7flag=br
+|p8=KIZZY9|p8flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Complexo Jardim do Elba
+|p1=leozinW|p1flag=br
+|p2=CADILE|p2flag=br
+|p3=raised|p3flag=br
+|p4=AlepiW|p4flag=br
+|p5=AlehW|p5flag=br
+|p6=FLP|p6flag=br
+|c=Igor CPX coach|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=DUX Invictus
+|p1=Liu|p1flag=br
+|p2=BUXUDO|p2flag=br
+|p3=TKSHY13
+|p4=RASTA.TJ|p4flag=br
+|p5=LOCK|p5flag=br
+|c=Lenda|cflag=br
+|c2=C9|c2flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Amazon Cripz
+|p1=DIELN7|p1flag=br
+|p2=MASTER51|p2flag=br
+|p3=PROZIN|p3flag=br|p3link=PROZIN (Mobile Player)
+|p4=HD7|p4flag=br
+|p5=Sixx6|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=E1 SPORTS
+|p1=HakSete|p1flag=br
+|p2=Nickz7|p2flag=br
+|p3=NandoX|p3flag=br
+|p4=POLLUX7|p4flag=br
+|p5=lopesz|p5flag=br
+|c=Izuki|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=FLQ Esports
+|p1=NICOLAS9|p1flag=br|p1link=Nicolas9
+|p2=Addy7|p2flag=br
+|p3=MTZIN|p3flag=br
+|p4=ERICK1ING|p4flag=br
+|p5=GOMECITY|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=FURIA Esports
+|p1=ARRUDA!|p1flag=br
+|p2=RATIIN|p2flag=br
+|p3=SOUZA7|p3flag=br
+|p4=Dorito99|p4flag=br|p4link=DORITO
+|p5=GUSTA.xt|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=EMPIRE DC
+|p1=Faker10|p1flag=br
+|p2=Redxz7|p2flag=br
+|p3=vitinrei|p3flag=br
+|p4=SOARES|p4flag=br
+|p5=TREM22|p5flag=br
+|p6=YATO7|p6flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=FΛNIT Gaming
+|p1=Biel7|p1flag=br |p1link=Biel7 (Brazilian Player)
+|p2=lovatek7|p2flag=br
+|p3=GuhzL|p3flag=br
+|p4=Flixx9|p4flag=br
+|p5=PLdelas7|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=MIBR
+|p1=João7|p1flag=br
+|p2=Cauã|p2flag=br
+|p3=VODKA|p3flag=br|p3link=Vodka
+|p4=ZETSU|p4flag=br|p4link=Zetsu9
+|p5=CORREIA|p5flag=br
+|p6=LEOZIN7|p6flag=br|p6link=Leozin
+|c=S1NK|cflag=br
+|t2title=Staff
+|t2c1=CORREIA|t2c1flag=br|t2c1pos={{Abbr|A|Analyst}}
+|qualifier=
+}}
+{{TeamCard
+|team=Imortal Force
+|p1=marinho|p1flag=br
+|p2=KAUAN33|p2flag=br
+|p3=Bzn9|p3flag=br
+|p4=LUAN11|p4flag=br
+|p5=Dudu7|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=ADY Checkmat
+|p1=BENIGNO|p1flag=br
+|p2=BRUNO7|p2flag=br
+|p3=CADUZERA|p3flag=br
+|p4=THZX|p4flag=br
+|p5=PRODIGYX|p5flag=br
+|p6=Yann7awp|p6flag=br
+|p7=ABUDrlq|p7flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=ALFA 34
+|p1=APOLO7|p1flag=br
+|p2=D'blacK7|p2flag=br
+|p3=SANTIAGO7|p3flag=br
+|p4=CHEFEZADA|p4flag=br
+|p5=M10rog5|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=STRIX
+|link=strix (mobile)
+|p1=Müller7|p1flag=br
+|p2=Tubax7|p2flag=br
+|p3=Blood7|p3flag=br
+|p4=GABESHOW|p4flag=br
+|p5=Guibala7|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Coritiba oNe
+|p1=Luisin7|p1flag=br
+|p2=DF.mvp|p2flag=br
+|p3=Thzin7!|p3flag=br
+|p4=Gui.rj|p4flag=br
+|p5=1ALTER|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=F99 E-SPORTS
+|link=F99 E-SPORTS (Mobile)
+|p1=Ander22|p1flag=br
+|p2=Arion7|p2flag=br
+|p3=Ruan7|p3flag=br
+|p4=Theuszin|p4flag=br
+|p5=AKILA|p5flag=br
+|p6=Stand7|p6flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=INTZ
+|p1=BWO9|p1flag=br
+|p2=yDavi|p2flag=br
+|p3=KenidyZ|p3flag=br
+|p4=julinW|p4flag=br
+|p5=Rauç|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Rise Gaming
+|p1=LUCCA9|p1flag=br
+|p2=SEVILHA9|p2flag=br
+|p3=SPIL|p3flag=br
+|p4=KakaZk|p4flag=br
+|p5=FIXA|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=TLD Esports
+|p1=Ldiaas17|p1flag=br
+|p2=Flap9|p2flag=br
+|p3=Alêziin9|p3flag=br
+|p4=Catizaxp|p4flag=br
+|p5=aires9|p5flag=br
+|p6=CHATO|p6flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Tribally E-sports
+|p1=YAN7|p1flag=br
+|p2=Reei|p2flag=br
+|p3=TRIPLOx|p3flag=br
+|p4=IGZINN|p4flag=br
+|p5=DRK10|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Xland eSports
+|p1=SHEN|p1flag=br
+|p2=BRAZ|p2flag=br
+|p3=JHZZ|p3flag=br
+|p4=KAZUMAWP|p4flag=br
+|p5=POCHETE|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Flamengo MDL
+|p1=PAPA7|p1flag=br
+|p2=INVISIBLE|p2flag=br
+|p3=ARAÚJOrj|p3flag=br
+|p4=Qualy|p4flag=br
+|p5=VitinX|p5flag=br
+|p6=MITOmvp|p6flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=FROSTBITE E-SPORTS
+|p1=GUIZINXP|p1flag=br
+|p2=Barcelos|p2flag=br
+|p3=LACOSTx2|p3flag=br
+|p4=SABXL|p4flag=br
+|p5=ONYX9|p5flag=br
+|p6=HUNTER|p6link=HUNTER (Brazilian Player)|p6flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=iNCO Gaming
+|p1=LU1Znj|p1flag=br
+|p2=GLAUCO7|p2flag=br
+|p3=VINNIXL
+|p4=honeyzL|p4flag=br|p4link=HONEY
+|p5=Balla|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Intense Game
+|link=Intense Game (Mobile)
+|p1=LIPAULO7|p1flag=br
+|p2=PETECO|p2flag=br
+|p3=BRENIN7|p3flag=br
+|p4=RUSH|p4flag=br|p4link=RUSH
+|p5=KAUANXLZZ|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Inter eSports
+|p1=ITÁLIA|p1flag=br
+|p2=vegexl|p2flag=br
+|p3=ITACHI|p3flag=br
+|p4=DIEGO7|p4flag=br
+|p5=ÉoJOSH|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=INVICTUS E-SPORTS
+|p1=LIPPE!|p1flag=br
+|p2=HAK|p2flag=br
+|p3=PINHO|p3flag=br
+|p4=BROILO7|p4flag=br
+|p5=Duduffx|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=KALF Gaming
+|p1=GOMES|p1flag=br
+|p2=DARK$|p2flag=br
+|p3=SANTOS!|p3flag=br
+|p4=GokenL|p4flag=br
+|p5=DAVZINN|p5flag=br
+|p6=Melo.F9|p6flag=br
+|p7=kroos7|p7flag=br
+|p8=DUDULOK|p8flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Legends Gaming
+|p1=TORRES|p1flag=br
+|p2=DANNII7|p2flag=br
+|p3=vbsxis13|p3flag=br
+|p4=CHAPAXL|p4flag=br
+|p5=JOTAVE11|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=RWM ESPORTS
+|p1=gbtrem22|p1flag=br
+|p2=MICHEL42|p2flag=br
+|p3=viniking|p3flag=br
+|p4=GustaXL|p4flag=br
+|p5=josuOP|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=TEAM ANTI
+|p1=SantDX!|p1flag=br
+|p2=DZNKILL|p2flag=br
+|p3=PLACE7|p3flag=br
+|p4=FLASHXL|p4flag=br
+|p5=LUIZINX|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Trem10
+|link=Trem10 (Mobile)
+|p1=GUIXL7|p1flag=br
+|p2=KMX|p2flag=br
+|p3=cauan04|p3flag=br
+|p4=Drey22|p4flag=br
+|p5=Guuh7|p5flag=br
+|qualifier=
+}}
+{{TeamCard
+|team=VERUM E-SPORTS
+|p1=Muniz22|p1flag=br
+|p2=PORCAO7|p2flag=br
+|p3=CorumbaX|p3flag=br
+|p4=CAIOZIN|p4flag=br
+|p5=JOW.LN|p5flag=br
+|c=PSICORIBAS|cflag=br
+|qualifier=
+}}
+{{TeamCard columns end}}
+
+==Group Draw==
+===Group Stage===
+{| class="wikitable" style="text-align:center; margin-top: 0px;"
+|-
+!width=240px|Group A
+!width=240px|Group B
+!width=240px|Group C 
+!width=240px|Group D
+!width=240px|Group E
+!width=240px|Group F 
+|-
+|{{TeamShort|Intense Game (Mobile)}}   
+|{{TeamShort|E1 SPORTS}}   
+|{{TeamShort|Tribally E-sports}}  
+|{{TeamShort|furia}}   
+|{{TeamShort|FLQ Esports}}   
+|{{TeamShort|iNCO Gaming}} 
+|-
+|{{TeamShort|VERUM E-SPORTS}}   
+|{{TeamShort|Trem10 (Mobile)}}   
+|{{TeamShort|Flamengo MDL}} 
+|{{TeamShort|INVICTUS E-SPORTS}}   
+|{{TeamShort|xisde}}   
+|{{TeamShort|mibr}}   
+|-
+|{{TeamShort|Imortal Force}}   
+|{{TeamShort|Rise Gaming}}   
+|{{TeamShort|Amazon Cripz}} 
+|{{TeamShort|F99 E-SPORTS (Mobile)}}   
+|{{TeamShort|Xland eSports}}   
+|{{TeamShort|EMPIRE DC}}   
+|-
+|{{TeamShort|FΛNIT Gaming}}   
+|{{TeamShort|DUX Invictus}}   
+|{{TeamShort|FROSTBITE E-SPORTS}}  
+|{{TeamShort|Inter eSports}}   
+|{{TeamShort|KALF Gaming}}   
+|{{TeamShort|civis}} 
+|-
+|{{TeamShort|intz}}   
+|{{TeamShort|ADY Checkmat}}   
+|{{TeamShort|RWM ESPORTS}}  
+|{{TeamShort|TEAM ANTI}}   
+|{{TeamShort|Coritiba oNe}}   
+|{{TeamShort|TLD Esports}} 
+|-
+|{{TeamShort|Base Esports}}   
+|{{TeamShort|strix (mobile)}}   
+|{{TeamShort|Alpha7 Esports}} 
+|{{TeamShort|ALFA 34}}   
+|{{TeamShort|Legends Gaming}}   
+|{{TeamShort|Complexo Jardim do Elba}}  
+|}
+
+===Semifinals===
+{| class="wikitable" style="text-align:center; margin-top: 0px;"
+|-
+!width=240px|Group A
+!width=240px|Group B
+!width=240px|Group C 
+|-
+|{{TeamShort|FLQ Esports}}
+|{{TeamShort|E1 SPORTS}}
+|{{TeamShort|FURIA Esports}}
+|-
+|{{TeamShort|INVICTUS E-SPORTS}}
+|{{TeamShort|Tribally E-sports}}
+|{{TeamShort|Flamengo MDL}}
+|-
+|{{TeamShort|Amazon Cripz}}
+|{{TeamShort|Xisde}}
+|{{TeamShort|iNCO Gaming}}
+|-
+|{{TeamShort|FROSTBITE E-SPORTS}}
+|{{TeamShort|Intense Game}}
+|{{TeamShort|Trem10}}
+|-
+|{{TeamShort|VERUM E-SPORTS}}
+|{{TeamShort|Imortal Force}}
+|{{TeamShort|Xland eSports}}
+|-
+|{{TeamShort|F99 E-SPORTS (mobile)}}
+|{{TeamShort|MIBR}}
+|{{TeamShort|FΛNIT Gaming}}
+|}
+
+==Results==
+===Group stage===
+{{FfaStandings|title=Group Stage |bg=1-18=up, 25-36=down
+|round1={{Round|title=Place <br>Points|started=true|finished=true}}
+|round2={{Round|title=Kill <br>Points|started=true|finished=true}}
+|{{TeamOpponent|FLQ Esports|r1=295|r2=157}}
+|{{TeamOpponent|E1 SPORTS|r1=271|r2=149}}
+|{{TeamOpponent|FURIA Esports|r1=258|r2=135}}
+|{{TeamOpponent|INVICTUS E-SPORTS|r1=252|r2=132}}
+|{{TeamOpponent|Tribally E-sports|r1=239|r2=112}}
+|{{TeamOpponent|Flamengo MDL|r1=237|r2=106}}
+|{{TeamOpponent|Amazon Cripz|r1=231|r2=123}}
+|{{TeamOpponent|Xisde|r1=230|r2=104}}
+|{{TeamOpponent|iNCO Gaming|r1=212|r2=89}}
+|{{TeamOpponent|FROSTBITE E-SPORTS|r1=206|r2=93}}
+|{{TeamOpponent|Trem10|r1=205|r2=101}}
+|{{TeamOpponent|Intense Game|r1=205|r2=101}}
+|{{TeamOpponent|VERUM E-SPORTS|r1=203|r2=97}}
+|{{TeamOpponent|Imortal Force|r1=198|r2=99}}
+|{{TeamOpponent|Xland eSports|r1=196|r2=86}}
+|{{TeamOpponent|F99 E-SPORTS (mobile)|r1=193|r2=101}}
+|{{TeamOpponent|MIBR|r1=187|r2=92}}
+|{{TeamOpponent|FΛNIT Gaming|r1=176|r2=80}}
+|{{TeamOpponent|Inter eSports|r1=165|r2=79}}
+|{{TeamOpponent|INTZ|r1=163|r2=70}}
+|{{TeamOpponent|KALF Gaming|r1=162|r2=64}}
+|{{TeamOpponent|TEAM ANTI|r1=159|r2=58}}
+|{{TeamOpponent|Base Esports|r1=158|r2=63}}
+|{{TeamOpponent|RWM ESPORTS|r1=156|r2=74}}
+|{{TeamOpponent|Rise Gaming|r1=154|r2=74}}
+|{{TeamOpponent|EMPIRE DC|r1=151|r2=80}}
+|{{TeamOpponent|DUX Invictus|r1=151|r2=52}}
+|{{TeamOpponent|ADY Checkmat|r1=140|r2=57}}
+|{{TeamOpponent|Coritiba oNe|r1=131|r2=61}}
+|{{TeamOpponent|Civis|r1=128|r2=51}}
+|{{TeamOpponent|ALFA 34|r1=125|r2=55}}
+|{{TeamOpponent|TLD Esports|r1=120|r2=47}}
+|{{TeamOpponent|Legends Gaming|r1=112|r2=60}}
+|{{TeamOpponent|Strix (mobile)|r1=92|r2=40}}
+|{{TeamOpponent|Complexo Jardim do Elba|r1=87|r2=43}}
+|{{TeamOpponent|Alpha7 Esports|r1=78|r2=35}}
+}}
+
+===Semifinals===
+{{FfaStandings|title=Semifinals |bg=1-12=up
+|round1={{Round|title=Place <br>Points|started=true|finished=true}}
+|round2={{Round|title=Kill <br>Points|started=true|finished=true}}
+|{{TeamOpponent|FLQ Esports|r1=143|r2=192}}
+|{{TeamOpponent|Xisde|r1=138|r2=146}}
+|{{TeamOpponent|INVICTUS E-SPORTS|r1=139|r2=129}}
+|{{TeamOpponent|MIBR|r1=133|r2=134}}
+|{{TeamOpponent|Flamengo MDL|r1=126|r2=139}}
+|{{TeamOpponent|VERUM E-SPORTS|r1=118|r2=127}}
+|{{TeamOpponent|E1 SPORTS|r1=119|r2=124}}
+|{{TeamOpponent|FΛNIT Gaming|r1=133|r2=86}}
+|{{TeamOpponent|Tribally E-sports|r1=138|r2=80}}
+|{{TeamOpponent|Amazon Cripz|r1=104|r2=111}}
+|{{TeamOpponent|Intense Game|r1=122|r2=85}}
+|{{TeamOpponent|F99 E-SPORTS (mobile)|r1=114|r2=92}}
+|{{TeamOpponent|FURIA Esports|r1=96|r2=104}}
+|{{TeamOpponent|iNCO Gaming|r1=121|r2=73}}
+|{{TeamOpponent|Trem10|r1=88|r2=92}}
+|{{TeamOpponent|Imortal Force|r1=86|r2=92}}
+|{{TeamOpponent|Xland eSports|r1=90|r2=59}}
+|{{TeamOpponent|FROSTBITE E-SPORTS|r1=44|r2=49}}
+}}
+
+===Finals===
+{{FfaStandings|title=Finals |bg=1=up
+|round1={{Round|title=Place <br>Points|started=true|finished=true}}
+|round2={{Round|title=Kill <br>Points|started=true|finished=true}}
+|{{TeamOpponent|MIBR|r1=62|r2=55}}
+|{{TeamOpponent|FLQ Esports|r1=56|r2=56}}
+|{{TeamOpponent|E1 SPORTS|r1=48|r2=61}}
+|{{TeamOpponent|INVICTUS E-SPORTS|r1=57|r2=43}}
+|{{TeamOpponent|Amazon Cripz|r1=49|r2=36}}
+|{{TeamOpponent|VERUM E-SPORTS|r1=43|r2=40}}
+|{{TeamOpponent|Flamengo MDL|r1=45|r2=32}}
+|{{TeamOpponent|F99 E-SPORTS (mobile)|r1=33|r2=34}}
+|{{TeamOpponent|Tribally E-sports|r1=35|r2=25}}
+|{{TeamOpponent|Intense Game|r1=29|r2=25}}
+|{{TeamOpponent|Xisde|r1=33|r2=21}}
+|{{TeamOpponent|FΛNIT Gaming|r1=23|r2=25}}
+}}
+{{box|break|padding=2em}}
+{| class="wikitable" style="text-align:center;"
+! colspan="2"|Headstart Points
+|-
+!width=100px|Team
+!width=100px|Points
+|-
+|{{TeamIcon|FLQ Esports}}||12
+|-
+|{{TeamIcon|Xisde}}||9
+|-
+|{{TeamIcon|INVICTUS E-SPORTS}}||8
+|-
+|{{TeamIcon|MIBR}}||7
+|-
+|{{TeamIcon|Flamengo MDL}}||6
+|-
+|{{TeamIcon|VERUM E-SPORTS}}||5
+|-
+|{{TeamIcon|E1 SPORTS}}||4
+|-
+|{{TeamIcon|FΛNIT Gaming}}||3
+|-
+|{{TeamIcon|Tribally E-sports}}||2
+|-
+|{{TeamIcon|Amazon Cripz}}||1
+|-
+|}
+{{box|end}}
+
+==Additional Data==
+===Statistics===
+====Top 5 MVP====
+{| class="wikitable" style="text-align:center; margin-top: 10px;"
+! colspan="4"|Most Kills
+|-
+! #
+!width=200px| PLAYER
+! KILLS
+|-
+|{{Placement/1}}||align="left"|{{player |NandoX|team=E1 SPORTS|flag=br}}||134
+|-
+|{{Placement/2}}||align="left"|{{player |MTZIN|team=FLQ Esports|flag=br}}||121
+|-
+|{{Placement/3}}||align="left"|{{player |LIPPE!|team=INVICTUS E-SPORTS|flag=br}}||110
+|-
+|{{Placement/4}}||align="left"|{{player |NICOLAS9|team=FLQ Esports|flag=br}}||109
+|-
+|{{Placement/5}}||align="left"|{{player |ZETSU|team=MIBR|flag=br}}||90
+|}
+
+===Streams===
+{{Streams
+|lang1= |youtube1= |facebook1= |booyah1= |loco1= |twich1= |stream1=
+}}
+
+
+==References==
+{{Reflist}}

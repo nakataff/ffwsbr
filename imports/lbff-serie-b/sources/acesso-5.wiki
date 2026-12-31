@@ -1,0 +1,269 @@
+{{DISPLAYTITLE:Liga Brasileira de Free Fire 2021: Promotion - Stage 2}}<!--
+|tickername=LBFF 2021 Stage 2 Promotion
+-->
+{{Tabs static
+|name1=Stage 2A 2021|link1=Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A
+|name2=Stage 2B 2021|link2=Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B/Regular_Season
+|name3=Promotion|link3=Liga_Brasileira_de_Free_Fire/2021/Stage_2/Promotion
+|name4=Stage 1A 2021|link4=Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A
+|name5=Stage 1B 2021|link5=Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B
+}}
+{{Infobox league
+|liquipediatier=2|liquipediatiertype=Qualifier
+|name=Liga Brasileira de Free Fire 2021: Promotion - Stage 2
+|shortname=LBFF 2021 Stage 2 Promotion
+|tickername=LBFF 2021 Stage 2 Promotion
+|series=LBFF Promotion
+|image=Liga Brasileira de Free Fire logo.png
+|icon=LBFF icon.png
+|organizer=Garena
+|sponsor=
+|type=
+|country=Brazil
+|format=
+|date=2021-04-03
+|web=https://www.lbfreefire.com.br/
+|bracket=
+|rulebook=https://www.ffesports.com.br/wp-content/uploads/2021/01/Regulamento-LBFF-2021-v-1.0.pdf
+|twitter=ffesportsbr
+|youtube=freefirebrasilyt
+|booyah=freefirebr
+|instagram=ffesportsbr
+|facebook=FreeFireEsportsBR
+|team_number=12
+}}
+
+==About==
+===Broadcast Talent===
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Stage Host
+|b1=Camilota XP|b1name=Camila Silveira|b1flag=br
+}}
+{{BroadcasterCard
+|position=Interviewer
+|b1=Tawna|b1name=Carol Oliveira|b1flag=br
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Commentator
+|b1=Diego Hads|b1name=Diego Coutinho|b1flag=br
+}}
+{{BroadcasterCard
+|position=Analyst
+|b1=SOLOTOV
+|b2=Maah Lopez|b2flag=br
+}}
+{{box|end}}
+
+===Format===
+* '''Promotion Series 2021 - Stage 2''': ''April 3rd, {{Flag|br}} Online''
+**8 from [[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B|Stage 1B]]
+**4 from [[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A|Stage 1A]]
+*** 9 matches
+*** {{bgcolortext|up|Top 4}} qualified for '''Series A'''
+*** {{bgcolortext|down|Bottom 8}} qualified for '''Series B'''
+
+===Prize Pool===
+{{prize pool start team |points=seed|cutafter=4|noprize=true}}
+{{prize pool slot team |place=1|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A|Stage 2A - 2021]]|intz}}
+{{prize pool slot team |place=2|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A|Stage 2A - 2021]]|t1}}
+{{prize pool slot team |place=3|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A|Stage 2A - 2021]]|pain}}
+{{prize pool slot team |place=4|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_A|Stage 2A - 2021]]|lg}}
+{{prize pool slot team |place=5|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B/Regular_Season|Stage 2B - 2021]]|w7m gaming}}
+{{prize pool slot team |place=6|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B/Regular_Season|Stage 2B - 2021]]|bd}}
+{{prize pool slot team |place=7|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B/Regular_Season|Stage 2B - 2021]]|alt gamers management}}
+{{prize pool slot team |place=8|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B/Regular_Season|Stage 2B - 2021]]|team checkmat}}
+{{prize pool slot team |place=9|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B/Regular_Season|Stage 2B - 2021]]|newx}}
+{{prize pool slot team |place=10|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B/Regular_Season|Stage 2B - 2021]]|ck elite}}
+{{prize pool slot team |place=11|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B/Regular_Season|Stage 2B - 2021]]|vincit gaming}}
+{{prize pool slot team |place=12|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_2/Series_B/Regular_Season|Stage 2B - 2021]]|Amazon Cripz}}
+{{Prize pool end}}
+
+==Participants==
+{{TeamCardToggleButton}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=Black Dragons e-Sports
+|p1=Jubinha
+|p2=Phoenix23
+|p3=PEDRO.RS
+|p4=YAN7|p4flag=br
+|p5=Nappon
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A|Stage 1A]]
+|players=8
+}}
+{{TeamCard
+|team=paiN Gaming
+|p1=BLACK00
+|p2=Geerty
+|p3=D3
+|p4=RiccK
+|p5=déco
+|p6=KAYKE
+|p7=Antunes22
+|c=Avenger
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A|Stage 1A]]
+|players=8
+}}
+{{TeamCard
+|team=INTZ
+|p1=VAZILY
+|p2=Lukaskn
+|p3=ITALO.$ |p3flag=br
+|p4=Moreira
+|p5=Guerra|p5flag=br
+|c=Batman|clink=Batman (Brazilian Coach)|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A|Stage 1A]]
+|players=8
+}}
+{{TeamCard
+|team=Team One
+|p1=Bruno 7|p1flag=br
+|p2=VN10|p2flag=br
+|p3=VTRx|p3flag=br
+|p4=Drzzy|p4flag=br
+|p5=Azay|p5flag=br
+|c=GENERALtv|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A|Stage 1A]]
+|players=8
+}}
+{{TeamCard
+|team=NewX Gaming
+|p1=NEPHIRO|p1flag=br
+|p2=GUSTA|p2flag=br
+|p3=RAUL|p3flag=br
+|p4=BRABO|p4flag=br
+|p5=BUENO|p5flag=br
+|c=KROATA|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B|Stage 1B]]
+}}
+{{TeamCard
+|team=Amazon Cripz
+|p1=LILRES|p1flag=br
+|p2=DARK7|p2flag=br
+|p3=RODIGAUM|p3flag=br
+|p4=PROZIN|p4flag=br|p4link=PROZIN (Mobile Player)
+|p5=MASTER51|p5flag=br
+|p6=Vgdelas|p6flag=br
+|p7=Salles|p7flag=br
+|c=|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B|Stage 1B]]
+}}
+{{TeamCard
+|team=CK ELITE
+|p1=SAIMONrx|p1flag=br
+|p2=RAYOLᵃʷᵐ|p2link=RAYOL|p2flag=br
+|p3=MILHO  XL|p3flag=br
+|p4=PREGUIÇA|p4flag=br
+|p5=GUIGAsx|p5flag=br
+|p6=killedX|p6flag=br
+|p7=UCHOAsx|p7flag=br
+|p8=SANTIAGO|p8flag=br
+|c=|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B|Stage 1B]]
+}}
+{{TeamCard
+|team=Los Grandes
+|p1=BIRI|p1flag=br
+|p2=Biel7|p2flag=br
+|p3=MAMUTEZL
+|p4=RafaX
+|p5=duzzX|p5flag=br
+|c=NACHOS|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B|Stage 1B]]
+}}
+{{TeamCard
+|team=Team Checkmat
+|p1=DOUGZ|p1flag=br
+|p2=GENEZINx|p2flag=br
+|p3=MATUTO7|p3flag=br
+|p4=Marlinho|p4flag=br
+|p5=BENIGNO|p5flag=br
+|p6=CADU|p6flag=br
+|p7=Dimlk|p7flag=br
+|c=VitorFF|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B|Stage 1B]]
+}}
+{{TeamCard
+|team=W7M Gaming
+|p1=ISACKSR|p1flag=br
+|p2=DORITO|p2flag=br
+|p3=MEXICOx|p3flag=br
+|p4=BIXOPAIA|p4flag=br
+|p5=STRONG|p5flag=br
+|p6=THZX|p6flag=br
+|c=Dilonss|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B|Stage 1B]]
+}}
+{{TeamCard
+|team=VINCIT Gaming
+|p1=Vinni|p1flag=br
+|p2=Guuh
+|p3=WITALO.7|p3flag=br
+|p4=LINCOM9|p4flag=br
+|p5=BALÃO oN|p5flag=br
+|p6=BROCO
+|p7=FOGO|p7flag=br
+|c=|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B|Stage 1B]]
+}}
+{{TeamCard
+|team=Alt Gamers Management
+|p1=SAVITAR|p1flag=br|p1link=SAVITAR (Mobile Player)
+|p2=ÂNGELO|p2flag=br
+|p3=LUIGNET|p3flag=br
+|p4=DZNKILL|p4flag=br
+|c=|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B|Stage 1B]]
+}}
+{{TeamCard columns end}}
+
+==Results==
+{{Bracket|Bracket/2|id=TtrKsz8fqi
+
+<!-- Grand Final -->
+|R1M1={{Match|finished=true
+|bg=1-4=up,5-99=down
+|map1={{Map |date=April 3, 2021 - 13:00 {{Abbr/BRT}}|finished=true|map=Purgatory|vod=https://youtu.be/_l8XqWLTKZ0}}
+|map2={{Map |date=April 3, 2021 - 13:30 {{Abbr/BRT}}|finished=true|map=Kalahari|vod=https://youtu.be/_l8XqWLTKZ0}}
+|map3={{Map |date=April 3, 2021 - 14:00 {{Abbr/BRT}}|finished=true|map=Bermuda|vod=https://youtu.be/_l8XqWLTKZ0}}
+|map4={{Map |date=April 3, 2021 - 14:30 {{Abbr/BRT}}|finished=true|map=Purgatory|vod=https://youtu.be/_l8XqWLTKZ0}}
+|map5={{Map |date=April 3, 2021 - 15:00 {{Abbr/BRT}}|finished=true|map=Kalahari|vod=https://youtu.be/_l8XqWLTKZ0}}
+|map6={{Map |date=April 3, 2021 - 15:30 {{Abbr/BRT}}|finished=true|map=Bermuda|vod=https://youtu.be/_l8XqWLTKZ0}}
+|map7={{Map |date=April 3, 2021 - 16:00 {{Abbr/BRT}}|finished=true|map=Purgatory|vod=https://youtu.be/_l8XqWLTKZ0}}
+|map8={{Map |date=April 3, 2021 - 16:30 {{Abbr/BRT}}|finished=true|map=Kalahari|vod=https://youtu.be/_l8XqWLTKZ0}}
+|map9={{Map |date=April 3, 2021 - 17:00 {{Abbr/BRT}}|finished=true|map=Bermuda|vod=https://youtu.be/_l8XqWLTKZ0}}
+|p_kill=1 |p1=12 |p2=9 |p3=8 |p4=7 |p5=6 |p6=5 |p7=4 |p8=3 |p9=2 |p10=1 |p11=0 |p12=0
+|opponent1={{TeamOpponent|bd|m1={{MS|12|0}}|m2={{MS|5|6}}|m3={{MS|5|4}}|m4={{MS|12|0}}|m5={{MS|6|8}}|m6={{MS|9|4}}|m7={{MS|2|5}}|m8={{MS|2|4}}|m9={{MS|3|6}}}}
+|opponent2={{TeamOpponent|t1|m1={{MS|10|0}}|m2={{MS|3|3}}|m3={{MS|3|8}}|m4={{MS|11|0}}|m5={{MS|3|7}}|m6={{MS|3|2}}|m7={{MS|4|6}}|m8={{MS|1|7}}|m9={{MS|8|0}}}}
+|opponent3={{TeamOpponent|pain|m1={{MS|3|6}}|m2={{MS|8|1}}|m3={{MS|4|6}}|m4={{MS|2|7}}|m5={{MS|11|0}}|m6={{MS|5|2}}|m7={{MS|5|2}}|m8={{MS|3|6}}|m9={{MS|6|5}}}}
+|opponent4={{TeamOpponent|intz|m1={{MS|1|12}}|m2={{MS|1|7}}|m3={{MS|6|0}}|m4={{MS|5|0}}|m5={{MS|9|0}}|m6={{MS|6|2}}|m7={{MS|3|5}}|m8={{MS|5|8}}|m9={{MS|10|0}}}}
+|opponent5={{TeamOpponent|newx|m1={{MS|2|4}}|m2={{MS|11|4}}|m3={{MS|11|0}}|m4={{MS|8|0}}|m5={{MS|12|2}}|m6={{MS|1|15}}|m7={{MS|10|1}}|m8={{MS|7|8}}|m9={{MS|9|4}}}}
+|opponent6={{TeamOpponent|Amazon Cripz|m1={{MS|9|0}}|m2={{MS|9|1}}|m3={{MS|12|0}}|m4={{MS|7|0}}|m5={{MS|8|1}}|m6={{MS|12|0}}|m7={{MS|12|1}}|m8={{MS|10|2}}|m9={{MS|11|0}}}}
+|opponent7={{TeamOpponent|ck elite|m1={{MS|7|0}}|m2={{MS|12|1}}|m3={{MS|1|4}}|m4={{MS|9|0}}|m5={{MS|7|5}}|m6={{MS|7|2}}|m7={{MS|11|3}}|m8={{MS|11|0}}|m9={{MS|2|10}}}}
+|opponent8={{TeamOpponent|lg|m1={{MS|6|5}}|m2={{MS|10|0}}|m3={{MS|10|4}}|m4={{MS|6|3}}|m5={{MS|2|2}}|m6={{MS|10|0}}|m7={{MS|1|9}}|m8={{MS|6|4}}|m9={{MS|1|7}}}}
+|opponent9={{TeamOpponent|team checkmat|m1={{MS|5|4}}|m2={{MS|6|2}}|m3={{MS|7|0}}|m4={{MS|1|7}}|m5={{MS|10|1}}|m6={{MS|2|6}}|m7={{MS|9|0}}|m8={{MS|4|2}}|m9={{MS|7|0}}}}
+|opponent10={{TeamOpponent|w7m gaming|m1={{MS|4|3}}|m2={{MS|4|7}}|m3={{MS|2|4}}|m4={{MS|10|5}}|m5={{MS|1|10}}|m6={{MS|8|1}}|m7={{MS|8|2}}|m8={{MS|9|0}}|m9={{MS|5|2}}}}
+|opponent11={{TeamOpponent|vincit gaming|m1={{MS|11|1}}|m2={{MS|2|0}}|m3={{MS|8|3}}|m4={{MS|4|9}}|m5={{MS|5|0}}|m6={{MS|11|0}}|m7={{MS|7|3}}|m8={{MS|12|0}}|m9={{MS|12|0}}}}
+|opponent12={{TeamOpponent|alt gamers management|m1={{MS|8|1}}|m2={{MS|7|5}}|m3={{MS|9|4}}|m4={{MS|3|7}}|m5={{MS|4|8}}|m6={{MS|4|5}}|m7={{MS|6|2}}|m8={{MS|8|1}}|m9={{MS|4|1}}}}
+}}
+}}
+
+==Additional Content==
+===Streams===
+{{Streams
+|lang1=br |youtube1=Free Fire Brazil |stream1=https://booyah.live/freefirebr
+}}
+
+==References==
+{{Reflist}}

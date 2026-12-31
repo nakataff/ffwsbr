@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+      "id": "2026-12-31-series-b-lbff-4-a-8",
+      "date": "2026-12-31",
+      "category": "Campeonatos",
+      "kind": "feature",
+      "title": "Séries B da LBFF 4 à 8 e os Acessos ganham páginas",
+      "summary": "Todas as Séries B disputadas antes da LAFF e os Acessos que valiam vaga na elite da LBFF estão no site.",
+      "items": [
+        "São 5 edições da Série B e os Acessos à LBFF 5, 6, 7 e 8, com fases, finais, vagas e elencos.",
+        "Títulos, MVPs e colocações aparecem no perfil dos jogadores já conferidos.",
+        "Na LBFF 8 não houve Acesso nem promoção, porque a LBFF 2023 foi por convite."
+      ],
+      "url": "/lbff-serie-b-8/",
+      "linkLabel": "Ver a Série B da LBFF 8"
+    },
+    {
       "id": "2026-12-31-will-separado",
       "date": "2026-12-31",
       "category": "Jogadores",

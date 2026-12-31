@@ -1,4 +1,31 @@
 {
+ "teamNames": {
+  "BD": "BLACK DRAGONS",
+  "BLACK DRAGONS E-SPORTS": "BLACK DRAGONS",
+  "T1": "TEAM ONE",
+  "PAIN": "PAIN GAMING",
+  "LG": "LOS",
+  "LOS GRANDES": "LOS",
+  "NEWX": "NEWX GAMING",
+  "INTZ": "INTZ",
+  "SANREAL": "SANTOS REAL",
+  "SANTOS/REAL": "SANTOS REAL",
+  "LIQUID": "TEAM LIQUID",
+  "FLA": "FLAMENGO ESPORTS",
+  "RED": "RED CANIDS",
+  "GOD": "GOD E-SPORTS",
+  "ACZ": "AMAZON CRIPZ",
+  "REALES": "REAL E-SPORTS",
+  "TSM BR": "TSM",
+  "CRUZEIRO": "CRUZEIRO ESPORTS",
+  "VASCO": "VASCO ESPORTS",
+  "FURIA": "FURIA ESPORTS",
+  "HAVAN LIBERTY": "LIBERTY",
+  "W7M GAMING": "W7M ESPORTS",
+  "FLQ ESPORTS": "FLQ E-SPORTS",
+  "CONTRA RESPOSTA E-SPORTS": "CONTRA RESPOSTA",
+  "MINERS.GG": "NETSHOES MINERS"
+ },
  "events": [
   {
    "id": "lbff-serie-b-2020",
@@ -6,45 +33,182 @@
    "name": "LBFF Série B 2020",
    "edition": "2020",
    "stages": [
-    {"header": "Phase One - Group A", "id": "phase1-a", "title": "Fase 1 · Grupo A", "unit": "day", "drops": 18},
-    {"header": "Phase One - Group B", "id": "phase1-b", "title": "Fase 1 · Grupo B", "unit": "day", "drops": 18},
-    {"header": "Phase One - Group C", "id": "phase1-c", "title": "Fase 1 · Grupo C", "unit": "day", "drops": 18},
-    {"header": "Phase Two - Group A", "id": "phase2-a", "title": "Fase 2 · Grupo A", "unit": "day", "drops": 18, "carries": "phase1"},
-    {"header": "Phase Two - Group B", "id": "phase2-b", "title": "Fase 2 · Grupo B", "unit": "day", "drops": 18, "carries": "phase1"},
-    {"header": "Phase Two - Group C", "id": "phase2-c", "title": "Fase 2 · Grupo C", "unit": "day", "drops": 18, "carries": "phase1"},
-    {"header": "Phase Three", "id": "phase3", "title": "Fase 3", "unit": "drop", "groups": [
-     ["vincit gaming", "b8", "real e-sports", "bounce", "flow gaming", "mob e-sports"],
-     ["stars esports", "team one", "dt gamers", "allbank e-sports", "ck elite", "remo e-sports"],
-     ["meta gaming", "verum e-sports", "golpistas", "kpa e-sports", "line maximus", "team checkmat"]
-    ], "sitsOut": [[3, 5, 7], [2, 4, 9], [1, 6, 8]]},
-    {"header": "Finals", "id": "final", "title": "Final", "unit": "drop"}
+    {
+     "header": "Phase One - Group A",
+     "id": "phase1-a",
+     "title": "Fase 1 · Grupo A",
+     "unit": "day",
+     "drops": 18
+    },
+    {
+     "header": "Phase One - Group B",
+     "id": "phase1-b",
+     "title": "Fase 1 · Grupo B",
+     "unit": "day",
+     "drops": 18
+    },
+    {
+     "header": "Phase One - Group C",
+     "id": "phase1-c",
+     "title": "Fase 1 · Grupo C",
+     "unit": "day",
+     "drops": 18
+    },
+    {
+     "header": "Phase Two - Group A",
+     "id": "phase2-a",
+     "title": "Fase 2 · Grupo A",
+     "unit": "day",
+     "drops": 18,
+     "carries": "phase1"
+    },
+    {
+     "header": "Phase Two - Group B",
+     "id": "phase2-b",
+     "title": "Fase 2 · Grupo B",
+     "unit": "day",
+     "drops": 18,
+     "carries": "phase1"
+    },
+    {
+     "header": "Phase Two - Group C",
+     "id": "phase2-c",
+     "title": "Fase 2 · Grupo C",
+     "unit": "day",
+     "drops": 18,
+     "carries": "phase1"
+    },
+    {
+     "header": "Phase Three",
+     "id": "phase3",
+     "title": "Fase 3",
+     "unit": "drop",
+     "groups": [
+      [
+       "vincit gaming",
+       "b8",
+       "real e-sports",
+       "bounce",
+       "flow gaming",
+       "mob e-sports"
+      ],
+      [
+       "stars esports",
+       "team one",
+       "dt gamers",
+       "allbank e-sports",
+       "ck elite",
+       "remo e-sports"
+      ],
+      [
+       "meta gaming",
+       "verum e-sports",
+       "golpistas",
+       "kpa e-sports",
+       "line maximus",
+       "team checkmat"
+      ]
+     ],
+     "sitsOut": [
+      [
+       3,
+       5,
+       7
+      ],
+      [
+       2,
+       4,
+       9
+      ],
+      [
+       1,
+       6,
+       8
+      ]
+     ]
+    },
+    {
+     "header": "Finals",
+     "id": "final",
+     "title": "Final",
+     "unit": "drop"
+    }
    ],
    "slotRules": [
-    "phase2-a: 1-6 ; up ; Fase 3", "phase2-a: 7-8 ; stay ; Segue na Série B", "phase2-a: 9-12 ; down ; Rebaixado à Série C",
-    "phase2-b: 1-6 ; up ; Fase 3", "phase2-b: 7-8 ; stay ; Segue na Série B", "phase2-b: 9-12 ; down ; Rebaixado à Série C",
-    "phase2-c: 1-6 ; up ; Fase 3", "phase2-c: 7-8 ; stay ; Segue na Série B", "phase2-c: 9-12 ; down ; Rebaixado à Série C",
-    "phase3: 1-12 ; up ; Final", "phase3: 13-18 ; stay ; Segue na Série B",
-    "final: 1-2 ; seedup ; Série A da LBFF 4", "final: 3-10 ; up ; Acesso à LBFF 4", "final: 11-12 ; stay ; Segue na Série B"
+    "phase2-a: 1-6 ; up ; Fase 3",
+    "phase2-a: 7-8 ; stay ; Segue na Série B",
+    "phase2-a: 9-12 ; down ; Rebaixado à Série C",
+    "phase2-b: 1-6 ; up ; Fase 3",
+    "phase2-b: 7-8 ; stay ; Segue na Série B",
+    "phase2-b: 9-12 ; down ; Rebaixado à Série C",
+    "phase2-c: 1-6 ; up ; Fase 3",
+    "phase2-c: 7-8 ; stay ; Segue na Série B",
+    "phase2-c: 9-12 ; down ; Rebaixado à Série C",
+    "phase3: 1-12 ; up ; Final",
+    "phase3: 13-18 ; stay ; Segue na Série B",
+    "final: 1-2 ; seedup ; Série A da LBFF 4",
+    "final: 3-10 ; up ; Acesso à LBFF 4",
+    "final: 11-12 ; stay ; Segue na Série B"
    ],
    "format": "Segunda divisão da LBFF: 36 equipes, disputa online de 8 de setembro a 25 de outubro de 2020.\nFase 1 (8, 15 e 22 de setembro): três grupos de 12 equipes, com 6 quedas por dia.\nFase 2 (29 de setembro, 6 e 13 de outubro): os grupos foram refeitos pela classificação da Fase 1, e os pontos da Fase 1 foram mantidos. As 6 melhores de cada grupo avançaram e as 4 últimas caíram para a Série C.\nFase 3 (20 de outubro): 18 equipes em três grupos de 6. Foram 9 quedas, 6 por equipe, e as 12 melhores foram à final.\nFinal (24 e 25 de outubro): 12 equipes e 12 quedas, com pontos iniciais conforme as fases anteriores.\nAs 2 melhores subiram para a Série A da LBFF 4. Do 3º ao 10º lugar, disputaram o Acesso à LBFF 4, em 7 de novembro.",
-   "notes": ["Nas Fases 1 e 2 a fonte informa só o total de pontos de cada dia. Não há abates por equipe nem ranking completo de jogadores."],
-   "awards": [{"award": "MVP (mais abates)", "player": "CAUE", "team": "META GAMING"}],
+   "notes": [
+    "Nas Fases 1 e 2 a fonte informa só o total de pontos de cada dia. Não há abates por equipe nem ranking completo de jogadores."
+   ],
+   "awards": [
+    {
+     "award": "MVP (mais abates)",
+     "player": "CAUE",
+     "team": "META GAMING"
+    }
+   ],
    "teams": {
-    "PRG": "PRODIGY ESPORTS", "METAGG": "META GAMING", "NITROXX ESPORTS": "NITROXX TOP10",
-    "B8": "B8 TEAM", "SYNERGY GAMING (BRAZILIAN TEAM)": "SYNERGY GAMING"
+    "PRG": "PRODIGY ESPORTS",
+    "METAGG": "META GAMING",
+    "NITROXX ESPORTS": "NITROXX TOP10",
+    "B8": "B8 TEAM",
+    "SYNERGY GAMING (BRAZILIAN TEAM)": "SYNERGY GAMING"
    },
-   "teamProfiles": ["PRODIGY ESPORTS", "META GAMING", "NITROXX TOP10", "REAL E-SPORTS", "TEAM ONE"],
+   "teamProfiles": [
+    "PRODIGY ESPORTS",
+    "META GAMING",
+    "NITROXX TOP10",
+    "REAL E-SPORTS",
+    "TEAM ONE"
+   ],
    "people": {
-    "META GAMING|NICKOLAS": "nickolas", "META GAMING|CAUE": "caue", "META GAMING|LOST21": "lost21", "META GAMING|GUIMONS": "guimons",
-    "TEAM ONE|Bruno 7": "bruno7", "TEAM ONE|VN10": "vn10", "TEAM ONE|VTRx": "vtrx", "TEAM ONE|Azay": "azay", "TEAM ONE|Drzzy": "drzzy",
-    "FLOW GAMING|CHINÊS": "chines", "FLOW GAMING|JHzz": "jhzz", "MOB E-SPORTS|Mts007": "mts007",
-    "REAL E-SPORTS|FON": "fon", "REAL E-SPORTS|JAPEX10": "japex10", "REAL E-SPORTS|SÓPAPAI": "sopapai",
-    "VINCIT GAMING|NEYZZIN": "neyzzin", "VINCIT GAMING|MAROTO7": "maroto", "VINCIT GAMING|VITINN7": "vitinxp",
-    "BOUNCE|NANDO9": "nando9", "BOUNCE|TRIPLOx": "triplox", "BOUNCE|DIDI_75": "didi-75", "LINE MAXIMUS|SALLES": "salles",
-    "GOLPISTAS|GUERRA": "guerra", "KPA E-SPORTS|Lipaulo": "lipaulo", "KPA E-SPORTS|NandoX": "naandox", "VERUM E-SPORTS|RUSH": "rush",
-    "SYNERGY GAMING|MARRETA": "marreta", "SYNERGY GAMING|STARK": "stark", "SYNERGY GAMING|GUIFOX": "guifox",
-    "IMPERIAL E-SPORTS|JAPAXL": "japaxl", "STRATA XII E-SPORTS|LUCCA.09": "lucca9", "ELITE TEAM|KILEDx": "kiled",
-    "KONOHA E-SPORTS|PecX": "pec", "GOLDEN VULPES|CapGui63": "staff-s2-capgui"
+    "META GAMING|NICKOLAS": "nickolas",
+    "META GAMING|CAUE": "caue",
+    "META GAMING|LOST21": "lost21",
+    "META GAMING|GUIMONS": "guimons",
+    "TEAM ONE|Bruno 7": "bruno7",
+    "TEAM ONE|VN10": "vn10",
+    "TEAM ONE|VTRx": "vtrx",
+    "TEAM ONE|Azay": "azay",
+    "TEAM ONE|Drzzy": "drzzy",
+    "FLOW GAMING|CHINÊS": "chines",
+    "FLOW GAMING|JHzz": "jhzz",
+    "MOB E-SPORTS|Mts007": "mts007",
+    "REAL E-SPORTS|FON": "fon",
+    "REAL E-SPORTS|JAPEX10": "japex10",
+    "REAL E-SPORTS|SÓPAPAI": "sopapai",
+    "VINCIT GAMING|NEYZZIN": "neyzzin",
+    "VINCIT GAMING|MAROTO7": "maroto",
+    "VINCIT GAMING|VITINN7": "vitinxp",
+    "BOUNCE|NANDO9": "nando9",
+    "BOUNCE|TRIPLOx": "triplox",
+    "BOUNCE|DIDI_75": "didi-75",
+    "GOLPISTAS|GUERRA": "guerra",
+    "KPA E-SPORTS|Lipaulo": "lipaulo",
+    "KPA E-SPORTS|NandoX": "naandox",
+    "VERUM E-SPORTS|RUSH": "rush",
+    "SYNERGY GAMING|MARRETA": "marreta",
+    "SYNERGY GAMING|STARK": "stark",
+    "SYNERGY GAMING|GUIFOX": "guifox",
+    "IMPERIAL E-SPORTS|JAPAXL": "japaxl",
+    "STRATA XII E-SPORTS|LUCCA.09": "lucca9",
+    "ELITE TEAM|KILEDx": "kiled",
+    "KONOHA E-SPORTS|PecX": "pec",
+    "GOLDEN VULPES|CapGui63": "staff-s2-capgui"
    }
   },
   {
@@ -113,6 +277,1012 @@
     "KPA E-SPORTS|Lipaulo": "lipaulo",
     "KPA E-SPORTS|NandoX": "naandox"
    }
+  },
+  {
+   "file": "4.wiki",
+   "id": "lbff-serie-b-4",
+   "name": "LBFF Série B 4",
+   "edition": "LBFF 4",
+   "stages": [
+    {
+     "header": "Phase One - Group A",
+     "id": "phase1-a",
+     "title": "Fase 1 · Grupo A",
+     "unit": "day",
+     "drops": 6
+    },
+    {
+     "header": "Phase One - Group B",
+     "id": "phase1-b",
+     "title": "Fase 1 · Grupo B",
+     "unit": "day",
+     "drops": 6
+    },
+    {
+     "header": "Phase One - Group C",
+     "id": "phase1-c",
+     "title": "Fase 1 · Grupo C",
+     "unit": "day",
+     "drops": 6
+    },
+    {
+     "header": "Phase Two - Group A",
+     "id": "phase2-a",
+     "title": "Fase 2 · Grupo A",
+     "unit": "day",
+     "drops": 12,
+     "carries": "phase1"
+    },
+    {
+     "header": "Phase Two - Group B",
+     "id": "phase2-b",
+     "title": "Fase 2 · Grupo B",
+     "unit": "day",
+     "drops": 12,
+     "carries": "phase1"
+    },
+    {
+     "header": "Phase Two - Group C",
+     "id": "phase2-c",
+     "title": "Fase 2 · Grupo C",
+     "unit": "day",
+     "drops": 12,
+     "carries": "phase1"
+    },
+    {
+     "header": "Finals",
+     "id": "final",
+     "title": "Final",
+     "unit": "drop"
+    }
+   ],
+   "slotRules": [
+    "phase1-a: 1-6 ; up ; Fase 2",
+    "phase1-a: 7-8 ; stay ; Segue na Série B",
+    "phase1-a: 9-12 ; down ; Rebaixado à Série C",
+    "phase1-b: 1-6 ; up ; Fase 2",
+    "phase1-b: 7-8 ; stay ; Segue na Série B",
+    "phase1-b: 9-12 ; down ; Rebaixado à Série C",
+    "phase1-c: 1-6 ; up ; Fase 2",
+    "phase1-c: 7-8 ; stay ; Segue na Série B",
+    "phase1-c: 9-12 ; down ; Rebaixado à Série C",
+    "phase2-a: 1-4 ; up ; Final",
+    "phase2-a: 5-6 ; stay ; Segue na Série B",
+    "phase2-b: 1-4 ; up ; Final",
+    "phase2-b: 5-6 ; stay ; Segue na Série B",
+    "phase2-c: 1-4 ; up ; Final",
+    "phase2-c: 5-6 ; stay ; Segue na Série B",
+    "final: 1-2 ; seedup ; Série A da LBFF 5",
+    "final: 3-10 ; up ; Acesso à LBFF 5",
+    "final: 11-12 ; stay ; Segue na Série B"
+   ],
+   "format": "Segunda divisão da LBFF 4: 36 equipes, disputa online de 11 de fevereiro a 28 de março de 2021.\nFase 1 (11, 18 e 25 de fevereiro): três grupos de 12 equipes, com 2 quedas por dia. As 6 melhores de cada grupo avançaram e as 4 últimas caíram para a Série C.\nFase 2 (4, 11 e 18 de março): três grupos de 6 equipes, com 4 quedas por dia para cada equipe. Os pontos da Fase 1 foram mantidos, e as 4 melhores de cada grupo foram à final.\nFinal (28 de março): 12 equipes e 6 quedas.\nAs 2 melhores subiram para a Série A da LBFF 5. Do 3º ao 10º lugar, disputaram o Acesso à LBFF 5, em 3 de abril.",
+   "notes": [
+    "Nas Fases 1 e 2 a fonte informa só o total de pontos de cada dia.",
+    "A fonte informa abates por equipe na final, mas não o ranking de abates dos jogadores."
+   ],
+   "awards": [
+    {
+     "award": "MVP (mais abates)",
+     "player": "VITINxp",
+     "team": "TEAM SOLID"
+    }
+   ],
+   "teams": {
+    "NITROXX ESPORTS": "NITROXX TOP10"
+   },
+   "teamProfiles": [
+    "TEAM SOLID",
+    "NITROXX TOP10",
+    "LOS",
+    "NEWX GAMING",
+    "W7M ESPORTS",
+    "AMAZON CRIPZ"
+   ],
+   "people": {
+    "TEAM SOLID|VITINxp": "vitinxp",
+    "TEAM SOLID|QUALYxv": "qualy",
+    "TEAM SOLID|MAROTO7": "maroto",
+    "TEAM SOLID|PecX": "pec",
+    "TEAM SOLID|NEYZZIN": "neyzzin",
+    "TEAM SOLID|CROFT": "staff-history-croft",
+    "ALT GAMERS MANAGEMENT|ÂNGELO": "angelo7",
+    "ALT GAMERS MANAGEMENT|LUIGNET": "luignet",
+    "ALT GAMERS MANAGEMENT|DZNKILL": "dznkill",
+    "IMPERIAL E-SPORTS|JAPAXL": "japaxl",
+    "NITROXX TOP10|CHINÊS": "chines",
+    "NITROXX TOP10|JHzz": "jhzz",
+    "NITROXX TOP10|ROMEUXX": "romeuxx",
+    "NITROXX TOP10|BONZAI22": "bonzai22",
+    "NITROXX TOP10|SPIL": "spil",
+    "NITROXX TOP10|VICTOR7": "victor7",
+    "CK ELITE|GUIGAsx": "guiga",
+    "CK ELITE|killedX": "kiled",
+    "CIVIS|BOB7": "bob7",
+    "K9|Cauã": "caua-9",
+    "LOS|BIRI": "biri",
+    "LOS|MAMUTEZL": "mamutezl",
+    "LOS|RafaX": "rafax",
+    "LOS|duzzX": "duzzx",
+    "NEWX GAMING|NEPHIRO": "nephiro",
+    "NEWX GAMING|GUSTA": "gusta",
+    "NEWX GAMING|KROATA": "staff-history-kroata",
+    "VINCIT GAMING|Guuh": "guuh",
+    "VINCIT GAMING|BROCO": "broco",
+    "TROPA|VnzinnN": "vnzinnn",
+    "TROPA|VitinnN": "vitinnn",
+    "BOUNCE|DIDI_75": "didi-75",
+    "E-GALO|VINNIXL": "vinnixl",
+    "E-GALO|TRIPLOx": "triplox",
+    "E-GALO|NANDO9": "nando9",
+    "E-GALO|S1NK": "staff-history-s1nk",
+    "W7M ESPORTS|DORITO": "dorito",
+    "W7M ESPORTS|STRONG": "strong",
+    "BREAKMEN|HENDER": "hender",
+    "AMAZON CRIPZ|PROZIN": "prozin",
+    "AMAZON CRIPZ|MASTER51": "master77",
+    "AMAZON CRIPZ|Salles": "salles",
+    "AMAZON CRIPZ|MAYKY01": "mayky01",
+    "JAGUARES ESPORTS|Froyd": "froyd"
+   }
+  },
+  {
+   "file": "acesso-5.wiki",
+   "id": "lbff-acesso-5",
+   "name": "Acesso à LBFF 5",
+   "edition": "Acesso LBFF 5",
+   "qualifier": true,
+   "slotRules": [
+    "final: 1-4 ; up ; Série A da LBFF 5",
+    "final: 5-12 ; stay ; Série B da LBFF 5"
+   ],
+   "format": "Disputa de vagas na Série A da LBFF 5, online, em 3 de abril de 2021.\nParticiparam 12 equipes: 8 da Série B da LBFF 4 (do 3º ao 10º lugar) e 4 da Série A da LBFF 4.\nForam 9 quedas. As 4 melhores ficaram com a vaga na Série A, e as outras 8 foram para a Série B.",
+   "notes": [
+    "A fonte informa abates por equipe, mas não por jogador."
+   ],
+   "stages": [
+    {
+     "header": "Final",
+     "id": "final",
+     "title": "Acesso",
+     "unit": "drop"
+    }
+   ],
+   "awards": [],
+   "teams": {},
+   "teamProfiles": [
+    "BLACK DRAGONS",
+    "PAIN GAMING",
+    "INTZ",
+    "TEAM ONE",
+    "NEWX GAMING",
+    "AMAZON CRIPZ",
+    "LOS",
+    "W7M ESPORTS"
+   ],
+   "people": {
+    "BLACK DRAGONS|Jubinha": "jubinha",
+    "BLACK DRAGONS|Phoenix23": "phoenix23",
+    "BLACK DRAGONS|PEDRO.RS": "pedro-rs",
+    "BLACK DRAGONS|YAN7": "yan7",
+    "BLACK DRAGONS|Nappon": "nappon",
+    "PAIN GAMING|BLACK00": "black00",
+    "PAIN GAMING|Geerty": "geerty",
+    "PAIN GAMING|D3": "d3",
+    "PAIN GAMING|RiccK": "ricck",
+    "PAIN GAMING|déco": "deco",
+    "PAIN GAMING|KAYKE": "kayke",
+    "PAIN GAMING|Antunes22": "antunes22",
+    "PAIN GAMING|Avenger": "avenger",
+    "INTZ|VAZILY": "vazily",
+    "INTZ|Lukaskn": "lukaskn",
+    "INTZ|ITALO.$": "italo",
+    "INTZ|Moreira": "moreira",
+    "INTZ|Guerra": "guerra",
+    "INTZ|Batman": "staff-history-batman",
+    "TEAM ONE|Bruno 7": "bruno7",
+    "TEAM ONE|VN10": "vn10",
+    "TEAM ONE|VTRx": "vtrx",
+    "TEAM ONE|Drzzy": "drzzy",
+    "TEAM ONE|Azay": "azay",
+    "TEAM ONE|GENERALtv": "staff-history-generaltv",
+    "NEWX GAMING|NEPHIRO": "nephiro",
+    "NEWX GAMING|GUSTA": "gusta",
+    "NEWX GAMING|KROATA": "staff-history-kroata",
+    "AMAZON CRIPZ|PROZIN": "prozin",
+    "AMAZON CRIPZ|MASTER51": "master77",
+    "AMAZON CRIPZ|Salles": "salles",
+    "CK ELITE|GUIGAsx": "guiga",
+    "CK ELITE|killedX": "kiled",
+    "LOS|BIRI": "biri",
+    "LOS|MAMUTEZL": "mamutezl",
+    "LOS|RafaX": "rafax",
+    "LOS|duzzX": "duzzx",
+    "W7M ESPORTS|DORITO": "dorito",
+    "W7M ESPORTS|STRONG": "strong",
+    "VINCIT GAMING|Guuh": "guuh",
+    "VINCIT GAMING|BROCO": "broco",
+    "ALT GAMERS MANAGEMENT|ÂNGELO": "angelo7",
+    "ALT GAMERS MANAGEMENT|LUIGNET": "luignet",
+    "ALT GAMERS MANAGEMENT|DZNKILL": "dznkill"
+   }
+  },
+  {
+   "file": "5.wiki",
+   "id": "lbff-serie-b-5",
+   "name": "LBFF Série B 5",
+   "edition": "LBFF 5",
+   "disqualifiedTeams": [
+    "BAZE"
+   ],
+   "stages": [
+    {
+     "header": "Phase One - Group A",
+     "id": "phase1-a",
+     "title": "Fase 1 · Grupo A",
+     "unit": "day",
+     "drops": 6
+    },
+    {
+     "header": "Phase One - Group B",
+     "id": "phase1-b",
+     "title": "Fase 1 · Grupo B",
+     "unit": "day",
+     "drops": 6
+    },
+    {
+     "header": "Phase One - Group C",
+     "id": "phase1-c",
+     "title": "Fase 1 · Grupo C",
+     "unit": "day",
+     "drops": 6
+    },
+    {
+     "header": "Phase Two",
+     "id": "phase2",
+     "title": "Fase 2",
+     "unit": "day",
+     "drops": 12,
+     "carries": "phase1"
+    },
+    {
+     "header": "Overall Standings",
+     "id": "final",
+     "title": "Final",
+     "drops": 9,
+     "headstart": [
+      "civis",
+      "amazon cripz",
+      "newx",
+      "w7m gaming",
+      "imortal force",
+      "bd",
+      "hazmat gaming",
+      "alt gamers management",
+      "team sintonia",
+      "equipe x"
+     ]
+    }
+   ],
+   "slotRules": [
+    "phase1-a: 1-6 ; up ; Fase 2",
+    "phase1-a: 7-8 ; stay ; Segue na Série B",
+    "phase1-a: 9-12 ; down ; Rebaixado à Série C",
+    "phase1-b: 1-6 ; up ; Fase 2",
+    "phase1-b: 7-8 ; stay ; Segue na Série B",
+    "phase1-b: 9-12 ; down ; Rebaixado à Série C",
+    "phase1-c: 1-6 ; up ; Fase 2",
+    "phase1-c: 7-8 ; stay ; Segue na Série B",
+    "phase1-c: 9-12 ; down ; Rebaixado à Série C",
+    "phase2: 1-12 ; up ; Final",
+    "phase2: 13-18 ; stay ; Segue na Série B",
+    "final: 1-2 ; seedup ; Série A da LBFF 6",
+    "final: 3-10 ; up ; Acesso à LBFF 6",
+    "final: 11-12 ; stay ; Segue na Série B"
+   ],
+   "format": "Segunda divisão da LBFF 5: 36 equipes, disputa online de 10 de junho a 25 de julho de 2021.\nFase 1 (10, 17 e 24 de junho): três grupos de 12 equipes, com 2 quedas por dia. As 6 melhores de cada grupo avançaram e as 4 últimas caíram para a Série C.\nFase 2 (1 a 15 de julho): 18 equipes, com 4 quedas por dia para cada uma. Os pontos da Fase 1 foram mantidos, e as 12 melhores foram à final.\nFinal: 12 equipes e 9 quedas, com pontos iniciais para as 10 melhores da Fase 2.\nAs 2 melhores subiram para a Série A da LBFF 6. Do 3º ao 10º lugar, disputaram o Acesso à LBFF 6, em 31 de julho.",
+   "notes": [
+    "Nas Fases 1 e 2 a fonte informa só o total de pontos de cada dia.",
+    "Da final, a fonte informa só os pontos iniciais e o total, sem pontos por queda nem abates.",
+    "A Baze foi desclassificada.",
+    "A fonte não informa o MVP."
+   ],
+   "awards": [],
+   "teams": {},
+   "teamProfiles": [
+    "LIBERTY",
+    "STARS HORIZON",
+    "FLAMENGO ESPORTS",
+    "RED CANIDS",
+    "BLACK DRAGONS",
+    "NEWX GAMING",
+    "AMAZON CRIPZ",
+    "W7M ESPORTS"
+   ],
+   "people": {
+    "VERUM E-SPORTS|LUFFYXX": "luffyxx",
+    "TEAM SINTONIA|yDavi": "ydavi",
+    "TEAM SINTONIA|GUIFOX": "guifox",
+    "TEAM SINTONIA|Marreta98": "marreta",
+    "BOUNCE|Japaxl": "japaxl",
+    "LIBERTY|Antunes22": "antunes22",
+    "FLAMENGO ESPORTS|TKSHY13": "tkshy13",
+    "FLAMENGO ESPORTS|LEE": "lee",
+    "FLAMENGO ESPORTS|Dexter": "dexter",
+    "FLAMENGO ESPORTS|Morato": "morato",
+    "FLAMENGO ESPORTS|Alemão": "alemao",
+    "FLAMENGO ESPORTS|Madanza": "madanza",
+    "FLAMENGO ESPORTS|KaueLOK": "kauelok",
+    "RED CANIDS|MMHATX": "mmhatx",
+    "RED CANIDS|MAYKY01": "mayky01",
+    "RED CANIDS|MISTICO": "mistico",
+    "RED CANIDS|Alok10": "alok10",
+    "BLACK DRAGONS|Nappon": "nappon",
+    "BLACK DRAGONS|BROCO": "broco",
+    "BLACK DRAGONS|Bob7": "bob7",
+    "BLACK DRAGONS|VINNIXL": "vinnixl",
+    "NEWX GAMING|GUSTA": "gusta",
+    "NEWX GAMING|KROATA": "staff-history-kroata",
+    "AMAZON CRIPZ|Salles": "salles",
+    "AMAZON CRIPZ|DIDI_75": "didi-75",
+    "AMAZON CRIPZ|Master": "master77",
+    "AMAZON CRIPZ|PROZIN": "prozin",
+    "AMAZON CRIPZ|Apache": "staff-history-apache",
+    "VOLTZ GAMING|GUIGA": "guiga",
+    "VOLTZ GAMING|KILEDy": "kiled",
+    "W7M ESPORTS|Cauã": "caua-9",
+    "W7M ESPORTS|STRONG": "strong",
+    "W7M ESPORTS|DORITO": "dorito",
+    "W7M ESPORTS|RIGBY": "rigby245",
+    "W7M ESPORTS|S1NK": "staff-history-s1nk",
+    "VINCIT GAMING|Aun": "aun",
+    "ALT GAMERS MANAGEMENT|GUAXA": "guaxa",
+    "ALT GAMERS MANAGEMENT|HENDER": "hender",
+    "ALT GAMERS MANAGEMENT|Lenno": "lenno",
+    "EQUIPE X|Angelo7": "angelo7",
+    "EQUIPE X|DZNKILL": "dznkill",
+    "EQUIPE X|Brenin7": "brenin7",
+    "BAZE|MAXSWELL": "maxswell",
+    "MEDELLÍN|ZIKKA": "zikka",
+    "MEDELLÍN|01pires": "01pires",
+    "VIBE TEAM GG|Argonot": "argonot"
+   }
+  },
+  {
+   "file": "acesso-6.wiki",
+   "id": "lbff-acesso-6",
+   "name": "Acesso à LBFF 6",
+   "edition": "Acesso LBFF 6",
+   "qualifier": true,
+   "slotRules": [
+    "final: 1-4 ; up ; Série A da LBFF 6",
+    "final: 5-12 ; stay ; Série B da LBFF 6"
+   ],
+   "format": "Disputa de vagas na Série A da LBFF 6, online, em 31 de julho de 2021.\nParticiparam 12 equipes: 8 da Série B da LBFF 5 (do 3º ao 10º lugar) e 4 da Série A da LBFF 5.\nForam 9 quedas. As 4 melhores ficaram com a vaga na Série A, e as outras 8 foram para a Série B.",
+   "notes": [
+    "A Imortal Force perdeu os pontos das três primeiras quedas (16, 5 e 2) por punição da organização.",
+    "A fonte informa só os pontos de cada queda. Não há abates por equipe nem por jogador."
+   ],
+   "awards": [],
+   "teams": {},
+   "teamProfiles": [
+    "INTZ",
+    "SANTOS REAL",
+    "TEAM LIQUID",
+    "PAIN GAMING",
+    "AMAZON CRIPZ",
+    "NEWX GAMING"
+   ],
+   "people": {
+    "INTZ|Aranha": "aranha",
+    "INTZ|Lukaskn": "lukaskn",
+    "INTZ|ITALO.$": "italo",
+    "INTZ|Guerra": "guerra",
+    "INTZ|Ruivo": "ruivo",
+    "INTZ|VAZILY": "vazily",
+    "SANTOS REAL|FON": "fon",
+    "SANTOS REAL|RUSH": "rush",
+    "SANTOS REAL|Duduffx": "duduffx",
+    "SANTOS REAL|LuckyGOD": "luckygod",
+    "SANTOS REAL|AUTOBOOT": "autoboot",
+    "SANTOS REAL|VM7": "vm7",
+    "SANTOS REAL|Profeta": "staff-history-profeta",
+    "TEAM LIQUID|LUUUKING": "luuuking",
+    "TEAM LIQUID|Boss": "boss",
+    "TEAM LIQUID|LukasTD": "lukastd",
+    "TEAM LIQUID|mvR": "mvr",
+    "TEAM LIQUID|PEU": "peu",
+    "TEAM LIQUID|PEDRO.RS": "pedro-rs",
+    "TEAM LIQUID|Souto": "staff-history-souto",
+    "PAIN GAMING|BLACK00": "black00",
+    "PAIN GAMING|stiqzL": "stiqzl",
+    "PAIN GAMING|KAYKE": "kayke",
+    "PAIN GAMING|RiccK": "ricck",
+    "PAIN GAMING|LEAL7": "leal7",
+    "PAIN GAMING|Metal": "staff-history-metal",
+    "TEAM SINTONIA|yDavi": "ydavi",
+    "TEAM SINTONIA|GUIFOX": "guifox",
+    "TEAM SINTONIA|Marreta98": "marreta",
+    "AMAZON CRIPZ|Salles": "salles",
+    "AMAZON CRIPZ|DIDI_75": "didi-75",
+    "AMAZON CRIPZ|Master": "master77",
+    "AMAZON CRIPZ|PROZIN": "prozin",
+    "AMAZON CRIPZ|Apache": "staff-history-apache",
+    "VOLTZ GAMING|GUIGAsx": "guiga",
+    "NEWX GAMING|GUSTA": "gusta",
+    "NEWX GAMING|KROATA": "staff-history-kroata",
+    "EQUIPE X|Angelo7": "angelo7",
+    "EQUIPE X|DZNKILL": "dznkill",
+    "EQUIPE X|Brenin7": "brenin7"
+   }
+  },
+  {
+   "file": "6.wiki",
+   "id": "lbff-serie-b-6",
+   "name": "LBFF Série B 6",
+   "edition": "LBFF 6",
+   "disqualifiedTeams": [
+    "MDL ESPORTS"
+   ],
+   "stages": [
+    {
+     "header": "Group Stage Standings",
+     "id": "phase1",
+     "title": "Fase de grupos",
+     "rounds": "days",
+     "daysPerTeam": 5,
+     "drops": 30,
+     "disqualified": [
+      "MDL ESPORTS"
+     ]
+    },
+    {
+     "header": "Semi-Finals",
+     "id": "phase2",
+     "title": "Semifinal",
+     "unit": "day",
+     "drops": 36,
+     "daysPerTeam": 6
+    },
+    {
+     "header": "Grand Finals",
+     "id": "final",
+     "title": "Final",
+     "unit": "drop"
+    }
+   ],
+   "slotRules": [
+    "phase1: 1-18 ; up ; Semifinal",
+    "phase1: 19-24 ; stay ; Segue na Série B",
+    "phase2: 1-12 ; up ; Final",
+    "phase2: 13-18 ; stay ; Segue na Série B",
+    "final: 1-2 ; seedup ; Série A da LBFF 7",
+    "final: 3-10 ; up ; Acesso à LBFF 7",
+    "final: 11-12 ; stay ; Segue na Série B"
+   ],
+   "format": "Segunda divisão da LBFF 6: 36 equipes, disputa online de 31 de agosto a 23 de outubro de 2021.\nFase de grupos (31 de agosto a 30 de setembro): seis grupos de 6 equipes. Cada equipe jogou 5 dias, com 30 quedas no total, e as 18 melhores avançaram.\nSemifinal (5 a 21 de outubro): três grupos de 6 equipes. Cada equipe jogou 6 dias, com 36 quedas no total, e as 12 melhores foram à final.\nFinal (23 de outubro): 12 equipes e 9 quedas, com pontos iniciais para as 10 melhores da semifinal.\nAs 2 melhores subiram para a Série A da LBFF 7. Do 3º ao 10º lugar, disputaram o Acesso à LBFF 7, em 6 de novembro.\nA campeã recebeu R$ 40.000.",
+   "notes": [
+    "Na fase de grupos e na semifinal a fonte informa só o total de pontos de cada dia.",
+    "A MDL eSports foi desclassificada durante a fase de grupos.",
+    "A fonte informa abates por equipe na final, mas não o ranking de abates dos jogadores."
+   ],
+   "awards": [
+    {
+     "award": "MVP (mais abates)",
+     "player": "HENDER",
+     "team": "VASCO ESPORTS"
+    }
+   ],
+   "teams": {},
+   "teamProfiles": [
+    "INCO GAMING",
+    "CRUZEIRO ESPORTS",
+    "FLAMENGO ESPORTS",
+    "LIBERTY",
+    "GOD E-SPORTS",
+    "TEAM ONE",
+    "TEAM LIQUID",
+    "INTZ",
+    "NEWX GAMING",
+    "PAIN GAMING",
+    "ANTISOCIAL TEAM",
+    "TROPICAOS",
+    "VASCO ESPORTS"
+   ],
+   "people": {
+    "CIVIL E-SPORTS|Araujo13": "araujo13",
+    "CIVIL E-SPORTS|Addy7": "addy7",
+    "CIVIL E-SPORTS|Menor10": "menor10",
+    "NOPING VPN|LUUUKING": "luuuking",
+    "NOPING VPN|haaxszz": "haaxszz",
+    "NOPING VPN|NandoX": "naandox",
+    "NOPING VPN|Lipaulo": "lipaulo",
+    "MENINOS DA VILA|Duduffx": "duduffx",
+    "MENINOS DA VILA|LuckyGOD": "luckygod",
+    "MENINOS DA VILA|HONEY": "honeyzl",
+    "MENINOS DA VILA|Nicolas9": "nicolas9",
+    "FLAMENGO ESPORTS|Alemão": "alemao",
+    "FLAMENGO ESPORTS|KaueLOK": "kauelok",
+    "FLAMENGO ESPORTS|Morato": "morato",
+    "FLAMENGO ESPORTS|LEE": "lee",
+    "FLAMENGO ESPORTS|DEXTER": "dexter",
+    "FLAMENGO ESPORTS|MADANZA": "madanza",
+    "FLAMENGO ESPORTS|TKSHY13": "tkshy13",
+    "LIBERTY|Drzzy": "drzzy",
+    "LIBERTY|Azay": "azay",
+    "LIBERTY|KBÇÃO": "kbcao",
+    "LIBERTY|YDAVI": "ydavi",
+    "LIBERTY|HYPE": "hype",
+    "GOD E-SPORTS|JuninXL": "juninxl",
+    "GOD E-SPORTS|Marreta": "marreta",
+    "GOD E-SPORTS|MIGUELx": "miguel",
+    "GOD E-SPORTS|Mike": "mike",
+    "GOD E-SPORTS|PATO": "pato",
+    "GOD E-SPORTS|Ninja": "ninja",
+    "TEAM ONE|VTRX": "vtrx",
+    "TEAM LIQUID|PEDRO.RS": "pedro-rs",
+    "TEAM LIQUID|Boss": "boss",
+    "TEAM LIQUID|TRIPLOx": "triplox",
+    "TEAM LIQUID|Souto": "staff-history-souto",
+    "INTZ|Aranha": "aranha",
+    "INTZ|LukasTD": "lukastd",
+    "INTZ|Geerty": "geerty",
+    "INTZ|ITALO.$": "italo",
+    "INTZ|Ruivo": "ruivo",
+    "NEWX GAMING|Porcão": "porcao",
+    "NEWX GAMING|Maroto": "maroto",
+    "NEWX GAMING|Guerra": "guerra",
+    "TROPA DO BRUXO E-SPORTS|XGUAXA7": "guaxa",
+    "TROPA DO BRUXO E-SPORTS|BUENO": "bueno",
+    "TROPA DO BRUXO E-SPORTS|DANXL7": "danxl7",
+    "PAIN GAMING|ROCKsx": "rocks",
+    "PAIN GAMING|LEAL7": "leal7",
+    "PAIN GAMING|Zetsu9": "zetsu9",
+    "PAIN GAMING|GUIFOX": "guifox",
+    "PAIN GAMING|Metal": "staff-history-metal",
+    "SEVEN TV|Vitin9": "vitin9",
+    "SEVEN TV|Allan": "staff-history-allan",
+    "K9|LOIROrj": "loirorj",
+    "TEAM FEON|IGZINN": "igzinn",
+    "TEAM FEON|ISOPOR21": "isopor21",
+    "TROPICAOS|Japaxl": "japaxl",
+    "TROPICAOS|VN10": "vn10",
+    "VASCO ESPORTS|CHUCKY": "chucky",
+    "VASCO ESPORTS|EASY": "easy",
+    "VASCO ESPORTS|LENNO": "lenno",
+    "VASCO ESPORTS|HENDER": "hender"
+   }
+  },
+  {
+   "file": "acesso-7.wiki",
+   "id": "lbff-acesso-7",
+   "name": "Acesso à LBFF 7",
+   "edition": "Acesso LBFF 7",
+   "qualifier": true,
+   "slotRules": [
+    "final: 1-4 ; up ; Série A da LBFF 7",
+    "final: 5-12 ; stay ; Série B da LBFF 7"
+   ],
+   "format": "Disputa de vagas na Série A da LBFF 7, online, em 6 de novembro de 2021.\nParticiparam 12 equipes: 8 da Série B da LBFF 6 (do 3º ao 10º lugar) e 4 da Série A da LBFF 6.\nForam 9 quedas. As 4 melhores ficaram com a vaga na Série A, e as outras 8 foram para a Série B.",
+   "notes": [
+    "A fonte informa só o total de pontos de cada equipe, sem os pontos por queda nem os abates."
+   ],
+   "awards": [],
+   "teams": {},
+   "teamProfiles": [
+    "AMAZON CRIPZ",
+    "BONDE",
+    "REAL E-SPORTS",
+    "TSM",
+    "LIBERTY",
+    "GOD E-SPORTS",
+    "PAIN GAMING"
+   ],
+   "people": {
+    "AMAZON CRIPZ|DIDI_75": "didi-75",
+    "AMAZON CRIPZ|Master": "master77",
+    "AMAZON CRIPZ|Vinhal": "vinhal",
+    "AMAZON CRIPZ|SallesAM": "salles",
+    "BONDE|LEVELUP": "levelup",
+    "BONDE|Cauã": "caua-9",
+    "BONDE|RIGBY": "rigby245",
+    "BONDE|STRONG": "strong",
+    "BONDE|DORITO": "dorito",
+    "BONDE|VICTOR7": "victor7",
+    "BONDE|one9": "one9",
+    "BONDE|KYM": "staff-history-kym",
+    "REAL E-SPORTS|FON": "fon",
+    "REAL E-SPORTS|PH": "ph",
+    "REAL E-SPORTS|AUTOBOOT": "autoboot",
+    "REAL E-SPORTS|VM7": "vm7",
+    "REAL E-SPORTS|Profeta": "staff-history-profeta",
+    "TSM|Nappon": "nappon",
+    "TSM|BROCO": "broco",
+    "TSM|BOB7": "bob7",
+    "TSM|RUSH": "rush",
+    "TSM|VINNIXL": "vinnixl",
+    "TSM|Elias": "staff-history-elias",
+    "SEVEN TV|Vitin9": "vitin9",
+    "SEVEN TV|Allan": "staff-history-allan",
+    "NOPING VPN|LUUUKING": "luuuking",
+    "NOPING VPN|haaxszz": "haaxszz",
+    "NOPING VPN|NandoX": "naandox",
+    "NOPING VPN|Lipaulo": "lipaulo",
+    "LIBERTY|Drzzy": "drzzy",
+    "LIBERTY|Azay": "azay",
+    "LIBERTY|KBÇÃO": "kbcao",
+    "LIBERTY|YDAVI": "ydavi",
+    "LIBERTY|HYPE": "hype",
+    "TROPA DO BRUXO E-SPORTS|XGUAXA7": "guaxa",
+    "TROPA DO BRUXO E-SPORTS|BUENO": "bueno",
+    "TROPA DO BRUXO E-SPORTS|DANXL7": "danxl7",
+    "TEAM FEON|IGZINN": "igzinn",
+    "TEAM FEON|ISOPOR21": "isopor21",
+    "GOD E-SPORTS|JuninXL": "juninxl",
+    "GOD E-SPORTS|Marreta": "marreta",
+    "GOD E-SPORTS|MIGUELx": "miguel",
+    "GOD E-SPORTS|Mike": "mike",
+    "GOD E-SPORTS|PATO": "pato",
+    "GOD E-SPORTS|Ninja": "ninja",
+    "PAIN GAMING|ROCKsx": "rocks",
+    "PAIN GAMING|LEAL7": "leal7",
+    "PAIN GAMING|Zetsu9": "zetsu9",
+    "PAIN GAMING|GUIFOX": "guifox",
+    "PAIN GAMING|Metal": "staff-history-metal"
+   }
+  },
+  {
+   "file": "7.wiki",
+   "id": "lbff-serie-b-7",
+   "name": "LBFF Série B 7",
+   "edition": "LBFF 7",
+   "stages": [
+    {
+     "header": "Group Stage Standings",
+     "id": "phase1",
+     "title": "Fase de grupos",
+     "rounds": [
+      "Colocação",
+      "Abates"
+     ],
+     "drops": 30
+    },
+    {
+     "header": "Semi-Finals Standings",
+     "id": "phase2",
+     "title": "Semifinal",
+     "rounds": [
+      "Colocação",
+      "Abates"
+     ],
+     "drops": 36
+    },
+    {
+     "header": "Finals Standings",
+     "id": "final",
+     "title": "Final",
+     "rounds": [
+      "Colocação",
+      "Abates"
+     ]
+    }
+   ],
+   "slotRules": [
+    "phase1: 1-18 ; up ; Semifinal",
+    "phase1: 19-24 ; stay ; Segue na Série B",
+    "phase1: 25-36 ; down ; Fora da próxima Série B",
+    "phase2: 1-12 ; up ; Final",
+    "phase2: 13-18 ; stay ; Segue na Série B",
+    "final: 1 ; seedup ; Série A da LBFF 8",
+    "final: 2-9 ; up ; Acesso à LBFF 8",
+    "final: 10-12 ; stay ; Segue na Série B"
+   ],
+   "format": "Segunda divisão da LBFF 7: 36 equipes, disputa online de 8 de fevereiro a 9 de abril de 2022.\nFase de grupos (8 de fevereiro a 10 de março): seis grupos de 6 equipes, com 30 quedas para cada equipe. As 18 melhores avançaram.\nSemifinal (15 a 31 de março): três grupos de 6 equipes, com 36 quedas para cada equipe. As 12 melhores foram à final.\nFinal (9 de abril): 12 equipes.\nNesta edição só a campeã subiu direto para a Série A da LBFF 8. Do 2º ao 9º lugar, disputaram o Acesso à LBFF 8, em 23 de abril.",
+   "notes": [
+    "A fonte informa só os pontos somados de colocação e de abates em cada fase, sem os dias nem as quedas.",
+    "A fonte não informa o MVP."
+   ],
+   "awards": [],
+   "teams": {},
+   "teamProfiles": [
+    "TROPICAOS",
+    "TEAM ONE",
+    "FLQ E-SPORTS",
+    "MIBR",
+    "INTZ",
+    "FURIA ESPORTS",
+    "XISDE",
+    "AMAZON CRIPZ",
+    "BONDE",
+    "TSM",
+    "PAIN GAMING",
+    "RISE GAMING",
+    "STARS HORIZON"
+   ],
+   "people": {
+    "DT GAMERS|DuzzX": "duzzx",
+    "TROPICAOS|LEE": "lee",
+    "TROPICAOS|VN10": "vn10",
+    "TROPICAOS|Goabe7": "goabe7",
+    "TROPICAOS|TheusL": "theusl",
+    "TROPICAOS|Dilons": "staff-history-dilons",
+    "TEAM ONE|VTRX": "vtrx",
+    "FLQ E-SPORTS|NandoX": "naandox",
+    "FLQ E-SPORTS|Danxl": "danxl7",
+    "NÃO TROCA|VgzinnN": "vgzinnn",
+    "NÃO TROCA|VnzinnN": "vnzinnn",
+    "NÃO TROCA|VitinnN": "vitinnn",
+    "MIBR|CAUÃ": "caua-9",
+    "MIBR|Zetsu9": "zetsu9",
+    "MIBR|STRONG": "strong",
+    "MIBR|CORREIA": "staff-history-correia",
+    "CIVIL E-SPORTS|Araujo13": "araujo13",
+    "CIVIL E-SPORTS|Mitomvp": "mitomvp10",
+    "INTZ|haaxszz": "haaxszz",
+    "ORN E-SPORTS|Pollux7": "pollux7",
+    "BOTAFOGO ESPORTS|LUCCA9": "lucca9",
+    "IMORTAL FORCE|lipaulo": "lipaulo",
+    "IMORTAL FORCE|Glauco7": "glauco7",
+    "FURIA ESPORTS|BIELGOD": "bielgod",
+    "FURIA ESPORTS|RATIN": "ratiin",
+    "FURIA ESPORTS|DORITO9": "dorito",
+    "FURIA ESPORTS|GUSTA": "gusta",
+    "FURIA ESPORTS|Batman": "staff-history-batman",
+    "XISDE|ÂNGELO7": "angelo7",
+    "XISDE|LUIGNET": "luignet",
+    "XISDE|LIPPE": "lippe",
+    "RAMPAGE|GUIMONS": "guimons",
+    "SEVEN TV|V1TIN9": "vitin9",
+    "SEVEN TV|Addy7": "addy7",
+    "SEVEN TV|Drey22": "drey22",
+    "SEVEN TV|Allan": "staff-history-allan",
+    "SEVEN TV|Pereira": "pereira",
+    "AMAZON CRIPZ|Vinhaal": "vinhal",
+    "AMAZON CRIPZ|Vodka": "vodka",
+    "BONDE|LEAL7": "leal7",
+    "BONDE|leozin": "leozin",
+    "BONDE|YAN7": "yan7",
+    "BONDE|S1NK": "staff-history-s1nk",
+    "K9|AUTOBOOT": "autoboot",
+    "TSM|BROCO": "broco",
+    "TSM|BOB7": "bob7",
+    "TSM|FEDERAL7": "federal7",
+    "TSM|ISOPOR21": "isopor21",
+    "TSM|RAONE7": "raone7",
+    "TSM|LIPÃOx": "staff-s2-lipao",
+    "PAIN GAMING|ROCKSx": "rocks",
+    "PAIN GAMING|Azay": "azay",
+    "PAIN GAMING|VICTOR7": "victor7",
+    "PAIN GAMING|KaueLOK": "kauelok",
+    "PAIN GAMING|GUIFOX": "guifox",
+    "PAIN GAMING|Metal": "staff-history-metal",
+    "RISE GAMING|Profeta": "staff-history-profeta",
+    "STARS HORIZON|Oice77": "ice77",
+    "STARS HORIZON|Proxx7": "proxx7",
+    "STARS HORIZON|Nappon": "nappon",
+    "TRY E-SPORTS|Reei": "reei",
+    "TRY E-SPORTS|IGZINN": "igzinn",
+    "TRY E-SPORTS|MINUZZI": "minuzzi"
+   }
+  },
+  {
+   "file": "acesso-8.wiki",
+   "id": "lbff-acesso-8",
+   "name": "Acesso à LBFF 8",
+   "edition": "Acesso LBFF 8",
+   "qualifier": true,
+   "slotRules": [
+    "final: 1-4 ; up ; Série A da LBFF 8",
+    "final: 5-12 ; stay ; Série B da LBFF 8"
+   ],
+   "format": "Disputa de vagas na Série A da LBFF 8, online, em 23 de abril de 2022.\nParticiparam 12 equipes: 8 da Série B da LBFF 7 (do 2º ao 9º lugar) e 4 da Série A da LBFF 7 (do 14º ao 17º lugar).\nAs 4 melhores ficaram com a vaga na Série A, e as outras 8 foram para a Série B.",
+   "notes": [
+    "A fonte informa só o total de pontos de cada equipe, sem os pontos por queda nem os abates."
+   ],
+   "awards": [],
+   "teams": {},
+   "teamProfiles": [
+    "NITROXX ESPORTS",
+    "00 NATION",
+    "REAL E-SPORTS",
+    "NETSHOES MINERS",
+    "TSM",
+    "STARS HORIZON",
+    "TROPICAOS",
+    "FLQ E-SPORTS",
+    "XISDE",
+    "AMAZON CRIPZ"
+   ],
+   "people": {
+    "NITROXX ESPORTS|ROMEUXX": "romeuxx",
+    "NITROXX ESPORTS|HEAD": "head",
+    "NITROXX ESPORTS|PROZIN": "prozin",
+    "NITROXX ESPORTS|João7": "joao7",
+    "NITROXX ESPORTS|Salles": "salles",
+    "NITROXX ESPORTS|Qualy": "qualy",
+    "NITROXX ESPORTS|Nite7": "staff-history-nite7",
+    "00 NATION|one9": "one9",
+    "00 NATION|Nicolas9": "nicolas9",
+    "00 NATION|Duduffx": "duduffx",
+    "00 NATION|erickmvp": "pitbull",
+    "00 NATION|HONEY": "honeyzl",
+    "00 NATION|LuckyGOD": "luckygod",
+    "00 NATION|Zaraki": "staff-history-zaraki",
+    "REAL E-SPORTS|VM7": "vm7",
+    "REAL E-SPORTS|JAPAXL": "japaxl",
+    "REAL E-SPORTS|TRIPLOx": "triplox",
+    "REAL E-SPORTS|Antunes22": "antunes22",
+    "REAL E-SPORTS|Blake": "staff-history-blake",
+    "NETSHOES MINERS|BROILO": "broilo",
+    "NETSHOES MINERS|OTREMBB": "otrembb",
+    "NETSHOES MINERS|Field": "field",
+    "NETSHOES MINERS|PEU": "peu",
+    "NETSHOES MINERS|RiccK": "ricck",
+    "NETSHOES MINERS|DogBlack": "staff-history-dogblack",
+    "CIVIL E-SPORTS|Araujo13": "araujo13",
+    "CIVIL E-SPORTS|MITOmvp": "mitomvp10",
+    "TSM|BROCO": "broco",
+    "TSM|BOB7": "bob7",
+    "TSM|FEDERAL7": "federal7",
+    "TSM|ISOPOR21": "isopor21",
+    "TSM|RAONE7": "raone7",
+    "TSM|LIPÃOx": "staff-s2-lipao",
+    "SEVEN TV|V1TIN9": "vitin9",
+    "SEVEN TV|Addy7": "addy7",
+    "SEVEN TV|Drey22": "drey22",
+    "SEVEN TV|Allan": "staff-history-allan",
+    "SEVEN TV|Pereira": "pereira",
+    "STARS HORIZON|Proxx7": "proxx7",
+    "STARS HORIZON|Nappon": "nappon",
+    "TROPICAOS|LEE": "lee",
+    "TROPICAOS|VN10": "vn10",
+    "TROPICAOS|Goabe7": "goabe7",
+    "TROPICAOS|TheusL": "theusl",
+    "TROPICAOS|Dilons": "staff-history-dilons",
+    "FLQ E-SPORTS|Nandox": "naandox",
+    "FLQ E-SPORTS|Danxl": "danxl7",
+    "XISDE|ÂNGELO7": "angelo7",
+    "XISDE|LUIGNET": "luignet",
+    "XISDE|LIPPE": "lippe",
+    "AMAZON CRIPZ|Vinhaal": "vinhal",
+    "AMAZON CRIPZ|Vodka": "vodka"
+   }
+  },
+  {
+   "file": "8.wiki",
+   "id": "lbff-serie-b-8",
+   "name": "LBFF Série B 8",
+   "edition": "LBFF 8",
+   "stages": [
+    {
+     "header": "Group Stage",
+     "id": "phase1",
+     "title": "Fase de grupos",
+     "rounds": [
+      "Colocação",
+      "Abates"
+     ],
+     "drops": 20
+    },
+    {
+     "header": "Semifinals",
+     "id": "phase2",
+     "title": "Semifinal",
+     "rounds": [
+      "Colocação",
+      "Abates"
+     ],
+     "drops": 24
+    },
+    {
+     "header": "Finals",
+     "id": "final",
+     "title": "Final",
+     "rounds": [
+      "Colocação",
+      "Abates"
+     ],
+     "drops": 8,
+     "headstartInPlacement": true,
+     "headstart": [
+      "flq esports",
+      "xisde",
+      "invictus e-sports",
+      "mibr",
+      "flamengo mdl",
+      "verum e-sports",
+      "e1 sports",
+      "fanit gaming",
+      "tribally e-sports",
+      "amazon cripz"
+     ]
+    }
+   ],
+   "slotRules": [
+    "phase1: 1-18 ; up ; Semifinal",
+    "phase2: 1-12 ; up ; Final"
+   ],
+   "format": "Segunda divisão da LBFF 8 e última edição da Série B: 36 equipes, disputa online de 30 de agosto a 22 de outubro de 2022.\nFase de grupos (30 de agosto a 15 de setembro): seis grupos de 6 equipes, com 20 quedas para cada equipe. As 18 melhores avançaram.\nSemifinal (20 de setembro a 6 de outubro): três grupos de 6 equipes, com 24 quedas para cada equipe. As 12 melhores foram à final.\nFinal (22 de outubro): 12 equipes e 8 quedas, com pontos iniciais para as 10 melhores da semifinal.\nNão houve promoção nem Acesso nesta edição: as equipes da LBFF 2023 foram definidas por convite.",
+   "notes": [
+    "A fonte informa só os pontos somados de colocação e de abates em cada fase, sem os dias nem as quedas.",
+    "Mais abates na edição: NandoX (E1 SPORTS) 134, MTZIN (FLQ) 121, LIPPE! (INVICTUS) 110, NICOLAS9 (FLQ) 109 e ZETSU (MIBR) 90."
+   ],
+   "awards": [
+    {
+     "award": "MVP (mais abates)",
+     "player": "NandoX",
+     "team": "E1 SPORTS"
+    }
+   ],
+   "teams": {},
+   "teamProfiles": [
+    "XISDE",
+    "DUX INVICTUS",
+    "AMAZON CRIPZ",
+    "E1 SPORTS",
+    "FLQ E-SPORTS",
+    "FURIA ESPORTS",
+    "MIBR",
+    "ALFA 34",
+    "INTZ",
+    "RISE GAMING",
+    "INCO GAMING"
+   ],
+   "people": {
+    "BASE ESPORTS|DEXTER": "dexter",
+    "BASE ESPORTS|Morato": "morato",
+    "XISDE|Ângelo7": "angelo7",
+    "XISDE|LUIGNET": "luignet",
+    "XISDE|Azay": "azay",
+    "XISDE|Luckygod!": "luckygod",
+    "DUX INVICTUS|TKSHY13": "tkshy13",
+    "AMAZON CRIPZ|MASTER51": "master77",
+    "AMAZON CRIPZ|PROZIN": "prozin",
+    "E1 SPORTS|NandoX": "naandox",
+    "E1 SPORTS|POLLUX7": "pollux7",
+    "FLQ E-SPORTS|NICOLAS9": "nicolas9",
+    "FLQ E-SPORTS|Addy7": "addy7",
+    "FLQ E-SPORTS|MTZIN": "mtzin",
+    "FURIA ESPORTS|RATIIN": "ratiin",
+    "FURIA ESPORTS|Dorito99": "dorito",
+    "FURIA ESPORTS|GUSTA.xt": "gusta",
+    "EMPIRE DC|Redxz7": "redxzzz",
+    "EMPIRE DC|YATO7": "yato7",
+    "MIBR|João7": "joao7",
+    "MIBR|Cauã": "caua-9",
+    "MIBR|VODKA": "vodka",
+    "MIBR|ZETSU": "zetsu9",
+    "MIBR|CORREIA": "staff-history-correia",
+    "MIBR|LEOZIN7": "leozin",
+    "MIBR|S1NK": "staff-history-s1nk",
+    "F99 E-SPORTS|Stand7": "stand7",
+    "INTZ|yDavi": "ydavi",
+    "INTZ|KenidyZ": "kenidyz",
+    "RISE GAMING|LUCCA9": "lucca9",
+    "RISE GAMING|SPIL": "spil",
+    "RISE GAMING|KakaZk": "kakazk",
+    "TRIBALLY E-SPORTS|YAN7": "yan7",
+    "TRIBALLY E-SPORTS|Reei": "reei",
+    "TRIBALLY E-SPORTS|TRIPLOx": "triplox",
+    "TRIBALLY E-SPORTS|IGZINN": "igzinn",
+    "XLAND ESPORTS|JHZZ": "jhzz",
+    "XLAND ESPORTS|KAZUMAWP": "kazumawp",
+    "FLAMENGO MDL|Qualy": "qualy",
+    "INCO GAMING|GLAUCO7": "glauco7",
+    "INCO GAMING|VINNIXL": "vinnixl",
+    "INCO GAMING|honeyzL": "honeyzl",
+    "INTENSE GAME|LIPAULO7": "lipaulo",
+    "INTENSE GAME|RUSH": "rush",
+    "INVICTUS E-SPORTS|LIPPE!": "lippe",
+    "INVICTUS E-SPORTS|BROILO7": "broilo",
+    "INVICTUS E-SPORTS|Duduffx": "duduffx",
+    "RWM ESPORTS|gbtrem22": "gbtrem22",
+    "RWM ESPORTS|MICHEL42": "michel42",
+    "TEAM ANTI|DZNKILL": "dznkill",
+    "TREM10|KMX": "kmx",
+    "TREM10|Drey22": "drey22",
+    "VERUM E-SPORTS|CorumbaX": "corumbax"
+   }
   }
-]
+ ]
 }

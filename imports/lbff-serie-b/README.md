@@ -11,6 +11,21 @@ Código das páginas da Liquipedia Free Fire (CC BY-SA 3.0) enviado pelo adminis
 - `sources/acesso-4.wiki` é o Acesso de 07/11/2020: 8 equipes da Série B e 4 da Série A da LBFF 3, por 4 vagas na LBFF 4. Os jogadores
   de LOUD, INTZ, Fear e NewX foram ligados pelo mesmo nick e time já registrados na LBFF 3; os das outras, pelas respostas de 2020.
 
+- `sources/4.wiki` a `8.wiki` são as Séries B da LBFF 4 à 8, e `acesso-5.wiki` a `acesso-8.wiki` os Acessos, com o texto como foi enviado, menos
+  a lista de pessoas suspensas.
+- Na final da Série B da LBFF 5 o total já inclui os pontos iniciais: sem eles, seriam 45 abates por queda, contra 39 nas finais vizinhas.
+- Na final da Série B da LBFF 8 os pontos iniciais estão dentro da colocação, e o construtor separa e confere a soma com as 8 quedas.
+- Na final da Série B da LBFF 7 a fonte fala em 6 quedas, mas a soma da colocação não fecha com isso; a página não informa as quedas.
+- LBFF 7: só a campeã subiu direto. LBFF 8: não houve Acesso nem promoção (LBFF 2023 por convite), apesar do que diz a fonte. Regras do administrador.
+- `teamNames` vale para todas as edições; `teams`, só para uma. Baze (LBFF 5) e MDL (LBFF 6) foram desclassificadas; não listar suspensos por nome.
+
+## Ligações da LBFF 4 à 8 (31/12/2026)
+
+- Critério: mesmo nick no mesmo clube em edição vizinha da elite, sequência de clubes confirmada pela fonte ou nick muito próprio com datas compatíveis.
+- O Salles do site é o da Amazon Cripz. O SALLES da Line Maximus (2020) foi para a Hazmat e jogou ao mesmo tempo: é outra pessoa.
+- O Mitomvp da Civil é o MitoMVP10 (INTZ), confirmado pelo administrador.
+- Técnicos ligados ganham `role` em `archive-participations.json`; sem `role`, a pessoa foi jogadora.
+
 ## Identidades respondidas pelo administrador (30/12/2026)
 
 Confirmadas: as que estão em `people` no manifesto. Valem para esta edição; nas próximas, confira o time antes de repetir.

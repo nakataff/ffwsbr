@@ -1,0 +1,257 @@
+{{DISPLAYTITLE:Liga Brasileira de Free Fire 2022: Promotion - Stage 1}}
+{{Tabs static
+|name1=Stage 1A 2022|link1=Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A
+|name2=Stage 1B 2022|link2=Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B
+|name3=Promotion|link3=Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion
+|name4=Stage 3A 2021|link4=Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A
+|name5=Stage 3B 2021|link5=Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B
+}}
+{{Infobox league
+|liquipediatier=2|liquipediatiertype=Qualifier
+|name=Liga Brasileira de Free Fire 2022: Promotion - Stage 1
+|shortname=LBFF 2022 Stage 1 Promotion
+|tickername=LBFF 2021 Stage 1 Promotion
+|series=LBFF Promotion
+|image=Liga Brasileira de Free Fire logo.png
+|icon=LBFF icon.png
+|organizer=Garena
+|sponsor=
+|type=
+|country=Brazil
+|format=
+|date=2021-11-06
+|web=https://www.lbfreefire.com.br/
+|bracket=
+|rulebook=https://www.ffesports.com.br/wp-content/uploads/2021/01/Regulamento-LBFF-2021-v-1.0.pdf
+|twitter=FFesportsBR
+|youtube=freefirebrasilyt
+|booyah=freefirebr
+|instagram=ffesportsbr
+|facebook=FreeFireEsportsBR
+|team_number=12
+}}
+==About==
+===Broadcast Talent===
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Commentator
+|b1=Carlos Andrade |b1flag=br
+|b2=Marcelo Ferrantini|b2flag=br
+}}
+{{BroadcasterCard
+|position=Analyst
+|b1=Luis Folha|b1name=Luis Meyet|b1flag=br
+|b2=JokerPOA|b2flag=br
+|b3=Sugames|b3name=Suellen Lima|b3flag=br
+|b4=Acelora|b4flag=br
+|b5=Carol Bombshell|b5flag=br
+}}
+{{box|end}}
+
+===Format===
+* '''Promotion Series 2022 - Stage 1''':
+**8 from [[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B]]
+**4 from [[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A|Stage 3A]]
+*** 9 matches
+*** {{bgcolortext|up|Top 4}} qualified for '''Series A'''
+*** {{bgcolortext|down|Bottom 8}} qualified for '''Series B'''
+
+===Prize Pool===
+{{prize pool start team |points=seed|noprize=true|cutafter=4}}
+{{prize pool slot team |place=1|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|Stage 1A - 2022]]|god}}
+{{prize pool slot team |place=2|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|Stage 1A - 2022]]|TROPA DO BRUXO E-SPORTS}}
+{{prize pool slot team |place=3|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|Stage 1A - 2022]]|Havan Liberty}}
+{{prize pool slot team |place=4|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|Stage 1A - 2022]]|reales}}
+{{prize pool slot team |place=5|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Stage 1B - 2022]]|mansão rei}}
+{{prize pool slot team |place=6|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Stage 1B - 2022]]|SEVEN TV}}
+{{prize pool slot team |place=7|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Stage 1B - 2022]]|acz}}
+{{prize pool slot team |place=8|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Stage 1B - 2022]]|bonde}}
+{{prize pool slot team |place=9|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Stage 1B - 2022]]|team feon}}
+{{prize pool slot team |place=10|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Stage 1B - 2022]]|NoPing VPN}}
+{{prize pool slot team |place=11|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Stage 1B - 2022]]|tsm br}}
+{{prize pool slot team |place=12|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Stage 1B - 2022]]|pain}}
+{{Prize pool end}}
+
+==Participants==
+{{TeamCardToggleButton}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=Amazon Cripz
+|p1=DIDI_75|p1flag=br
+|p2=DielN7|p2flag=br
+|p3=Master|p3flag=br
+|p4=Vinhal|p4flag=br
+|p5=SallesAM|p5flag=br
+|c=|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A|Stage 3A]]
+|players=8
+}}
+{{TeamCard
+|team=Bonde
+|p1=LEVELUP
+|p2=Cauã|p2flag=br
+|p3=RIGBY|p3flag=br
+|p4=STRONG|p4flag=br
+|p5=DORITO|p5flag=br
+|p6=R7
+|p7=VICTOR7
+|p8=one9
+|c=KYM|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A|Stage 3A]]
+|players=8
+}}
+{{TeamCard
+|team=Real e-Sports
+|p1=FON|p1flag=br
+|p2=PH|p2flag=br
+|p3=AUTOBOOT 
+|p4=VM7|p4flag=br
+|p5=TATU13|p5flag=br
+|c=Profeta|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A|Stage 3A]]
+|players=8
+}}
+{{TeamCard
+|team=TSM
+|link=TSM BR
+|p1=Nappon
+|p2=BROCO
+|p3=BOB7|p3flag=br
+|p4=RUSH|p4flag=br
+|p5=VINNIXL
+|c=Elias|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_A|Stage 3A]]
+|players=8
+}}
+{{TeamCard
+|team=SEVEN TV
+|p1=Arthur|p1flag=br
+|p2=Jow|p2flag=br
+|p3=Melo|p3flag=br
+|p4=STARK7|p4flag=br
+|p5=Vitin9|p5flag=br
+|c=Allan|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B]]
+}}
+{{TeamCard
+|team=Mansão Rei
+|p1=Araujo13|p1flag=br
+|p2=DragoonX|p2flag=br
+|p3=Ygoorzn|p3flag=br
+|p4=Souza7|p4flag=br
+|p5=Laura9|p5flag=br
+|c=VINYCRZ7|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B]]
+}}
+{{TeamCard
+|team=NoPing VPN
+|p1=LUUUKING
+|p2=JhonX|p2flag=br
+|p3=kakaX|p3flag=br
+|p4=haaxszz|p4flag=br
+|p5=NandoX|p5flag=br
+|p6=Lipaulo|p6flag=br
+|p7=|p7flag=
+|c=Izuki|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B]]
+}}
+{{TeamCard
+|team=Havan Liberty
+|p1=Drzzy|p1flag=br
+|p2=Azay|p2flag=br
+|p3=KBÇÃO
+|p4=YDAVI|p4flag=br
+|p5=HYPE|p5flag=br
+|c=ad4mzera|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B]]
+}}
+{{TeamCard
+|team=TROPA DO BRUXO E-SPORTS
+|p1=XGUAXA7|p1flag=br
+|p2=BUENO|p2flag=br
+|p3=DANXL7|p3flag=br
+|p4=XTRAP7|p4flag=br
+|p5=xMEC7|p5flag=br
+|c=BIA|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B]]
+}}
+{{TeamCard
+|team=Team Feon
+|p1=IGZINN
+|p2=ISOPOR21|p2flag=br
+|p3=Gmxx|p3flag=br
+|p4=wize|p4flag=br
+|p5=Jhone7|p5flag=br
+|p6=LEE|p6flag=br
+|c=BARRILXT|cflag=br
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B]]
+}}
+{{TeamCard
+|team=God E-Sports
+|p1=JuninXL|p1flag=br
+|p2=Marreta|p2flag=br
+|p3=MIGUELx|p3flag=br
+|p4=Mike|p4flag=br
+|p5=PATO
+|c=Ninja|cflag=br|clink=Ninja (Brazilian Coach)
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B]]
+}}
+{{TeamCard
+|team=paiN Gaming
+|p1=ROCKsx|p1flag=br
+|p2=Lipking|p2flag=br
+|p3=LEAL7
+|p4=Zetsu9|p4flag=br
+|p5=GUIFOX|p5flag=br
+|c=Metal
+|players=8
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2021/Stage_3/Series_B|Stage 3B]]
+}}
+{{TeamCard columns end}}
+
+==Results==
+{{league standings start |title=Standings |rounds=1 |points-only=true
+|details1={{MatchSummary
+	|date=November 6, 2021 - 13:00 {{Abbr/BRT}} |finished=true
+	|map=
+	|teamfirst=
+	|teamsecond=
+	|teamthird=
+	|youtube=Free Fire Brazil
+	|twitch=
+	|vod=
+	|stats=
+	}}
+|l1=
+}}
+{{league standings slot|team=god |results= P-140|bg=up}}
+{{league standings slot|team=TROPA DO BRUXO E-SPORTS |results= P-119|bg=up}}
+{{league standings slot|team=Havan Liberty |results= P-95|bg=up}}
+{{league standings slot|team=reales |results= P-94|bg=up}}
+{{league standings slot|team=mansão rei |results= P-71|bg=down}}
+{{league standings slot|team=SEVEN TV |results= P-68|bg=down}}
+{{league standings slot|team=acz |results= P-67|bg=down}}
+{{league standings slot|team=bonde |results= P-62|bg=down}}
+{{league standings slot|team=team feon |results= P-61|bg=down}}
+{{league standings slot|team=NoPing VPN |results= P-36|bg=down}}
+{{league standings slot|team=tsm br|results= P-33|bg=down}}
+{{league standings slot|team=pain |results= P-31|bg=down}}
+{{league standings end}}
+
+==Additional Content==
+===Streams===
+{{Streams
+|lang1=br |youtube1=Free Fire Brazil |stream1=https://booyah.live/studio/124616
+}}
+
+===Viewership Stats=== 
+
+==References==
+{{Reflist}}

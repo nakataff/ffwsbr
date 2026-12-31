@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const URL='/player-data/titles-local.json?v=20261231-serie-b-perfis';
+const URL='/player-data/titles-local.json?v=20261231-series-b';
 const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[Øø]/g,'o').replace(/[^a-z0-9]/gi,'').toLowerCase();
 const eventKey=v=>norm(v).replace(/^ffwsbr(?:asil)?/,'wb').replace(/^wb(\d{2})([fs]\d)$/,'wb20$1$2');
 const club=v=>{const k=norm(v);return ({fluxo:'fluxow7m',fx:'fluxow7m',fxw7m:'fluxow7m',loud:'loudsnickers',ts:'teamsolid',solid:'teamsolid',a7:'alpha7',crvg:'vascoesports',vasco:'vascoesports',nmg:'minersgg',netshoesminers:'minersgg',miners:'minersgg',lgd:'los',losgrandes:'los',keydstars:'vivokeyd',keyd:'vivokeyd',vk:'vivokeyd',b4:'b4esports',b4e:'b4esports',liquid:'teamliquid',mgs:'magicsquad',pain:'paingaming',ss:'ssesports',sccp:'corinthians',e1:'e1sports'})[k]||k};

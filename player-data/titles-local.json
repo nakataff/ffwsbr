@@ -262,6 +262,109 @@
         "azay",
         "drzzy"
       ]
+    },
+    {
+      "event": "LBFF Série B 4",
+      "date": "2021-03-28",
+      "source": "lbff-serie-b-4.json",
+      "type": "Campeão",
+      "team": "TEAM SOLID",
+      "players": [
+        "VITINxp",
+        "QUALYxv",
+        "MAROTO7",
+        "PecX",
+        "NEYZZIN"
+      ],
+      "playerIds": [
+        "vitinxp",
+        "qualy",
+        "maroto",
+        "pec",
+        "neyzzin"
+      ]
+    },
+    {
+      "event": "LBFF Série B 5",
+      "date": "2021-07-25",
+      "source": "lbff-serie-b-5.json",
+      "type": "Campeão",
+      "team": "W7M ESPORTS",
+      "players": [
+        "Cauã",
+        "STRONG",
+        "DORITO",
+        "RIGBY"
+      ],
+      "playerIds": [
+        "caua-9",
+        "strong",
+        "dorito",
+        "rigby245"
+      ]
+    },
+    {
+      "event": "LBFF Série B 6",
+      "date": "2021-10-23",
+      "source": "lbff-serie-b-6.json",
+      "type": "Campeão",
+      "team": "VASCO ESPORTS",
+      "players": [
+        "CHUCKY",
+        "EASY",
+        "LENNO",
+        "HENDER"
+      ],
+      "playerIds": [
+        "chucky",
+        "easy",
+        "lenno",
+        "hender"
+      ]
+    },
+    {
+      "event": "LBFF Série B 7",
+      "date": "2022-04-09",
+      "source": "lbff-serie-b-7.json",
+      "type": "Campeão",
+      "team": "PAIN GAMING",
+      "players": [
+        "ROCKSx",
+        "Azay",
+        "VICTOR7",
+        "KaueLOK",
+        "GUIFOX"
+      ],
+      "playerIds": [
+        "rocks",
+        "azay",
+        "victor7",
+        "kauelok",
+        "guifox"
+      ]
+    },
+    {
+      "event": "LBFF Série B 8",
+      "date": "2022-10-22",
+      "source": "lbff-serie-b-8.json",
+      "type": "Campeão",
+      "team": "MIBR",
+      "players": [
+        "João7",
+        "Cauã",
+        "VODKA",
+        "ZETSU",
+        "CORREIA",
+        "LEOZIN7"
+      ],
+      "playerIds": [
+        "joao7",
+        "caua-9",
+        "vodka",
+        "zetsu9",
+        "staff-history-correia",
+        "leozin"
+      ]
     }
   ],
   "individual": [
@@ -1593,6 +1696,45 @@
       "playerId": "caue",
       "playerAliases": [
         "CAUE"
+      ],
+      "note": ""
+    },
+    {
+      "event": "LBFF Série B 4",
+      "date": "2021-03-28",
+      "source": "lbff-serie-b-4.json",
+      "type": "MVP",
+      "team": "TEAM SOLID",
+      "player": "VITINxp",
+      "playerId": "vitinxp",
+      "playerAliases": [
+        "VITINxp"
+      ],
+      "note": ""
+    },
+    {
+      "event": "LBFF Série B 6",
+      "date": "2021-10-23",
+      "source": "lbff-serie-b-6.json",
+      "type": "MVP",
+      "team": "VASCO ESPORTS",
+      "player": "HENDER",
+      "playerId": "hender",
+      "playerAliases": [
+        "HENDER"
+      ],
+      "note": ""
+    },
+    {
+      "event": "LBFF Série B 8",
+      "date": "2022-10-22",
+      "source": "lbff-serie-b-8.json",
+      "type": "MVP",
+      "team": "E1 SPORTS",
+      "player": "NandoX",
+      "playerId": "naandox",
+      "playerAliases": [
+        "NandoX"
       ],
       "note": ""
     }

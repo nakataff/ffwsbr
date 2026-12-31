@@ -77,3 +77,20 @@ test('Acesso à LBFF 4 mostra quem subiu, sem campeão nem título',async()=>{
   const titles=JSON.parse(read('player-data/titles-local.json'));assert(![...titles.collective,...titles.individual].some(t=>/Acesso/.test(t.event)));
   const P=require('../js/perfil-competicoes.js');assert.equal(P.eventHref(data.name),'/lbff-acesso-4/');assert.equal(P.eventName(data.name),data.name);assert.equal(P.tier(data.name),'B-Tier');
 });
+test('Séries B da LBFF 4 à 8 e Acessos seguem os destinos e os totais da fonte',async()=>{
+  const P=require('../js/perfil-competicoes.js'),load=id=>JSON.parse(read('novos-torneios/'+id+'.json'));
+  const expected={'lbff-serie-b-4':['TEAM SOLID',84,36],'lbff-acesso-5':['INTZ',91,12],'lbff-serie-b-5':['W7M ESPORTS',109,36],'lbff-acesso-6':['SANTOS REAL',104,12],'lbff-serie-b-6':['VASCO ESPORTS',109,36],
+    'lbff-acesso-7':['GOD E-SPORTS',140,12],'lbff-serie-b-7':['PAIN GAMING',120,36],'lbff-acesso-8':['TSM',115,12],'lbff-serie-b-8':['MIBR',117,36]};
+  for(const [id,[team,points,count]] of Object.entries(expected)){
+    const d=load(id),row=d.final.rows[0],at=name=>row[d.final.cols.indexOf(name)];
+    assert.deepEqual([at('team'),at('total'),d.teams.items.length,d.final.rows.length],[team,points,count,12],id);
+    assert.equal(P.eventHref(d.name),'/'+id+'/');assert.equal(P.eventName(d.name),d.name);assert.equal(P.tier(d.name),'B-Tier');
+    // Quem sobe por cada edição da Série B é quem aparece no Acesso seguinte.
+    if(id.startsWith('lbff-serie-b')&&id!=='lbff-serie-b-8'){
+      const n=+id.at(-1),names=load('lbff-acesso-'+(n+1)).teams.items.map(t=>t.n),from=n===7?1:2;
+      assert.equal(d.final.rows.slice(from,from+8).filter(r=>names.includes(r[1])).length,8,id);
+    }
+  }
+  const last=load('lbff-serie-b-8');assert(!last.slotRules.some(r=>/^final/.test(r)));assert(!P.eventHref('Acesso à LBFF 9'));
+  const w=await open('lbff-serie-b-7','#final'),text=active(w).textContent;assert(text.includes('1º • Série A da LBFF 8'));assert(!active(w).querySelector('[data-tn-filtro="rodada"]'));w.close();
+});

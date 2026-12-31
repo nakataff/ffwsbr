@@ -1,0 +1,817 @@
+{{DISPLAYTITLE:Liga Brasileira de Free Fire - Series B 2022 Stage 1}}
+{{Infobox league
+|liquipediatier=3
+|name=Liga Brasileira de Free Fire - Series B 2022 Stage 1
+|shortname=2022 Stage 1
+|tickername=LBFF B 2022 Stage 1
+|series=Liga Brasileira de Free Fire Series B |abbreviation=LBFF B
+|image=Liga Brasileira de Free Fire Series B allmode.png
+|icon=Liga Brasileira de Free Fire Series B allmode.png
+|organizer=Garena
+|garena-sponsored=true
+|type=Online
+|country=Brazil
+|sdate=2022-02-08 |edate=2022-04-09
+|web=https://www.ffesportsbr.com.br/fftimes/serieb/
+|rulebook=https://www.ffesportsbr.com.br/wp-content/uploads/2022/02/Regulamento-LBFF-2022-Serie-B-Atualizado-em-02_02_2022-14_08.docx.pdf
+|bracket=https://www.ffesportsbr.com.br/agenda/agenda-serie-b/
+|twitter=FFesportsBR
+|youtube=c/ffesportsbr
+|instagram=ffesportsbr
+|facebook=ffesportsbr
+|booyah=freefirebr
+|tiktok=@ffesportbr
+|team_number=36
+|previous=Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3{{!}}2021 Stage 3
+|next=Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_2{{!}}2022 Stage 2
+}}
+
+'''LBFF Series B''' is the second division of the [[Liga Brasileira de Free Fire]] series.
+
+'''2022 Stage 1''' serves as a qualification event into [[Liga_Brasileira_de_Free_Fire/Series_A/2022/Stage_2|Series A - 2022 Stage 2]].
+
+==About==
+===Format===
+* '''Group Stage:''''' February 8th - March 10th, 2022
+** 36 teams:
+*** {{Bgcolortext|stay|11th - 24th placed teams}} from [[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+*** {{Bgcolortext|stayup|Top 12 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+*** {{Bgcolortext|down|Bottom 8 teams}} from [[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion 2022 Stage 1]]
+*** {{Bgcolortext|down|Bottom 2 teams}} from [[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_3|Series A - 2021 Stage 3]]
+** Teams are divided into 6 groups of 6.
+** 5 weeks, each with 3 matchdays:
+*** Each team play total of 30 matches; every Tuesday, Wednesday and Thursday.
+** {{Bgcolortext|up|Top 18 teams}} advance to ''Semi-Finals''.
+<div style="margin-top:12px"></div>
+* '''Semi-Finals:''''' March 15th - 31st, 2022
+** 18 teams, divided into 3 groups of 6.
+** 3 weeks, each with 3 matchdays:
+*** Each group play total of 36 matches; every Tuesday, Wednesday and Thursday.
+** {{Bgcolortext|up|Top 12 teams}} advance to ''Finals''.
+<div style="margin-top:12px"></div>
+* '''Finals:''''' April 9th, 2022
+** 12 teams.
+** 6 matches.
+<br/>
+{{Points12}}
+===Allocations===
+* {{Bgcolortext|up|'''Champion'''}} qualify to {{LeagueIconSmall/liga brasileira de free fire|}} '''[[Liga_Brasileira_de_Free_Fire/Series_A/2022/Stage_2|LBFF Series A 2022 - Stage 2]]'''
+* {{Bgcolortext|stayup|'''2nd - 9th placed teams'''}} enters '''[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Promotion|LBFF 2022 Stage 2 - Promotion Series]]'''
+* {{Bgcolortext|stay|'''11th - 24th placed teams'''}} secured spots to {{LeagueIconSmall/liga brasileira de free fire series b|}} '''[[Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_2|LBFF Series B 2022 - Stage 2]]'''
+
+==Prize Pool==
+{{TeamPrizePool|prizesummary=false|cutafter=9
+|qualifies1=Liga_Brasileira_de_Free_Fire/Series_A/2022/Stage_2 |qualifies1name=Series A
+|qualifies2=Liga_Brasileira_de_Free_Fire/2022/Stage_2/Promotion|qualifies2name=Promotion
+|qualifies3=Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_2 |qualifies3name=next season
+|{{Slot|qualified1=y|{{Opponent|pain gaming}} }}
+|{{Slot|qualified2=y|{{Opponent|civil e-sports}} }}
+|{{Slot|qualified2=y|{{Opponent|tsm br}} }}
+|{{Slot|qualified2=y|{{Opponent|seven tv}} }}
+|{{Slot|qualified2=y|{{Opponent|stars horizon}} }}
+|{{Slot|qualified2=y|{{Opponent|tropicaos}} }}
+|{{Slot|qualified2=y|{{Opponent|flq esports}} }}
+|{{Slot|qualified2=y|{{Opponent|xisde}} }}
+|{{Slot|qualified2=y|{{Opponent|amazon cripz}} }}
+|{{Slot|qualified3=y|{{Opponent|furia esports}} }}
+|{{Slot|qualified3=y|{{Opponent|ORN E-sports}} }}
+|{{Slot|qualified3=y|{{Opponent|FΛNIT Gaming}} }}
+|{{Slot|qualified3=y|{{Opponent|mibr}} }}
+|{{Slot|qualified3=y|{{Opponent|imortal force}} }}
+|{{Slot|qualified3=y|{{Opponent|team checkmat}} }}
+|{{Slot|qualified3=y|{{Opponent|dt gamers}} }}
+|{{Slot|qualified3=y|{{Opponent|strix (mobile)}} }}
+|{{Slot|qualified3=y|{{Opponent|bonde}} }}
+|{{Slot|qualified3=y|{{Opponent|t1}} }}
+|{{Slot|qualified3=y|{{Opponent|SEAL E-SPORTS}} }}
+|{{Slot|qualified3=y|{{Opponent|intz}} }}
+|{{Slot|qualified3=y|{{Opponent|Rise Gaming}} }}
+|{{Slot|qualified3=y|{{Opponent|TRY E-sports}} }}
+|{{Slot|qualified3=y|{{Opponent|Rampage (Brazilian Team)}} }}
+|{{Slot|{{Opponent|SWS Gaming}} }}
+|{{Slot|{{Opponent|zenite}} }}
+|{{Slot|{{Opponent|complexo jardim do elba}} }}
+|{{Slot|{{Opponent|Não Troca}} }}
+|{{Slot|{{Opponent|Esquadrão Golden}} }}
+|{{Slot|{{Opponent|Garotos CKS}} }}
+|{{Slot|{{Opponent|Botafogo eSports}} }}
+|{{Slot|{{Opponent|VINCIT Gaming}} }}
+|{{Slot|{{Opponent|GAME OVER}} }}
+|{{Slot|{{Opponent|Contra Resposta E-sports}} }}
+|{{Slot|{{Opponent|Manaus FC E-sports}} }}
+|{{Slot|{{Opponent|K9 (Mobile)}} }}
+}}
+
+==Participants==
+{{TeamCardToggleButton|tcht=240}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=Complexo Jardim do Elba
+|p1=Vege|p1flag=br
+|p2=Cadile|p2flag=br
+|p3=Profetax|p3flag=br
+|p4=Itachi|p4flag=br
+|p5=Diniz|p5flag=br
+|p6=Raul|p6flag=br
+|p7=Rayner|p7flag=br
+|p8=|p8flag=
+|c=Igor|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Team Checkmat
+|p1=BENIGNO7|p1flag=br
+|p2=MARLINHO|p2flag=br
+|p3=PROXY|p3flag=br
+|p4=NEGO|p4flag=br
+|p5=bzn9|p5flag=br
+|p6=DOUGZ|p6flag=br
+|c=RUBENS|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=DT Gamers
+|p1=Akashi|p1flag=br
+|p2=LACOSTEx2|p2flag=br
+|p3=HAK|p3flag=br
+|p4=DuzzX|p4flag=br
+|p5=GOHAN9|p5flag=br
+|p6=HUNTER|p6link=HUNTER (Brazilian Player)|p6flag=br
+|c=IKAS|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=TROPICAOS
+|p1=Mexico|p1flag=br
+|p2=LEE|p2flag=br
+|p3=VN10|p3flag=br
+|p4=Acassin|p4flag=br
+|p5=Goabe7|p5flag=br
+|p6=TheusL|p6flag=br
+|p7=MVZADA7|p7flag=br
+|c=Dilons|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Team One
+|p1=THZX|p1flag=br
+|p2=VTRX|p2flag=br
+|p3=BIRINO7|p3flag=br
+|p4=HETZ|p4flag=br
+|p5=GuiXn|p5flag=br
+|p6=1ALTER|p6flag=br
+|c=BUZZ|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=FLQ Esports
+|p1=NandoX|p1flag=br
+|p2=D4niel7|p2flag=br
+|p3=Last|p3flag=br
+|p4=Danxl|p4flag=br
+|p5=Gomecity|p5flag=br
+|p6=Vanzin|p6flag=br
+|p7=|p7flag=
+|p8=|p8flag=
+|c=Izuki|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Não Troca
+|p1=VgzinnN
+|p2=VnzinnN
+|p3=VitinnN
+|p4=PapaXI$$|p4flag=br
+|p5=SANT21|p5flag=br
+|c=law7|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=MIBR
+|p1=CAUÃ|p1flag=br
+|p2=Legit|p2flag=br
+|p3=Zetsu9|p3flag=br
+|p4=STRONG|p4flag=br
+|p5=CORREIA|p5flag=br
+|c=NEWSX7|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+|inotes={{NoteBig
+|n1=January 14th - [[MIBR]] announced lineup. <ref name="mibrin">{{cite web|url=https://twitter.com/mibr/status/1482063189814784000 |title=VEM COM O FRIFAS |language={{Flag|br}} Portuguese|trans_title= ||publisher=MIBR |author=|date=2022-01-14}}</ref>
+}}
+}}
+{{TeamCard
+|team=CIVIL E-SPORTS
+|p1=Papa7|p1flag=br
+|p2=Araujo13|p2flag=br
+|p3=R1|p3flag=br
+|p4=Mitomvp|p4flag=br
+|p5=Hyuga7|p5flag=br
+|p6=Invisible|p6flag=br|p6link=INVISIBLE
+|p7=Vitinx|p7flag=br
+|p8=|p8flag=
+|c=Sena|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Manaus FC E-sports
+|p1=Maskara|p1flag=br
+|p2=Cacheado|p2flag=br
+|p3=LORD|p3flag=br
+|p4=Mudinho|p4flag=br
+|p5=NT7|p5flag=br
+|p6=Guhzxl|p6flag=br
+|c=BIEL12|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=INTZ
+|p1=haaxszz|p1flag=br
+|p2=rogerX|p2flag=br
+|p3=costa|p3flag=br
+|p4=mecx|p4flag=br
+|p5=Braz|p5flag=br
+|p6=|p6flag=
+|p7=|p7flag=
+|p8=|p8flag=
+|c=Nachuszz|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=ORN E-sports
+|p1=Trem22|p1flag=br
+|p2=Hak|p2flag=br
+|p3=Nickz7|p3flag=br
+|p4=Pollux7|p4flag=br
+|p5=Silva7|p5flag=br
+|p6=AD4M|p6flag=br
+|p7=GRINGO|p7flag=br
+|c=Edmoura|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Botafogo eSports
+|p1=RAPOSO|p1flag=br
+|p2=ATAIDÃO|p2flag=br
+|p3=FELPS7|p3flag=br
+|p4=SabotXD|p4flag=br
+|p5=JH|p5flag=br
+|p6=Lczra7|p6flag=br
+|p7=LUCCA9|p7flag=br
+|p8=MARQUES9|p8flag=br
+|c=FOX RICO|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Imortal Force
+|p1=gabeshow|p1flag=br
+|p2=lipaulo|p2flag=br
+|p3=Coruja|p3flag=br
+|p4=Glauco7|p4flag=br|p4link=GLAUCO7
+|p5=Lopesxl|p5flag=br
+|p6=TAMISHOW|p6flag=br
+|p7=COMAND|p7flag=br
+|p8=BURGUESA|p8flag=br
+|c=kakaX|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_B/2021/Stage_3|Series B - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=FURIA Esports
+|p1=BIELGOD|p1flag=br
+|p2=BRN10|p2flag=br
+|p3=RATIN|p3flag=br
+|p4=DORITO9|p4flag=br|p4link=DORITO
+|p5=GUSTA|p5flag=br
+|c=Batman|cflag=br|clink=Batman (Brazilian Coach)
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_3|Series A - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Xisde
+|p1=ARRUDA|p1flag=br
+|p2=ÂNGELO7|p2flag=br|p2link=Ângelo7
+|p3=LUIGNET|p3flag=br
+|p4=LIPPE|p4flag=br|p4link=LIPPE!
+|p5=PLACE7|p5flag=br
+|c=Rangel|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_A/2021/Stage_3|Series A - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Rampage
+|link=Rampage (Brazilian Team)
+|p1=GUIMONS|p1flag=br
+|p2=4EVER|p2flag=br
+|p3=ITÁLIA7|p3flag=br
+|p4=VITIN|p4flag=br
+|p5=Flixx9|p5flag=br
+|c=SABOTA|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=SEVEN TV
+|p1=STARK10|p1flag=br|p1link=STARK7
+|p2=V1TIN9|p2flag=br|p2link=Vitin9
+|p3=Addy7|p3flag=br
+|p4=cauan04|p4flag=br
+|p5=Drey22|p5flag=br
+|c=Allan|cflag=br
+|t2title=Staff
+|t2c1=Pereira|t2c1flag=br|t2c1pos={{Abbr|A|Analyst}}
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=Amazon Cripz
+|p1=Vinhaal|p1flag=br
+|p2=Vodka|p2flag=br
+|p3=Brenin7|p3flag=br
+|p4=DRK10|p4flag=br
+|p5=Lopesz|p5flag=br
+|p6=|p6flag=
+|p7=|p7flag=
+|p8=|p8flag=
+|c=Izzac|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=Bonde
+|p1=dieln|p1flag=br
+|p2=Brabo|p2flag=br
+|p3=LEAL7|p3flag=br
+|p4=leozin|p4flag=br
+|p5=YAN7|p5flag=br
+|p6=|p6flag=
+|p7=|p7flag=
+|p8=|p8flag=
+|c=S1NK|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=K9
+|link=K9 (Mobile)
+|p1=LIPE77|p1flag=br
+|p2=NERD21|p2flag=br
+|p3=Woof|p3flag=br
+|p4=Lipinking|p4flag=br
+|p5=Flpn|p5flag=br
+|p6=AUTOBOOT
+|p7=R7x|p7flag=br
+|p8=MR3|p8flag=br
+|c=BITO|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion]]
+|inotes={{NoteBig
+|n1=January 6th - [[Team Feon]] is disqualified. [[K9 (Mobile)|K9]] gets the spot. <ref name="k9feon">{{cite web|url=https://www.ffesportsbr.com.br/2022/01/06/comunicado-5/ |title=Comunicado |language={{Flag|br}} Portuguese|trans_title= ||publisher=Garena Brasil |author=|date=2022-01-06}}</ref>
+}}
+}}
+{{TeamCard
+|team=SEAL E-SPORTS
+|p1=JM9|p1flag=br
+|p2=VELOST|p2flag=br
+|p3=RUAN|p3flag=br
+|p4=Jrzinxᴛ|p4flag=br
+|p5=GARCIA|p5flag=br
+|p6=ROBOOT|p6flag=br
+|c=GHDS7|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=TSM
+|link=TSM BR
+|p1=BROCO|p1flag=br
+|p2=BOB7|p2flag=br
+|p3=FEDERAL7|p3flag=br
+|p4=ISOPOR21|p4flag=br
+|p5=RAONE7|p5flag=br
+|c=LIPÃOx|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=paiN Gaming
+|p1=ROCKSx|p1flag=br
+|p2=Azay|p2flag=br
+|p3=VICTOR7
+|p4=KaueLOK
+|p5=GUIFOX|p5flag=br
+|c=Metal
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Promotion|Promotion]]
+}}
+{{TeamCard
+|team=Contra Resposta
+|p1=PABLITOX|p1flag=br
+|p2=SILVA|p2flag=br
+|p3=PEDRINX7|p3flag=br
+|p4=GOMES|p4flag=br
+|p5=CUNHA|p5flag=br
+|p6=Piresz7|p6flag=br
+|p7=ASF23|p7flag=br
+|p8=CAMISA10|p8flag=br
+|c=RUIVA7|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Rise Gaming
+|p1=VgaristaX|p1flag=br
+|p2=Bryan77|p2flag=br
+|p3=SevilhaX|p3flag=br
+|p4=Vieira|p4flag=br
+|p5=Dario7|p5flag=br
+|p6=CAPITA|p6flag=br
+|c=Profeta|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+|inotes={{NoteBig
+|n1=January 15th - Roster of [[4AMIGOS 4F]] acquired by [[Rise Gaming]]. <ref name="ris4ami">{{cite web|url=https://www.instagram.com/p/CYwvhoQgTig/ |title=E a espera acabou!! Pega só a nossa seleção monstra de Free fire Mobile |language={{Flag|br}} Portuguese|trans_title= ||publisher=Rise Gaming |author=|date=2022-01-15}}</ref>
+}}
+}}
+{{TeamCard
+|team=SWS Gaming
+|p1=Binho7fé|p1flag=br
+|p2=davizinn|p2flag=br
+|p3=GMx7|p3flag=br
+|p4=jv11|p4flag=br
+|p5=REIZAO|p5flag=br
+|p6=yanz|p6flag=br
+|p7=GIRL7|p7flag=br
+|p8=MINEIRO|p8flag=br
+|c=VICK|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+|inotes={{NoteBig
+|n1=December 26th - Roster of [[GRT X]] acquired by [[SWS Gaming]]. <ref name="swsgrt">{{cite web|url=https://twitter.com/sws_gaming/status/1475179607771041792 |title=Papai Noel chegou atrasado pra trazer o seu presente de Natal! |language={{Flag|br}} Portuguese|trans_title= ||publisher=SWS Gaming |author=|date=2021-12-26}}</ref>
+}}
+}}
+{{TeamCard
+|team=VINCIT Gaming
+|p1=Guzzin7|p1flag=br
+|p2=slow|p2flag=br
+|p3=Portes8|p3flag=br
+|p4=Joel|p4flag=br
+|p5=GHX|p5flag=br
+|c=Lenda|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Stars Horizon
+|p1=Uriel|p1flag=br
+|p2=Oice77|p2flag=br|p2link=Ice77
+|p3=Proxx7|p3flag=br
+|p4=Nappon|p4flag=br
+|p5=Bwo9|p5flag=br
+|p6=Dreyer|p6flag=br
+|p7=|p7flag=
+|p8=|p8flag=
+|c=Gene|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=STRIX
+|link=STRIX (Mobile)
+|p1=Dalest7|p1flag=br
+|p2=Arion7|p2flag=br
+|p3=Ander22|p3flag=br
+|p4=Sixx6|p4flag=br
+|p5=Gregon7|p5flag=br
+|p6=NOEL|p6flag=br
+|c=Jeff|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=TRY E-sports
+|p1=Reei|p1flag=br
+|p2=IGZINN
+|p3=MINUZZI
+|p4=Balão|p4flag=br
+|p5=Lucasx|p5flag=br
+|p6=|p6flag=
+|p7=|p7flag=
+|p8=|p8flag=
+|c=Barril|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Garotos CKS
+|p1=Tioyang|p1flag=br
+|p2=Harley7|p2flag=br
+|p3=Coelhao7|p3flag=br
+|p4=Rafax7|p4flag=br
+|p5=Kamikaze|p5flag=br
+|p6=QUEIROZ|p6flag=br
+|p7=JH|p7flag=br
+|p8=PÃO|p8flag=br
+|c=ELBÃO|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Esquadrão Golden
+|p1=IsackSR|p1flag=br
+|p2=jotape7|p2flag=br
+|p3=pedrinn7|p3flag=br
+|p4=SANJI9|p4flag=br
+|p5=PETECO|p5flag=br
+|p6=ITALUX|p6flag=br
+|c=AXELL|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=Zenite
+|p1=Rafa22|p1flag=br
+|p2=Bispogp|p2flag=br
+|p3=Big|p3flag=br
+|p4=Whittexl|p4flag=br
+|p5=Gusta92|p5flag=br
+|p6=Diogo10|p6flag=br
+|p7=Overall|p7flag=br
+|p8=Zeus17|p8flag=br
+|c=Messi07|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+}}
+{{TeamCard
+|team=GAME OVER
+|p1=RGZmvp|p1flag=br
+|p2=DcKz1k|p2flag=br
+|p3=VTR7|p3flag=br
+|p4=HudyX|p4flag=br
+|p5=Igorzx|p5flag=br
+|p6=PEDRO77|p6flag=br
+|p7=ANNA10|p7flag=br
+|c=Ermin|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+|inotes={{NoteBig
+|n1=January 20th - Roster of [[JL XGAMING]] acquired by [[GAME OVER]]. <ref name="jlgo">{{cite web|url=https://www.instagram.com/p/CY92rBHPHO-/ |title=Conheçam nossos jogadores e a equipe técnica que vão representar a Game Over na LBFF |language={{Flag|br}} Portuguese|trans_title= ||publisher=GAME OVER |author=|date=2022-01-20}}</ref>
+}}
+}}
+{{TeamCard
+|team=FΛNIT Gaming
+|class=FANIT Gaming
+|image=FANIT LOGO.png
+|p1=Lovatek7|p1flag=br
+|p2=Dimitry11|p2flag=br
+|p3=Biel7|p3flag=br
+|p4=Guhzl|p4flag=br
+|p5=Vinizzl|p5flag=br
+|p6=Luke|p6flag=br
+|c=Vinycrz|cflag=br
+
+|qualifier=[[Liga_Brasileira_de_Free_Fire/Series_C/2021/Stage_3|Series C - 2021 Stage 3]]
+|inotes={{NoteBig
+|n1=January 20th - [[VIBE TEAM]] is disqualified. [[FΛNIT Gaming]] gets the spot.
+}}
+}}
+{{TeamCard columns end}}
+
+==Results==
+===Group Stage===
+{| class="wikitable" style="text-align:left; margin-top: 0px"
+! colspan="6"| Group Stage - Group Draw
+|-
+|-
+!width=150px|Group A
+!width=150px|Group B
+!width=150px|Group C
+!width=150px|Group D 
+!width=150px|Group E 
+!width=150px|Group F  
+|-
+|{{TeamShort|acz}} 
+|{{TeamShort|bonde}}   
+|{{TeamShort|tsm br}}
+|{{TeamShort|furia}} 
+|{{TeamShort|xisde}}   
+|{{TeamShort|SEVEN TV}}
+|-
+|{{TeamShort|complexo jardim do elba}} 
+|{{TeamShort|Não Troca}}   
+|{{TeamShort|pain}}
+|{{TeamShort|Imortal Force}}
+|{{TeamShort|Botafogo eSports}}   
+|{{TeamShort|mibr}}
+|-
+|{{TeamShort|CIVIL E-SPORTS}} 
+|{{TeamShort|ORN E-sports}}   
+|{{TeamShort|intz}}
+|{{TeamShort|DT Gamers}} 
+|{{TeamShort|Rampage (Brazilian Team)}}   
+|{{TeamShort|STRIX (Mobile)}}
+|-
+|{{TeamShort|Contra Resposta E-sports}} 
+|{{TeamShort|TRY E-sports}}   
+|{{TeamShort|t1}}
+|{{TeamShort|tropicaos}} 
+|{{TeamShort|Manaus FC E-sports}}   
+|{{TeamShort|Team Checkmat}}
+|-
+|{{TeamShort|zenite}} 
+|{{TeamShort|Stars Horizon}}   
+|{{TeamShort|SEAL E-SPORTS}}
+|{{TeamShort|VINCIT Gaming}} 
+|{{TeamShort|SWS Gaming}}   
+|{{TeamShort|Rise Gaming}}
+|-
+|{{TeamShort|FΛNIT Gaming}} 
+|{{TeamShort|K9 (Mobile)}}   
+|{{TeamShort|GAME OVER}}
+|{{TeamShort|FLQ Esports}} 
+|{{TeamShort|Esquadrão Golden}}   
+|{{TeamShort|Garotos CKS}}
+|}
+{{box|start|padding=2em}}
+{{FfaStandings|title=Group Stage Standings |bg=1-18=up, 19-23=stay, 24-36=down
+|round1={{Round|title=Place <br>Points|started=true|finished=true}}
+|round2={{Round|title=Kill <br>Points|started=true|finished=true}}
+|{{TeamOpponent|CIVIL E-SPORTS|r1=198|r2=224}}
+|{{TeamOpponent|paiN Gaming|r1=207|r2=191}}
+|{{TeamOpponent|FURIA Esports|r1=191|r2=190}}
+|{{TeamOpponent|Amazon Cripz|r1=170|r2=204}}
+|{{TeamOpponent|ORN E-sports|r1=178|r2=165}}
+|{{TeamOpponent|TSM BR|r1=148|r2=185}}
+|{{TeamOpponent|FLQ Esports|r1=177|r2=143}}
+|{{TeamOpponent|SEVEN TV|r1=139|r2=176}}
+|{{TeamOpponent|FΛNIT Gaming|r1=199|r2=107}}
+|{{TeamOpponent|MIBR|r1=164|r2=141}}
+|{{TeamOpponent|Bonde|r1=171|r2=131}}
+|{{TeamOpponent|Stars Horizon|r1=168|r2=133}}
+|{{TeamOpponent|Xisde|r1=142|r2=149}}
+|{{TeamOpponent|TropiCaos|r1=151|r2=131}}
+|{{TeamOpponent|Team Checkmat|r1=174|r2=107}}
+|{{TeamOpponent|STRIX (mobile)|r1=167|r2=114}}
+|{{TeamOpponent|Imortal Force|r1=154|r2=126}}
+|{{TeamOpponent|DT Gamers|r1=161|r2=114}}
+|{{TeamOpponent|Team One|r1=163|r2=91}}
+|{{TeamOpponent|SEAL E-SPORTS|r1=139|r2=112}}
+|{{TeamOpponent|INTZ|r1=139|r2=108}}
+|{{TeamOpponent|TRY E-sports|r1=156|r2=84}}
+|{{TeamOpponent|Rise Gaming|r1=148|r2=92}}
+|{{TeamOpponent|Rampage (Brazilian Team)|r1=124|r2=89}}
+|{{TeamOpponent|SWS Gaming|r1=121|r2=76}}
+|{{TeamOpponent|Zenite|r1=122|r2=73}}
+|{{TeamOpponent|Complexo Jardim do Elba|r1=102|r2=90}}
+|{{TeamOpponent|Não Troca|r1=120|r2=67}}
+|{{TeamOpponent|Esquadrão Golden|r1=107|r2=79}}
+|{{TeamOpponent|Garotos CKS|r1=119|r2=62}}
+|{{TeamOpponent|Botafogo eSports|r1=104|r2=75}}
+|{{TeamOpponent|VINCIT Gaming|r1=103|r2=74}}
+|{{TeamOpponent|GAME OVER|r1=94|r2=71}}
+|{{TeamOpponent|Contra Resposta|r1=80|r2=61}}
+|{{TeamOpponent|Manaus FC E-sports|r1=81|r2=45}}
+|{{TeamOpponent|K9 (mobile)|r1=49|r2=46}}
+}}
+{{box|break}}
+{{Legend|up=y|stay=y|down=y
+|uptitle=Advanced to '''[[#Semi-Finals|Semi-Finals]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_2|next stage]]'''
+}}
+{{box|end}}
+
+===Semi-Finals===
+{| class="wikitable" style="text-align:left; margin-top:0px"
+! colspan="3"| Semi-Finals Group Draw
+|-
+!width=240px|Group A
+!width=240px|Group B
+!width=240px|Group C 
+|-
+|{{Team|CIVIL E-SPORTS}} 
+|{{Team|paiN Gaming}}   
+|{{Team|FURIA Esports}}
+|-
+|{{Team|tsm br}}  
+|{{Team|ORN E-sports}} 
+|{{Team|Amazon Cripz}} 
+|-
+|{{Team|FLQ Esports}}   
+|{{Team|seven tv}}   
+|{{Team|FΛNIT Gaming}}  
+|-
+|{{Team|Xisde}} 
+|{{Team|Bonde}}   
+|{{Team|MIBR}}
+|-
+|{{Team|Stars Horizon}}  
+|{{Team|TROPICAOS}} 
+|{{Team|Team Checkmat}} 
+|-
+|{{Team|DT Gamers}}   
+|{{Team|Imortal Force}}   
+|{{Team|STRIX (Mobile)}}  
+|}
+{{box|start|padding=2em}}
+{{FfaStandings|title=Semi-Finals Standings |bg=1-12=up, 13-18=stay
+|round1={{Round|title=Place <br>Points|started=true|finished=true}}
+|round2={{Round|title=Kill <br>Points|started=true|finished=true}}
+|{{TeamOpponent|paiN Gaming|r1=244|r2=211}}
+|{{TeamOpponent|TropiCaos|r1=202|r2=206}}
+|{{TeamOpponent|CIVIL E-SPORTS|r1=212|r2=181}}
+|{{TeamOpponent|FURIA Esports|r1=195|r2=181}}
+|{{TeamOpponent|Xisde|r1=202|r2=152}}
+|{{TeamOpponent|Stars Horizon|r1=178|r2=174}}
+|{{TeamOpponent|TSM BR|r1=153|r2=180}}
+|{{TeamOpponent|FΛNIT Gaming|r1=198|r2=115}}
+|{{TeamOpponent|ORN E-sports|r1=157|r2=150}}
+|{{TeamOpponent|Amazon Cripz|r1=159|r2=144}}
+|{{TeamOpponent|SEVEN TV|r1=165|r2=132}}
+|{{TeamOpponent|FLQ Esports|r1=160|r2=131}}
+|{{TeamOpponent|MIBR|r1=153|r2=134}}
+|{{TeamOpponent|Imortal Force|r1=157|r2=123}}
+|{{TeamOpponent|Team Checkmat|r1=160|r2=116}}
+|{{TeamOpponent|DT Gamers|r1=118|r2=116}}
+|{{TeamOpponent|STRIX (mobile)|r1=130|r2=102}}
+|{{TeamOpponent|Bonde|r1=135|r2=86}}
+}}
+{{box|break}}
+{{Legend|up=y|stay=y
+|uptitle=Qualified for '''[[#Finals|Finals]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_2|next stage]]'''
+}}
+{{box|end}}
+
+===Finals===
+{{box|start|padding=2em}}
+{{FfaStandings|title=Finals Standings |bg=1=up, 2-9=stayup, 10-12=stay
+|round1={{Round|title=Place <br>Points|started=true|finished=true}}
+|round2={{Round|title=Kill <br>Points|started=true|finished=true}}
+|{{TeamOpponent|paiN Gaming|r1=72|r2=48}}
+|{{TeamOpponent|CIVIL E-SPORTS|r1=71|r2=49}}
+|{{TeamOpponent|TSM BR|r1=63|r2=51}}
+|{{TeamOpponent|SEVEN TV|r1=45|r2=43}}
+|{{TeamOpponent|Stars Horizon|r1=53|r2=34}}
+|{{TeamOpponent|TropiCaos|r1=46|r2=39}}
+|{{TeamOpponent|FLQ Esports|r1=43|r2=40}}
+|{{TeamOpponent|Xisde|r1=42|r2=37}}
+|{{TeamOpponent|Amazon Cripz|r1=37|r2=35}}
+|{{TeamOpponent|FURIA Esports|r1=38|r2=20}}
+|{{TeamOpponent|ORN E-sports|r1=37|r2=21}}
+|{{TeamOpponent|FΛNIT Gaming|r1=23|r2=10}}
+}}
+{{box|break}}
+{{Legend|up=y|stay=y|stayup=y
+|uptitle=Qualified for '''[[Liga_Brasileira_de_Free_Fire/Series_A/2022/Stage_2|Series A]]'''
+|stayuptitle=Qualified for '''[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Promotion|Promotion]]'''
+|staytitle=Retained slots to '''[[Liga_Brasileira_de_Free_Fire/Series_B/2022/Stage_2|next stage]]'''
+}}
+{{box|end}}
+
+==Broadcast==
+===Talents===
+{{box|start|padding=1em}}
+{{BroadcasterCard
+|position=Stage Host
+|b1=Camilota XP|b1name=Camila Silveira|b1flag=br
+|b2=Uma Noob|b2flag=br
+}}
+{{box|break|padding=1em}}
+{{BroadcasterCard
+|position=Analyst
+|b1=Croft|b1flag=br
+|b2=JokerPOA|b2flag=br
+|b3=01pires|b3flag=br
+|b4=Sugames|b4name=Suellen Lima|b4flag=br
+|b5=Acelora|b5flag=br
+|b6=Carol Bombshell|b6flag=br
+|b7=Isa13|b7flag=br
+}}
+{{box|break}}
+{{BroadcasterCard
+|position=Commentator
+|b1=MurilloShooow|b1flag=br|b1name=Murillo Medeiros
+|b2=Samuca|b2flag=br
+|b3=Carlos Andrade|b3flag=br
+|b4=Marcelo Ferrantini|b4flag=br
+}}
+{{box|end}}
+
+===Streams===
+{{Streams|lang1=br |youtube1=Free Fire Esports Brasil #LBFF|stream1=https://booyah.live/freefirebr |facebook= Free Fire Esports BR #LBFF}}
+
+==References==
+{{Reflist}}
+{{FFLBFF Navbox|show_sb=true}}

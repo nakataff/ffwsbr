@@ -1,0 +1,238 @@
+{{DISPLAYTITLE:Liga Brasileira de Free Fire 2022: Promotion - Stage 2}}
+{{Tabs static
+|name1=Stage 2A 2022|link1=Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_A
+|name2=Stage 2B 2022|link2=Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B
+|name3=Promotion|link3=Liga_Brasileira_de_Free_Fire/2022/Stage_2/Promotion
+|name4=Stage 1A 2022|link4=Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A
+|name5=Stage 1B 2022|link5=Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B
+}}
+{{Infobox league
+|liquipediatier=2|liquipediatiertype=Qualifier
+|name=Liga Brasileira de Free Fire 2022: Promotion - Stage 2
+|shortname=LBFF 2022 Stage 2 Promotion
+|tickername=LBFF 2021 Stage 2 Promotion
+|series=LBFF Promotion
+|image=Liga Brasileira de Free Fire logo.png
+|icon=LBFF icon.png
+|organizer=Garena
+|sponsor=
+|type=Online
+|country=Brazil
+|date=2022-04-23
+|web=https://www.ffesportsbr.com.br/
+|bracket=
+|rulebook=
+|twitter=FFesportsBR
+|youtube=c/ffesportsbr
+|instagram=ffesportsbr
+|facebook=ffesportsbr
+|booyah=freefirebr
+|tiktok=@ffesportbr
+|team_number=12
+}}
+==About==
+===Broadcast Talent===
+
+===Format===
+* '''Promotion Series 2022 - Stage 2''': ''April 23rd, 2022 {{Flag|br}} Online.''
+**2nd-9th from [[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Stage 1A 2022]]
+**14th-17th from [[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|Stage 1B 2022]]
+*** {{bgcolortext|up|Top 4}} qualified for [[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_A|Stage 2A 2022]]
+*** {{bgcolortext|down|Bottom 8}} relegated to [[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B|Stage 2B 2022]]
+
+===Prize Pool===
+{{prize pool start team |points=seed|noprize=true|cutafter=4}}
+{{prize pool slot team |place=1|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_A|Stage 2A]]|tsm br}}
+{{prize pool slot team |place=2|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_A|Stage 2A]]|civil e-sports}}
+{{prize pool slot team |place=3|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_A|Stage 2A]]|miners.gg}}
+{{prize pool slot team |place=4|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_A|Stage 2A]]|reales}}
+{{prize pool slot team |place=5|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B|Stage 2B]]|seven tv}}
+{{prize pool slot team |place=6|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B|Stage 2B]]|xisde}}
+{{prize pool slot team |place=7|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B|Stage 2B]]|nitroxx esports}}
+{{prize pool slot team |place=8|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B|Stage 2B]]|tropicaos}}
+{{prize pool slot team |place=9|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B|Stage 2B]]|stars horizon}}
+{{prize pool slot team |place=10|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B|Stage 2B]]|amazon cripz}}
+{{prize pool slot team |place=11|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B|Stage 2B]]|00 nation}}
+{{prize pool slot team |place=12|points=[[Liga_Brasileira_de_Free_Fire/2022/Stage_2/Series_B|Stage 2B]]|flq esports}}
+{{Prize pool end}}
+
+==Participants==
+{{TeamCardToggleButton|tcht=220}}
+{{TeamCard columns start|cols=4}}
+{{TeamCard
+|team=Nitroxx eSports
+|p1=ROMEUXX|p1flag=br
+|p2=HEAD|p2flag=br
+|p3=PROZIN|p3flag=br|p3link=PROZIN (Mobile Player)
+|p4=João7|p4flag=br
+|p5=Salles|p5flag=br
+|p6=Qualy|p6flag=br
+|c=Nite7|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|Series A]]
+}}
+{{TeamCard
+|team=00 Nation
+|p1=one9
+|p2=Nicolas9|p2flag=br
+|p3=Duduffx|p3flag=br
+|p4=erickmvp|p4flag=br
+|p5=HONEY|p5flag=br
+|p6=LuckyGOD|p6flag=br
+|c=Zaraki|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|Series A]]
+}}
+{{TeamCard
+|team=Real e-Sports
+|p1=TATU13|p1flag=br
+|p2=VM7|p2flag=br
+|p3=JAPAXL|p3flag=br
+|p4=TRIPLOx|p4flag=br
+|p5=Antunes22
+|c=Blake|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|Series A]]
+}}
+{{TeamCard
+|team=Miners.gg
+|p1=NATIVA
+|p2=BROILO|p2flag=br
+|p3=OTREMBB 
+|p4=Field|p4flag=br
+|p5=PEU
+|p6=RiccK
+|c=DogBlack|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_A|Series A]]
+}}
+{{TeamCard
+|team=CIVIL E-SPORTS
+|p1=Papa7|p1flag=br
+|p2=Araujo13|p2flag=br
+|p3=R1|p3flag=br
+|p4=MITOmvp|p4flag=br
+|p5=Hyuga7|p5flag=br
+|p6=Invisible|p6flag=br|p6link=INVISIBLE
+|p7=Vitinx|p7flag=br
+|c=Sena|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Series B]]
+}}
+{{TeamCard
+|team=TSM
+|link=TSM BR
+|p1=BROCO|p1flag=br
+|p2=BOB7|p2flag=br
+|p3=FEDERAL7|p3flag=br
+|p4=ISOPOR21|p4flag=br
+|p5=RAONE7|p5flag=br
+|c=LIPÃOx|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Series B]]
+}}
+{{TeamCard
+|team=SEVEN TV
+|p1=STARK10|p1flag=br
+|p2=V1TIN9|p2flag=br
+|p3=Addy7|p3flag=br
+|p4=cauan04|p4flag=br
+|p5=Drey22|p5flag=br
+|c=Allan|cflag=br
+|t2title=Staff
+|t2c1=Pereira|t2c1flag=br|t2c1pos={{Abbr|A|Analyst}}
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Series B]]
+}}
+{{TeamCard
+|team=Stars Horizon
+|p1=Uriel|p1flag=br
+|p2=Ice77|p2flag=br
+|p3=Proxx7|p3flag=br
+|p4=Nappon|p4flag=br
+|p5=Bwo9|p5flag=br
+|p6=Dreyer|p6flag=br
+|c=Gene|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Series B]]
+}}
+{{TeamCard
+|team=TROPICAOS
+|p1=Mexico|p1flag=br
+|p2=LEE|p2flag=br
+|p3=VN10|p3flag=br
+|p4=Acassin|p4flag=br
+|p5=Goabe7|p5flag=br
+|p6=TheusL|p6flag=br
+|p7=MVZADA7|p7flag=br
+|c=Dilons|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Series B]]
+}}
+{{TeamCard
+|team=FLQ Esports
+|p1=Nandox|p1flag=br
+|p2=D4niel7|p2flag=br
+|p3=Last|p3flag=br
+|p4=Danxl|p4flag=br
+|p5=Gomecity|p5flag=br
+|p6=Vanzin|p6flag=br
+|c=Izuki|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Series B]]
+}}
+{{TeamCard
+|team=Xisde
+|p1=ARRUDA|p1flag=br
+|p2=ÂNGELO7|p2flag=br
+|p3=LUIGNET|p3flag=br
+|p4=LIPPE|p4flag=br|p4link=LIPPE!
+|p5=PLACE7|p5flag=br
+|c=Rangel|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Series B]]
+}}
+{{TeamCard
+|team=Amazon Cripz
+|p1=Vinhaal|p1flag=br
+|p2=Vodka|p2flag=br
+|p3=Brenin7|p3flag=br
+|p4=Drk10|p4flag=br
+|p5=Lopesz|p5flag=br
+|c=Izzac|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2022/Stage_1/Series_B|Series B]]
+}}
+{{TeamCard columns end}}
+
+==Results==
+{{TiesBooKil}}
+{{box|start|padding=2em}}
+{{league standings start |title=Standings |rounds=1 |points-only=true
+|details1={{MatchSummary
+	|date=April 23, 2022 - 13:00 {{Abbr/BRT}} |finished=true
+	|youtube=Free Fire Esports Brasil #LBFF
+    |facebook=Free Fire Esports BR #LBFF
+    |vod=https://youtu.be/IC4D6JUTi3A
+	}}
+|l1=
+}}
+{{league standings slot2|team=tsm br|results=P-115|bg=up}}
+{{league standings slot2|team=CIVIL E-SPORTS|results=P-103|bg=up}}
+{{league standings slot2|team=Miners.gg|results=P-101|bg=up}}
+{{league standings slot2|team=Real e-Sports|results=P-99|bg=up}}
+{{league standings slot2|team=Amazon Cripz|results=P-58|bg=down}}
+{{league standings slot2|team=Nitroxx eSports|results=P-74|bg=down}}
+{{league standings slot2|team=00 Nation|results=P-54|bg=down}}
+{{league standings slot2|team=Stars Horizon|results=P-65|bg=down}}
+{{league standings slot2|team=seven tv|results=P-93|bg=down}}
+{{league standings slot2|team=TROPICAOS|results=P-72|bg=down}}
+{{league standings slot2|team=FLQ Esports|results=P-37|bg=down}}
+{{league standings slot2|team=Xisde|results=P-75|bg=down}}
+{{league standings end2}}
+{{box|break|padding=2em}}
+{{Legend|up=1|down=1
+|uptitle=Qualified for [[Liga Brasileira de Free Fire/2022/Stage 2/Series A|'''Stage 2A 2022''']]
+|downtitle=Relegated to [[Liga Brasileira de Free Fire/2022/Stage 2/Series B|'''Stage 2B 2022''']]
+}}
+{{box|end|padding=2em}}
+
+==Additional Content==
+===Streams===
+{{Streams
+|lang1=br 
+|youtube1=Free Fire Esports Brasil #LBFF
+|stream1=https://booyah.live/freefirebr 
+|facebook= Free Fire Esports BR #LBFF
+}}
+
+==References==
+{{Reflist}}

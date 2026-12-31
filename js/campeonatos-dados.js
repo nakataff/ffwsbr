@@ -1363,5 +1363,431 @@ window.CFF_CAMPEONATOS_DADOS={
     "formato"
    ]
   ]
+ },
+ "lbff-serie-b-4": {
+  "start": "2021-02-11",
+  "end": "2021-03-28",
+  "year": 2021,
+  "teams": 36,
+  "podium": [
+   {
+    "name": "TEAM SOLID",
+    "logo": "Team Solid 2.webp"
+   },
+   {
+    "name": "NITROXX TOP10",
+    "logo": "https://i.postimg.cc/cHJt7SPK/nitrox.webp"
+   },
+   {
+    "name": "NEWX GAMING",
+    "logo": "https://liquipedia.net/commons/images/0/01/NEW_Gaming.png"
+   }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "lbff-acesso-5": {
+  "start": "2021-04-03",
+  "end": "2021-04-03",
+  "year": 2021,
+  "teams": 12,
+  "podium": [
+   {
+    "name": "INTZ",
+    "logo": "Intz 1.webp"
+   },
+   {
+    "name": "TEAM ONE",
+    "logo": "https://liquipedia.net/commons/images/thumb/b/bb/Team_oNe_eSports_2016_allmode.png/600px-Team_oNe_eSports_2016_allmode.png"
+   },
+   {
+    "name": "PAIN GAMING",
+    "logo": "pain.webp"
+   }
+  ],
+  "qualifier": true,
+  "note": {
+   "label": "Subiram",
+   "teams": [
+    {
+     "name": "INTZ",
+     "logo": "Intz 1.webp"
+    },
+    {
+     "name": "TEAM ONE",
+     "logo": "https://liquipedia.net/commons/images/thumb/b/bb/Team_oNe_eSports_2016_allmode.png/600px-Team_oNe_eSports_2016_allmode.png"
+    },
+    {
+     "name": "PAIN GAMING",
+     "logo": "pain.webp"
+    },
+    {
+     "name": "LOS",
+     "logo": "Los.webp"
+    }
+   ]
+  },
+  "tabs": [
+   [
+    "Resultado",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "lbff-serie-b-5": {
+  "start": "2021-06-10",
+  "end": "2021-07-25",
+  "year": 2021,
+  "teams": 36,
+  "podium": [
+   {
+    "name": "W7M ESPORTS",
+    "logo": "https://i.postimg.cc/yx39wjkN/w7m.webp"
+   },
+   {
+    "name": "BLACK DRAGONS",
+    "logo": "bd.webp"
+   },
+   {
+    "name": "ALT GAMERS MANAGEMENT"
+   }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "lbff-acesso-6": {
+  "start": "2021-07-31",
+  "end": "2021-07-31",
+  "year": 2021,
+  "teams": 12,
+  "podium": [
+   {
+    "name": "SANTOS REAL"
+   },
+   {
+    "name": "VOLTZ GAMING"
+   },
+   {
+    "name": "AMAZON CRIPZ",
+    "logo": "https://i.postimg.cc/W3KzMJGj/acz.webp"
+   }
+  ],
+  "qualifier": true,
+  "note": {
+   "label": "Subiram",
+   "teams": [
+    {
+     "name": "SANTOS REAL"
+    },
+    {
+     "name": "VOLTZ GAMING"
+    },
+    {
+     "name": "AMAZON CRIPZ",
+     "logo": "https://i.postimg.cc/W3KzMJGj/acz.webp"
+    },
+    {
+     "name": "EQUIPE X"
+    }
+   ]
+  },
+  "tabs": [
+   [
+    "Resultado",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "lbff-serie-b-6": {
+  "start": "2021-08-31",
+  "end": "2021-10-23",
+  "year": 2021,
+  "teams": 36,
+  "podium": [
+   {
+    "name": "VASCO ESPORTS",
+    "logo": "Vasco.webp"
+   },
+   {
+    "name": "MENINOS DA VILA"
+   },
+   {
+    "name": "SEVEN TV"
+   }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "lbff-acesso-7": {
+  "start": "2021-11-06",
+  "end": "2021-11-06",
+  "year": 2021,
+  "teams": 12,
+  "podium": [
+   {
+    "name": "GOD E-SPORTS",
+    "logo": "https://i.postimg.cc/SxqjBdwN/god.webp"
+   },
+   {
+    "name": "TROPA DO BRUXO E-SPORTS"
+   },
+   {
+    "name": "LIBERTY"
+   }
+  ],
+  "qualifier": true,
+  "note": {
+   "label": "Subiram",
+   "teams": [
+    {
+     "name": "GOD E-SPORTS",
+     "logo": "https://i.postimg.cc/SxqjBdwN/god.webp"
+    },
+    {
+     "name": "TROPA DO BRUXO E-SPORTS"
+    },
+    {
+     "name": "LIBERTY"
+    },
+    {
+     "name": "REAL E-SPORTS",
+     "logo": "https://liquipedia.net/commons/images/thumb/8/85/Real_e-Sports.png/600px-Real_e-Sports.png"
+    }
+   ]
+  },
+  "tabs": [
+   [
+    "Resultado",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "lbff-serie-b-7": {
+  "start": "2022-02-08",
+  "end": "2022-04-09",
+  "year": 2022,
+  "teams": 36,
+  "podium": [
+   {
+    "name": "PAIN GAMING",
+    "logo": "pain.webp"
+   },
+   {
+    "name": "CIVIL E-SPORTS"
+   },
+   {
+    "name": "TSM",
+    "logo": "tsm.webp"
+   }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "lbff-acesso-8": {
+  "start": "2022-04-23",
+  "end": "2022-04-23",
+  "year": 2022,
+  "teams": 12,
+  "podium": [
+   {
+    "name": "TSM",
+    "logo": "tsm.webp"
+   },
+   {
+    "name": "CIVIL E-SPORTS"
+   },
+   {
+    "name": "NETSHOES MINERS",
+    "logo": "miners.webp"
+   }
+  ],
+  "qualifier": true,
+  "note": {
+   "label": "Subiram",
+   "teams": [
+    {
+     "name": "TSM",
+     "logo": "tsm.webp"
+    },
+    {
+     "name": "CIVIL E-SPORTS"
+    },
+    {
+     "name": "NETSHOES MINERS",
+     "logo": "miners.webp"
+    },
+    {
+     "name": "REAL E-SPORTS",
+     "logo": "https://liquipedia.net/commons/images/thumb/8/85/Real_e-Sports.png/600px-Real_e-Sports.png"
+    }
+   ]
+  },
+  "tabs": [
+   [
+    "Resultado",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
+ },
+ "lbff-serie-b-8": {
+  "start": "2022-08-30",
+  "end": "2022-10-22",
+  "year": 2022,
+  "teams": 36,
+  "podium": [
+   {
+    "name": "MIBR"
+   },
+   {
+    "name": "FLQ E-SPORTS",
+    "logo": "https://i.postimg.cc/MZ1FJNTv/FLQ.webp"
+   },
+   {
+    "name": "E1 SPORTS",
+    "logo": "E1.webp"
+   }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
  }
 };
