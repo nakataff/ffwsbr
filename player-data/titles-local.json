@@ -241,6 +241,27 @@
       "date": "2026-11-28",
       "source": "ffws-global-2026/stages.json",
       "logo": "ffws-global-2026/Free_Fire_World_Series_2021_icon_allmode.png"
+    },
+    {
+      "event": "LBFF Série B 2020",
+      "date": "2020-10-25",
+      "source": "lbff-serie-b-2020.json",
+      "type": "Campeão",
+      "team": "TEAM ONE",
+      "players": [
+        "Bruno 7",
+        "VN10",
+        "VTRx",
+        "Azay",
+        "Drzzy"
+      ],
+      "playerIds": [
+        "bruno7",
+        "vn10",
+        "vtrx",
+        "azay",
+        "drzzy"
+      ]
     }
   ],
   "individual": [
@@ -1561,6 +1582,19 @@
       ],
       "date": "2024-09-28",
       "source": "Liquipedia — bloco fornecido pelo administrador em 14/12/2026"
+    },
+    {
+      "event": "LBFF Série B 2020",
+      "date": "2020-10-25",
+      "source": "lbff-serie-b-2020.json",
+      "type": "MVP",
+      "team": "META GAMING",
+      "player": "CAUE",
+      "playerId": "caue",
+      "playerAliases": [
+        "CAUE"
+      ],
+      "note": ""
     }
   ]
 }

@@ -97,7 +97,22 @@ def build():
         d=compile_event(cfg);text=packed(d);file=d['id']+'.json';files['novos-torneios/'+file]=text
         entries.append({**{k:d[k] for k in ['id','name','year','edition','startDate','endDate','tier','region','status','logo','organizer','family']},'version':hashlib.sha256(text.encode()).hexdigest()[:12],
             'teamNames':[t['n'] for t in d['teams']['items']],'detailsFile':file,'summary':True,'champion':d['final']['rows'][0][2],'mvp':d['awards'][0]['player'] if d['awards'] else '','teamCount':len(d['teams']['items']),'awardCount':len(d['awards'])})
-    index['serieBEntries']=entries;files['novos-torneios/index.json']=packed(index);return files
+    index['serieBEntries']=entries;files['novos-torneios/index.json']=packed(index)
+    files['player-data/titles-local.json']=json.dumps(titles([json.loads(v) for k,v in files.items() if k!='novos-torneios/index.json']),ensure_ascii=False,indent=2)+'\n';return files
+
+def titles(events):
+    """Título coletivo e MVP só de quem tem o perfil confirmado. As outras conquistas do arquivo ficam como estão."""
+    data=json.loads((ROOT/'player-data/titles-local.json').read_text())
+    for kind in ['collective','individual']:data[kind]=[x for x in data[kind] if not x['source'].startswith('lbff-serie-b-')]
+    for d in events:
+        base=dict(event=d['name'],date=d['endDate'],source=d['id']+'.json');champion=d['final']['rows'][0][2]
+        linked=lambda team:[p for t in d['teams']['items'] if t['n']==team for p in t['p'] if p.get('personId')]
+        won=linked(champion)
+        if won:data['collective'].append({**base,'type':'Campeão','team':champion,'players':[p['n'] for p in won],'playerIds':[p['personId'] for p in won]})
+        for a in d['awards']:
+            for p in linked(a['team']):
+                if p['n']==a['player']:data['individual'].append({**base,'type':a['award'].split(' (')[0],'team':a['team'],'player':p['n'],'playerId':p['personId'],'playerAliases':[p['n']],'note':''})
+    return data
 if __name__=='__main__':
     for path,text in build().items():
         dest=ROOT/path

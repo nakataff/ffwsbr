@@ -317,6 +317,9 @@ nomes de equipes e ligações de perfil já conferidas. `python3 scripts/build-l
 `novos-torneios/lbff-serie-b-*.json` e a lista `serieBEntries` do índice, separada de `files` para não entrar no Radar, nos
 títulos nem nos totais da LBFF. Rode depois `build-campeonatos.cjs` e `build-paginas-torneios.cjs`. Com `confirmedLinksOnly`,
 nick sem `personId` aparece sem link e sem foto: não ligar por semelhança, perguntar ao administrador.
+O mesmo construtor grava em `player-data/titles-local.json` o título e o MVP de quem tem perfil confirmado (`playerIds`/`playerId`). Depois dele,
+rode `node scripts/build-player-archive-participations.cjs`, que leva a colocação (ou a última fase) à tabela Carreira do perfil. Nome, link,
+data e tier vêm de `js/perfil-competicoes.js`: inclua cada edição nova em `archive` e `order`, e em `leagueOrder` de `js/player-profile-insights.js`.
 
 `js/campeonato-equipes.js` e `css/campeonato-equipes.css` montam o quadro de equipes (escudo, foto,
 função, titular/reserva, abates e destaque) dos arquivos em Outros torneios, da LAFF e da EWC; o Mundial
