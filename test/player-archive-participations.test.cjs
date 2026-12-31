@@ -65,7 +65,7 @@ test('respostas do administrador de 31/12/2026 chegam aos perfis certos',()=>{
  for(const [id,event] of [['hak','lbff-serie-b-8'],['trap','lbff-serie-b-6'],['stark','lbff-acesso-8'],['mexico','lbff-serie-b-7'],['araujo13','lbff-acesso-7'],['mitomvp10','lbff-serie-b-8'],['isacksr','lbff-serie-b-5']])assert(events(id).includes(event),id);
  assert.equal(archive.putsgrilo.find(r=>r.eventId==='lbff-serie-b-6').role,'coach');
  const laff=Object.entries(archive).flatMap(([id,rows])=>rows.filter(r=>r.eventId==='laff-2025-s1').map(r=>[id,r.team,r.result,r.kills,r.matches]));
- assert.deepEqual(laff,[['will','Golpistas','21º lugar da equipe',38,35]]);
+ assert.deepEqual(laff.sort(),[['will','Golpistas','21º lugar da equipe',38,35],['willprodigy','MG7 Esports','9º lugar da equipe',110,48]]);
  // NICKZ (LOUD) e Nickz7 (Mia Corp) são pessoas diferentes; o Nickz7 da ORN e da E1 segue sem ligação.
  for(const id of ['nickz','nickz7'])assert(!events(id).some(e=>/^lbff-(serie-b|acesso)-/.test(e)));
 });

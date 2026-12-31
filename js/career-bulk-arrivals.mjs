@@ -1,4 +1,4 @@
-import {esc,ROLES,teamHref} from './career-client.mjs?v=20261018-career-chronology-v2';
+import {esc,ROLES,teamHref} from './career-client.mjs?v=20261231-will7';
 export function mountCareerBulkArrivals({call,valid,canOpen,onApplied=()=>{},onRumor=()=>{},openDepartureRumor=()=>{}}){
  const day=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date()),x=k=>p.find(z=>z.type===k).value;return x('year')+'-'+x('month')+'-'+x('day');};
  const dialog=document.createElement('dialog');dialog.className='career-editor career-bulk-arrivals';dialog.id='career-bulk-arrivals';

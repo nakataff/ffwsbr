@@ -1,5 +1,5 @@
 import {mountSupportersAdmin} from './supporters-admin.mjs?v=20261023-livepix-test-v2';
-import {careerAdmin,esc} from './career-client.mjs?v=20261018-career-chronology-v2';
+import {careerAdmin,esc} from './career-client.mjs?v=20261231-will7';
 import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,setPersistence,browserLocalPersistence,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
 const app=getApps().find(a=>a.name==='[DEFAULT]')||initializeApp(window.CFF_CONFIG.firebase),auth=getAuth(app),ADMIN='admin@centralfreefire.com.br',$=s=>document.querySelector(s);

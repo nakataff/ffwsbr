@@ -35,6 +35,8 @@ Código das páginas da Liquipedia Free Fire (CC BY-SA 3.0) enviado pelo adminis
 - O PUTSGRILO do Flamengo (LBFF 6) é coach/analista, embora inscrito como jogador.
 - A Civis e a Tropa das Séries B são as equipes que já existem no site.
 - O WILL da Golpistas na LAFF 2025 S1 é o Will da LOUD (`personId` em `laff-2025-s1-finals.json`).
+- Na LAFF 2025 S1 o WILL7 jogou pela MG7 Esports ("Wiil7" na planilha) e o Will da LOUD não passou pela Civis.
+- HAK (LBFF 7) e Araujo (LBFF 6) em dois elencos: o administrador vai conferir.
 - **Não ligar:** WILL777 (Medellín), STARK (Jaguars) e o Nickz7 da ORN e da E1. O NICKZ da LOUD e o Nickz7 da Mia Corp são pessoas diferentes.
 - **Não perguntadas, seguem sem ligação:** HakSete (E1), Brabo (Bonde), PORCAO7 (Verum), ARAÚJOrj (Flamengo MDL) e Brenin7 (Ninjas e Konoha).
 - HAK aparece em dois elencos da LBFF 7 e Araujo em dois da LBFF 6. O perfil mostra só o primeiro da fonte.

@@ -17,9 +17,9 @@ function fixture(){
 const person=(c,id)=>c.publicRead('person',{id}).person,teams=p=>p.tenures.map(t=>t.teamId);
 function check(core){
  const loud=person(core,'will'),seven=person(core,'willprodigy');
- assert.deepEqual(teams(loud),['loudsnickers','juventus','civis','dr3pit']);assert.equal(loud.current.length,0);assert.equal(loud.currentTeamHint,'DR3 PIT');
- assert.deepEqual(loud.tenures.at(-1).competitions.map(c=>c.name),['LAFF 2026 S1']);assert.equal(loud.tenures[2].start.edition,'LAFF 2025');
- assert.deepEqual(teams(seven),['godesports','civis','visionstcz']);assert.deepEqual(seven.current.map(t=>t.teamId),['visionstcz']);
+ assert.deepEqual(teams(loud),['loudsnickers','juventus','golpistas','dr3pit']);assert.equal(loud.current.length,0);assert.equal(loud.currentTeamHint,'DR3 PIT');
+ assert.deepEqual(loud.tenures.at(-1).competitions.map(c=>c.name),['LAFF 2026 S1']);for(const t of [loud.tenures[2],seven.tenures[1]]){assert.equal(t.start.edition,'LAFF 2025 S1');assert.deepEqual(t.competitions.map(c=>c.name),['LAFF 2025 S1']);}
+ assert.deepEqual(teams(seven),['godesports','mg7esports','civis','visionstcz']);assert.deepEqual(seven.current.map(t=>t.teamId),['visionstcz']);
  assert(!seven.aliases.some(a=>/will777/i.test(a)));
  assert.equal(person(core,'will777').id,'will');assert.equal(core.publicRead('person',{name:'WILL777'}).person.id,'will');assert.equal(core.publicRead('person',{name:'WILL7'}).person.id,'willprodigy');
 }

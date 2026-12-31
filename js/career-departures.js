@@ -1,4 +1,4 @@
-import {esc,ROLES,STATUSES,periodLabel} from './career-client.mjs?v=20261018-career-chronology-v2';
+import {esc,ROLES,STATUSES,periodLabel} from './career-client.mjs?v=20261231-will7';
 
 // This editor keeps only the requested team page and explicit selections in memory.
 export function initCareerDepartures({call,getSelected,canOpen,onBusy,onSaved,openArrivalRumor=()=>{}}){
