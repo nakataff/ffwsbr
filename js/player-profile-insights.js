@@ -247,6 +247,11 @@ function timelineTable(rows,team){
   return '<tr><th scope="row">'+safe(eventName(row.name))+'</th>'+cell('Abates',format(kills),kills===null)+cell('Quedas',format(matches),matches===null)+cell('Média',average,average==='—')+cell('Colocação',placement,!position)+'</tr>';
  }).join('')+'</tbody></table>';
 }
+/* Quem também foi comissão tem outra aba para isso; aqui ficam só as passagens de jogador. */
+function playerPassages(tenures){
+ const rows=tenures.filter(t=>!t.deleted),player=rows.filter(t=>!t.role||t.role==='player');
+ return player.length?player:rows;
+}
 function updateTimeline(){
  if(!active)return;
  const {p,parent,teamHref}=active,box=parent.querySelector('[data-pi-time]'),table=parent.querySelector('[data-pi-career]');
@@ -260,7 +265,7 @@ function updateTimeline(){
   if(index<0)rows.push(row);else rows[index]=row;
  }
  rows.sort((a,b)=>leagueOrder(a.name)-leagueOrder(b.name));
- const history=career?.tenures?.length?career.tenures.filter(t=>!t.deleted).map(t=>({
+ const history=career?.tenures?.length?playerPassages(career.tenures).map(t=>({
   team:t.teamName,linkName:t.teamPageName,logo:t.logo,start:t.start?.date,end:t.end?.date,edition:t.start?.edition,last:t.end?.edition,competitions:t.competitions
  })):(p.teamHistory||[]).map(t=>({team:t.team,start:t.startDate,end:t.endDate,edition:t.edition,logo:t.logo,legacy:true}));
  const stops=history.filter(t=>t.team).map(t=>({...t,rows:[]}));

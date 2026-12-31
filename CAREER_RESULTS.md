@@ -80,6 +80,16 @@ buscar seu histórico. Equipes encerradas mantêm a página histórica. W7M Espo
 continua separada de Fluxo W7M. A página principal e a histórica compartilham os
 mesmos títulos; a lista não é acrescida de planilhas a cada visita.
 
+## Jogador e comissão na mesma pessoa
+
+Quem tem passagem de jogador e de comissão ganha uma aba por função em
+`/jogador.html` e `/carreira.html` (`careerRoles` em `js/career-public.js`).
+Abre a função do vínculo atual; sem vínculo, a da participação mais recente.
+Abates, quedas, títulos e passagens ficam só na aba da função em que ocorreram.
+A aba depende do cadastro central. Em `player-data/archive-participations.json`,
+o campo `role` (`coach`, `analyst`, `manager`...) leva a participação para a aba
+de comissão; sem o campo, é participação de jogador.
+
 ## Próximos mundiais
 
 Os ZIPs com os blocos de notas da Liquipedia serão revisados e convertidos uma
