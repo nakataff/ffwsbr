@@ -14,6 +14,10 @@ resumos, dados ao vivo e arquivos antigos com nomes parecidos.
   `scripts/build-s2-overview.cjs`. Não edite manualmente os Top 10 derivados.
 - Ao alterar uma fonte, confira seus resumos e as versões de cache dos consumidores.
   Atualize o mapa se criar, renomear ou mudar a função de arquivos importantes.
+- No `index.html`, módulos entram como `<script type="text/plain" data-cff-module="...">`, carregados por
+  `js/home-modules.js`. Não use `<script type="module" src>` ali: ele segura as notícias até o Firebase responder.
+- Ao adicionar ou trocar foto em `player-photos/s2/`, ou foto de jogador na raiz, rode
+  `python3 scripts/build-photo-thumbs.py`.
 
 ## Notas de atualização públicas
 
