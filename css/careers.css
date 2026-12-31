@@ -319,10 +319,10 @@
 .career-role-tabs button:focus-visible{outline:2px solid #71dbf4;outline-offset:2px}
 .career-public-page .career-role-tabs{margin:24px 0 0}
 #player-root[data-career-role] :is(.trophy-card,.trophy-year)[hidden],#player-root[data-career-role]>[data-career-role-empty]{display:none!important}
-#player-root[data-career-role=player]>[data-career-results],#player-root[data-career-role=player] .champion-badge,#player-root[data-career-role] .profile-meta,#player-root[data-career-role-latest=false]>[data-perfil-elenco]{display:none!important}
-#player-root[data-career-role=staff]>:not([data-career-role-holder],.profile-hero,[data-career-results],#profile-trophies-section,.perfil-detalhes,[data-perfil-elenco],[data-pi-teams]){display:none!important}
-#player-root[data-career-role=staff] :is(.perfil-resumo>:not([data-title-collective],[data-title-individual]),.perfil-acoes,[data-pi-time]){display:none!important}
-#player-root[data-career-role=staff]>.profile-hero{border-radius:16px;margin-bottom:24px}
+#player-root[data-career-role=player] :is([data-coach-profile],[data-coach-stat]),#player-root[data-career-role=player] .champion-badge,#player-root[data-career-role] .profile-meta,#player-root[data-career-role-latest=false]>[data-perfil-elenco]{display:none!important}
+#player-root[data-career-role=staff]>:not([data-career-role-holder],.profile-hero,[data-coach-profile],#profile-trophies-section,.perfil-detalhes,[data-perfil-elenco],[data-pi-teams]){display:none!important}
+#player-root[data-career-role=staff] :is(.perfil-resumo>:not([data-title-collective],[data-title-individual],[data-coach-stat]),.perfil-acoes,[data-pi-time]){display:none!important}
+#player-root:has(>[data-coach-profile]):not([data-career-role=player])>.profile-hero{border-radius:16px 16px 0 0;margin-bottom:0}
 @media(max-width:600px){.career-role-tabs button{flex:1 1 0;padding:11px 13px}}
 
 /* Foto em círculo: o endereço salvo traz #circulo= (js/career-photo-circle.mjs). */

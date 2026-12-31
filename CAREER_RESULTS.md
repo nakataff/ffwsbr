@@ -91,6 +91,20 @@ o campo `role` (`coach`, `analyst`, `manager`...) leva a participação para a a
 de comissão; sem o campo, é participação de jogador.
 `/carreira.html` lê o mesmo arquivo e soma cada edição à passagem da mesma equipe e função.
 
+### Aba de comissão em `/jogador.html`
+
+`mountCoachProfile` (`js/career-results.mjs`) monta a aba com as mesmas seções e
+classes da aba de jogador: topo, abas, Carreira por ano e Desempenho por campeonato.
+Os números são do time inteiro na edição. A soma das fases só aparece quando todas
+têm o dado (`teamTotals`); caso contrário fica um traço, nunca zero. O `knockout-week1`
+do Mundial 2025 já está dentro do `knockout` e não é somado.
+Nas LBFFs e WBs antigas sem abates por equipe, `scripts/build-career-results.py`
+grava `totals` com a soma dos jogadores em `novos-torneios/abates/`, somente quando
+as participações registradas preenchem as quatro vagas em todas as quedas do time.
+Os títulos da lista de conquistas sem edição vinculada à passagem também entram na tabela.
+Participação em parte da edição aparece na tabela, mas não soma no topo.
+`/carreira.html` mantém o desenho próprio.
+
 ## Próximos mundiais
 
 Os ZIPs com os blocos de notas da Liquipedia serão revisados e convertidos uma

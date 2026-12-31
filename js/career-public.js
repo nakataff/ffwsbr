@@ -1,7 +1,7 @@
 import './career-team-identities.mjs?v=20261021-team-eras-v1';
 import {readCareer,esc,ROLES,STATUSES,tenureCards,careerTrail,personHref,teamHref,periodLabel,orderedTenures,competitionPeriodLabel} from './career-client.mjs?v=20261231-will7';
 const loaded=new WeakMap();
-function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261231-nome-idade';link.dataset.careerStyle='1';document.head.append(link);}
+function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261231-coach2';link.dataset.careerStyle='1';document.head.append(link);}
 function currentHtml(p){return p.current.length?p.current.map(t=>`<a href="${teamHref(t.teamPageName||t.teamName)}">${esc(t.teamName)}</a><span class="career-current-role"> · ${esc(ROLES[t.role]||t.role)}</span>`).join(' · '):p.availability==='free_agent'?`Sem equipe / F/A${p.freeAgentSince?.date?' · desde '+esc(periodLabel(p.freeAgentSince)):''}`:p.availability==='retired'?'Aposentado':'Vínculo atual a confirmar';}
 const trail=p=>careerTrail(p,{resolveLogo:(name,logo,managed)=>managed?logo:window.cffResolveTeamLogo?.(name,logo)||logo||'escudo.webp'});
 function hideLegacy(node){if(!node.hidden)node.hidden=true;if(node.dataset.careerHidden!=='1')node.dataset.careerHidden='1';}
@@ -95,9 +95,6 @@ function applyRoleTabs(root,p,roles,role){
  if(root.dataset.careerRole!==role)root.dataset.careerRole=role;
  root.dataset.careerRoleLatest=String(role===roles.latest);
  filterTitles(root,p,role);
- const panel=root.querySelector(':scope>[data-career-results]'),titles=root.querySelector(':scope>#profile-trophies-section');
- if(panel&&titles&&panel.nextElementSibling!==titles)titles.before(panel);
- if(panel&&role==='staff'&&!panel.dataset.roleOpened){panel.dataset.roleOpened='1';panel.open=true;}
 }
 /* The S2 staff import keeps the edition only as the entry label; it is a registered participation. */
 function withRegisteredStaffEdition(p){
@@ -173,7 +170,7 @@ function bindProfileTabs(root,p){
   if(!['competitions','awards'].includes(id))return;
   const panel=root.querySelector(`[data-career-results="${id}"]`);
   panel.querySelector('[data-career-results-body]').innerHTML||= '<p role="status">Carregando resultados…</p>';
-  try{const module=await import('./career-results.mjs?v=20261231-funcoes2');if(panel.isConnected)await module.mountCoachResults(panel,p,{awards:id==='awards'});}
+  try{const module=await import('./career-results.mjs?v=20261231-coach1');if(panel.isConnected)await module.mountCoachResults(panel,p,{awards:id==='awards'});}
   catch{panel.querySelector('[data-career-results-body]').innerHTML='<p>Não foi possível carregar os resultados.</p><button type="button" data-open-profile-tab="'+id+'">Tentar novamente</button>';}
  };
  root.onclick=event=>{const button=event.target.closest('[data-profile-tab],[data-open-profile-tab]');if(button)choose(button.dataset.profileTab||button.dataset.openProfileTab);};
@@ -192,9 +189,27 @@ function attachCoachResults(root,p,standalone){
  if(standalone){const anchor=root.querySelector('.career-pro-history');anchor.after(panel);}else root.append(panel);
  panel.addEventListener('toggle',async()=>{
   if(!panel.open||panel.dataset.loading==='1')return;panel.dataset.loading='1';
-  try{const module=await import('./career-results.mjs?v=20261231-funcoes2');if(panel.isConnected)await module.mountCoachResults(panel,p);}
+  try{const module=await import('./career-results.mjs?v=20261231-coach1');if(panel.isConnected)await module.mountCoachResults(panel,p);}
   catch{delete panel.dataset.loading;panel.querySelector('[data-career-results-body]').textContent='Resultados indisponíveis. Feche e abra esta seção para tentar novamente.';}
  });
+}
+/* /jogador.html shows the staff career with the same sections as the player career. */
+const coachTitleRoots=new WeakSet();
+function attachCoachProfile(root,p,role){
+ const staff=(p.tenures||[]).some(t=>!t.deleted&&isStaffRole(t.role));let panel=root.querySelector(':scope>[data-coach-profile]');
+ if(!staff){panel?.remove();root.querySelectorAll('[data-coach-stat]').forEach(node=>node.remove());return;}
+ const signature=JSON.stringify([p.id,p.tenures]);
+ if(!panel||resultPanels.get(panel)!==signature){
+  panel?.remove();panel=document.createElement('div');panel.dataset.coachProfile='1';
+  panel.innerHTML='<nav class="pi-profile-nav perfil-abas" aria-label="Seções da comissão técnica"><a href="#coach-career" aria-current="location">Carreira</a></nav><section class="profile-section" id="coach-career"><div class="profile-section-head"><h2>Carreira</h2></div><div data-coach-career><p role="status">Carregando os campeonatos…</p></div></section>';
+  resultPanels.set(panel,signature);
+ }
+ const anchor=root.querySelector(':scope>.pi-profile-nav')||root.querySelector(':scope>.profile-hero');
+ if(anchor?anchor.nextElementSibling!==panel:panel.parentNode!==root)anchor?anchor.after(panel):root.append(panel);
+ if(!coachTitleRoots.has(root)){coachTitleRoots.add(root);root.addEventListener('cff:titles',()=>{const entry=loaded.get(root);if(entry?.person&&!root.dataset.careerRole)applyPerson(root,entry.person);});}
+ if(role==='player')return;
+ const titles=[...root.querySelectorAll('.trophy-card[data-title-kind="Coletivo"]:not([hidden])')].map(card=>({event:card.dataset.titleEvent,team:card.dataset.titleTeam,date:(card.textContent.match(/(\d{2})\/(\d{2})\/(20\d{2})/)||[]).slice(1).reverse().join('-')}));
+ import('./career-results.mjs?v=20261231-coach1').then(module=>module.mountCoachProfile(panel,p,{titles})).catch(()=>{const body=panel.querySelector('[data-coach-career]');if(body)body.textContent='Resultados indisponíveis. Recarregue a página para tentar novamente.';});
 }
 // Verified historical corrections; never write back to the career API or replace current roster status.
 // Proxx7: https://liquipedia.net/freefire/Proxx7 ; https://liquipedia.net/freefire/Fluxo_W7M
@@ -320,8 +335,10 @@ function applyPerson(root,p,{standalone=false}={}){
  if(!list.classList.contains('career-trail'))list.classList.add('career-trail');setHtml(list,trail(view));
  const legacySection=list.closest('.profile-section');for(const node of [list,legacySection])if(node){if(node.hidden)node.hidden=false;if(node.hasAttribute('data-career-hidden'))node.removeAttribute('data-career-hidden');}
  let competitions=root.querySelector('[data-career-competitions-panel]');const competitionHtml=competitionDetails(view);if(competitionHtml){if(!competitions){competitions=document.createElement('div');competitions.dataset.careerCompetitionsPanel='1';list.after(competitions);}setHtml(competitions,competitionHtml);}else competitions?.remove();
- attachCoachResults(root,p,false);
+ const coachProfile=root.id==='player-root'&&!root.dataset.cardOnly;
+ if(!coachProfile)attachCoachResults(root,p,false);
  applyRoleTabs(root,p,roles,role);
+ if(coachProfile)attachCoachProfile(root,p,role);
  const current=applyCareerIdentity(root,p,roles,role);
  if(root.id==='player-root'&&root.dataset.careerPersonId)savePlayerHeroCache(root.dataset.careerPersonId,p);
  if(!current)return;

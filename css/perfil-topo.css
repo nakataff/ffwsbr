@@ -172,9 +172,9 @@
 .perfil-carreira tr:not(.perfil-ano) :is(th,td):first-child{display:none}
 .perfil-tabela .perfil-ano th{padding:9px 14px;border-top:1px solid #18233a;background:#101a2e;color:#a9c0d8;font-size:.92rem;font-weight:800}
 .perfil-tabela tbody tr.perfil-ano:hover{background:none}
-#player-career .profile-section-head{justify-content:flex-start}
-#player-career .perfil-filtros{margin-left:auto}
-#player-career .perfil-filtros:empty{display:none}
+:is(#player-career,#coach-career) .profile-section-head{justify-content:flex-start}
+:is(#player-career,#coach-career) .perfil-filtros{margin-left:auto}
+:is(#player-career,#coach-career) .perfil-filtros:empty{display:none}
 .perfil-carreira .perfil-data{width:70px}
 .perfil-fase{display:block;margin-top:3px;color:#8299b5;font-size:.76rem;line-height:1.2}
 .perfil-equipe-curta{display:none!important}
@@ -245,11 +245,13 @@
  #player-root .perfil-resumo .stat-card strong{font-size:1.3rem}
  .perfil-topo .profile-badge{padding:4px 8px;font-size:.76rem}
  .perfil-carreira tr:not(.perfil-ano) :is(th,td):is(:nth-child(3),:nth-child(6),:nth-child(8)){display:none}
+ .perfil-carreira-time tr:not(.perfil-ano) :is(th,td):nth-child(7){display:none}
+ .perfil-carreira.perfil-carreira-time tr:not(.perfil-ano) :is(th,td):nth-child(8){display:table-cell}
  .perfil-carreira .num{width:62px}
  .perfil-carreira :is(th,td):nth-child(2){padding-left:11px}
  .perfil-equipe-curta{display:block!important}
- #player-career .perfil-filtros{width:100%;margin:0;flex-wrap:nowrap}
- #player-career .perfil-filtros .perfil-filtro{flex:1 1 0;min-width:0}
+ :is(#player-career,#coach-career) .perfil-filtros{width:100%;margin:0;flex-wrap:nowrap}
+ :is(#player-career,#coach-career) .perfil-filtros .perfil-filtro{flex:1 1 0;min-width:0}
 }
 /* Filtro oficiais / amadores / todos */
 .perfil-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}

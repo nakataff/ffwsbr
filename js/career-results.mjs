@@ -84,7 +84,108 @@ async function loadRecords(person){
  const snapshots=new Map(),queue=[...ids];let failed=0;
  // Keep parallel downloads bounded even for long careers.
  await Promise.all(Array.from({length:Math.min(3,queue.length)},async()=>{while(queue.length){const id=queue.shift(),file=manifest.teams[id];try{if(!/^[a-z0-9]+-[a-f0-9]{12}\.json$/.test(file))throw Error('Arquivo inválido');snapshots.set(id,await json(file));}catch{failed++;}}}));
- return {records:linkCoachResults(person,manifest,snapshots),failed};
+ return {records:linkCoachResults(person,manifest,snapshots),failed,manifest,snapshots};
+}
+/* Números do time na edição. Só soma quando todas as fases têm o dado; senão usa o total por jogadores ou fica sem número. */
+export function teamTotals(event){
+ // Knockout week 1 is part of the general knockout table.
+ const stages=(event?.stages||[]).filter(s=>s.id!=='knockout-week1'),all=field=>stages.length>0&&stages.every(s=>Number.isFinite(s[field]));
+ const sum=field=>all(field)?stages.reduce((n,s)=>n+s[field],0):null;
+ return all('kills')?{kills:sum('kills'),matches:sum('matches'),booyahs:sum('booyahs')}:{kills:event?.totals?.kills??null,matches:event?.totals?.matches??sum('matches'),booyahs:sum('booyahs')};
+}
+const eventKey=name=>(globalThis.CFF_PERFIL?.eventId(name)||key(name)).replace(/^(wb-2024)-s[12]$/,'$1');
+/* Uma linha por campeonato; títulos da lista que não estão no cadastro de passagens também entram. */
+export function coachRows(records,titles=[],{manifest={aliases:{}},snapshots=new Map()}={}){
+ const rows=records.map(r=>({name:r.competition.name,team:r.team,teamPage:r.teamPageName,logo:r.tenures[0]?.logo,roles:[...new Set(r.tenures.map(t=>t.role))],year:r.year,event:r.event,result:r.competition.result,partial:r.periods.every(p=>p.partial||p.outside)}));
+ for(const title of titles){
+  if(rows.some(r=>eventKey(r.name)===eventKey(title.event)))continue;
+  const event=snapshots.get(manifest.aliases[key(title.team)])?.editions?.find(e=>eventKey(e.name)===eventKey(title.event))||null;
+  rows.push({name:title.event,team:title.team,teamPage:title.team,roles:[],year:event?.year||Number(String(title.event).match(/\b20\d{2}\b/)?.[0])||null,event,date:title.date||'',champion:true,partial:false});
+ }
+ for(const row of rows){
+  row.totals=teamTotals(row.event);
+  const last=finalStage(row)||row.event?.stages?.at(-1);
+  row.place=row.champion?1:last?.position||Number(String(row.result||'').match(/^(\d+)º/)?.[1])||null;
+  row.note=row.champion||!last||(last.isFinal||/^(?:Classificação final|Colocação da equipe)$/.test(last.label))&&last.finished?'':last.finished?last.label.toLowerCase():'parcial';
+  row.when=globalThis.CFF_PERFIL?.sortDate(row.name,row.event?.finalDate||row.event?.endDate||row.date||'')||row.event?.endDate||row.date||String(row.year||'');
+  row.year=Number(/^\d{4}/.exec(row.when)?.[0])||row.year;
+ }
+ return rows.sort((a,b)=>String(b.when).localeCompare(String(a.when)));
+}
+export function coachTotals(rows){
+ const sum=field=>{const used=rows.filter(r=>!r.partial&&r.totals[field]!=null);return {editions:used.length,value:used.reduce((n,r)=>n+r.totals[field],0),matches:used.reduce((n,r)=>n+(r.totals.matches||0),0)};};
+ return {kills:sum('kills'),booyahs:sum('booyahs')};
+}
+const num=value=>Number.isFinite(value)?value.toLocaleString('pt-BR'):'—';
+const perMatch=t=>Number.isFinite(t.kills)&&t.matches>0?(t.kills/t.matches).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const niceName=name=>globalThis.CFF_PERFIL?.eventName(name)||name;
+function coachTable(rows,only){
+ const P=globalThis.CFF_PERFIL,manyRoles=new Set(rows.flatMap(r=>r.roles)).size>1;let shown=null;
+ return '<div class="perfil-tabela-caixa"><table class="perfil-tabela perfil-carreira perfil-carreira-time"><thead><tr><th>Ano</th><th>Campeonato</th><th>Equipe</th><th class="num">Colocação</th><th class="num">Abates</th><th class="num">Quedas</th><th class="num">Média</th><th class="num">Booyahs</th></tr></thead><tbody>'+rows.filter(r=>!only||String(r.year)===only).map(r=>{
+  const divider=r.year===shown?'':`<tr class="perfil-ano"><th colspan="8" scope="rowgroup">${r.year||'Sem data'}</th></tr>`;shown=r.year;
+  const href=P?.eventHref(r.name),name=esc(niceName(r.name)),logo=globalThis.cffResolveTournamentLogo?.(r.name,'trofeu.webp')||'/trofeu.webp',club=globalThis.cffResolveTeamLogo?.(r.team,r.logo)||r.logo||'/escudo.webp';
+  const extra=[manyRoles&&r.roles.map(x=>ROLES[x]||x).join(' / '),r.partial&&'parte da edição'].filter(Boolean).join(' · ');
+  return divider+`<tr><td class="perfil-data">${r.year||'—'}</td><td><span class="perfil-camp"><img data-tournament-name="${esc(r.name)}" src="${esc(logo)}" width="28" height="28" alt="" loading="lazy"><span>${href?`<a href="${esc(href)}">${name}</a>`:`<strong>${name}</strong>`}<small class="perfil-equipe-curta">${esc(r.team)}</small></span></span></td><td><a class="perfil-equipe" href="${teamHref(r.teamPage||r.team)}"><img data-team-logo="${esc(r.team)}" src="${esc(club)}" width="24" height="24" alt="" loading="lazy">${esc(r.team)}</a>${extra?`<small class="perfil-fase">${esc(extra)}</small>`:''}</td><td class="num"><b class="perfil-lugar${r.place&&!r.note?P?.medal(r.place+'º')||'':''}">${r.place?r.place+'º':'—'}</b>${r.note?`<small class="perfil-fase">${esc(r.note)}</small>`:''}</td><td class="num">${num(r.totals.kills)}</td><td class="num">${num(r.totals.matches)}</td><td class="num">${perMatch(r.totals)}</td><td class="num">${num(r.totals.booyahs)}</td></tr>`;
+ }).join('')+'</tbody></table></div>';
+}
+const statCard=(label,value,sub='',attr='')=>`<div class="stat-card"${attr}><small>${label}</small><strong>${value}</strong>${sub?`<span>${esc(sub)}</span>`:''}</div>`;
+function coachSeason(row,stageIndex){
+ const stages=row.event.stages,stage=stages.length===1?stages[0]:stages[stageIndex],data=stage||row.totals,average=perMatch(data);
+ const place=stage?stage.position:row.place,cards=[statCard('Colocação',place?place+'º':'—',stage?'':row.note)];
+ if(stage)cards.push(statCard('Pontos',num(stage.points)));
+ cards.push(statCard('Abates do time',num(data.kills),average==='—'?'':'Média: '+average+' /queda'),statCard('Booyahs do time',num(data.booyahs),stage&&stage.matches?num(stage.matches)+' quedas':''));
+ if(!stage)cards.push(statCard('Quedas jogadas',num(data.matches)));
+ const people=(title,list)=>list?.length?`<p class="player-season-source-note"><strong>${title}:</strong> ${list.map(p=>esc(p.name)).join(', ')}</p>`:'',href=globalThis.CFF_PERFIL?.eventHref(row.name);
+ const notes=[...new Set((stage?[stage]:stages).flatMap(s=>s.dataNotes||[]))];
+ return (stages.length>1?`<nav class="player-stage-tabs" aria-label="Fase da competição"><button type="button" data-coach-stage="" aria-pressed="${!stage}">Geral</button>${stages.map((s,i)=>`<button type="button" data-coach-stage="${i}" aria-pressed="${s===stage}">${esc(s.label)}</button>`).join('')}</nav>`:'')+
+  `<div class="player-season-head"><div><h3>${esc(niceName(row.name))}</h3><p>${esc(stage&&stages.length>1?stage.label+' · '+row.team:row.team)}</p></div>${href?`<a class="player-season-detail-link" href="${esc(href)}">Ver campeonato →</a>`:''}</div><div class="stats-grid current-grid">${cards.join('')}</div>${people('Jogadores',row.event.players)}${people('Comissão',row.event.staff)}${notes.map(n=>`<p class="player-season-source-note">${esc(n)}</p>`).join('')}`;
+}
+const coachPanels=new WeakMap();
+/* Aba de comissão em /jogador.html: mesma estrutura da aba de jogador, com os números do time. */
+export async function mountCoachProfile(panel,person,{titles=[]}={}){
+ const state=coachPanels.get(panel)||{year:'',season:0,stage:''};coachPanels.set(panel,state);state.titles=titles;
+ try{state.data=await (state.job||=loadRecords(person));}
+ catch{
+  state.job=null;if(!panel.isConnected)return;
+  panel.querySelector('[data-coach-career]').innerHTML='<p role="status">Não foi possível carregar os resultados agora.</p><button type="button" class="perfil-filtro" data-coach-retry>Tentar novamente</button>';
+  panel.querySelector('[data-coach-retry]').onclick=()=>mountCoachProfile(panel,person,{titles:state.titles});return;
+ }
+ if(!panel.isConnected)return;
+ const signature=JSON.stringify(state.titles),rows=coachRows(state.data.records,state.titles,state.data);
+ // Championships won in a registered passage count even when the titles list does not have them yet.
+ const unlisted=rows.filter(r=>!r.partial&&r.event?.stages?.some(s=>s.champion&&s.finished)&&!state.titles.some(t=>eventKey(t.event)===eventKey(r.name))).length;
+ const titleCount=panel.parentElement.querySelector('[data-title-collective] strong');if(titleCount&&unlisted)titleCount.textContent=String(state.titles.length+unlisted);
+ if(state.drawn===signature)return;state.drawn=signature;
+ const seasons=rows.filter(r=>r.event?.stages?.length),years=[...new Set(rows.map(r=>r.year).filter(Boolean))];
+ const root=panel.parentElement,resume=root.querySelector('.perfil-resumo'),totals=coachTotals(rows);
+ root.querySelectorAll('[data-coach-stat]').forEach(node=>node.remove());
+ const cards=[totals.kills.editions?statCard('Abates do time',num(totals.kills.value),totals.kills.matches?num(totals.kills.matches)+' quedas':'',' data-coach-stat'):statCard('Campeonatos',num(rows.length),'',' data-coach-stat'),
+  totals.booyahs.editions?statCard('Booyahs do time',num(totals.booyahs.value),'em '+totals.booyahs.editions+(totals.booyahs.editions===1?' campeonato com registro':' campeonatos com registro'),' data-coach-stat'):statCard('Finais',num(rows.filter(r=>r.place&&!r.note).length),'',' data-coach-stat')];
+ resume?.insertAdjacentHTML('beforeend',cards.join(''));
+ panel.innerHTML=`<nav class="pi-profile-nav perfil-abas" aria-label="Seções da comissão técnica"></nav>
+ <section class="profile-section" id="coach-career"><div class="profile-section-head"><h2>Carreira</h2><p>Do campeonato mais recente ao mais antigo</p>${years.length>1?`<div class="perfil-filtros"><select class="perfil-filtro" data-coach-year aria-label="Ano dos campeonatos"><option value="">Todos os anos</option>${years.map(y=>`<option value="${y}">${y}</option>`).join('')}</select></div>`:''}</div><div data-coach-career></div>${rows.length?`<p class="player-season-source-note">Abates, quedas e booyahs são do time inteiro no campeonato. O traço indica que não há registro.</p>`:''}${state.data.failed?'<p class="player-season-source-note" role="status">Parte dos resultados não carregou agora.</p><button type="button" class="perfil-filtro" data-coach-retry>Tentar novamente</button>':''}</section>
+ ${seasons.length?`<section class="profile-section player-performance-section" id="coach-performance"><div class="profile-section-head"><h2>Desempenho por campeonato</h2><p>Escolha uma edição</p></div><nav class="player-season-tabs" aria-label="Campeonatos do time">${seasons.map((r,i)=>`<button type="button" data-coach-season="${i}">${esc(niceName(r.name))}</button>`).join('')}</nav><div class="player-season-panel"></div></section>`:''}`;
+ const table=()=>{panel.querySelector('[data-coach-career]').innerHTML=rows.length?coachTable(rows,state.year):'<p class="player-season-source-note">Nenhum campeonato vinculado às passagens na comissão.</p>';};
+ const season=()=>{
+  if(!seasons.length)return;const row=seasons[state.season]||seasons[0];
+  panel.querySelectorAll('[data-coach-season]').forEach((b,i)=>{const on=seasons[i]===row;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
+  panel.querySelector('.player-season-panel').innerHTML=`<div class="player-unified-season">${coachSeason(row,state.stage)}</div>`;
+ };
+ const year=panel.querySelector('[data-coach-year]');if(year){if(years.map(String).includes(state.year))year.value=state.year;else state.year='';year.onchange=()=>{state.year=year.value;table();};}
+ panel.onclick=event=>{
+  const pick=event.target.closest('[data-coach-season]'),stage=event.target.closest('[data-coach-stage]');
+  if(pick){state.season=Number(pick.dataset.coachSeason);state.stage='';season();}
+  else if(stage){state.stage=stage.dataset.coachStage;season();panel.querySelector(`[data-coach-stage="${state.stage}"]`)?.focus({preventScroll:true});}
+ };
+ const again=panel.querySelector('[data-coach-retry]');if(again)again.onclick=()=>{state.job=null;state.drawn=null;mountCoachProfile(panel,person,{titles:state.titles});};
+ const nav=panel.querySelector('.perfil-abas');
+ for(const [label,selector] of [['Carreira','#coach-career'],['Desempenho','#coach-performance'],['Títulos','#profile-trophies-section'],['Equipes','[data-pi-teams],[data-career-history-panel]']]){
+  const target=root.querySelector(selector);if(!target||label==='Títulos'&&!state.titles.length)continue;
+  const link=document.createElement('a');link.href='#'+(target.id||'');link.textContent=label;if(label==='Carreira')link.setAttribute('aria-current','location');
+  link.onclick=event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});nav.querySelectorAll('a').forEach(a=>a.removeAttribute('aria-current'));link.setAttribute('aria-current','location');};
+  nav.append(link);
+ }
+ table();season();
 }
 export async function mountCoachResults(panel,person,{awards=false}={}){
  if(mounted.has(panel))return mounted.get(panel);
