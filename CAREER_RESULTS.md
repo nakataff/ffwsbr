@@ -89,6 +89,7 @@ Abates, quedas, títulos e passagens ficam só na aba da função em que ocorrer
 A aba depende do cadastro central. Em `player-data/archive-participations.json`,
 o campo `role` (`coach`, `analyst`, `manager`...) leva a participação para a aba
 de comissão; sem o campo, é participação de jogador.
+`/carreira.html` lê o mesmo arquivo e soma cada edição à passagem da mesma equipe e função.
 
 ## Próximos mundiais
 

@@ -214,7 +214,8 @@ test('profile social icons preserve valid links and omit missing or unsafe netwo
   const dom=new JSDOM('<body><div id="career-public-root"></div></body>',{url:'https://centralfreefire.com.br/carreira.html?id=frois',runScripts:'outside-only'}),w=dom.window;
   let reads=0,fetches=0;
   Object.assign(w,{esc:client.esc,ROLES:client.ROLES,STATUSES:client.STATUSES,tenureCards:client.tenureCards,careerTrail:client.careerTrail,orderedTenures:client.orderedTenures,competitionPeriodLabel:client.competitionPeriodLabel,personHref:client.personHref,teamHref:client.teamHref,periodLabel:client.periodLabel,
-   readCareer:async()=>{reads++;return {person:{id:'frois',name:'Frois',kind:'staff',availability:'unknown',current:[],tenures:[],social}};},fetch:async()=>{fetches++;throw Error('Unexpected fetch');}});
+   readCareer:async()=>{reads++;return {person:{id:'frois',name:'Frois',kind:'staff',availability:'unknown',current:[],tenures:[],social}};},// The page itself reads one static file of archived editions; icons must add nothing.
+   fetch:async url=>{if(!String(url).startsWith('/player-data/archive-participations.json'))fetches++;throw Error('Unexpected fetch');}});
   try{
    w.eval(fs.readFileSync(require.resolve('../js/career-public.js'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,''));
    await w.mountPersonCareer(w.document.querySelector('#career-public-root'),{id:'frois'},{standalone:true});
