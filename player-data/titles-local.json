@@ -291,12 +291,14 @@
       "type": "Campeão",
       "team": "W7M ESPORTS",
       "players": [
+        "Legit",
         "Cauã",
         "STRONG",
         "DORITO",
         "RIGBY"
       ],
       "playerIds": [
+        "legit",
         "caua-9",
         "strong",
         "dorito",

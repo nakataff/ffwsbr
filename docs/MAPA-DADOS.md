@@ -318,7 +318,7 @@ nomes de equipes e ligações de perfil já conferidas. `python3 scripts/build-l
 títulos nem nos totais da LBFF. Rode depois `build-campeonatos.cjs` e `build-paginas-torneios.cjs`. Com `confirmedLinksOnly`,
 nick sem `personId` aparece sem link e sem foto: não ligar por semelhança, perguntar ao administrador.
 O Acesso (`lbff-acesso-*`, `qualifier: true` no manifesto) usa o mesmo construtor e a mesma lista: dá vaga na elite, sem campeão nem título. Em
-`player-data/archive-participations.json`, `role` (`coach`, `analyst`) marca quem esteve na comissão; sem `role`, foi jogador.
+`player-data/archive-participations.json`, `role` (`coach`, `analyst`) marca quem esteve na comissão; sem `role`, foi jogador. A LAFF 2025 S1 entra por `personId` confirmado em `laff-2025-s1-finals.json`.
 O mesmo construtor grava em `player-data/titles-local.json` o título e o MVP de quem tem perfil confirmado (`playerIds`/`playerId`). Depois dele,
 rode `node scripts/build-player-archive-participations.cjs`, que leva a colocação (ou a última fase) à tabela Carreira do perfil. Nome, link,
 data e tier vêm de `js/perfil-competicoes.js`: inclua cada edição nova em `archive` e `order`, e em `leagueOrder` de `js/player-profile-insights.js`.

@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+     "id": "2026-12-31-series-b-mais-perfis",
+     "date": "2026-12-31",
+     "category": "Jogadores",
+     "kind": "improvement",
+     "title": "Mais jogadores ligados às Séries B e aos Acessos",
+     "summary": "Jogadores como HAK, Trap, STARK, Mexico, Araujo13 e BUENO passaram a mostrar no perfil as Séries B e os Acessos que disputaram.",
+     "items": [
+      "O Will ganhou a LAFF 2025 S1 pela Golpistas, com 38 abates em 35 quedas.",
+      "O PUTSGRILO aparece na comissão do Flamengo na Série B da LBFF 6.",
+      "As campanhas da Civis e da Tropa nas Séries B agora levam às páginas das equipes."
+     ],
+     "url": "/jogador/hak",
+     "linkLabel": "Ver o perfil do HAK"
+    },
+    {
       "id": "2026-12-31-series-b-lbff-4-a-8",
       "date": "2026-12-31",
       "category": "Campeonatos",
