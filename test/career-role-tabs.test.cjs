@@ -53,3 +53,12 @@ test('a staff passage imported from the WB 2026 S2 roster counts that edition, w
  const person={id:'p',name:'P',kind:'player',current:[],availability:'active',tenures:[t('seed-p-2','head_coach','TEAM SOLID',{order:1,competitionMode:'records',source:'https://liquipedia.net/freefire/Free_Fire_World_Series/Brazil/2026/Split_2',start:{edition:'WB 2026 S2'}})]};
  assert((await page(person,'',{standalone:true})).body.textContent.includes('FFWS BR 2026 S2'));
 });
+test('the career page sends staff to the shared profile page and keeps register-only players',async()=>{
+ const client=await import('../js/career-client.mjs'),source=fs.readFileSync(path.join(root,'js/career-public.js'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,'').replace(/location\.replace\(/g,'window.opened=(');
+ for(const [role,opened] of [['analyst','/jogador.html?id=x'],['player',undefined]]){
+  const person={id:'x',name:'X',current:[],availability:'unknown',tenures:[t('a',role,'T1')]},w=new JSDOM('<body class="career-public-page"><main id="root"></main></body>',{url:'https://centralfreefire.com.br/carreira.html?id=x',runScripts:'outside-only'}).window;
+  Object.assign(w,{...client,readCareer:async()=>({person}),AbortSignal,fetch:async()=>({ok:false})});w.eval(source);
+  await w.mountPersonCareer(w.document.querySelector('#root'),{id:'x'},{standalone:true});
+  assert.equal(w.opened,opened);assert.equal(!!w.document.querySelector('.career-pro-profile'),!opened);
+ }
+});

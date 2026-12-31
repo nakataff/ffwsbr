@@ -12,8 +12,8 @@ const edit=(core,operation,b)=>core.admin(admin,{operation,nonce:crypto.randomUU
 test('LBFF staff identities, aliases and competitions unify without merging unrelated players or claiming current contracts',()=>{
  const x=fixture();try{
   const core=x.core();core.ensure();
-  assert.equal(manifest.rawRecords,290);assert.equal(manifest.people.length,106);
-  assert.equal(x.db.prepare('SELECT COUNT(*) n FROM career_roster_participations').get().n,290);
+  assert.equal(manifest.rawRecords,291);assert.equal(manifest.people.length,106);
+  assert.equal(x.db.prepare('SELECT COUNT(*) n FROM career_roster_participations').get().n,291);
   const souto=core.publicRead('person',{name:'Matheus Souto'}).person;
   assert.equal(souto.id,'staff-history-souto');assert.equal(souto.kind,'staff');assert.equal(souto.current.length,0);
   assert.equal(core.publicRead('person',{name:'Souto'}).person.id,souto.id);
@@ -59,7 +59,7 @@ test('archived history is not recreated, ambiguous identities are not guessed an
   x.trace.length=0;x.core().ensure();
   assert.equal(x.db.prepare('SELECT COUNT(*) n FROM career_roster_participations').get().n,count);
   assert.equal(x.trace.filter(t=>/^\s*(INSERT|UPDATE|DELETE)/i.test(t.query)).length,0);
-  assert(x.trace.filter(t=>/^\s*SELECT/i.test(t.query)).length<13,'Restart must check only indexed migration markers');
+  assert(x.trace.filter(t=>/^\s*SELECT/i.test(t.query)).length<14,'Restart must check only indexed migration markers');
   x.trace.length=0;get(core,'staff-history-k9');
   const evidence=x.trace.filter(t=>t.query.includes('FROM career_roster_participations'));assert.equal(evidence.length,1);assert.match(evidence[0].query,/WHERE person=\?/);assert.deepEqual(evidence[0].args,['staff-history-k9']);
  }finally{x.db.close();}

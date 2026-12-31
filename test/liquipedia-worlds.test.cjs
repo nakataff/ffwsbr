@@ -202,7 +202,7 @@ test('Copa FF 2023: grupos auditados, final de 6 quedas, top 5 de abates e premi
  assert.equal(card.teamCount,18);
  assert.equal(d.teams.items.length,18);
  assert.equal(d.teams.items.reduce((s,t)=>s+t.p.length,0),93);
- assert.equal(d.teams.items.reduce((s,t)=>s+t.s.length,0),16);
+ assert.equal(d.teams.items.reduce((s,t)=>s+t.s.length,0),17);
  assert.equal(new Set(d.teams.items.map(t=>t.n)).size,18);
  assert.deepEqual([...new Set(d.teams.items.map(t=>t.group))].sort(),['A','B','C']);
  assert(d.teams.items.find(t=>t.n==='MAGIC SQUAD').s.some(p=>p.personId==='luuuking'));

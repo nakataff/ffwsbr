@@ -1,7 +1,7 @@
 import './career-team-identities.mjs?v=20261021-team-eras-v1';
 import {readCareer,esc,ROLES,STATUSES,tenureCards,careerTrail,personHref,teamHref,periodLabel,orderedTenures,competitionPeriodLabel} from './career-client.mjs?v=20261231-will7';
 const loaded=new WeakMap();
-function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261231-coach2';link.dataset.careerStyle='1';document.head.append(link);}
+function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261231-comissao1';link.dataset.careerStyle='1';document.head.append(link);}
 function currentHtml(p){return p.current.length?p.current.map(t=>`<a href="${teamHref(t.teamPageName||t.teamName)}">${esc(t.teamName)}</a><span class="career-current-role"> · ${esc(ROLES[t.role]||t.role)}</span>`).join(' · '):p.availability==='free_agent'?`Sem equipe / F/A${p.freeAgentSince?.date?' · desde '+esc(periodLabel(p.freeAgentSince)):''}`:p.availability==='retired'?'Aposentado':'Vínculo atual a confirmar';}
 const trail=p=>careerTrail(p,{resolveLogo:(name,logo,managed)=>managed?logo:window.cffResolveTeamLogo?.(name,logo)||logo||'escudo.webp'});
 function hideLegacy(node){if(!node.hidden)node.hidden=true;if(node.dataset.careerHidden!=='1')node.dataset.careerHidden='1';}
@@ -350,6 +350,11 @@ function applyPerson(root,p,{standalone=false}={}){
 export async function mountPersonCareer(root,query,{standalone=false,prefetched,cachedVisual=false,archive=null}={}){
  const marker=JSON.stringify(query),last=loaded.get(root);if(last?.key===marker){if(last.person&&root.isConnected){applyPerson(root,last.person,{standalone});amateurs().then(m=>loaded.get(root)===last&&m?.mountPerson(root,last.person,{standalone}));}return;}
  const entry={key:marker};loaded.set(root,entry);
+ if(standalone&&document.body.classList.contains('career-public-page')){
+  // Staff open in the same page as the players; only register-only players stay here.
+  const known=await readCareer('person',query).catch(()=>null);
+  if((known?.person?.tenures||[]).some(t=>!t.deleted&&isStaffRole(t.role))){location.replace('/jogador.html?id='+encodeURIComponent(known.person.id));return;}
+ }
  if(!cachedVisual){root.querySelectorAll('[data-career-hidden]').forEach(node=>{node.hidden=false;node.removeAttribute('data-career-hidden');});root.querySelectorAll('[data-career-current],[data-career-teammates],[data-career-socials],[data-career-bio]').forEach(node=>node.remove());delete root.dataset.careerManaged;}
  try{
   // A ready response is applied synchronously, before the first paint.

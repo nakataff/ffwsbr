@@ -25,8 +25,8 @@ test('LUUUKING official splits are tied to coaching tenure, not LBFF athlete sta
  const real=require('../career-competitions-seed.json'),source=require('../../player-data/staff/verified-coaching-competitions.json');
  const script=require('node:fs').readFileSync(require('node:path').resolve(__dirname,'../../scripts/build-career-competitions.py'),'utf8');
  assert.match(script,/verified-coaching-competitions\.json/);
- assert.equal(source.entries.filter(x=>x.personId==='luuuking').length,8);
- const expected=new Set(['ffwsbr2024','ffwsbr2025s1','ffwsbr2025s2','ffwsbr2026s1','ffwsbr2026s2','ffwsglobalfinals2024','ffwsglobalfinals2025','ewc2026']);
+ assert.equal(source.entries.filter(x=>x.personId==='luuuking').length,9);
+ const expected=new Set(['ffwsbr2024','ffwsbr2025s1','ffwsbr2025s2','ffwsbr2026s1','ffwsbr2026s2','ffwsglobalfinals2024','ffwsglobalfinals2025','ffwsglobalfinals2026','ewc2026']);
  const recorded=real.people.luuuking.filter(x=>x.role==='head_coach');
  assert.deepEqual(new Set(recorded.map(x=>x.id)),expected);
  assert(recorded.every(x=>x.team==='FLUXO W7M'));
