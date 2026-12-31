@@ -208,3 +208,7 @@ O campo `photo` guarda `recorte.webp#circulo=x_y_zoom_original`. A parte depois 
 ## Foto na barra de pesquisa
 
 As buscas mostram primeiro `search-index-lite.json`. Quem está nele com `silhueta.webp` ganha a foto do cadastro central quando a resposta de `/careers/search` chega (cerca de meio segundo depois). Em `js/public-shell.min.js` essa consulta só acontece se faltar o nome ou a foto; em `js/search-fast.min.js` (home) ela já acontecia.
+
+## Nome completo e idade
+
+No Cadastro da pessoa, **Nome e idade** guarda `realName` e `birth` (`{date}` ou `{age}`), ambos opcionais. O campo aceita a data em DD/MM/AAAA, que mantém a idade atualizada, ou só a idade, que fica fixa. **Colar da Liquipedia** lê apenas `Name` e `Born` do texto (`js/career-person-bio.mjs`). A consulta pública devolve `realName` e `age`, calculada no servidor; a data de nascimento só vai para o admin. Teste: `test/career-person-bio.test.mjs`.

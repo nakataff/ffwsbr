@@ -1,7 +1,7 @@
 import './career-team-identities.mjs?v=20261021-team-eras-v1';
 import {readCareer,esc,ROLES,STATUSES,tenureCards,careerTrail,personHref,teamHref,periodLabel,orderedTenures,competitionPeriodLabel} from './career-client.mjs?v=20261231-will7';
 const loaded=new WeakMap();
-function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261231-circulo';link.dataset.careerStyle='1';document.head.append(link);}
+function style(){if(document.querySelector('[data-career-style]')||document.querySelector('link[href*="css/careers.css"]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href='/css/careers.css?v=20261231-nome-idade';link.dataset.careerStyle='1';document.head.append(link);}
 function currentHtml(p){return p.current.length?p.current.map(t=>`<a href="${teamHref(t.teamPageName||t.teamName)}">${esc(t.teamName)}</a><span class="career-current-role"> · ${esc(ROLES[t.role]||t.role)}</span>`).join(' · '):p.availability==='free_agent'?`Sem equipe / F/A${p.freeAgentSince?.date?' · desde '+esc(periodLabel(p.freeAgentSince)):''}`:p.availability==='retired'?'Aposentado':'Vínculo atual a confirmar';}
 const trail=p=>careerTrail(p,{resolveLogo:(name,logo,managed)=>managed?logo:window.cffResolveTeamLogo?.(name,logo)||logo||'escudo.webp'});
 function hideLegacy(node){if(!node.hidden)node.hidden=true;if(node.dataset.careerHidden!=='1')node.dataset.careerHidden='1';}
@@ -15,6 +15,7 @@ const knownImage=value=>{
  if(/^https:\/\//i.test(raw)){try{const u=new URL(raw);if(u.username||u.password)return 'silhueta.webp';return raw;}catch{return 'silhueta.webp';}}
  return /^\/?[a-z\d_ %().\/-]+\.(?:webp|png|jpe?g)(?:\?[a-z\d_=&%.-]+)?$/i.test(raw)?raw:'silhueta.webp';
 };
+const bioText=p=>[p.realName,p.age?p.age+' anos':''].filter(Boolean).join(' · ');
 const careerSocialLinks=person=>{
  const supported={instagram:['Instagram',['instagram.com']],x:['X / Twitter',['x.com','twitter.com']],tiktok:['TikTok',['tiktok.com']],youtube:['YouTube',['youtube.com','youtu.be']],twitch:['Twitch',['twitch.tv']],liquipedia:['Liquipedia',['liquipedia.net']]};
  return Object.entries(supported).map(([key,[label,domains]])=>{
@@ -154,7 +155,7 @@ function standalonePerson(p){
  const latest=all.filter(t=>t.competitions?.length).slice(0,2);
  const socialLinks=careerSocialLinks(p);
  return `<div class="career-pro-profile${p.kind==='staff'?' is-staff':''}">
- <section class="career-pro-hero" aria-label="Identificação de ${esc(p.name)}"><div class="career-pro-portrait"><img src="${esc(knownImage((p.photo&&p.photo!=='silhueta.webp'?p.photo:(staff||p.careerRole?window.cffCoachPhoto?.(p.name,p.photo):p.photo))||p.photo))}" alt="Foto de ${esc(p.name)}" onerror="this.onerror=null;this.src='/silhueta.webp'" decoding="async"></div><div class="career-pro-heading"><span class="career-pro-eyebrow">${eyebrow}</span><h1>${esc(p.name)}</h1><p class="career-pro-role">${esc(role)}</p>${p.playerRetired?'<span class="career-pro-ex-player">Ex-jogador</span>':''}<span class="career-pro-availability"><span aria-hidden="true"></span>${esc(status)}</span>${p.availability==='free_agent'&&p.freeAgentSince?.date?`<p class="career-pro-since">Desde ${esc(periodLabel(p.freeAgentSince))}</p>`:''}${socialLinks?`<div class="career-pro-socials" role="group" aria-label="Redes sociais">${socialLinks}</div>`:''}</div></section>
+ <section class="career-pro-hero" aria-label="Identificação de ${esc(p.name)}"><div class="career-pro-portrait"><img src="${esc(knownImage((p.photo&&p.photo!=='silhueta.webp'?p.photo:(staff||p.careerRole?window.cffCoachPhoto?.(p.name,p.photo):p.photo))||p.photo))}" alt="Foto de ${esc(p.name)}" onerror="this.onerror=null;this.src='/silhueta.webp'" decoding="async"></div><div class="career-pro-heading"><span class="career-pro-eyebrow">${eyebrow}</span><h1>${esc(p.name)}</h1>${bioText(p)?`<p class="career-pro-bio">${esc(bioText(p))}</p>`:''}<p class="career-pro-role">${esc(role)}</p>${p.playerRetired?'<span class="career-pro-ex-player">Ex-jogador</span>':''}<span class="career-pro-availability"><span aria-hidden="true"></span>${esc(status)}</span>${p.availability==='free_agent'&&p.freeAgentSince?.date?`<p class="career-pro-since">Desde ${esc(periodLabel(p.freeAgentSince))}</p>`:''}${socialLinks?`<div class="career-pro-socials" role="group" aria-label="Redes sociais">${socialLinks}</div>`:''}</div></section>
  <nav class="career-profile-tabs" role="tablist" aria-label="Dados do perfil">${[['overview','Resumo'],['career','Carreira'],...(staff?[['competitions','Competições'],['awards','Conquistas']]:[])].map(([id,label],i)=>`<button type="button" role="tab" id="career-tab-${id}" aria-controls="career-panel-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-profile-tab="${id}">${label}</button>`).join('')}</nav>
  <section id="career-panel-overview" role="tabpanel" aria-labelledby="career-tab-overview" data-profile-panel="overview"><section class="career-pro-metrics" aria-label="Histórico completo"><div><strong>${teams.size}</strong><span>Equipes</span></div><div><strong>${all.length}</strong><span>Passagens</span></div><div><strong>${editions.size}</strong><span>Edições vinculadas</span></div></section><section class="career-pro-history"><div class="career-pro-section-title"><div><span class="career-pro-eyebrow">TRAJETÓRIA</span><h2>Passagens por equipes</h2></div></div><div class="career-trail">${trail(p)}</div></section>${latest.length?`<section class="career-overview-editions"><div class="career-pro-section-title"><h2>Competições registradas</h2>${staff?'<button type="button" data-open-profile-tab="competitions">Ver resultados ↗</button>':''}</div>${latest.map(t=>`<div class="career-overview-row"><strong>${esc(t.teamName)}</strong><span>${t.competitions.slice(-3).map(c=>esc(c.name)).join(' · ')}${t.competitions.length>3?` · +${t.competitions.length-3}`:''}</span></div>`).join('')}</section>`:'<p class="career-pro-muted">O histórico será completado conforme as participações forem vinculadas.</p>'}${p.careerRole==='player'?statsLink:''}</section>
  <section id="career-panel-career" role="tabpanel" aria-labelledby="career-tab-career" data-profile-panel="career" hidden><div class="career-pro-section-title"><h2>Histórico de equipes</h2><span>Mais recente primeiro</span></div>${present||'<p class="career-pro-empty">Nenhuma passagem cadastrada.</p>'}${statsLink}</section>
@@ -266,11 +267,22 @@ export function savePlayerHeroCache(id,p,now=Date.now()){
  const fields=['id','teamName','teamPageName','role','logo'];
  const current=p.current.slice(0,4).map(t=>Object.fromEntries(fields.filter(k=>typeof t[k]==='string').map(k=>[k,t[k].slice(0,1500)])));
  const social=Object.fromEntries(['instagram','x','tiktok','youtube','twitch','liquipedia'].filter(k=>typeof p.social?.[k]==='string').map(k=>[k,p.social[k].slice(0,500)]));
- const person={id,name:String(p.name||'').slice(0,100),photo:String(p.photo||'').slice(0,1500),managed:!!p.managed,availability:p.availability,playerRetired:!!p.playerRetired,current,social,freeAgentSince:p.freeAgentSince?.date?{date:p.freeAgentSince.date}:undefined};
+ const person={id,name:String(p.name||'').slice(0,100),realName:String(p.realName||'').slice(0,100),age:Number(p.age)||null,photo:String(p.photo||'').slice(0,1500),managed:!!p.managed,availability:p.availability,playerRetired:!!p.playerRetired,current,social,freeAgentSince:p.freeAgentSince?.date?{date:p.freeAgentSince.date}:undefined};
  try{const entries=heroCacheEntries();entries[id]={id,at:now,person};const kept=Object.entries(entries).filter(([,e])=>e&&Number.isFinite(e.at)&&e.at<=now&&now-e.at<HERO_CACHE_TTL).sort((a,b)=>b[1].at-a[1].at).slice(0,HERO_CACHE_LIMIT);localStorage.setItem(HERO_CACHE_KEY,JSON.stringify(Object.fromEntries(kept)));}catch{}
 }
 
+/* Nome completo e idade, logo abaixo do nick. */
+function applyBio(root,p){
+ const heading=root.querySelector('.profile-name,.cff-player-hero-content h2,#pp-name'),text=bioText(p);let bio=root.querySelector('[data-career-bio]');
+ // The edition roster may already show a full name: the register replaces it.
+ const old=root.querySelector('[data-profile-fullname]');if(old&&old.hidden!==!!p.realName)old.hidden=!!p.realName;
+ if(!heading||!text){bio?.remove();return;}
+ if(!bio){bio=document.createElement('p');bio.dataset.careerBio='1';bio.className='career-bio';}
+ if(heading.nextElementSibling!==bio)heading.after(bio);
+ if(bio.textContent!==text)bio.textContent=text;
+}
 function applyCareerIdentity(root,p,roles=null,role=''){
+ applyBio(root,p);
  if(!p.managed){root.querySelector('[data-career-current]')?.remove();applyProfileSocialLinks(root,p);return null;}
  if(root.dataset.careerManaged!=='1')root.dataset.careerManaged='1';
  const kicker=root.querySelector('.profile-kicker,.cff-player-hero-kicker');const label=roles&&role!==roles.latest?(role==='player'?'CARREIRA DE JOGADOR':'COMISSÃO TÉCNICA'):p.current.length?(p.current.some(t=>t.role!=='player')?'COMISSÃO TÉCNICA':'JOGADOR EM ATIVIDADE'):p.availability==='free_agent'?'SEM EQUIPE / F/A':p.availability==='retired'?'APOSENTADO':'EQUIPE A CONFIRMAR';if(kicker&&kicker.textContent!==label)kicker.textContent=label;
@@ -321,7 +333,7 @@ function applyPerson(root,p,{standalone=false}={}){
 export async function mountPersonCareer(root,query,{standalone=false,prefetched,cachedVisual=false,archive=null}={}){
  const marker=JSON.stringify(query),last=loaded.get(root);if(last?.key===marker){if(last.person&&root.isConnected){applyPerson(root,last.person,{standalone});amateurs().then(m=>loaded.get(root)===last&&m?.mountPerson(root,last.person,{standalone}));}return;}
  const entry={key:marker};loaded.set(root,entry);
- if(!cachedVisual){root.querySelectorAll('[data-career-hidden]').forEach(node=>{node.hidden=false;node.removeAttribute('data-career-hidden');});root.querySelectorAll('[data-career-current],[data-career-teammates],[data-career-socials]').forEach(node=>node.remove());delete root.dataset.careerManaged;}
+ if(!cachedVisual){root.querySelectorAll('[data-career-hidden]').forEach(node=>{node.hidden=false;node.removeAttribute('data-career-hidden');});root.querySelectorAll('[data-career-current],[data-career-teammates],[data-career-socials],[data-career-bio]').forEach(node=>node.remove());delete root.dataset.careerManaged;}
  try{
   // A ready response is applied synchronously, before the first paint.
   const result=prefetched?.person?prefetched:prefetched?await prefetched:(await Promise.all([readCareer('person',query),window.cffLoadTeamLogoMap?.().catch(()=>null)]))[0];

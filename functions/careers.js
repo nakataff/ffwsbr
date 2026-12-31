@@ -35,6 +35,16 @@ function boundary(value={}){
  else if(edition)precision='edition';
  return {date,edition,precision,certainty:precision==='unknown'?'unknown':certainty==='unknown'?'estimated':certainty};
 }
+/* Nascimento (DD/MM/AAAA) ou só a idade em anos; os dois são opcionais. */
+function birthInfo(value,today){
+ const raw=text(value,40);if(!raw)return null;
+ if(/^\d{1,2}$/.test(raw)){const age=Number(raw);if(age<8||age>90)throw fail(400,'Confira a idade informada.');return {age};}
+ const date=/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(raw)?raw.split('/').reverse().map(v=>v.padStart(2,'0')).join('-'):raw,time=new Date(date+'T12:00:00Z');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(+time)||time.toISOString().slice(0,10)!==date)throw fail(400,'Use o nascimento em DD/MM/AAAA ou só a idade, como 23.');
+ const age=ageFrom({date},today);if(age<8||age>90)throw fail(400,'Confira o ano de nascimento.');
+ return {date};
+}
+function ageFrom(birth,today){if(!birth?.date)return birth?.age||null;return Number(today.slice(0,4))-Number(birth.date.slice(0,4))-(today.slice(5)<birth.date.slice(5)?1:0);}
 const bounds=(b,end=false)=>!b?.date?'':b.precision==='year'?b.date+(end?'-12-31':'-01-01'):b.precision==='month'?end?new Date(Date.UTC(Number(b.date.slice(0,4)),Number(b.date.slice(5,7)),0)).toISOString().slice(0,10):b.date+'-01':b.date;
 function init(sql){sql.exec(`CREATE TABLE IF NOT EXISTS career_people(id TEXT PRIMARY KEY,name TEXT,norm TEXT,kind TEXT,data TEXT,revision INTEGER,updated_at INTEGER);
  CREATE INDEX IF NOT EXISTS career_people_norm ON career_people(norm,id);
@@ -592,7 +602,8 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
       }
       social=next;
     }
-   const data={...old,id,name,kind,availability,aliases:[...new Set([name,...values])],social,photo,playerRetired:Object.hasOwn(b,'playerRetired')?b.playerRetired===true:old.playerRetired===true,currentTeamHint:old.currentTeamHint||''};sql.exec('INSERT OR REPLACE INTO career_people VALUES(?,?,?,?,?,?,?)',id,name,key(name),kind,JSON.stringify(data),before?.person.revision||0,now());if(before&&availability!==old.availability){data.affiliationSource='manual';data.affiliationChangedAt=now();data.affiliationEdition=registration?.edition||'';if(availability!=='free_agent'){delete data.freeAgentSince;delete data.freeAgentReason;}sql.exec('UPDATE career_people SET data=? WHERE id=?',JSON.stringify(data),id);}aliases(id,[id,name,...data.aliases]);
+   const realName=Object.hasOwn(b,'realName')?text(b.realName,100).replace(/\s+/g,' '):old.realName||'',birth=Object.hasOwn(b,'birth')?birthInfo(b.birth,day(now())):old.birth||null;
+   const data={...old,id,name,realName,birth,kind,availability,aliases:[...new Set([name,...values])],social,photo,playerRetired:Object.hasOwn(b,'playerRetired')?b.playerRetired===true:old.playerRetired===true,currentTeamHint:old.currentTeamHint||''};sql.exec('INSERT OR REPLACE INTO career_people VALUES(?,?,?,?,?,?,?)',id,name,key(name),kind,JSON.stringify(data),before?.person.revision||0,now());if(before&&availability!==old.availability){data.affiliationSource='manual';data.affiliationChangedAt=now();data.affiliationEdition=registration?.edition||'';if(availability!=='free_agent'){delete data.freeAgentSince;delete data.freeAgentReason;}sql.exec('UPDATE career_people SET data=? WHERE id=?',JSON.stringify(data),id);}aliases(id,[id,name,...data.aliases]);
    }else if(op==='saveTenure'||op==='transfer'){
     if(records(id).filter(t=>!t.deleted).length>=200&&!b.tenure?.id)throw fail(400,'Limite de 200 passagens por pessoa.');const raw=b.tenure||{},old=raw.id?rows('SELECT data,person FROM career_tenures WHERE id=?',text(raw.id,150))[0]:null;if(raw.id&&(!old||old.person!==id))throw fail(404,'Passagem não encontrada nesta pessoa.');const t=cleanTenure({...raw,personId:id,confirmNewTeam:b.confirmNewTeam===true},old?raw.id:null,old?JSON.parse(old.data):null);
     if(op==='transfer'){const source=rows('SELECT * FROM career_tenures WHERE id=? AND person=?',text(b.fromTenureId,150),id)[0];if(!source)throw fail(404,'Escolha a passagem anterior.');const previous=JSON.parse(source.data);if(previous.deleted||previous.status==='ended')throw fail(409,'A passagem anterior já está encerrada.');const end=boundary(b.departure);if(!end.date&&!end.edition)throw fail(400,'Informe a saída ou a edição da passagem anterior.');if(bounds(previous.start)&&bounds(end,true)&&bounds(previous.start)>bounds(end,true))throw fail(400,'Confira a data de saída.');if(bounds(t.start)&&bounds(end)&&bounds(t.start)<bounds(end))throw fail(400,'A nova entrada não pode ser anterior à saída informada.');previous.end=end;previous.status='ended';sql.exec('UPDATE career_tenures SET data=? WHERE id=?',JSON.stringify(previous),source.id);}
@@ -618,7 +629,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
    sql.exec('INSERT INTO career_requests VALUES(?,?,?,?)',b.nonce,identity.uid,body,JSON.stringify(result));return result;
   });
  }
- function publicRead(kind,query){ensure();if(kind==='supporters')return supporters.publicRead();if(kind==='tournaments')return tournamentAssets.publicRead();if(kind==='amateurs')return amateurs.publicRead();if(kind==='search')return directory.publicSearch(query);if(kind==='market'){const result=market.list(query,true);return {...result,version:result.version+'-'+revision()};}if(kind!=='person')return team(query);const p=findPerson(query),entries=p.current.length?team({id:p.current[0].teamId,scope:'current',limit:20}).entries:[];p.teammates=entries.filter(t=>t.personId!==p.id).filter((t,i,a)=>a.findIndex(x=>x.personId===t.personId)===i).map(t=>({id:t.personId,name:t.name,photo:t.photo,role:t.role,teamId:t.teamId,teamName:t.teamName}));return {ok:true,person:p};}
+ function publicRead(kind,query){ensure();if(kind==='supporters')return supporters.publicRead();if(kind==='tournaments')return tournamentAssets.publicRead();if(kind==='amateurs')return amateurs.publicRead();if(kind==='search')return directory.publicSearch(query);if(kind==='market'){const result=market.list(query,true);return {...result,version:result.version+'-'+revision()};}if(kind!=='person')return team(query);const {birth,...p}=findPerson(query),entries=p.current.length?team({id:p.current[0].teamId,scope:'current',limit:20}).entries:[];p.age=ageFrom(birth,day(now()));p.teammates=entries.filter(t=>t.personId!==p.id).filter((t,i,a)=>a.findIndex(x=>x.personId===t.personId)===i).map(t=>({id:t.personId,name:t.name,photo:t.photo,role:t.role,teamId:t.teamId,teamName:t.teamName}));return {ok:true,person:p};}
  return {admin,publicRead,ensure,logo(id){ensure();if(!/^[a-f0-9-]{36}$/.test(id||''))return null;const value=rows('SELECT data FROM career_team_logos WHERE id=?',id)[0]?.data;if(!value)return null;const [header,base64]=value.split(',');return {type:header.includes('webp')?'image/webp':'image/png',base64};}};
 }
 module.exports={create,init,key,boundary,bounds,day,ROLES,STATUS};

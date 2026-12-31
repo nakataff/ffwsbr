@@ -3,6 +3,17 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+     "id": "2026-12-31-nome-e-idade",
+     "date": "2026-12-31",
+     "category": "Jogadores",
+     "kind": "feature",
+     "title": "Nome completo e idade nos perfis",
+     "summary": "Os perfis de jogadores e da comissão agora podem mostrar o nome completo e a idade, logo abaixo do nick.",
+     "items": [
+      "Os dados aparecem conforme cada cadastro for preenchido."
+     ]
+    },
+    {
      "id": "2026-12-31-fotos-mercado",
      "date": "2026-12-31",
      "category": "Mercado da Bala",
