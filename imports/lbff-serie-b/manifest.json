@@ -1,0 +1,43 @@
+{
+ "events": [
+  {
+   "id": "lbff-serie-b-2020",
+   "file": "2020.wiki",
+   "name": "LBFF Série B 2020",
+   "edition": "2020",
+   "stages": [
+    {"header": "Phase One - Group A", "id": "phase1-a", "title": "Fase 1 · Grupo A", "unit": "day", "drops": 18},
+    {"header": "Phase One - Group B", "id": "phase1-b", "title": "Fase 1 · Grupo B", "unit": "day", "drops": 18},
+    {"header": "Phase One - Group C", "id": "phase1-c", "title": "Fase 1 · Grupo C", "unit": "day", "drops": 18},
+    {"header": "Phase Two - Group A", "id": "phase2-a", "title": "Fase 2 · Grupo A", "unit": "day", "drops": 18, "carries": "phase1"},
+    {"header": "Phase Two - Group B", "id": "phase2-b", "title": "Fase 2 · Grupo B", "unit": "day", "drops": 18, "carries": "phase1"},
+    {"header": "Phase Two - Group C", "id": "phase2-c", "title": "Fase 2 · Grupo C", "unit": "day", "drops": 18, "carries": "phase1"},
+    {"header": "Phase Three", "id": "phase3", "title": "Fase 3", "unit": "drop", "groups": [
+     ["vincit gaming", "b8", "real e-sports", "bounce", "flow gaming", "mob e-sports"],
+     ["stars esports", "team one", "dt gamers", "allbank e-sports", "ck elite", "remo e-sports"],
+     ["meta gaming", "verum e-sports", "golpistas", "kpa e-sports", "line maximus", "team checkmat"]
+    ], "sitsOut": [[3, 5, 7], [2, 4, 9], [1, 6, 8]]},
+    {"header": "Finals", "id": "final", "title": "Final", "unit": "drop"}
+   ],
+   "slotRules": [
+    "phase2-a: 1-6 ; up ; Fase 3", "phase2-a: 7-8 ; stay ; Segue na Série B", "phase2-a: 9-12 ; down ; Rebaixado à Série C",
+    "phase2-b: 1-6 ; up ; Fase 3", "phase2-b: 7-8 ; stay ; Segue na Série B", "phase2-b: 9-12 ; down ; Rebaixado à Série C",
+    "phase2-c: 1-6 ; up ; Fase 3", "phase2-c: 7-8 ; stay ; Segue na Série B", "phase2-c: 9-12 ; down ; Rebaixado à Série C",
+    "phase3: 1-12 ; up ; Final", "phase3: 13-18 ; stay ; Segue na Série B",
+    "final: 1-2 ; seedup ; Série A da LBFF 4", "final: 3-10 ; up ; Série de Promoção", "final: 11-12 ; stay ; Segue na Série B"
+   ],
+   "format": "Segunda divisão da LBFF: 36 equipes, disputa online de 8 de setembro a 25 de outubro de 2020.\nFase 1 (8, 15 e 22 de setembro): três grupos de 12 equipes, com 6 quedas por dia.\nFase 2 (29 de setembro, 6 e 13 de outubro): os grupos foram refeitos pela classificação da Fase 1, e os pontos da Fase 1 foram mantidos. As 6 melhores de cada grupo avançaram e as 4 últimas caíram para a Série C.\nFase 3 (20 de outubro): 18 equipes em três grupos de 6. Foram 9 quedas, 6 por equipe, e as 12 melhores foram à final.\nFinal (24 e 25 de outubro): 12 equipes e 12 quedas, com pontos iniciais conforme as fases anteriores.\nAs 2 melhores subiram para a Série A da LBFF 4. Do 3º ao 10º lugar, disputaram a Série de Promoção.",
+   "notes": ["Nas Fases 1 e 2 a fonte informa só o total de pontos de cada dia. Não há abates por equipe nem ranking completo de jogadores."],
+   "awards": [{"award": "MVP (mais abates)", "player": "CAUE", "team": "META GAMING"}],
+   "teams": {
+    "PRG": "PRODIGY ESPORTS", "METAGG": "META GAMING", "NITROXX ESPORTS": "NITROXX TOP10",
+    "B8": "B8 TEAM", "SYNERGY GAMING (BRAZILIAN TEAM)": "SYNERGY GAMING"
+   },
+   "teamProfiles": ["PRODIGY ESPORTS", "META GAMING", "NITROXX TOP10", "REAL E-SPORTS", "TEAM ONE"],
+   "people": {
+    "META GAMING|NICKOLAS": "nickolas", "META GAMING|CAUE": "caue", "META GAMING|LOST21": "lost21", "META GAMING|GUIMONS": "guimons",
+    "TEAM ONE|Bruno 7": "bruno7", "TEAM ONE|VN10": "vn10", "TEAM ONE|VTRx": "vtrx", "TEAM ONE|Azay": "azay", "TEAM ONE|Drzzy": "drzzy"
+   }
+  }
+ ]
+}

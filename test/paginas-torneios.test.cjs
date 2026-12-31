@@ -59,3 +59,13 @@ test('links antigos levam à página do torneio na mesma aba',()=>{
   assert.equal(go('?amador=abc','#outros-torneios'),'');assert.equal(go('','#outros-torneios'),'');assert.equal(go('?torneio=<x>','#outros-torneios'),'');
   for(const id of Object.keys(editions).filter(id=>editions[id].tabs))assert.equal(go('?torneio='+id,''),'/'+id+'/');
 });
+test('Série B da LBFF fecha com a fonte e só liga perfis conferidos',async()=>{
+  execFileSync('python3',['scripts/build-lbff-serie-b.py','--check']);
+  const data=JSON.parse(read('novos-torneios/lbff-serie-b-2020.json')),total=data.final.cols.indexOf('total');
+  assert.deepEqual(data.final.rows.map(r=>r[total]),[273,236,235,219,218,174,172,171,162,161,145,127]);
+  const w=await open('lbff-serie-b-2020','#equipes'),page=active(w);
+  assert.equal(page.querySelectorAll('.elenco-card').length,36);
+  assert.deepEqual([...page.querySelectorAll('a.elenco-jogador')].map(a=>a.getAttribute('href').split('=')[1]).sort(),data.teams.items.flatMap(t=>t.p.map(p=>p.personId).filter(Boolean)).sort());w.close();
+  const index=JSON.parse(read('novos-torneios/index.json'));assert(!index.files.some(f=>/serie-b/.test(f)));
+  assert(!read('novos-torneios/'+index.radarFile).includes('serie-b'));
+});

@@ -1,7 +1,22 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "entries": [
+    {
+      "id": "2026-12-30-lbff-serie-b-2020",
+      "date": "2026-12-30",
+      "category": "Campeonatos",
+      "kind": "feature",
+      "title": "Série B da LBFF chega ao site",
+      "summary": "A edição de 2020 da segunda divisão da LBFF ganhou página própria, com todas as fases e os 36 elencos.",
+      "items": [
+        "Classificação das três fases e da final, com os pontos de cada queda na Fase 3 e na final.",
+        "Elencos das 36 equipes, vagas, formato e o MVP da edição.",
+        "Equipes e jogadores só têm link quando o perfil já foi conferido."
+      ],
+      "url": "/lbff-serie-b-2020/",
+      "linkLabel": "Ver a Série B de 2020"
+    },
     {
       "id": "2026-12-29-card-modelos",
       "date": "2026-12-29",

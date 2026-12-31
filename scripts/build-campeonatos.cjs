@@ -56,7 +56,7 @@ function tabsOf(id,data){
     data.format&&['Formato','formato']
   ].filter(Boolean);
 }
-for(const entry of [...archive.entries,...archive.copaEntries]){
+for(const entry of [...archive.entries,...archive.copaEntries,...(archive.serieBEntries||[])]){
   if(!/^(wb|lbff|ffws|copa-ff|showmatch)-/.test(entry.id))continue;
   const data=json('novos-torneios/'+entry.id+'.json'),table=data.final||data.standings?.[0];
   const column=table?.cols?.indexOf('team')??-1;

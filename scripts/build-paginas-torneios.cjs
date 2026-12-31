@@ -16,6 +16,7 @@ const css=file=>`<link rel="stylesheet" href="${url(file)}">`,js=file=>`<script 
 function nameOf(id){
   const p=id.split('-');
   if(p[0]==='wb')return ['WB',p[1],p[2]?.toUpperCase()].filter(Boolean).join(' ');
+  if(id.startsWith('lbff-serie-b-'))return 'LBFF Série B '+id.slice(13).toUpperCase();
   if(p[0]==='lbff')return 'LBFF '+p[1];
   if(p[0]==='copa')return 'Copa Free Fire '+p[2];
   if(p[0]==='showmatch')return 'Showmatch '+p[1][0].toUpperCase()+p[1].slice(1)+' '+p[2];

@@ -1,0 +1,651 @@
+{{Infobox league
+|name=Liga Brasileira de Free Fire - Series B 2020
+|organizer=Garena
+|organizer2=LNK
+|localcurrency=brl
+|sdate=2020-09-08 |edate=2020-10-25
+|team_number=36
+}}
+==Prize Pool==
+{{TeamPrizePool
+|{{Slot|qualified1=y|{{Opponent|team one}}}}
+|{{Slot|qualified1=y|{{Opponent|real e-sports}}}}
+|{{Slot|qualified2=y|{{Opponent|vincit gaming}}}}
+|{{Slot|qualified2=y|{{Opponent|meta gaming}}}}
+|{{Slot|qualified2=y|{{Opponent|verum e-sports}}}}
+|{{Slot|qualified2=y|{{Opponent|allbank e-sports}}}}
+|{{Slot|qualified2=y|{{Opponent|kpa e-sports}}}}
+|{{Slot|qualified2=y|{{Opponent|stars esports}}}}
+|{{Slot|qualified2=y|{{Opponent|b8}}}}
+|{{Slot|qualified2=y|{{Opponent|bounce}}}}
+|{{Slot|qualified3=y|{{Opponent|dt gamers}}}}
+|{{Slot|qualified3=y|{{Opponent|golpistas}}}}
+|{{Slot|qualified3=y|{{Opponent|line maximus}}}}
+|{{Slot|qualified3=y|{{Opponent|flow gaming}}}}
+|{{Slot|qualified3=y|{{Opponent|ck elite}}}}
+|{{Slot|qualified3=y|{{Opponent|remo e-sports}}}}
+|{{Slot|qualified3=y|{{Opponent|mob e-sports}}}}
+|{{Slot|qualified3=y|{{Opponent|team checkmat}}}}
+|{{Slot|qualified3=y|{{Opponent|prg}}|{{Opponent|nitroxx esports}}|{{Opponent|golden vulpes}}}}
+|{{Slot|qualified3=y|{{Opponent|imperial e-sports}}|{{Opponent|águia corp e-sports}}|{{Opponent|konoha e-sports}}}}
+|{{Slot|qualified4=y|{{Opponent|fλnit gaming}}|{{Opponent|elite team}}|{{Opponent|strata xii e-sports}}}}
+|{{Slot|qualified4=y|{{Opponent|synergy gaming (brazilian team)}}|{{Opponent|brave heart e-sports}}|{{Opponent|ibo esports}}}}
+|{{Slot|qualified4=y|{{Opponent|lyons e-sports}}|{{Opponent|unn gaming}}|{{Opponent|based}}}}
+|{{Slot|qualified4=y|{{Opponent|tm e-sports}}|{{Opponent|brazilian effect}}|{{Opponent|pm gaming}}}}
+|adjacentContent={{AwardPrizePool|{{Slot|award=MVP (Most Kills)|{{Opponent|CAUE|flag=br|team=metagg}} }} }}
+}}
+==Participants==
+{{TeamCard
+|team=ALLBANK E-SPORTS
+|p1=KIM|p1flag=br
+|p2=BALÃO|p2flag=br
+|p3=HEITOR.|p3flag=br
+|p4=GøkuG0D|p4flag=br
+|p5=EDUSAN|p5flag=br
+|p6=YODA|p6flag=br
+|p7=MÁFIA|p7flag=br
+|p8=VH|p8flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=BRAVE HEART E-SPORTS
+|p1=RMICHEU|p1flag=br
+|p2=DENTINH0|p2flag=br
+|p3=ÉoChrisZ|p3flag=br
+|p4=TRUTA|p4flag=br
+|p5=AraújoZz|p5flag=br
+|p6=RONNAN|p6flag=br
+|p7=Lafuria|p7flag=br
+|p8=FZNNN47|p8flag=br
+|c=GALO|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=FLOW GAMING
+|p1=Barone|p1flag=br
+|p2=Hwesley|p2flag=br
+|p3=CHINÊS|p3flag=br
+|p4=JHzz|p4flag=br
+|p5=nooopxZ|p5flag=br
+|p6=JotaX|p6flag=br
+|c=comandos|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=IBO ESPORTS
+|p1=RASMUS|p1flag=br
+|p2=PEDROJx|p2flag=br
+|p3=GODxp|p3flag=br
+|p4=LOCOCRAZ|p4flag=br
+|p5=FREITAS|p5flag=br
+|p6=LUCENA²²|p6link=LUCENA|p6flag=br
+|p7=NOSHᶠᶜ|p7link=NOSH|p7flag=br
+|p8=A7XL|p8flag=br
+|c=Wellyngthom Almeida|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Konoha e-Sports
+|p1=VITIN|p1flag=br
+|p2=GOHAN oN|p2flag=br
+|p3=MITO|p3flag=br
+|p4=Rafa7 oN|p4flag=br
+|p5=PecX|p5flag=br
+|p6=RYAN444|p6flag=br
+|p7=PESTE|p7flag=br
+|p8=FeatZIN|p8flag=br
+|c=Herick Vanzei|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=MOB E-SPORTS
+|p1=ITZGxx¹¹|p1link=ITZGxx|p1flag=br
+|p2=GUSZX11|p2flag=br
+|p3=Mts007|p3flag=br
+|p4=YANO11|p4flag=br
+|p5=SØUZA007|p5flag=br
+|p6=BIEL11|p6flag=br
+|p7=DaVinci|p7flag=br
+|p8=SOARES|p8flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Prodigy Esports
+|p1=papaXI$$|p1flag=br
+|p2=FILHOTE2|p2flag=br
+|p3=SANNT21|p3flag=br
+|p4=JOHN|p4link=JOHN (Brazilian player)|p4flag=br
+|p5=2SXL|p5flag=br
+|p6=GOIAS777|p6flag=br
+|c=|cflag=br
+|qualifier=Stage 1A
+}}
+{{TeamCard
+|team=Real e-Sports
+|p1=FON|p1flag=br
+|p2=JAPEX10|p2flag=br
+|p3=THUZÃO9|p3flag=br
+|p4=SÓPAPAI|p4flag=br
+|p5=CRUELˢˢ|p5link=CRUEL|p5flag=br
+|p6=RUANZIN|p6flag=br
+|p7=PHELIPE|p7flag=br
+|p8=TRAP47|p8link=Trap (Brazilian Coach)|p8flag=br
+|c=BODÃO|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Remo E-Sports
+|p1=WELL77|p1flag=br
+|p2=FANTASMA7|p2flag=br
+|p3=Cauã|p3flag=br
+|p4=REYZER|p4flag=br
+|p5=ALUCARD7|p5flag=br
+|p6=DIEYK|p6flag=br
+|p7=RAFEX|p7flag=br
+|p8=JP77|p8flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Stars Esports
+|p1=DUZZ|p1flag=br
+|p2=LINCOM9|p2flag=br
+|p3=3RUIVOx|p3flag=br
+|p4=SKN333|p4flag=br
+|p5=XGLOCK|p5flag=br
+|p6=ONYX77|p6flag=br
+|p7=AKASHI|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=STRATA XII E-SPORTS
+|p1=BOENO9|p1flag=br
+|p2=LUCCA.09|p2flag=br
+|p3=XabGODz|p3flag=br
+|p4=FELIPE7|p4flag=br
+|p5=SHEEP|p5flag=br
+|p6=AkonnX|p6flag=br
+|p7=Y4N|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=SYNERGY GAMING
+|link=SYNERGY GAMING (Brazilian Team)
+|p1=MARRETA|p1flag=br
+|p2=STARK|p2flag=br
+|p3=VALAK|p3flag=br
+|p4=GUIFOX|p4flag=br
+|p5=KAOS|p5flag=br
+|p6=LIPE222|p6flag=br
+|p7=PAPA777|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=ÁGUIA CORP E-SPORTS
+|p1=ARLAN|p1flag=br
+|p2=CHANEL|p2flag=br
+|p3=COALA|p3flag=br
+|p4=RANHOS|p4flag=br
+|p5=VNZERA|p5flag=br
+|p6=GROK|p6flag=br
+|p7=PRAEIRO|p7flag=br
+|p8=SAD|p8flag=br
+|c=Panther|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=B8 TEAM
+|p1=SAYMONRX|p1flag=br
+|p2=COSTA12|p2flag=br
+|p3=PEDRO7|p3flag=br
+|p4=ROFF|p4flag=br
+|p5=MARINHØ|p5flag=br
+|p6=Raiden|p6flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Bounce
+|p1=TRIPLOx|p1flag=br
+|p2=NANDO9|p2flag=br
+|p3=DIELZN|p3flag=br
+|p4=DIDI_75|p4flag=br
+|p5=BALÃO oN|p5flag=br
+|p6=VALLESKA|p6flag=br
+|p7=DUUGS|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Brazilian Effect
+|p1=MΛRTINS|p1flag=br
+|p2=ViNi|p2flag=br
+|p3=WENDER|p3flag=br
+|p4=MARLINH0|p4flag=br
+|p5=PIØ|p5flag=br
+|p6=Tech|p6flag=br
+|c=BruninhoBzE|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Team Checkmat
+|p1=DOUGZᶠᵇ|p1link=DOUGZ|p1flag=br
+|p2=GENEZINx|p2flag=br
+|p3=MATUTO7|p3flag=br
+|p4=NRzinnn|p4flag=br
+|p5=RICK|p5flag=br
+|p6=CADU|p6flag=br
+|p7=NUNES|p7link=NUNES (Brazilian player)|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Line Maximus
+|p1=CROSS⁴ˣ|p1link=CROSS|p1flag=br
+|p2=BLAZE|p2flag=br
+|p3=JOKERPÔ|p3flag=br
+|p4=SALLES|p4flag=br
+|p5=VicthuGV|p5flag=br
+|p6=JOKERPA|p6flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=LYONS E-SPORTS
+|p1=ANJIM7|p1flag=br
+|p2=Kazuk|p2flag=br
+|p3=GUITENHO|p3flag=br
+|p4=GOMES|p4flag=br
+|p5=GUIZERA|p5flag=br
+|p6=IGUINNx|p6flag=br
+|p7=GUIZNx|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Meta Gaming
+|p1=NICKOLAS|p1flag=br
+|p2=CAUE|p2flag=br
+|p3=SOARES$|p3flag=br
+|p4=LOST21|p4flag=br
+|p5=GUIMONS|p5flag=br
+|p6=PARANHS|p6flag=br
+|p7=NACHOS|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Nitroxx eSports
+|p1=LEVZNN|p1flag=br
+|p2=BOZO FÉ|p2flag=br
+|p3=MURILO77|p3flag=br
+|p4=BIRU77|p4flag=br
+|p5=TURKILL|p5flag=br
+|p6=CAROG3|p6flag=br
+|p7=NAGATO77|p7flag=br
+|p8=DUARTEXL|p8flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=PM GAMING
+|p1=GuhX|p1flag=br
+|p2=iTREMBALA|p2flag=br
+|p3=RooD71|p3flag=br
+|p4=MONTEZ33|p4flag=br
+|p5=UNKNOWNx|p5flag=br
+|p6=KLtrem|p6flag=br
+|p7=ZORDx|p7flag=br
+|p8=Jotta⁷⁷⁷|p8link=Jotta|p8flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=DT GAMERS
+|p1=HUNTER|p1link=HUNTER (Brazilian Player)|p1flag=br
+|p2=CorreMLK|p2flag=br
+|p3=ONYX|p3flag=br
+|p4=ALPHA|p4flag=br
+|p5=MeczinnZx|p5flag=br
+|p6=IgaoZx|p6flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=VERUM E-SPORTS
+|p1=LU1Zop|p1flag=br
+|p2=SANTS.op|p2flag=br
+|p3=nit3ndo7|p3flag=br
+|p4=WITALO.7|p4flag=br
+|p5=KAIOx6|p5flag=br
+|p6=RUSH|p6flag=br
+|p7=ROSIS¹|p7link=ROSIS|p7flag=br
+|p8=INSANO|p8flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=BASED
+|p1=JV77|p1flag=br
+|p2=FESTA|p2flag=br
+|p3=ALEMAO|p3flag=br
+|p4=DIBALA|p4flag=br
+|p5=MALFNX|p5flag=br
+|p6=THx|p6flag=br
+|p7=Pdinn|p7flag=br
+|c=Lenda|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=CK ELITE
+|p1=SAIMONrx|p1flag=br
+|p2=RAYOLᵃʷᵐ|p2link=RAYOL|p2flag=br
+|p3=MILHO XL|p3flag=br
+|p4=PREGUIÇA|p4flag=br
+|p5=GUIGAsx|p5flag=br
+|p6=SXPANIC|p6flag=br
+|p7=UCHOAsx|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=ELITE TEAM
+|p1=ANNYx|p1flag=br
+|p2=COVAop|p2flag=br
+|p3=KILEDx|p3flag=br
+|p4=DaNp22|p4flag=br
+|p5=Batman|p5link=Batman (Brazilian player)|p5flag=br
+|p6=Jzz7|p6flag=br
+|p7=TAYLOK|p7flag=br
+|p8=LEVY|p8flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=FΛNIT Gaming
+|p1=CARRACCI|p1flag=br
+|p2=AVENGED|p2flag=br
+|p3=SANTIAGO|p3flag=br
+|p4=Rokz|p4flag=br
+|p5=BENIGNO|p5flag=br
+|p6=MOITA|p6flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Golden Vulpes
+|p1=KVFIRE|p1flag=br
+|p2=Chefia|p2flag=br
+|p3=07MAYVI|p3flag=br
+|p4=XPROMP|p4flag=br
+|p5=CapGui63|p5flag=br
+|p6=KAS|p6flag=br
+|p7=VOGEYN|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=GOLPISTAS
+|p1=VITTINᶜᵒ|p1link=VITTIN|p1flag=br
+|p2=Birdinn|p2flag=br
+|p3=BIXOPAIA|p3flag=br
+|p4=Ldiaas|p4flag=br
+|p5=GUERRA|p5flag=br
+|p6=DÓRiA99|p6flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Imperial e-Sports
+|p1=BRUNOxD|p1flag=br
+|p2=IRINEUxD|p2flag=br
+|p3=PICOLYxD|p3flag=br
+|p4=JAPAXL|p4flag=br
+|p5=BRN7|p5flag=br
+|p6=Jaaozin|p6flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=KPA E-SPORTS
+|p1=ALDREYx3|p1flag=br
+|p2=TRUNKS|p2flag=br
+|p3=GUiguiba|p3flag=br
+|p4=JhonX|p4flag=br
+|p5=DEUSA|p5flag=br
+|p6=Lipaulo|p6flag=br
+|p7=NandoX|p7flag=br
+|p8=SASORIx|p8flag=br
+|c=TTT|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=Team One
+|p1=Bruno 7|p1flag=br
+|p2=VN10|p2flag=br
+|p3=VTRx|p3flag=br
+|p4=TREM22|p4flag=br
+|p5=Azay|p5flag=br
+|p6=Drzzy|p6flag=br
+|p7=GENERALtv|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=TM E-SPORTS
+|p1=PAI DO X1|p1flag=br
+|p2=Minneiro|p2flag=br
+|p3=ALINE|p3flag=br
+|p4=KEVEN|p4flag=br
+|p5=ILOK|p5flag=br
+|p6=PANDA9|p6flag=br
+|p7=JPGOD|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=UNN Gaming
+|p1=NAMOL7z|p1flag=br
+|p2=JN7x|p2flag=br
+|p3=KONDO7ᴷᴱ|p3link=KONDO7|p3flag=br
+|p4=SINTTZ|p4flag=br
+|p5=ANORAK|p5flag=br
+|p6=JOHN7z|p6flag=br
+|p7=JEAN7x|p7flag=br
+|c=|cflag=br
+|qualifier=
+}}
+{{TeamCard
+|team=VINCIT Gaming
+|p1=Vinni|p1flag=br
+|p2=NEYZZIN|p2flag=br
+|p3=VITINN7|p3flag=br
+|p4=MAROTO7|p4flag=br
+|p5=DADDY7|p5flag=br
+|p6=COREA7|p6flag=br
+|c=|cflag=br
+|qualifier=Stage 1A
+}}
+==Results==
+===Phase One===
+{{Bracket|id=lbffsb20
+|R1M1header=Phase One - Group A
+|R1M1={{Match|finished=true
+	|map1={{Map|date=2020-09-08|finished=true|map=|group=|vod=https://booyah.live/vods/13740410399898991616}}
+	|map2={{Map|date=2020-09-15|finished=true|map=|group=|vod=https://booyah.live/vods/13745602344673535744}}
+	|map3={{Map|date=2020-09-22|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=bMku01QOdxU}}
+	|opponent1={{TeamOpponent|stars esports|m1={{MS|p=31}}|m2={{MS|p=58}}|m3={{MS|p=41}}}}
+	|opponent2={{TeamOpponent|flow gaming|m1={{MS|p=48}}|m2={{MS|p=16}}|m3={{MS|p=52}}}}
+	|opponent3={{TeamOpponent|mob e-sports|m1={{MS|p=25}}|m2={{MS|p=62}}|m3={{MS|p=27}}}}
+	|opponent4={{TeamOpponent|ibo esports|m1={{MS|p=50}}|m2={{MS|p=41}}|m3={{MS|p=6}}}}
+	|opponent5={{TeamOpponent|allbank e-sports|m1={{MS|p=50}}|m2={{MS|p=23}}|m3={{MS|p=18}}}}
+	|opponent6={{TeamOpponent|real e-sports|m1={{MS|p=13}}|m2={{MS|p=27}}|m3={{MS|p=50}}}}
+	|opponent7={{TeamOpponent|strata xii e-sports|m1={{MS|p=27}}|m2={{MS|p=36}}|m3={{MS|p=23}}}}
+	|opponent8={{TeamOpponent|brave heart e-sports|m1={{MS|p=16}}|m2={{MS|p=43}}|m3={{MS|p=26}}}}
+	|opponent9={{TeamOpponent|prg|m1={{MS|p=25}}|m2={{MS|p=18}}|m3={{MS|p=37}}}}
+	|opponent10={{TeamOpponent|konoha e-sports|m1={{MS|p=48}}|m2={{MS|p=8}}|m3={{MS|p=21}}}}
+	|opponent11={{TeamOpponent|remo e-sports|m1={{MS|p=12}}|m2={{MS|p=23}}|m3={{MS|p=33}}}}
+	|opponent12={{TeamOpponent|synergy gaming (brazilian team)|m1={{MS|p=25}}|m2={{MS|p=11}}|m3={{MS|p=32}}}}
+	}}
+|R1M2header=Phase One - Group B
+|R1M2={{Match|finished=true
+	|map1={{Map|date=2020-09-08|finished=true|map=|group=|vod=https://booyah.live/vods/13740410399898991616}}
+	|map2={{Map|date=2020-09-15|finished=true|map=|group=|vod=https://booyah.live/vods/13745602344673535744}}
+	|map3={{Map|date=2020-09-22|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=bMku01QOdxU}}
+	|opponent1={{TeamOpponent|meta gaming|m1={{MS|p=65}}|m2={{MS|p=92}}|m3={{MS|p=104}}}}
+	|opponent2={{TeamOpponent|bounce|m1={{MS|p=51}}|m2={{MS|p=43}}|m3={{MS|p=49}}}}
+	|opponent3={{TeamOpponent|nitroxx esports|m1={{MS|p=19}}|m2={{MS|p=51}}|m3={{MS|p=27}}}}
+	|opponent4={{TeamOpponent|verum e-sports|m1={{MS|p=28}}|m2={{MS|p=25}}|m3={{MS|p=36}}}}
+	|opponent5={{TeamOpponent|b8|m1={{MS|p=40}}|m2={{MS|p=17}}|m3={{MS|p=27}}}}
+	|opponent6={{TeamOpponent|team checkmat|m1={{MS|p=27}}|m2={{MS|p=35}}|m3={{MS|p=22}}}}
+	|opponent7={{TeamOpponent|dt gamers|m1={{MS|p=28}}|m2={{MS|p=41}}|m3={{MS|p=13}}}}
+	|opponent8={{TeamOpponent|line maximus|m1={{MS|p=28}}|m2={{MS|p=21}}|m3={{MS|p=14}}}}
+	|opponent9={{TeamOpponent|brazilian effect|m1={{MS|p=25}}|m2={{MS|p=5}}|m3={{MS|p=29}}}}
+	|opponent10={{TeamOpponent|lyons e-sports|m1={{MS|p=23}}|m2={{MS|p=16}}|m3={{MS|p=14}}}}
+	|opponent11={{TeamOpponent|pm gaming|m1={{MS|p=5}}|m2={{MS|p=6}}|m3={{MS|p=37}}}}
+	|opponent12={{TeamOpponent|águia corp e-sports|m1={{MS|p=29}}|m2={{MS|p=4}}|m3={{MS|p=4}}}}
+	}}
+|R1M3header=Phase One - Group C
+|R1M3={{Match|finished=true
+	|map1={{Map|date=2020-09-08|finished=true|map=|group=|vod=https://booyah.live/vods/13740410399898991616}}
+	|map2={{Map|date=2020-09-15|finished=true|map=|group=|vod=https://booyah.live/vods/13745602344673535744}}
+	|map3={{Map|date=2020-09-22|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=bMku01QOdxU}}
+	|opponent1={{TeamOpponent|vincit gaming|m1={{MS|p=50}}|m2={{MS|p=52}}|m3={{MS|p=63}}}}
+	|opponent2={{TeamOpponent|fλnit gaming|m1={{MS|p=48}}|m2={{MS|p=59}}|m3={{MS|p=14}}}}
+	|opponent3={{TeamOpponent|golpistas|m1={{MS|p=48}}|m2={{MS|p=33}}|m3={{MS|p=39}}}}
+	|opponent4={{TeamOpponent|kpa e-sports|m1={{MS|p=31}}|m2={{MS|p=37}}|m3={{MS|p=43}}}}
+	|opponent5={{TeamOpponent|imperial e-sports|m1={{MS|p=17}}|m2={{MS|p=41}}|m3={{MS|p=47}}}}
+	|opponent6={{TeamOpponent|golden vulpes|m1={{MS|p=60}}|m2={{MS|p=33}}|m3={{MS|p=9}}}}
+	|opponent7={{TeamOpponent|elite team|m1={{MS|p=46}}|m2={{MS|p=22}}|m3={{MS|p=13}}}}
+	|opponent8={{TeamOpponent|team one|m1={{MS|p=11}}|m2={{MS|p=16}}|m3={{MS|p=54}}}}
+	|opponent9={{TeamOpponent|ck elite|m1={{MS|p=8}}|m2={{MS|p=23}}|m3={{MS|p=34}}}}
+	|opponent10={{TeamOpponent|unn gaming|m1={{MS|p=16}}|m2={{MS|p=15}}|m3={{MS|p=26}}}}
+	|opponent11={{TeamOpponent|tm e-sports|m1={{MS|p=17}}|m2={{MS|p=27}}|m3={{MS|p=6}}}}
+	|opponent12={{TeamOpponent|based|m1={{MS|p=6}}|m2={{MS|p=0}}|m3={{MS|p=14}}}}
+	}}
+}}
+===Phase Two===
+{{Bracket|id=lbffsb20
+|R1M1header=Phase Two - Group A
+|R1M1={{Match|finished=true
+	|map1={{Map|date=2020-09-29|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=Z1uJCGHc6JY}}
+	|map2={{Map|date=2020-10-06|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=3CwHJ7L_1qc}}
+	|map3={{Map|date=2020-10-13|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=xAbJZI_FVuM}}
+	|opponent1={{TeamOpponent|meta gaming|startingpoints=261|m1={{MS|p=56}}|m2={{MS|p=28}}|m3={{MS|p=50}}}}
+	|opponent2={{TeamOpponent|team one|startingpoints=81|m1={{MS|p=64}}|m2={{MS|p=52}}|m3={{MS|p=47}}}}
+	|opponent3={{TeamOpponent|mob e-sports|startingpoints=114|m1={{MS|p=29}}|m2={{MS|p=44}}|m3={{MS|p=20}}}}
+	|opponent4={{TeamOpponent|verum e-sports|startingpoints=89|m1={{MS|p=16}}|m2={{MS|p=75}}|m3={{MS|p=22}}}}
+	|opponent5={{TeamOpponent|dt gamers|startingpoints=82|m1={{MS|p=26}}|m2={{MS|p=40}}|m3={{MS|p=45}}}}
+	|opponent6={{TeamOpponent|real e-sports|startingpoints=90|m1={{MS|p=52}}|m2={{MS|p=9}}|m3={{MS|p=36}}}}
+	|opponent7={{TeamOpponent|prg|startingpoints=80|m1={{MS|p=19}}|m2={{MS|p=36}}|m3={{MS|p=51}}}}
+	|opponent8={{TeamOpponent|imperial e-sports|startingpoints=105|m1={{MS|p=31}}|m2={{MS|p=2}}|m3={{MS|p=44}}}}
+	|opponent9={{TeamOpponent|fλnit gaming|startingpoints=121|m1={{MS|p=21}}|m2={{MS|p=29}}|m3={{MS|p=9}}}}
+	|opponent10={{TeamOpponent|synergy gaming (brazilian team)|startingpoints=68|m1={{MS|p=25}}|m2={{MS|p=17}}|m3={{MS|p=20}}}}
+	|opponent11={{TeamOpponent|lyons e-sports|startingpoints=53|m1={{MS|p=17}}|m2={{MS|p=27}}|m3={{MS|p=12}}}}
+	|opponent12={{TeamOpponent|tm e-sports|startingpoints=50|m1={{MS|p=6}}|m2={{MS|p=7}}|m3={{MS|p=10}}}}
+	}}
+|R1M2header=Phase Two - Group B
+|R1M2={{Match|finished=true
+	|map1={{Map|date=2020-09-29|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=Z1uJCGHc6JY}}
+	|map2={{Map|date=2020-10-06|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=3CwHJ7L_1qc}}
+	|map3={{Map|date=2020-10-13|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=xAbJZI_FVuM}}
+	|opponent1={{TeamOpponent|vincit gaming|startingpoints=165|m1={{MS|p=31}}|m2={{MS|p=40}}|m3={{MS|p=32}}}}
+	|opponent2={{TeamOpponent|kpa e-sports|startingpoints=111|m1={{MS|p=42}}|m2={{MS|p=40}}|m3={{MS|p=44}}}}
+	|opponent3={{TeamOpponent|remo e-sports|startingpoints=68|m1={{MS|p=29}}|m2={{MS|p=54}}|m3={{MS|p=61}}}}
+	|opponent4={{TeamOpponent|flow gaming|startingpoints=116|m1={{MS|p=26}}|m2={{MS|p=35}}|m3={{MS|p=26}}}}
+	|opponent5={{TeamOpponent|team checkmat|startingpoints=84|m1={{MS|p=25}}|m2={{MS|p=39}}|m3={{MS|p=40}}}}
+	|opponent6={{TeamOpponent|allbank e-sports|startingpoints=91|m1={{MS|p=29}}|m2={{MS|p=20}}|m3={{MS|p=45}}}}
+	|opponent7={{TeamOpponent|nitroxx esports|startingpoints=97|m1={{MS|p=33}}|m2={{MS|p=36}}|m3={{MS|p=14}}}}
+	|opponent8={{TeamOpponent|águia corp e-sports|startingpoints=37|m1={{MS|p=75}}|m2={{MS|p=43}}|m3={{MS|p=22}}}}
+	|opponent9={{TeamOpponent|elite team|startingpoints=81|m1={{MS|p=14}}|m2={{MS|p=19}}|m3={{MS|p=52}}}}
+	|opponent10={{TeamOpponent|brave heart e-sports|startingpoints=85|m1={{MS|p=9}}|m2={{MS|p=35}}|m3={{MS|p=9}}}}
+	|opponent11={{TeamOpponent|unn gaming|startingpoints=57|m1={{MS|p=28}}|m2={{MS|p=7}}|m3={{MS|p=7}}}}
+	|opponent12={{TeamOpponent|brazilian effect|startingpoints=59|m1={{MS|p=17}}|m2={{MS|p=2}}|m3={{MS|p=20}}}}
+	}}
+|R1M3header=Phase Two - Group C
+|R1M3={{Match|finished=true
+	|map1={{Map|date=2020-09-29|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=Z1uJCGHc6JY}}
+	|map2={{Map|date=2020-10-06|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=3CwHJ7L_1qc}}
+	|map3={{Map|date=2020-10-13|finished=true|map=|group=|vod=https://www.youtube.com/watch?v=xAbJZI_FVuM}}
+	|opponent1={{TeamOpponent|stars esports|startingpoints=130|m1={{MS|p=36}}|m2={{MS|p=64}}|m3={{MS|p=55}}}}
+	|opponent2={{TeamOpponent|b8|startingpoints=84|m1={{MS|p=57}}|m2={{MS|p=35}}|m3={{MS|p=57}}}}
+	|opponent3={{TeamOpponent|golpistas|startingpoints=120|m1={{MS|p=29}}|m2={{MS|p=26}}|m3={{MS|p=44}}}}
+	|opponent4={{TeamOpponent|ck elite|startingpoints=65|m1={{MS|p=44}}|m2={{MS|p=52}}|m3={{MS|p=47}}}}
+	|opponent5={{TeamOpponent|bounce|startingpoints=143|m1={{MS|p=7}}|m2={{MS|p=48}}|m3={{MS|p=4}}}}
+	|opponent6={{TeamOpponent|line maximus|startingpoints=63|m1={{MS|p=53}}|m2={{MS|p=24}}|m3={{MS|p=28}}}}
+	|opponent7={{TeamOpponent|golden vulpes|startingpoints=102|m1={{MS|p=20}}|m2={{MS|p=20}}|m3={{MS|p=15}}}}
+	|opponent8={{TeamOpponent|konoha e-sports|startingpoints=77|m1={{MS|p=4}}|m2={{MS|p=48}}|m3={{MS|p=18}}}}
+	|opponent9={{TeamOpponent|strata xii e-sports|startingpoints=86|m1={{MS|p=35}}|m2={{MS|p=13}}|m3={{MS|p=8}}}}
+	|opponent10={{TeamOpponent|ibo esports|startingpoints=97|m1={{MS|p=5}}|m2={{MS|p=16}}|m3={{MS|p=22}}}}
+	|opponent11={{TeamOpponent|based|startingpoints=20|m1={{MS|p=50}}|m2={{MS|p=3}}|m3={{MS|p=51}}}}
+	|opponent12={{TeamOpponent|pm gaming|startingpoints=48|m1={{MS|p=26}}|m2={{MS|p=13}}|m3={{MS|p=27}}}}
+	}}
+}}
+===Phase Three===
+{{Bracket|id=lbffsb20
+|R1M1header=Phase Three
+|R1M1={{Match|finished=true
+	|map1={{Map|date=2020-10-20|finished=true|map=Bermuda|group=AB|vod=https://www.youtube.com/watch?v=4kXeN8YcrbY}}
+	|map2={{Map|date=2020-10-20|finished=true|map=Kalahari|group=AC|vod=https://www.youtube.com/watch?v=4kXeN8YcrbY}}
+	|map3={{Map|date=2020-10-20|finished=true|map=Purgatory|group=BC|vod=https://www.youtube.com/watch?v=4kXeN8YcrbY}}
+	|map4={{Map|date=2020-10-20|finished=true|map=Bermuda|group=AC|vod=https://www.youtube.com/watch?v=4kXeN8YcrbY}}
+	|map5={{Map|date=2020-10-20|finished=true|map=Kalahari|group=BC|vod=https://www.youtube.com/watch?v=4kXeN8YcrbY}}
+	|map6={{Map|date=2020-10-20|finished=true|map=Purgatory|group=AB|vod=https://www.youtube.com/watch?v=4kXeN8YcrbY}}
+	|map7={{Map|date=2020-10-20|finished=true|map=Bermuda|group=BC|vod=https://www.youtube.com/watch?v=4kXeN8YcrbY}}
+	|map8={{Map|date=2020-10-20|finished=true|map=Kalahari|group=AC|vod=https://www.youtube.com/watch?v=4kXeN8YcrbY}}
+	|map9={{Map|date=2020-10-20|finished=true|map=Purgatory|group=AB|vod=https://www.youtube.com/watch?v=4kXeN8YcrbY}}
+	|opponent1={{TeamOpponent|meta gaming|m1={{MS|p=0}}|m2={{MS|p=29}}|m3={{MS|p=38}}|m4={{MS|p=13}}|m5={{MS|p=46}}|m6={{MS|p=0}}|m7={{MS|p=48}}|m8={{MS|p=0}}|m9={{MS|p=4}}}}
+	|opponent2={{TeamOpponent|stars esports|m1={{MS|p=21}}|m2={{MS|p=0}}|m3={{MS|p=19}}|m4={{MS|p=0}}|m5={{MS|p=0}}|m6={{MS|p=33}}|m7={{MS|p=25}}|m8={{MS|p=40}}|m9={{MS|p=0}}}}
+	|opponent3={{TeamOpponent|verum e-sports|m1={{MS|p=0}}|m2={{MS|p=12}}|m3={{MS|p=23}}|m4={{MS|p=23}}|m5={{MS|p=5}}|m6={{MS|p=0}}|m7={{MS|p=27}}|m8={{MS|p=0}}|m9={{MS|p=29}}}}
+	|opponent4={{TeamOpponent|vincit gaming|m1={{MS|p=14}}|m2={{MS|p=25}}|m3={{MS|p=0}}|m4={{MS|p=10}}|m5={{MS|p=0}}|m6={{MS|p=12}}|m7={{MS|p=0}}|m8={{MS|p=23}}|m9={{MS|p=30}}}}
+	|opponent5={{TeamOpponent|b8|m1={{MS|p=16}}|m2={{MS|p=29}}|m3={{MS|p=0}}|m4={{MS|p=18}}|m5={{MS|p=0}}|m6={{MS|p=3}}|m7={{MS|p=0}}|m8={{MS|p=17}}|m9={{MS|p=27}}}}
+	|opponent6={{TeamOpponent|real e-sports|m1={{MS|p=50}}|m2={{MS|p=12}}|m3={{MS|p=0}}|m4={{MS|p=12}}|m5={{MS|p=0}}|m6={{MS|p=8}}|m7={{MS|p=0}}|m8={{MS|p=4}}|m9={{MS|p=22}}}}
+	|opponent7={{TeamOpponent|bounce|m1={{MS|p=4}}|m2={{MS|p=11}}|m3={{MS|p=0}}|m4={{MS|p=38}}|m5={{MS|p=0}}|m6={{MS|p=29}}|m7={{MS|p=0}}|m8={{MS|p=14}}|m9={{MS|p=10}}}}
+	|opponent8={{TeamOpponent|team one|m1={{MS|p=23}}|m2={{MS|p=0}}|m3={{MS|p=14}}|m4={{MS|p=0}}|m5={{MS|p=25}}|m6={{MS|p=21}}|m7={{MS|p=12}}|m8={{MS|p=7}}|m9={{MS|p=0}}}}
+	|opponent9={{TeamOpponent|dt gamers|m1={{MS|p=27}}|m2={{MS|p=0}}|m3={{MS|p=33}}|m4={{MS|p=0}}|m5={{MS|p=1}}|m6={{MS|p=2}}|m7={{MS|p=4}}|m8={{MS|p=22}}|m9={{MS|p=0}}}}
+	|opponent10={{TeamOpponent|allbank e-sports|m1={{MS|p=5}}|m2={{MS|p=0}}|m3={{MS|p=16}}|m4={{MS|p=0}}|m5={{MS|p=15}}|m6={{MS|p=36}}|m7={{MS|p=2}}|m8={{MS|p=13}}|m9={{MS|p=0}}}}
+	|opponent11={{TeamOpponent|golpistas|m1={{MS|p=0}}|m2={{MS|p=3}}|m3={{MS|p=3}}|m4={{MS|p=23}}|m5={{MS|p=12}}|m6={{MS|p=0}}|m7={{MS|p=29}}|m8={{MS|p=0}}|m9={{MS|p=17}}}}
+	|opponent12={{TeamOpponent|kpa e-sports|m1={{MS|p=0}}|m2={{MS|p=10}}|m3={{MS|p=6}}|m4={{MS|p=2}}|m5={{MS|p=27}}|m6={{MS|p=0}}|m7={{MS|p=16}}|m8={{MS|p=0}}|m9={{MS|p=10}}}}
+	|opponent13={{TeamOpponent|line maximus|m1={{MS|p=0}}|m2={{MS|p=12}}|m3={{MS|p=16}}|m4={{MS|p=4}}|m5={{MS|p=6}}|m6={{MS|p=0}}|m7={{MS|p=9}}|m8={{MS|p=0}}|m9={{MS|p=20}}}}
+	|opponent14={{TeamOpponent|ck elite|m1={{MS|p=7}}|m2={{MS|p=0}}|m3={{MS|p=3}}|m4={{MS|p=0}}|m5={{MS|p=16}}|m6={{MS|p=26}}|m7={{MS|p=10}}|m8={{MS|p=2}}|m9={{MS|p=0}}}}
+	|opponent15={{TeamOpponent|flow gaming|m1={{MS|p=8}}|m2={{MS|p=34}}|m3={{MS|p=0}}|m4={{MS|p=3}}|m5={{MS|p=0}}|m6={{MS|p=6}}|m7={{MS|p=0}}|m8={{MS|p=10}}|m9={{MS|p=3}}}}
+	|opponent16={{TeamOpponent|remo e-sports|m1={{MS|p=10}}|m2={{MS|p=0}}|m3={{MS|p=4}}|m4={{MS|p=0}}|m5={{MS|p=12}}|m6={{MS|p=4}}|m7={{MS|p=2}}|m8={{MS|p=20}}|m9={{MS|p=0}}}}
+	|opponent17={{TeamOpponent|mob e-sports|m1={{MS|p=0}}|m2={{MS|p=6}}|m3={{MS|p=0}}|m4={{MS|p=25}}|m5={{MS|p=0}}|m6={{MS|p=7}}|m7={{MS|p=0}}|m8={{MS|p=9}}|m9={{MS|p=0}}}}
+	|opponent18={{TeamOpponent|team checkmat|m1={{MS|p=0}}|m2={{MS|p=4}}|m3={{MS|p=0}}|m4={{MS|p=6}}|m5={{MS|p=10}}|m6={{MS|p=0}}|m7={{MS|p=5}}|m8={{MS|p=0}}|m9={{MS|p=1}}}}
+	}}
+}}
+===Finals===
+{{Bracket|id=lbffsb20
+|R1M1header=Finals
+|R1M1={{Match|finished=true
+	|map1={{Map|date=2020-10-24|finished=true|map=Bermuda|group=|vod=}}
+	|map2={{Map|date=2020-10-24|finished=true|map=Purgatory|group=|vod=}}
+	|map3={{Map|date=2020-10-24|finished=true|map=Kalahari|group=|vod=}}
+	|map4={{Map|date=2020-10-24|finished=true|map=Kalahari|group=|vod=}}
+	|map5={{Map|date=2020-10-24|finished=true|map=Purgatory|group=|vod=}}
+	|map6={{Map|date=2020-10-24|finished=true|map=Bermuda|group=|vod=}}
+	|map7={{Map|date=2020-10-25|finished=true|map=Bermuda|group=|vod=}}
+	|map8={{Map|date=2020-10-25|finished=true|map=Purgatory|group=|vod=}}
+	|map9={{Map|date=2020-10-25|finished=true|map=Kalahari|group=|vod=}}
+	|map10={{Map|date=2020-10-25|finished=true|map=Kalahari|group=|vod=}}
+	|map11={{Map|date=2020-10-25|finished=true|map=Purgatory|group=|vod=}}
+	|map12={{Map|date=2020-10-25|finished=true|map=Bermuda|group=|vod=}}
+	|opponent1={{TeamOpponent|team one|startingpoints=4|m1={{MS|p=25}}|m2={{MS|p=34}}|m3={{MS|p=8}}|m4={{MS|p=18}}|m5={{MS|p=6}}|m6={{MS|p=23}}|m7={{MS|p=30}}|m8={{MS|p=17}}|m9={{MS|p=17}}|m10={{MS|p=31}}|m11={{MS|p=29}}|m12={{MS|p=31}}}}
+	|opponent2={{TeamOpponent|real e-sports|startingpoints=10|m1={{MS|p=20}}|m2={{MS|p=12}}|m3={{MS|p=27}}|m4={{MS|p=16}}|m5={{MS|p=23}}|m6={{MS|p=21}}|m7={{MS|p=5}}|m8={{MS|p=14}}|m9={{MS|p=40}}|m10={{MS|p=5}}|m11={{MS|p=20}}|m12={{MS|p=23}}}}
+	|opponent3={{TeamOpponent|vincit gaming|startingpoints=13|m1={{MS|p=18}}|m2={{MS|p=12}}|m3={{MS|p=19}}|m4={{MS|p=6}}|m5={{MS|p=32}}|m6={{MS|p=30}}|m7={{MS|p=27}}|m8={{MS|p=44}}|m9={{MS|p=4}}|m10={{MS|p=16}}|m11={{MS|p=13}}|m12={{MS|p=1}}}}
+	|opponent4={{TeamOpponent|meta gaming|startingpoints=20|m1={{MS|p=5}}|m2={{MS|p=24}}|m3={{MS|p=3}}|m4={{MS|p=31}}|m5={{MS|p=12}}|m6={{MS|p=3}}|m7={{MS|p=10}}|m8={{MS|p=21}}|m9={{MS|p=5}}|m10={{MS|p=34}}|m11={{MS|p=5}}|m12={{MS|p=46}}}}
+	|opponent5={{TeamOpponent|verum e-sports|startingpoints=15|m1={{MS|p=2}}|m2={{MS|p=5}}|m3={{MS|p=46}}|m4={{MS|p=21}}|m5={{MS|p=3}}|m6={{MS|p=36}}|m7={{MS|p=0}}|m8={{MS|p=20}}|m9={{MS|p=19}}|m10={{MS|p=21}}|m11={{MS|p=16}}|m12={{MS|p=14}}}}
+	|opponent6={{TeamOpponent|allbank e-sports|startingpoints=2|m1={{MS|p=32}}|m2={{MS|p=16}}|m3={{MS|p=1}}|m4={{MS|p=0}}|m5={{MS|p=37}}|m6={{MS|p=12}}|m7={{MS|p=14}}|m8={{MS|p=10}}|m9={{MS|p=5}}|m10={{MS|p=6}}|m11={{MS|p=25}}|m12={{MS|p=14}}}}
+	|opponent7={{TeamOpponent|kpa e-sports|startingpoints=0|m1={{MS|p=2}}|m2={{MS|p=0}}|m3={{MS|p=6}}|m4={{MS|p=4}}|m5={{MS|p=18}}|m6={{MS|p=0}}|m7={{MS|p=3}}|m8={{MS|p=33}}|m9={{MS|p=19}}|m10={{MS|p=27}}|m11={{MS|p=48}}|m12={{MS|p=12}}}}
+	|opponent8={{TeamOpponent|stars esports|startingpoints=17|m1={{MS|p=14}}|m2={{MS|p=2}}|m3={{MS|p=12}}|m4={{MS|p=14}}|m5={{MS|p=21}}|m6={{MS|p=4}}|m7={{MS|p=43}}|m8={{MS|p=1}}|m9={{MS|p=10}}|m10={{MS|p=0}}|m11={{MS|p=14}}|m12={{MS|p=19}}}}
+	|opponent9={{TeamOpponent|b8|startingpoints=12|m1={{MS|p=1}}|m2={{MS|p=27}}|m3={{MS|p=29}}|m4={{MS|p=3}}|m5={{MS|p=2}}|m6={{MS|p=21}}|m7={{MS|p=24}}|m8={{MS|p=23}}|m9={{MS|p=12}}|m10={{MS|p=3}}|m11={{MS|p=1}}|m12={{MS|p=4}}}}
+	|opponent10={{TeamOpponent|bounce|startingpoints=6|m1={{MS|p=42}}|m2={{MS|p=35}}|m3={{MS|p=28}}|m4={{MS|p=5}}|m5={{MS|p=1}}|m6={{MS|p=20}}|m7={{MS|p=4}}|m8={{MS|p=4}}|m9={{MS|p=12}}|m10={{MS|p=4}}|m11={{MS|p=0}}|m12={{MS|p=0}}}}
+	|opponent11={{TeamOpponent|dt gamers|startingpoints=3|m1={{MS|p=17}}|m2={{MS|p=17}}|m3={{MS|p=0}}|m4={{MS|p=24}}|m5={{MS|p=22}}|m6={{MS|p=5}}|m7={{MS|p=15}}|m8={{MS|p=6}}|m9={{MS|p=10}}|m10={{MS|p=10}}|m11={{MS|p=10}}|m12={{MS|p=6}}}}
+	|opponent12={{TeamOpponent|golpistas|startingpoints=1|m1={{MS|p=7}}|m2={{MS|p=1}}|m3={{MS|p=10}}|m4={{MS|p=33}}|m5={{MS|p=12}}|m6={{MS|p=8}}|m7={{MS|p=2}}|m8={{MS|p=0}}|m9={{MS|p=26}}|m10={{MS|p=14}}|m11={{MS|p=2}}|m12={{MS|p=11}}}}
+	}}
+}}

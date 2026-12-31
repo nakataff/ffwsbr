@@ -1258,5 +1258,49 @@ window.CFF_CAMPEONATOS_DADOS={
     "formato"
    ]
   ]
+ },
+ "lbff-serie-b-2020": {
+  "start": "2020-09-08",
+  "end": "2020-10-25",
+  "year": 2020,
+  "teams": 36,
+  "podium": [
+   {
+    "name": "TEAM ONE"
+   },
+   {
+    "name": "REAL E-SPORTS",
+    "logo": "https://i.postimg.cc/43fYZG4n/real.webp"
+   },
+   {
+    "name": "VINCIT GAMING"
+   }
+  ],
+  "tabs": [
+   [
+    "Classificatória",
+    "classificacao"
+   ],
+   [
+    "Final",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Premiação",
+    "premiacao"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
  }
 };
