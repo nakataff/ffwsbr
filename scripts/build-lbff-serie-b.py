@@ -44,6 +44,27 @@ def compile_event(cfg):
     def resolve(v):
         k=key(clean(v));name=names.get(k) or names.get(key(renames.get(k,'')))
         assert name,('Equipe sem elenco na fonte',v);return name
+    if cfg.get('qualifier'):tables=[];final,order=league_table(ts,resolve)
+    else:tables,final,order=bracket_tables(cfg,ts,resolve)
+    return finish(cfg,info,items,tables,final,order)
+
+def league_table(ts,resolve):
+    """Modelo antigo da fonte: uma tabela só, com os pontos de cada queda (Acesso)."""
+    start=next(t for t in ts if t.name=='league standings start').args;maps=[]
+    for n in range(1,int(start['rounds'])+1):
+        q=first(start[f'details{n}'],'MatchSummary').args;label=clean(q['map']);maps.append([n,MAPS.get(label,label),date(q['date']),clean(q.get('vod',''))])
+    rows=[]
+    for t in (t for t in ts if t.name=='league standings slot'):
+        points=[[int(n),int(v)] for n,v in re.findall(r'R(\d+)-(\d+)',t.args['results'])];name=resolve(t.args['team'])
+        assert [n for n,_ in points]==[m[0] for m in maps],('Queda sem pontuação',name)
+        rows.append([None,name,name,sum(v for _,v in points),points])
+    assert all(a[3]>=b[3] for a,b in zip(rows,rows[1:])),'Fonte fora de ordem'
+    for i,r in enumerate(rows,1):r[0]=i
+    order=[resolve(t.args['1']) for t in sorted((t for t in ts if t.name=='prize pool slot team'),key=lambda t:int(t.args['place']))]
+    return dict(type='final',source='liquipedia-text',format='bracket',title='Acesso',stageId='final',finished=True,preservePositions=True,drops=len(maps),mapCols=['n','map','date','vod'],maps=maps,
+        cols=['pos','teamOriginal','team','total','matches'],matchCols=['match','total'],rows=rows),order
+
+def bracket_tables(cfg,ts,resolve):
     matches={}
     for b in (t for t in ts if t.name=='Bracket'):
         for field,value in b.args.items():
@@ -84,12 +105,16 @@ def compile_event(cfg):
     pool=next(t for t in ts if t.name=='TeamPrizePool');order=[]
     for k,v in pool.args.items():
         if k.isdigit():order+=[resolve(first(x,'Opponent').args['1']) for n,x in first(v,'Slot').args.items() if n.isdigit()]
+    return tables,final,order
+
+def finish(cfg,info,items,tables,final,order):
     assert order[:len(final['rows'])]==[r[2] for r in final['rows']] and len(set(order))==len(items),'Final diverge da colocação oficial'
+    sdate=info.get('sdate') or info['date']
     rank={n:i for i,n in enumerate(order)};items.sort(key=lambda t:rank[t['n']])
     for a in cfg['awards']:assert any(t['n']==a['team'] and any(p['n']==a['player'] for p in t['p']) for t in items),('Premiado fora do elenco',a)
-    return dict(schema=1,id=cfg['id'],name=cfg['name'],edition=cfg['edition'],year=info['sdate'][:4],startDate=date(info['sdate']),endDate=date(info['edate']),tier='B',region='BRASIL',status='OFICIAL',family='LBFF_SERIE_B',
+    return dict(schema=1,id=cfg['id'],name=cfg['name'],edition=cfg['edition'],year=sdate[:4],startDate=date(sdate),endDate=date(info.get('edate') or sdate),tier='B',region='BRASIL',status='OFICIAL',family='LBFF_SERIE_B',
         organizer=clean(info['organizer']),logo='lbff-serie-b/lbff-serie-b.webp',format=cfg['format'],sourceNotes=cfg['notes']+['Fonte: Liquipedia Free Fire (CC BY-SA 3.0).'],slotRules=cfg['slotRules'],
-        confirmedLinksOnly=True,standings=tables,final=final,awards=cfg['awards'],teams=dict(type='teams',source='liquipedia-text',items=items))
+        confirmedLinksOnly=True,**({'qualifier':True} if cfg.get('qualifier') else {}),standings=tables,final=final,awards=cfg['awards'],teams=dict(type='teams',source='liquipedia-text',items=items))
 
 def build():
     index=json.loads((ROOT/'novos-torneios/index.json').read_text());files={};entries=[]
@@ -105,6 +130,7 @@ def titles(events):
     data=json.loads((ROOT/'player-data/titles-local.json').read_text())
     for kind in ['collective','individual']:data[kind]=[x for x in data[kind] if not x['source'].startswith('lbff-serie-b-')]
     for d in events:
+        if d.get('qualifier'):continue  # Vencer o Acesso dá vaga, não título.
         base=dict(event=d['name'],date=d['endDate'],source=d['id']+'.json');champion=d['final']['rows'][0][2]
         linked=lambda team:[p for t in d['teams']['items'] if t['n']==team for p in t['p'] if p.get('personId')]
         won=linked(champion)

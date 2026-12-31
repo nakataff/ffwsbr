@@ -17,6 +17,7 @@ function nameOf(id){
   const p=id.split('-');
   if(p[0]==='wb')return ['WB',p[1],p[2]?.toUpperCase()].filter(Boolean).join(' ');
   if(id.startsWith('lbff-serie-b-'))return 'LBFF Série B '+id.slice(13).toUpperCase();
+  if(id.startsWith('lbff-acesso-'))return 'Acesso à LBFF '+p[2];
   if(p[0]==='lbff')return 'LBFF '+p[1];
   if(p[0]==='copa')return 'Copa Free Fire '+p[2];
   if(p[0]==='showmatch')return 'Showmatch '+p[1][0].toUpperCase()+p[1].slice(1)+' '+p[2];
@@ -38,7 +39,7 @@ function page(id){
   const keys=module?module.shared:e.tabs.map(([,key])=>key);
   const start=module?module.start:keys.includes('final')?'final':keys[0];
   const version=hash(id==='ewc-2026'?'':read('novos-torneios/'+id+'.json')+(fs.existsSync(path.join(root,'novos-torneios/abates/'+id+'.json'))?read('novos-torneios/abates/'+id+'.json'):''));
-  const description=`${name}: campeão ${champion}, ${module?'classificação, final, ranking de jogadores, equipes e estatísticas':e.tabs.map(([label])=>label.toLowerCase().replace('mvp','MVP')).join(', ')}.`;
+  const description=`${name}: ${e.qualifier?'1º lugar':'campeão'} ${champion}, ${module?'classificação, final, ranking de jogadores, equipes e estatísticas':e.tabs.map(([label])=>label.toLowerCase().replace('mvp','MVP')).join(', ')}.`;
   const sections=[...(module?.own||[]).map(key=>`<div id="${module.prefix+key}" class="page" data-team-date="${module.date}" hidden><div id="${module.prefix+key}-content" data-team-date="${module.date}"></div></div>`),
     ...keys.map(key=>`<section id="${key}" class="page tn-pagina" data-tn-secao aria-label="${esc(labels[key]||e.tabs.find(t=>t[1]===key)?.[0]||key)}" hidden><p class="tn-aviso">Carregando…</p></section>`)].join('\n');
   return `<!doctype html>

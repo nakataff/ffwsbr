@@ -129,6 +129,7 @@
 
   const views=new Map();
   function tablePage(key,tables,{title,champion=false}){
+    const crowned=champion&&!data.qualifier; // O Acesso dá vagas, não um campeão.
     if(!views.has(key))views.set(key,{index:0,filters:{}});
     const view=views.get(key),t=normalize(tables[view.index]),f=view.filters;
     const byMatch=t.detailed||(t.maps.length&&t.rows.some(r=>r.matches.length));
@@ -155,7 +156,7 @@
     const inFinal=new Set((data.final?.rows||[]).map(r=>teamKey(r[data.final.cols.indexOf('team')])));
     const derive=!champion&&!filtered&&!rules.length&&inFinal.size>0&&!/^(phase|point)/i.test(t.stage)&&tables[view.index].type!=='pointRush';
     if(derive)legend=[['green','Classificados à final']];
-    const winner=champion&&!filtered?rows[0]:null,rush=data.final?.championRush||data.championRush;
+    const winner=crowned&&!filtered?rows[0]:null,rush=data.final?.championRush||data.championRush;
     if(winner&&!rules.some(r=>r.color==='gold'))legend.unshift(['gold',rush&&(rush.threshold||rush.champion)?`${winner.name} venceu pelo Champion Rush${t.played.length?' após '+plural(t.played.length,'queda','quedas'):''}.`:`${winner.name} é o campeão.`]);
     const state=(r)=>{
       if(r===winner)return 's1fix-champion-row';
@@ -181,12 +182,12 @@
     const kills=showKills?sum(rows.map(r=>r.kills)):null;
     const cards=metrics([['Quedas'+(filtered?' exibidas':''),games],['Equipes',rows.length],['Abates',kills],
       ['Champion Rush',champion&&rush?.threshold?rush.threshold+' PTS':null],[isWeek?'Semanas':'Dias da fase',t.rounds.length>1&&(isWeek||isDay)?t.rounds.length:t.days.length>1?t.days.length:null],
-      [champion?'Pontos do campeão':'Pontos do líder',rows[0]?.total==null?null:String(rows[0].total)],['Mapas',new Set(picked.map(m=>m.map).filter(Boolean)).size],['Vagas na final',derive?rows.filter(r=>inFinal.has(teamKey(r.name))).length:null]]);
+      [crowned?'Pontos do campeão':'Pontos do líder',rows[0]?.total==null?null:String(rows[0].total)],['Mapas',new Set(picked.map(m=>m.map).filter(Boolean)).size],['Vagas na final',derive?rows.filter(r=>inFinal.has(teamKey(r.name))).length:null]]);
     const grouped=new Map();if(showGroup&&!view.index)for(const team of data.teams.items){const g=groups.get(norm(team.n));if(g)grouped.set(g,[...(grouped.get(g)||[]),team.n]);}
     const groupCards=grouped.size>1?`<div class="s1fix-groups">${[...grouped].sort().map(([g,list])=>`<div class="s1fix-group"><h3>Grupo ${esc(g)}</h3><div>${list.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>`).join('')}</div>`:'';
     const tabs=tables.length>1?`<div class="tn-fases" role="group" aria-label="Fase">${tables.map((x,i)=>`<button type="button" data-tn-tabela="${i}" aria-pressed="${i===view.index}">${esc(shortTitle(x.title))}</button>`).join('')}</div>`:'';
     const facts=[rows.length&&plural(t.rows.length,'equipe','equipes'),t.maps.length&&byMatch?plural(t.maps.length,'queda','quedas'):t.played.length?plural(t.played.length,'queda','quedas'):'',!byMatch&&t.rounds.length>1&&(isWeek||isDay)?plural(t.rounds.length,isWeek?'semana':'dia',isWeek?'semanas':'dias'):''].filter(Boolean).join(' • ');
-    return shell(hero(title,facts)+tabs+cards+groupCards+`<div class="${columns.length>8?'tn-muitas':''}">`+panel(champion?'Resultado da Final':tables.length>1?shortTitle(tables[view.index].title):'Classificação',filtered?'Resultado recalculado conforme os filtros':'Resultado completo da etapa',side,
+    return shell(hero(title,facts)+tabs+cards+groupCards+`<div class="${columns.length>8?'tn-muitas':''}">`+panel(champion?(crowned?'Resultado da Final':'Resultado do Acesso'):tables.length>1?shortTitle(tables[view.index].title):'Classificação',filtered?'Resultado recalculado conforme os filtros':'Resultado completo da etapa',side,
       (filters.some(Boolean)?`<div class="s1fix-filters">${filters.join('')}</div>`:'')+`<div class="s1fix-table-wrap"><table class="s1fix-table"><thead><tr>${head}</tr></thead><tbody>${body||'<tr><td colspan="9" class="s1fix-empty">Nenhum dado encontrado com estes filtros.</td></tr>'}</tbody></table></div>`+
       (legend.length&&!filtered?`<div class="s1fix-legend">${legend.map(([color,text])=>`<span><i class="s1fix-dot ${color}"></i>${esc(text)}</span>`).join('')}</div>`:''))+'</div>');
   }
@@ -310,7 +311,7 @@
   const tables={
     classificacao:()=>tablePage('classificacao',standings(),{title:data.standingsLabel||(standings()[0].stageId==='playins'?'Play-ins':'Classificação Geral')}),
     'point-rush':()=>tablePage('point-rush',pointRush(),{title:'Point Rush'}),
-    final:()=>tablePage('final',[data.final],{title:'Grande Final',champion:true})
+    final:()=>tablePage('final',[data.final],{title:data.qualifier?'Acesso':'Grande Final',champion:true})
   };
   const renders={mvp:renderPlayers,equipes:renderTeams,datas:renderDates,premiacao:renderPrizes,formato:renderFormat,'contra-squad':renderClash,...Object.fromEntries(Object.entries(tables).map(([key,html])=>[key,node=>{node.innerHTML=html();}]))};
   let ready=null;

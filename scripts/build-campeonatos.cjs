@@ -48,7 +48,7 @@ function tabsOf(id,data){
     main.length&&[data.standingsLabel||(main[0].stageId==='playins'?'Play-ins':'Classificatória'),'classificacao'],
     data.clashSquad&&['Contra Squad','contra-squad'],
     list.length>main.length&&['Point Rush','point-rush'],
-    data.final?.rows?.length&&['Final','final'],
+    data.final?.rows?.length&&[data.qualifier?'Resultado':'Final','final'],
     ranking&&['Ranking MVP','mvp'],
     data.teams?.items?.length&&['Equipes','equipes'],
     [...(data.standings||[]),data.final].some(t=>t?.maps?.some(m=>/^\d{4}-/.test(m[2]||'')))&&['Datas','datas'],
@@ -63,7 +63,7 @@ for(const entry of [...archive.entries,...archive.copaEntries,...(archive.serieB
   let names=column>=0?table.rows.slice(0,3).map(r=>r[column]):[];
   if(!names.length){const event=archive.year2026.events.find(e=>e.detailId===entry.id);names=event?[event.winner,event.runnerUp,event.third]:[entry.champion];}
   editions[entry.id]={start:data.startDate||data.date||'',end:data.endDate||data.date||'',year:Number(data.year),teams:entry.teamCount,
-    ...(data.location?{place:data.location.split(' · ')[0]}:{}),podium:top3(names),tabs:tabsOf(entry.id,data)};
+    ...(data.location?{place:data.location.split(' · ')[0]}:{}),podium:top3(names),...(data.qualifier?{qualifier:true,note:{label:'Subiram',teams:data.final.rows.slice(0,4).map(r=>team(r[column]))}}:{}),tabs:tabsOf(entry.id,data)};
 }
 for(const [id,e] of Object.entries(editions)){
   if(!e.podium.length||e.podium.some(t=>!t.name))throw Error('Pódio ausente em '+id);

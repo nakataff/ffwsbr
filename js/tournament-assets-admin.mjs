@@ -1,4 +1,4 @@
-import './tournament-logos.js?v=20261021-tournament-assets-v1';
+import './tournament-logos.js?v=20261231-acesso-4';
 export function mountTournamentAssetsAdmin({call,valid,esc,canOpen=()=>true}){
  let dialog,sequence=0,saving=false,uploading=false,catalog,selected,remote={version:0,entries:[]};
  const model=window.CFFTournamentAssets;

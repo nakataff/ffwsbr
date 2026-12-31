@@ -12,7 +12,7 @@
   // Links antigos: /index.html?torneio=lbff-9&aba=players#outros-torneios
   const tabs={format:'formato',standings:'classificacao',clash:'contra-squad',pointRush:'point-rush',headstart:'final',final:'final',worldDrops:'classificacao',players:'mvp',teams:'equipes',prize:'premiacao',awards:'premiacao'};
   window.cffTournamentUrl=(id,tab='')=>{
-    if(!/^(?:wb-20\d\d|lbff-(?:\d|serie-b-\d)|ffws-20(?:19|2[1-5])|copa-ff-20\d\d|showmatch-[a-z]+-20\d\d)[a-z0-9-]*$/.test(id||''))return '';
+    if(!/^(?:wb-20\d\d|lbff-(?:\d|serie-b-\d|acesso-\d)|ffws-20(?:19|2[1-5])|copa-ff-20\d\d|showmatch-[a-z]+-20\d\d)[a-z0-9-]*$/.test(id||''))return '';
     return '/'+id+'/'+(tabs[tab]?'#'+tabs[tab]:'');
   };
   function redirect(){

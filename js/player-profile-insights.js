@@ -169,7 +169,7 @@ async function loadTimeline(){
 function leagueOrder(name){
  const lbff=name?.match(/^LBFF\s*(\d+)/i);
  if(lbff)return ({1:2020.08,2:2020.32,3:2020.76,4:2021.20,5:2021.55,6:2021.77,7:2022.28,8:2022.77,9:2023.60})[Number(lbff[1])]||0;
- const historical={'LBFF Série B 2020':2020.80,'FFWS 2019':2019.87,'FFWS 2021 Singapura':2021.41,'FFWS 2022 Sentosa':2022.39,'Copa FF 2022':2022.50,'FFWS 2022 Bangkok':2022.90,'FFWS 2023':2023.90,'FFWS Global Finals 2024':2024.90,'FFWS Global Finals 2025':2025.87,'FFWS Global Finals 2026':2026.90};if(historical[name])return historical[name];
+ const historical={'LBFF Série B 2020':2020.80,'Acesso à LBFF 4':2020.85,'FFWS 2019':2019.87,'FFWS 2021 Singapura':2021.41,'FFWS 2022 Sentosa':2022.39,'Copa FF 2022':2022.50,'FFWS 2022 Bangkok':2022.90,'FFWS 2023':2023.90,'FFWS Global Finals 2024':2024.90,'FFWS Global Finals 2025':2025.87,'FFWS Global Finals 2026':2026.90};if(historical[name])return historical[name];
  const wb=name?.match(/^WB\s*(20\d\d).*?[FS]\s*(\d+)/i);
  if(wb)return Number(wb[1])+Number(wb[2])/10;const laff=name?.match(/^LAFF\s*(20\d\d).*?S\s*(\d+)/i);if(laff)return Number(laff[1])+Number(laff[2])/10+.05;const y=name?.match(/20\d\d/);return y?Number(y[0])+.12:0;
 }

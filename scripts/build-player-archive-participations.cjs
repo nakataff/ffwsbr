@@ -29,7 +29,7 @@ function build(aliases,passagens,teamAliases,archives){
  }
  return out;
 }
-const archives=fs.readdirSync(path.join(root,'novos-torneios')).filter(n=>/^(ffws-|copa-ff-|lbff-serie-b-).*\.json$/.test(n)&&n!=='copa-ff-2026.json').sort().map(n=>read('novos-torneios/'+n));
+const archives=fs.readdirSync(path.join(root,'novos-torneios')).filter(n=>/^(ffws-|copa-ff-|lbff-serie-b-|lbff-acesso-).*\.json$/.test(n)&&n!=='copa-ff-2026.json').sort().map(n=>read('novos-torneios/'+n));
 const data=build(read('player-data/aliases.json'),read('player-data/passagens.json'),read('team-aliases.json'),archives);
 const output=JSON.stringify(data)+'\n',target=path.join(root,'player-data/archive-participations.json');
 if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==output)throw Error('Regenerate archive participations');}else fs.writeFileSync(target,output);

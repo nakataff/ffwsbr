@@ -69,3 +69,11 @@ test('Série B da LBFF fecha com a fonte e só liga perfis conferidos',async()=>
   const index=JSON.parse(read('novos-torneios/index.json'));assert(!index.files.some(f=>/serie-b/.test(f)));
   assert(!read('novos-torneios/'+index.radarFile).includes('serie-b'));
 });
+test('Acesso à LBFF 4 mostra quem subiu, sem campeão nem título',async()=>{
+  const data=JSON.parse(read('novos-torneios/lbff-acesso-4.json')),total=data.final.cols.indexOf('total');
+  assert.deepEqual(data.final.rows.map(r=>r[total]),[190,184,153,139,124,118,114,107,107,82,78,66]);
+  const w=await open('lbff-acesso-4','#final'),text=active(w).textContent;
+  assert(!/CAMPEÃ|campeão/i.test(text));assert(text.includes('1º–4º • Série A da LBFF 4'));w.close();
+  const titles=JSON.parse(read('player-data/titles-local.json'));assert(![...titles.collective,...titles.individual].some(t=>/Acesso/.test(t.event)));
+  const P=require('../js/perfil-competicoes.js');assert.equal(P.eventHref(data.name),'/lbff-acesso-4/');assert.equal(P.eventName(data.name),data.name);assert.equal(P.tier(data.name),'B-Tier');
+});
