@@ -22,6 +22,7 @@ const worldNames={classificatoria:'Knockout • Fase 1','segunda-fase':'Knockout
 function titleForPage(page){const prefix=prefixes.find(value=>pages.has(page)&&page.startsWith(value+'-'));if(!prefix)return '';const tab=page.slice(prefix.length+1),name=prefix==='ffws-global-2026'&&worldNames[tab]||names[tab];return name?name+' · '+events[prefix]+' | Central Free Fire':'';}
 let base=null;
 function applyHead(page){
+ document.documentElement?.removeAttribute('data-cff-secao'); // a aba já abriu
  const canonical=document.querySelector('link[rel="canonical"]');
  base??={title:document.title,url:canonical?.getAttribute('href')||''};
  if(/^ffws-global-2026-(?:equipe|jogador)$/.test(page))return; // o próprio perfil define o título

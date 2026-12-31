@@ -1708,3 +1708,11 @@
   .home-center-column.home-scenario-ready:not(.is-scenario-expanded) > #home-year-latest-section,
   .home-center-column.home-scenario-ready:not(.is-scenario-expanded) > #home-year-rankings-section{display:none!important}
 }
+
+/* Espaço das notícias reservado antes de elas chegarem, para a página não descer. */
+#news-hero-container:not(:has(.news-feature-desktop)) { aspect-ratio: 3.6 / 1; }
+#news-hero-container > [aria-label="Carregando notícias"] { height: 100%; }
+#news-hero-container > [aria-label="Carregando notícias"] > div { min-height: 0 !important; height: 100%; }
+@media (max-width: 900px) {
+  #news-hero-container:not(:has(.news-feature-desktop)) { aspect-ratio: 1.9 / 1; }
+}

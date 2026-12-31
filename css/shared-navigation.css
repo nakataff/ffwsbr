@@ -368,3 +368,15 @@ body:has(.cff-public-overlay.is-open) .cff-bottom-navigation-toggle { display:no
 .cff-unified-menu .cff-menu-raiox>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .cff-unified-menu .cff-menu-raiox .cff-menu-link{justify-content:center;min-height:42px;padding:8px 6px!important;background:#12263a;font-size:12px!important}
 .cff-unified-menu .cff-menu-raiox .cff-menu-link:is(:hover,.active){background:#00c8ff26;box-shadow:none}
+
+/* O botão Voltar e a trilha entram por script. Até lá, o lugar deles fica guardado. */
+@media(max-width:768px){
+  body:has(>.cff-public-topbar:not(.cff-mobile-header)):has(>main){padding-top:112px!important}
+  body:has(>.cff-public-topbar:not(.cff-mobile-header)):has(>main):not(:has(nav[aria-label="Localização"],.rx-breadcrumb,[aria-label="Breadcrumb"])){padding-top:156px!important}
+  html[data-cff-secao] #main-content:not(:has(>.cff-mobile-return)){padding-top:158px!important}
+}
+@media(min-width:769px){
+  html[data-cff-secao] #main-content:not(:has(>.cff-section-trail))::before{content:"";display:block;height:44px}
+}
+/* Link direto para uma aba: a home não pisca antes dela. */
+html[data-cff-secao] #home{visibility:hidden}

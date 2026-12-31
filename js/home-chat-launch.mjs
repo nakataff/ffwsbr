@@ -7,7 +7,7 @@ if (launch) {
     launch.disabled = true;
     launch.textContent = 'Abrindo chat…';
     try {
-      await import('./global-chat.js?v=20261108-system-unified-v5');
+      await import('./global-chat.js?v=20261231-checkup2');
       const chatButton = document.querySelector('#cff-global-chat .cff-chat-launch');
       if (!chatButton) throw Error('Chat indisponível');
       stopWatching();
