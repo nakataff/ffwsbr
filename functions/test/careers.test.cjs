@@ -297,3 +297,15 @@ test('possible arrivals mix origins in one card, refuse current members and shri
  const p=s.core.publicRead('person',{id:'p0'}).person;await s.core.admin(admin,{operation:'bulkArrivals',nonce:nonce(),teamId:'alfa',date:'2026-10-14',members:[{personId:'p0',revision:p.revision,role:'player'}]});
  card=s.core.publicRead('market',{}).entries.find(e=>e.status==='negociando');assert.deepEqual([card.jogador,card.timeOrigem],['Jogador 02','Fluxo']);
 });
+test('full name and age are optional, the public answer has the age but never the birth date',async()=>{
+ const s=setup(),base={name:'Jogador 00',kind:'player',availability:'unknown'},read=()=>s.core.publicRead('person',{id:'p0'}).person;
+ assert.equal(read().age,null);
+ let p=(await edit(s,'savePerson',{...base,realName:'  Denis  Castelo ',birth:'15/10/2003'})).person;assert.deepEqual([p.realName,p.birth],['Denis Castelo',{date:'2003-10-15'}]);
+ // Two in the morning UTC on the 15th is still the 14th in Brazil.
+ assert.equal(read().age,22);assert.equal(read().realName,'Denis Castelo');assert(!JSON.stringify(read()).includes('2003-10-15'));
+ await edit(s,'savePerson',{...base,birth:'14/10/2003'});assert.equal(read().age,23);assert.equal(read().realName,'Denis Castelo');
+ await edit(s,'savePerson',base);assert.equal(read().age,23);
+ for(const birth of ['30/02/2003','2003','99','01/01/2025','ontem'])await assert.rejects(edit(s,'savePerson',{...base,birth}),{status:400});
+ await edit(s,'savePerson',{...base,birth:'21'});assert.equal(read().age,21);
+ await edit(s,'savePerson',{...base,realName:'',birth:''});assert.deepEqual([read().realName,read().age],['',null]);
+});
