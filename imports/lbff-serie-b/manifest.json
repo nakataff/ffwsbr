@@ -24,9 +24,9 @@
     "phase2-b: 1-6 ; up ; Fase 3", "phase2-b: 7-8 ; stay ; Segue na Série B", "phase2-b: 9-12 ; down ; Rebaixado à Série C",
     "phase2-c: 1-6 ; up ; Fase 3", "phase2-c: 7-8 ; stay ; Segue na Série B", "phase2-c: 9-12 ; down ; Rebaixado à Série C",
     "phase3: 1-12 ; up ; Final", "phase3: 13-18 ; stay ; Segue na Série B",
-    "final: 1-2 ; seedup ; Série A da LBFF 4", "final: 3-10 ; up ; Série de Promoção", "final: 11-12 ; stay ; Segue na Série B"
+    "final: 1-2 ; seedup ; Série A da LBFF 4", "final: 3-10 ; up ; Acesso à LBFF 4", "final: 11-12 ; stay ; Segue na Série B"
    ],
-   "format": "Segunda divisão da LBFF: 36 equipes, disputa online de 8 de setembro a 25 de outubro de 2020.\nFase 1 (8, 15 e 22 de setembro): três grupos de 12 equipes, com 6 quedas por dia.\nFase 2 (29 de setembro, 6 e 13 de outubro): os grupos foram refeitos pela classificação da Fase 1, e os pontos da Fase 1 foram mantidos. As 6 melhores de cada grupo avançaram e as 4 últimas caíram para a Série C.\nFase 3 (20 de outubro): 18 equipes em três grupos de 6. Foram 9 quedas, 6 por equipe, e as 12 melhores foram à final.\nFinal (24 e 25 de outubro): 12 equipes e 12 quedas, com pontos iniciais conforme as fases anteriores.\nAs 2 melhores subiram para a Série A da LBFF 4. Do 3º ao 10º lugar, disputaram a Série de Promoção.",
+   "format": "Segunda divisão da LBFF: 36 equipes, disputa online de 8 de setembro a 25 de outubro de 2020.\nFase 1 (8, 15 e 22 de setembro): três grupos de 12 equipes, com 6 quedas por dia.\nFase 2 (29 de setembro, 6 e 13 de outubro): os grupos foram refeitos pela classificação da Fase 1, e os pontos da Fase 1 foram mantidos. As 6 melhores de cada grupo avançaram e as 4 últimas caíram para a Série C.\nFase 3 (20 de outubro): 18 equipes em três grupos de 6. Foram 9 quedas, 6 por equipe, e as 12 melhores foram à final.\nFinal (24 e 25 de outubro): 12 equipes e 12 quedas, com pontos iniciais conforme as fases anteriores.\nAs 2 melhores subiram para a Série A da LBFF 4. Do 3º ao 10º lugar, disputaram o Acesso à LBFF 4, em 7 de novembro.",
    "notes": ["Nas Fases 1 e 2 a fonte informa só o total de pontos de cada dia. Não há abates por equipe nem ranking completo de jogadores."],
    "awards": [{"award": "MVP (mais abates)", "player": "CAUE", "team": "META GAMING"}],
    "teams": {
@@ -46,6 +46,73 @@
     "IMPERIAL E-SPORTS|JAPAXL": "japaxl", "STRATA XII E-SPORTS|LUCCA.09": "lucca9", "ELITE TEAM|KILEDx": "kiled",
     "KONOHA E-SPORTS|PecX": "pec", "GOLDEN VULPES|CapGui63": "staff-s2-capgui"
    }
+  },
+  {
+   "id": "lbff-acesso-4",
+   "file": "acesso-4.wiki",
+   "name": "Acesso à LBFF 4",
+   "edition": "Acesso LBFF 4",
+   "qualifier": true,
+   "slotRules": [
+    "final: 1-4 ; up ; Série A da LBFF 4",
+    "final: 5-12 ; stay ; Série B da LBFF 4"
+   ],
+   "format": "Disputa de vagas na Série A da LBFF 4, online, em 7 de novembro de 2020.\nParticiparam 12 equipes: 8 da Série B de 2020 (do 3º ao 10º lugar) e 4 da Série A da LBFF 3.\nForam 8 quedas. As 4 melhores ficaram com a vaga na Série A, e as outras 8 foram para a Série B.",
+   "notes": [
+    "A fonte informa só os pontos de cada queda. Não há abates por equipe nem por jogador."
+   ],
+   "awards": [],
+   "teams": {
+    "LOUD": "LOUD SNICKERS",
+    "B8": "B8 TEAM",
+    "FEAR (BRAZILIAN TEAM)": "FEAR"
+   },
+   "teamProfiles": [
+    "LOUD SNICKERS",
+    "INTZ",
+    "FEAR",
+    "NEWX GAMING",
+    "META GAMING"
+   ],
+   "people": {
+    "LOUD SNICKERS|Will": "will",
+    "LOUD SNICKERS|ViniZx": "vinizx",
+    "LOUD SNICKERS|ShariiN": "shariin",
+    "LOUD SNICKERS|Noda": "noda",
+    "LOUD SNICKERS|Brabox": "brabox",
+    "LOUD SNICKERS|Kroonos": "kroonos",
+    "FEAR|zDaark": "zdaark",
+    "FEAR|Field": "field",
+    "FEAR|IGOR3": "igor3",
+    "FEAR|BIRI": "biri",
+    "FEAR|AUTOBOOT": "autoboot",
+    "INTZ|Guuh": "guuh",
+    "INTZ|Lukaskn": "lukaskn",
+    "INTZ|Supreme": "supreme",
+    "INTZ|Moreira": "moreira",
+    "INTZ|Aun": "aun",
+    "INTZ|L7": "l7",
+    "INTZ|ITALO.$": "italo",
+    "NEWX GAMING|NEPHIRO": "nephiro",
+    "NEWX GAMING|Argonot": "argonot",
+    "NEWX GAMING|Raposo": "raposo",
+    "NEWX GAMING|PORCÃO": "porcao",
+    "NEWX GAMING|PSILVA": "psilva",
+    "NEWX GAMING|Froyd": "froyd",
+    "VINCIT GAMING|NEYZZIN": "neyzzin",
+    "VINCIT GAMING|VITINN7": "vitinxp",
+    "VINCIT GAMING|MAROTO7": "maroto",
+    "VERUM E-SPORTS|RUSH": "rush",
+    "META GAMING|NICKOLAS": "nickolas",
+    "META GAMING|CAUE": "caue",
+    "META GAMING|LOST21": "lost21",
+    "META GAMING|GUIMONS": "guimons",
+    "BOUNCE|TRIPLOx": "triplox",
+    "BOUNCE|NANDO9": "nando9",
+    "BOUNCE|DIDI_75": "didi-75",
+    "KPA E-SPORTS|Lipaulo": "lipaulo",
+    "KPA E-SPORTS|NandoX": "naandox"
+   }
   }
- ]
+]
 }

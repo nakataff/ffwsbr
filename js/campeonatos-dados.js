@@ -1303,5 +1303,65 @@ window.CFF_CAMPEONATOS_DADOS={
     "formato"
    ]
   ]
+ },
+ "lbff-acesso-4": {
+  "start": "2020-11-07",
+  "end": "2020-11-07",
+  "year": 2020,
+  "teams": 12,
+  "podium": [
+   {
+    "name": "LOUD SNICKERS",
+    "logo": "loud 2.webp"
+   },
+   {
+    "name": "META GAMING",
+    "logo": "https://i.postimg.cc/FzZhkTtW/meta.webp"
+   },
+   {
+    "name": "KPA E-SPORTS",
+    "logo": "https://i.postimg.cc/gJhVCG7t/KPA.webp"
+   }
+  ],
+  "qualifier": true,
+  "note": {
+   "label": "Subiram",
+   "teams": [
+    {
+     "name": "LOUD SNICKERS",
+     "logo": "loud 2.webp"
+    },
+    {
+     "name": "META GAMING",
+     "logo": "https://i.postimg.cc/FzZhkTtW/meta.webp"
+    },
+    {
+     "name": "KPA E-SPORTS",
+     "logo": "https://i.postimg.cc/gJhVCG7t/KPA.webp"
+    },
+    {
+     "name": "INTZ",
+     "logo": "Intz 1.webp"
+    }
+   ]
+  },
+  "tabs": [
+   [
+    "Resultado",
+    "final"
+   ],
+   [
+    "Equipes",
+    "equipes"
+   ],
+   [
+    "Datas",
+    "datas"
+   ],
+   [
+    "Formato",
+    "formato"
+   ]
+  ]
  }
 };

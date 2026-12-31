@@ -1,0 +1,238 @@
+{{Infobox league
+|liquipediatier=2|liquipediatiertype=Qualifier
+|name=Liga Brasileira de Free Fire 2021: Promotion -  Stage 1
+|shortname=LBFF 2021 Stage 1 Promotion
+|organizer=Garena
+|type=Online
+|country=Brazil
+|date=2020-11-07
+|team_number=12
+}}
+===Prize Pool===
+{{prize pool slot team |place=1|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A|Stage 1A - 2021]]|loud}}
+{{prize pool slot team |place=2|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A|Stage 1A - 2021]]|meta gaming}}
+{{prize pool slot team |place=3|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A|Stage 1A - 2021]]|kpa e-sports}}
+{{prize pool slot team |place=4|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_A|Stage 1A - 2021]]|intz}}
+{{prize pool slot team |place=5|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B/Regular_Season|Stage 1B - 2021]]|newx gaming}}
+{{prize pool slot team |place=6|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B/Regular_Season|Stage 1B - 2021]]|b8}}
+{{prize pool slot team |place=7|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B/Regular_Season|Stage 1B - 2021]]|stars esports}}
+{{prize pool slot team |place=8|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B/Regular_Season|Stage 1B - 2021]]|vincit gaming}}
+{{prize pool slot team |place=9|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B/Regular_Season|Stage 1B - 2021]]|allbank e-sports}}
+{{prize pool slot team |place=10|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B/Regular_Season|Stage 1B - 2021]]|fear (Brazilian Team)}}
+{{prize pool slot team |place=11|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B/Regular_Season|Stage 1B - 2021]]|verum e-sports}}
+{{prize pool slot team |place=12|points=[[Liga_Brasileira_de_Free_Fire/2021/Stage_1/Series_B/Regular_Season|Stage 1B - 2021]]|bounce}}
+==Participants==
+{{TeamCard
+|team=LOUD
+|p1=Will|p1flag=br
+|p2=ViniZx|p2flag=br
+|p3=ShariiN|p3flag=br
+|p4=Noda|p4flag=br
+|p5=Brabox|p5flag=br
+|p6=Kroonos|p6flag=br
+|c=Frois|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Stage_3/Series_A|Stage 3A]]
+}}
+{{TeamCard
+|team=Fear
+|p1=zDaark|p1flag=br
+|p2=Field|p2flag=br
+|p3=IGOR3|p3flag=br
+|p4=BIRI|p4flag=br
+|p5=AUTOBOOT|p5flag=br
+|c=BUTTER|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Stage_3/Series_A|Stage 3A]]
+}}
+{{TeamCard
+|team=INTZ
+|p1=Guuh|p1flag=br
+|p2=Lukaskn|p2flag=br
+|p3=Supreme|p3flag=br
+|p4=Moreira|p4flag=br
+|p5=Aun|p5flag=br
+|p6=L7|p6flag=br
+|p7=ITALO.$|p7flag=br
+|c=Batman|cflag=br|clink=Batman (Brazilian Coach)
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Stage_3/Series_A|Stage 3A]]
+}}
+{{TeamCard
+|team=NewX Gaming
+|p1=NEPHIRO|p1flag=br
+|p2=Argonot|p2flag=br
+|p3=Raposo|p3flag=
+|p4=PORCÃO|p4flag=br
+|p5=PSILVA|p5flag=br
+|p6=Froyd|p6flag=br
+|c=KROATA|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Stage_3/Series_A|Stage 3A]]
+}}
+{{TeamCard
+|team=VINCIT Gaming
+|p1=Vinni|p1flag=br
+|p2=NEYZZIN|p2flag=br
+|p3=VITINN7|p3flag=br
+|p4=MAROTO7|p4flag=br
+|p5=DADDY7|p5flag=br
+|p6=COREA7|p6flag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Series_B|Series B]]
+}}
+{{TeamCard
+|team=VERUM E-SPORTS
+|p1=LU1Zop|p1flag=br
+|p2=SANTS.op|p2flag=br
+|p3=nit3ndo7|p3flag=br
+|p4=WITALO.7|p4flag=br
+|p5=KAIOx6|p5flag=br
+|p6=RUSH|p6flag=br
+|p7=ROSIS¹|p7flag=br
+|p8=INSANO|p8flag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Series_B|Series B]]
+}}
+{{TeamCard
+|team=Meta Gaming
+|p1=NICKOLAS|p1flag=br
+|p2=CAUE|p2flag=br
+|p3=LOST21|p3flag=br
+|p4=GUIMONS|p4flag=br
+|p5=PARANHOS|p5flag=br
+|p6=NACHOS|p6flag=br
+|c=Gabriel Nabozny|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Series_B|Series B]]
+}}
+{{TeamCard
+|team=Bounce
+|p1=TRIPLOx|p1flag=br
+|p2=NANDO9|p2flag=br
+|p3=DIELZN|p3flag=br
+|p4=DIDI_75|p4flag=br
+|p5=BALÃO oN|p5flag=br
+|p6=VALLESKA|p6flag=br
+|p7=DUUGS|p7flag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Series_B|Series B]]
+}}
+{{TeamCard
+|team=KPA E-SPORTS
+|p1=ALDREYx3|p1flag=br
+|p2=TRUNKS|p2flag=br
+|p3=GUiguiba|p3flag=br
+|p4=JhonX|p4flag=br
+|p5=DEUSA|p5flag=br
+|p6=Lipaulo|p6flag=br
+|p7=NandoX|p7flag=br
+|p8=SASORIx|p8flag=br
+|c=TTT|cflag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Series_B|Series B]]
+}}
+{{TeamCard
+|team=ALLBANK E-SPORTS
+|p1=KIM|p1flag=br
+|p2=BALÃO|p2flag=br
+|p3=HEITOR.|p3flag=br
+|p4=GøkuG0D|p4flag=br
+|p5=EDUSAN|p5flag=br
+|p6=YODA|p6flag=br
+|p7=MÁFIA|p7flag=br
+|p8=VH|p8flag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Series_B|Series B]]
+}}
+{{TeamCard
+|team=B8
+|p1=SAYMONRX|p1flag=br
+|p2=COSTA12|p2flag=br
+|p3=PEDRO7|p3flag=br
+|p4=ROFF|p4flag=br
+|p5=MARINHØ|p5flag=br
+|p6=Raiden|p6flag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Series_B|Series B]]
+}}
+{{TeamCard
+|team=Stars Esports
+|p1=DUZZ|p1flag=br
+|p2=LINCOM9|p2flag=br
+|p3=3RUIVOx|p3flag=br
+|p4=SKN333|p4flag=br
+|p5=XGLOCK|p5flag=br
+|p6=ONYX77|p6flag=br
+|p7=AKASHI|p7flag=br
+|qualifier=[[Liga_Brasileira_de_Free_Fire/2020/Series_B|Series B]]
+}}
+==Results==
+{{league standings start |title=Standing|rounds=8|points-only=true
+|details1={{MatchSummary
+|date=November 7, 2020 - 13:00 {{Abbr/BRT}} |finished=true
+|map=Purgatory
+|teamfirst=loud
+|teamsecond=verum e-sports
+|teamthird=stars esports
+|vod=https://youtu.be/p9SL1J3ffqU
+}}
+|details2={{MatchSummary
+|date=November 7, 2020 - 13:45 {{Abbr/BRT}} |finished=true
+|map=Bermuda
+|teamfirst=loud
+|teamsecond=meta gaming
+|teamthird=b8
+|vod=https://youtu.be/p9SL1J3ffqU
+}}
+|details3={{MatchSummary
+|date=November 7, 2020 - 14:15 {{Abbr/BRT}} |finished=true
+|map=Kalahari
+|teamfirst=meta gaming
+|teamsecond=verum e-sports
+|teamthird=vincit gaming
+|vod=https://youtu.be/p9SL1J3ffqU
+}}
+|details4={{MatchSummary
+|date=November 7, 2020 - 14:45 {{Abbr/BRT}} |finished=true
+|map=Purgatory
+|teamfirst=b8
+|teamsecond=loud
+|teamthird=meta gaming
+|vod=https://youtu.be/p9SL1J3ffqU
+}}
+|details5={{MatchSummary
+|date=November 7, 2020 - 15:15 {{Abbr/BRT}} |finished=true
+|map=Bermuda
+|teamfirst=allbank e-sports
+|teamsecond=meta gaming
+|teamthird=b8
+|vod=https://youtu.be/p9SL1J3ffqU
+}}
+|details6={{MatchSummary
+|date=November 7, 2020 - 15:45 {{Abbr/BRT}} |finished=true
+|map=Kalahari
+|teamfirst=loud
+|teamsecond=newx gaming
+|teamthird=intz
+|vod=https://youtu.be/p9SL1J3ffqU
+}}
+|details7={{MatchSummary
+|date=November 7, 2020 - 16:15 {{Abbr/BRT}} |finished=true
+|map=Purgatory
+|teamfirst=intz
+|teamsecond=kpa e-sports
+|teamthird=fear (Brazilian Team)
+|vod=https://youtu.be/p9SL1J3ffqU
+}}
+|details8={{MatchSummary
+|date=November 7, 2020 - 16:45 {{Abbr/BRT}} |finished=true
+|map=Bermuda
+|teamfirst=kpa e-sports
+|teamsecond=meta gaming
+|teamthird=intz
+|vod=https://youtu.be/p9SL1J3ffqU
+}}
+}}
+{{league standings slot|team=loud|results= R1-34 ,R2-32 ,R3-3 ,R4-31 ,R5-12 ,R6-50 ,R7-6 ,R8-22|bg=up}}
+{{league standings slot|team=meta gaming|results= R1-20 ,R2-33 ,R3-34 ,R4-25 ,R5-43 ,R6-0 ,R7-2 ,R8-27|bg=up}}
+{{league standings slot|team=kpa e-sports|results= R1-2 ,R2-19 ,R3-15 ,R4-4 ,R5-18 ,R6-14 ,R7-35 ,R8-46|bg=up}}
+{{league standings slot|team=intz|results= R1-4 ,R2-8 ,R3-18 ,R4-24 ,R5-1 ,R6-33 ,R7-32 ,R8-19|bg=up}}
+{{league standings slot|team=newx gaming|results= R1-9 ,R2-8 ,R3-18 ,R4-21 ,R5-23 ,R6-23 ,R7-0 ,R8-22|bg=down}}
+{{league standings slot|team=b8|results= R1-12 ,R2-27 ,R3-4 ,R4-32 ,R5-17 ,R6-10 ,R7-3 ,R8-13|bg=down}}
+{{league standings slot|team=stars esports|results= R1-25 ,R2-7 ,R3-10 ,R4-1 ,R5-4 ,R6-23 ,R7-39 ,R8-5|bg=down}}
+{{league standings slot|team=vincit gaming|results= R1-18 ,R2-18 ,R3-19 ,R4-12 ,R5-8 ,R6-10 ,R7-14 ,R8-8|bg=down}}
+{{league standings slot|team=allbank e-sports|results= R1-13 ,R2-26 ,R3-8 ,R4-7 ,R5-26 ,R6-3 ,R7-10 ,R8-14|bg=down}}
+{{league standings slot|team=fear (Brazilian Team)|results= R1-4 ,R2-0 ,R3-5 ,R4-2 ,R5-20 ,R6-6 ,R7-35 ,R8-10|bg=down}}
+{{league standings slot|team=verum e-sports|results= R1-23 ,R2-1 ,R3-29 ,R4-2 ,R5-8 ,R6-12 ,R7-1 ,R8-2|bg=down}}
+{{league standings slot|team=bounce|results= R1-7 ,R2-6 ,R3-4 ,R4-18 ,R5-3 ,R6-9 ,R7-18 ,R8-1|bg=down}}
+{{league standings end}}

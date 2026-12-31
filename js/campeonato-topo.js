@@ -9,7 +9,7 @@
     laff:{kicker:'Liga Ascensão de Free Fire',logo:'/laff.webp',editions:[['laff-2026-s2','2026 S2'],['laff-2026-s1','2026 S1']],title:label=>'LAFF '+label},
     // A LBFF virou WB em 2024: as duas formam uma sequência só.
     wb:{kicker:'FFWS Brasil',logo:'/wb.webp',editions:[['wb-2026-s2','WB 2026 S2'],['wb-2026-s1','WB 2026 S1'],['wb-2025-s2','WB 2025 S2'],['wb-2025-s1','WB 2025 S1'],['wb-2024','WB 2024'],...[9,8,7,6,5,4,3,1].map(n=>['lbff-'+n,'LBFF '+n,{kicker:'Liga Brasileira de Free Fire',logo:'/lbff.webp'}])],title:label=>label},
-    serieb:{kicker:'Liga Brasileira de Free Fire',logo:'/lbff-serie-b/lbff-serie-b.webp',editions:[['lbff-serie-b-2020','2020']],title:label=>'LBFF Série B '+label},
+    serieb:{kicker:'Liga Brasileira de Free Fire',logo:'/lbff-serie-b/lbff-serie-b.webp',editions:[['lbff-acesso-4','Acesso LBFF 4'],['lbff-serie-b-2020','Série B 2020']],title:label=>/^Acesso/.test(label)?label.replace('Acesso','Acesso à'):'LBFF '+label},
     global:{kicker:'Mundial de Free Fire',logo:worldLogo,editions:[['ffws-2026','2026'],['ffws-2025','2025'],['ffws-2024','2024'],['ffws-2023','2023'],['ffws-2022-bangkok','2022 Bangkok'],['ffws-2022-sentosa','2022 Sentosa'],['ffws-2021-singapore','2021'],['ffws-2019','2019']],title:label=>(parseInt(label,10)>=2024?'FFWS Global Finals ':'FFWS ')+label},
     ewc:{kicker:'Esports World Cup',logo:'/ewc%202026/Esports_World_Cup_triangle_icon_darkmode.png',editions:[['ewc-2026','2026']],title:label=>'EWC '+label},
     copa:{kicker:'C.O.P.A. Free Fire',logo:'/copaff26.webp',editions:[2026,2023,2022,2020].map(y=>['copa-ff-'+y,String(y)]),title:label=>'Copa FF '+label},
@@ -72,7 +72,7 @@
   function markup(state){
     const {id,tab}=state,group=familyOf(id),edition=data[id]||{podium:[]},[,label,own]=group.editions.find(([key])=>key===id),family={...group,...own};
     const facts=[period(edition),edition.place,edition.teams?edition.teams+' equipes':''].filter(Boolean);
-    const places=['Campeão','Vice','3º lugar'];
+    const places=edition.qualifier?['1º lugar','2º lugar','3º lugar']:['Campeão','Vice','3º lugar'];
     const switcher=family.editions.length>1?`<nav class="camp-edicoes" aria-label="Edições">${family.editions.map(([key,name])=>`<a href="${esc(homeOf(key))}"${key===id?' aria-current="true"':''}>${esc(name)}</a>`).join('')}</nav>`:'';
     const note=edition.note?`<p class="camp-nota"><span>${esc(edition.note.label)}</span>${edition.note.teams.map(t=>`<b>${badge(t,18)}${esc(t.name)}</b>`).join('')}</p>`:'';
     return `<header class="camp-cabeca"><div class="camp-identidade"><img class="camp-logo" src="${esc(family.logo)}" alt=""><div>

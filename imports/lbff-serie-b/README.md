@@ -4,9 +4,12 @@ Código das páginas da Liquipedia Free Fire (CC BY-SA 3.0) enviado pelo adminis
 `sources/2020.wiki` traz só os blocos usados (dados gerais, premiação, elencos e resultados), transcritos da mensagem original.
 
 - O texto da fonte trocava os destinos do 3º ao 10º e do 11º ao 24º. Vale a tabela de colocações da própria página,
-  confirmada pela cobertura da época: do 3º ao 10º, Série de Promoção; do 11º ao 20º lugar, permanência na Série B.
+  confirmada pela cobertura da época: do 3º ao 10º, Acesso; do 11º ao 20º lugar, permanência na Série B.
 - Na Fase 3 de 2020 a fonte troca os grupos das quedas 8 e 9. `sitsOut` usa quem de fato pontuou, com 12 equipes por queda.
 - Os pontos mantidos da Fase 1 para a Fase 2 e a ordem da final são conferidos a cada geração.
+
+- `sources/acesso-4.wiki` é o Acesso de 07/11/2020: 8 equipes da Série B e 4 da Série A da LBFF 3, por 4 vagas na LBFF 4. Os jogadores
+  de LOUD, INTZ, Fear e NewX foram ligados pelo mesmo nick e time já registrados na LBFF 3; os das outras, pelas respostas de 2020.
 
 ## Identidades respondidas pelo administrador (30/12/2026)
 

@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+      "id": "2026-12-31-acesso-lbff-4",
+      "date": "2026-12-31",
+      "category": "Campeonatos",
+      "kind": "feature",
+      "title": "Acesso à LBFF 4 ganha página",
+      "summary": "A disputa de 7 de novembro de 2020 que valeu as últimas vagas na elite da LBFF 4 está no site.",
+      "items": [
+        "Pontos das 8 quedas, as 4 equipes que subiram e os 12 elencos.",
+        "A colocação aparece no perfil dos jogadores já conferidos, sem contar como título."
+      ],
+      "url": "/lbff-acesso-4/",
+      "linkLabel": "Ver o Acesso"
+    },
+    {
       "id": "2026-12-31-logos-serie-b",
       "date": "2026-12-31",
       "category": "Equipes",
