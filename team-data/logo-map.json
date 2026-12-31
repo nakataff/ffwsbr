@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-23",
+  "updatedAt": "2026-12-31",
   "source": "DADOS DO SITE - Logos.tsv",
   "sourceRows": 60,
   "logos": {
@@ -9,14 +9,14 @@
     "FLAMENGO B4": "https://i.postimg.cc/BZgT788s/flamengo.webp",
     "GOD E-SPORTS": "https://i.postimg.cc/SxqjBdwN/god.webp",
     "FURIA ESPORTS": "https://i.postimg.cc/J7cfTQc1/furia.webp",
-    "NEWX GAMING": "https://i.postimg.cc/DZ3N6WSj/new.webp",
+    "NEWX GAMING": "https://liquipedia.net/commons/images/0/01/NEW_Gaming.png",
     "FEAR": "https://i.postimg.cc/7ZcdCtDQ/fear.webp",
     "KABUM ESPORTS": "https://i.postimg.cc/hGtbVTbx/kabum.webp",
     "FLAMENGO ESPORTS": "https://i.postimg.cc/BZgT788s/flamengo.webp",
     "META GAMING": "https://i.postimg.cc/FzZhkTtW/meta.webp",
     "TROPA": "https://i.postimg.cc/gJGqfQQj/tropa.webp",
     "NITROXX TOP10": "https://i.postimg.cc/cHJt7SPK/nitrox.webp",
-    "REAL E-SPORTS": "https://i.postimg.cc/43fYZG4n/real.webp",
+    "REAL E-SPORTS": "https://liquipedia.net/commons/images/thumb/8/85/Real_e-Sports.png/600px-Real_e-Sports.png",
     "AMAZON CRIPZ": "https://i.postimg.cc/W3KzMJGj/acz.webp",
     "BONDE": "https://i.postimg.cc/V5PNhQZp/bonde.webp",
     "XISDE": "https://i.postimg.cc/MGHBkBmh/XISDE.webp",
@@ -119,7 +119,9 @@
     "CPT VOX ACADEMY": "/laff-2026-s2/logos%20laff%20s2/cpt%20vox%20academy.webp",
     "ALT F4": "/laff-2026-s2/logos%20laff%20s2/alt%20f4.webp",
     "SANA ESPORTES": "/laff-2026-s2/logos%20laff%20s2/sana.webp",
-    "RS GAMING": "/laff-2026-s2/logos%20laff%20s2/rs%20gaming.webp"
+    "RS GAMING": "/laff-2026-s2/logos%20laff%20s2/rs%20gaming.webp",
+    "TEAM ONE": "https://liquipedia.net/commons/images/thumb/b/bb/Team_oNe_eSports_2016_allmode.png/600px-Team_oNe_eSports_2016_allmode.png",
+    "KPA E-SPORTS": "https://i.postimg.cc/gJhVCG7t/KPA.webp"
   },
   "aliases": {
     "CRUZEIRO": "CRUZEIRO ESPORTS",
@@ -165,6 +167,13 @@
     "TAG": "TEAM APEX GAMING",
     "TEAM APEX": "TEAM APEX GAMING",
     "APEX GAMING": "TEAM APEX GAMING",
-    "TEAM APEX GAMING (TAG)": "TEAM APEX GAMING"
+    "TEAM APEX GAMING (TAG)": "TEAM APEX GAMING",
+    "T1": "TEAM ONE",
+    "T ONE": "TEAM ONE",
+    "NEW X GAMING": "NEWX GAMING"
+  },
+  "replaced": {
+    "https://i.postimg.cc/43fYZG4n/real.webp": "https://liquipedia.net/commons/images/thumb/8/85/Real_e-Sports.png/600px-Real_e-Sports.png",
+    "https://i.postimg.cc/DZ3N6WSj/new.webp": "https://liquipedia.net/commons/images/0/01/NEW_Gaming.png"
   }
 }

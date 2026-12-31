@@ -49,6 +49,14 @@ test('Keyd, Keyd Stars e Vivo Keyd usam o arquivo de escudo existente',async()=>
 
 test('perfil do jogador invalida o cache do resolvedor de escudos',()=>{
   const page=fs.readFileSync(path.join(base,'jogador.html'),'utf8');
-  assert.match(page,/team-logo-resolver\.min\.js\?v=20261102-keyd-visual-v2/);
-  assert.match(script,/20261102-keyd-visual-v2/);
+  const version=script.match(/const V='([\w-]+)'/)[1];
+  assert(page.includes('team-logo-resolver.min.js?v='+version));
+});
+test('escudo trocado no repositório vence o link antigo da planilha, e um link novo da planilha continua valendo',async()=>{
+  const sheet=fs.readFileSync(path.join(base,'js/year-ranking-logo-sheet.js'),'utf8'),map=JSON.parse(fs.readFileSync(path.join(base,'team-data/logo-map.json'),'utf8'));
+  const run=async real=>{const window={addEventListener(){},CFF_CONFIG:{sheets:{logosEquipes:'sheet'}}},document={documentElement:{},readyState:'complete',addEventListener(){},dispatchEvent(){},querySelectorAll:()=>[]};
+    const fetch=async u=>u.startsWith('sheet')?{ok:true,text:async()=>'EQUIPE\tLOGO\nREAL E-SPORTS\t'+real}:{ok:true,json:async()=>map};
+    new Function('window','document','fetch','MutationObserver','CustomEvent',sheet.replace(/import\([^)]*\)\.catch\(\(\)=>\{\}\);/g,''))(window,document,fetch,class{observe(){}},class{});
+    await window.cffReloadYearSheetLogos();return window.cffFindLiveTeamLogo('REAL E-SPORTS');};
+  const [[old,now]]=Object.entries(map.replaced);assert.equal(await run(old),now);assert.equal(await run('https://exemplo.com/outra.webp'),'https://exemplo.com/outra.webp');
 });
