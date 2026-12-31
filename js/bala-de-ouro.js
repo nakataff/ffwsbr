@@ -9,6 +9,8 @@
  const state={data:null,draft:{},code:'',busy:false,owner:'',draftOwner:'',request:0,pendingVote:false,index:0,search:{}};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const src=image=>/^https:/i.test(image)?image:'/'+image.replace(/^\/+/,'');
+ // Miniatura das fotos do site; se ainda não existir, o erro abaixo troca pela foto inteira.
+ const small=image=>src(image).replace(/^\/player-photos\/s2\/(?=[^/]+\.webp$)/,'/player-photos/thumbs/');
  const when=stamp=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(new Date(stamp));
  const percent=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
  const account=()=>window.CFF_ACCOUNT?.user?.uid||'';
@@ -39,7 +41,7 @@
   root.innerHTML='<div class="bdo-wrap bdo-message"><h2>'+esc(title)+'</h2><p>'+esc(text)+'</p>'+(retry?'<button type="button" class="bdo-button" data-bdo-retry>Tentar de novo</button>':'')+'</div>';
  }
  function status(text,kind=''){const el=root.querySelector('.bdo-status');if(el){el.textContent=text;el.className='bdo-status'+(kind?' is-'+kind:'');}}
- function photo(n){return '<span class="bdo-photo">'+(n.image?'<img src="'+esc(src(n.image))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-initial="'+esc(n.name.slice(0,1).toUpperCase())+'">':'<b aria-hidden="true">'+esc(n.name.slice(0,1).toUpperCase())+'</b>')+'</span>';}
+ function photo(n){return '<span class="bdo-photo">'+(n.image?'<img src="'+esc(small(n.image))+'" data-full="'+esc(src(n.image))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-initial="'+esc(n.name.slice(0,1).toUpperCase())+'">':'<b aria-hidden="true">'+esc(n.name.slice(0,1).toUpperCase())+'</b>')+'</span>';}
  const who=n=>'<strong>'+esc(n.name)+'</strong>'+(n.team?'<small>'+esc(n.team)+'</small>':'');
  function raioX(n){
   const [kind,id]=String(n.rx||'').split(':'),path={jogador:'/raio-x-jogador/?jogador=',time:'/raio-x-equipe/?time='}[kind];
@@ -166,7 +168,7 @@
   const jump=event.target.closest('[data-bdo-jump]');
   if(jump){event.preventDefault();document.getElementById(jump.dataset.bdoJump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
  });
- root.addEventListener('error',event=>{const img=event.target;if(img.tagName==='IMG'){const b=document.createElement('b');b.textContent=img.dataset.initial;img.replaceWith(b);}},true);
+ root.addEventListener('error',event=>{const img=event.target;if(img.tagName==='IMG'){const full=img.dataset.full;if(full&&img.getAttribute('src')!==full){img.src=full;return;}const b=document.createElement('b');b.textContent=img.dataset.initial;img.replaceWith(b);}},true);
  if(jury)return login();
  // Ao trocar de conta, as escolhas da conta anterior saem da tela; as feitas antes do login ficam.
  function adopt(){

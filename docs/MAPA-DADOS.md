@@ -392,6 +392,7 @@ as fotos locais existentes foram preservadas.
 | `laff-2026-s2/player-identities.json` | Vínculos entre LAFF S1, S2 e Elite. `rejected` guarda pares conferidos como pessoas diferentes: WILL777 (DR3 PIT) é o `will` da LOUD, não o `willprodigy`/WILL7 |
 | `player-data/photo-map.json` | Fotos locais por nickname normalizado |
 | `player-photos/s2/` | Fotos da S2 já disponíveis; não baixar novamente sem necessidade |
+| `player-photos/thumbs/` | Miniaturas de 400 px usadas no Mercado e na Bala de Ouro. Geradas por `python3 scripts/build-photo-thumbs.py`. Rodar ao adicionar ou trocar uma foto de `player-photos/s2/`; sem a miniatura, a página usa a foto inteira |
 | `player-data/s2/{equipe}.json` | Perfil por equipe. Pode ter snapshots antigos, então conferir `updatedAt` |
 | `player-data/seasons/{equipe}.json` | Recortes de temporadas para perfis |
 | `player-data/staff/` e `assets/coaches/` | Comissão técnica, identidades e fotos dos coaches |

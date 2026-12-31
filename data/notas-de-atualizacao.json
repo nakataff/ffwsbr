@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+     "id": "2026-12-31-site-mais-leve",
+     "date": "2026-12-31",
+     "category": "Site",
+     "kind": "fix",
+     "title": "Site mais leve",
+     "summary": "O Mercado da Bala, a LAFF e a Bala de Ouro gastam bem menos internet para abrir.",
+     "items": [
+      "Fotos e escudos em tamanho menor, carregados conforme você desce a página",
+      "Cada aba da WB 2026 S2 e do Mundial agora tem seu próprio título no navegador"
+     ],
+     "url": "/mercado.html",
+     "linkLabel": "Ver o Mercado da Bala"
+    },
+    {
      "id": "2026-12-31-aba-coach",
      "date": "2026-12-31",
      "category": "Jogadores",
