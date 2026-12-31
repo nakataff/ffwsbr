@@ -31,3 +31,13 @@ test('Mercado prioriza foto canonica de jogador atual mas preserva fotos de comi
  assert.equal(group[1].photo,'old-rigby.webp');
  assert.equal(calls.length,2);
 });
+
+test('Cloudinary addresses with commas stay whole in single and grouped cards',()=>{
+ const source=fs.readFileSync(require.resolve('../js/charts-market.min.js'),'utf8'),start=source.indexOf('function resolveMercadoPlayerPhotos('),end=source.indexOf('function renderMercadoAvatarStack(',start),vm=require('node:vm');
+ const scope={getMercadoPlayers:e=>e.jogador.split(',').map(n=>n.trim()),resolveMercadoPlayerPhoto:(_,photo)=>photo||'silhueta.webp'};vm.createContext(scope);vm.runInContext(source.slice(start,end),scope);
+ const base='https://res.cloudinary.com/demo/image/upload/',optimized=base+'f_auto,q_auto:good,c_limit,w_1600/v1/foto.webp',circle=base+'v2/circulo.webp#circulo=0.5_0.35_1_%2Fa.webp';
+ const read=(jogador,foto)=>[...scope.resolveMercadoPlayerPhotos({jogador,foto,careerManaged:true,personKind:'staff'})].map(p=>p.photo);
+ assert.deepEqual(read('A',optimized),[optimized]);
+ const photos=[optimized,'player-photos/s2/a.webp',optimized,circle,'silhueta.webp','https://example.com/b.png'];
+ assert.deepEqual(read('A,B,C,D,E,F',photos.join(',')),photos);
+});

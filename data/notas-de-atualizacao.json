@@ -3,6 +3,17 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+     "id": "2026-12-31-fotos-mercado",
+     "date": "2026-12-31",
+     "category": "Mercado da Bala",
+     "kind": "fix",
+     "title": "Fotos corrigidas no Mercado da Bala",
+     "summary": "Algumas fotos de jogadores e da comissão podiam aparecer como silhueta nos cards do Mercado. Agora elas carregam normalmente.",
+     "items": [],
+     "url": "/mercado.html",
+     "linkLabel": "Ver o Mercado da Bala"
+    },
+    {
      "id": "2026-12-31-foto-em-circulo",
      "date": "2026-12-31",
      "category": "Jogadores",
