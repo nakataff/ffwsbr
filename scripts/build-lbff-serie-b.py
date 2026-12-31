@@ -19,6 +19,7 @@ def compile_event(cfg):
     ts=templates(raw);info=next(t for t in ts if t.name.lower()=='infobox league').args
     renames={key(k):v for k,v in cfg['teams'].items()};names={};items=[];people=dict(cfg['people'])
     profiles=json.loads((ROOT/'player-data/routes.json').read_text())['routes']
+    staff={p['id'] for p in json.loads((ROOT/'functions/career-staff-history.json').read_text())['people']}  # quem jogou e hoje tem perfil de comissão
     for t in ts:
         if t.name.lower()!='teamcard':continue
         p=t.args;source=clean(p['team']);name=renames.get(key(source),source.upper().replace('Λ','A'))
@@ -32,7 +33,7 @@ def compile_event(cfg):
             row=dict(n=nick,f=clean(p.get(f'p{n}flag','')),r='',t='player',l=clean(p.get(f'p{n}link','')))
             person=people.pop(name+'|'+nick,None)
             if person:
-                assert person in profiles,('Perfil inexistente',person)
+                assert person in profiles or person in staff,('Perfil inexistente',person)
                 row['personId']=person
             team['p'].append(row)
         coach=clean(p.get('c',''))

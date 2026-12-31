@@ -235,7 +235,7 @@
       return {name:t.n,logo:logo(t.n),logoName:t.n,date:date(),href:teamLink(t.n),still:!teamLink(t.n),sub:(t.group||t.g)?'Grupo '+String(t.group||t.g).replace(/^grupo\s+/i,''):'',
         players:(t.p||[]).map(p=>{
           const row=own.find(r=>!used.has(r)&&norm(r.name)===norm(p.n))||own.find(r=>!used.has(r)&&(norm(r.link)===norm(p.n)||loose(r.name)===loose(p.n)));if(row)used.add(row);
-          return {name:p.n,...(strict()&&!p.personId?{still:true,homonym:true}:{}),href:p.personId?'/jogador.html?id='+encodeURIComponent(p.personId):strict()?'':playerHref(row?.link||p.l||data.playerLinks?.[p.n]||p.n,t.n),country:p.f||'',flag:/^[a-z]{2}$/i.test(p.f||'')?'/flag/'+p.f.toLowerCase()+'.webp':'',role:p.r,kills:row?.kills||0,matches:row?.matches||0};
+          return {name:p.n,...(strict()&&!p.personId?{still:true,homonym:true}:{}),href:p.personId?(/^staff-/.test(p.personId)?'/carreira.html?id=':'/jogador.html?id=')+encodeURIComponent(p.personId):strict()?'':playerHref(row?.link||p.l||data.playerLinks?.[p.n]||p.n,t.n),country:p.f||'',flag:/^[a-z]{2}$/i.test(p.f||'')?'/flag/'+p.f.toLowerCase()+'.webp':'',role:p.r,kills:row?.kills||0,matches:row?.matches||0};
         }),
         staff:(t.s||[]).map(p=>({name:p.n||'Sem nome',role:STAFF[p.r]||(p.r&&!/^(other|staff)$/.test(p.r)?p.r:'Comissão'),href:p.personId?'/carreira.html?id='+encodeURIComponent(p.personId):''}))};
     };

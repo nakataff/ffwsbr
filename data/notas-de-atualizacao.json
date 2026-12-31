@@ -1,7 +1,21 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "entries": [
+    {
+      "id": "2026-12-31-lbff-serie-b-2020-perfis",
+      "date": "2026-12-31",
+      "category": "Campeonatos",
+      "kind": "improvement",
+      "title": "Mais perfis ligados na Série B de 2020",
+      "summary": "Mais 25 nomes dos elencos da Série B de 2020 agora levam ao perfil no site.",
+      "items": [
+        "Os nomes foram conferidos um a um antes de receber o link.",
+        "Quem ainda está em dúvida segue só com o nome."
+      ],
+      "url": "/lbff-serie-b-2020/",
+      "linkLabel": "Ver a Série B de 2020"
+    },
     {
       "id": "2026-12-30-lbff-serie-b-2020",
       "date": "2026-12-30",
