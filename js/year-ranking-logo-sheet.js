@@ -1,10 +1,12 @@
 (()=>{'use strict';
 if(window.__cffYearRankingSheetLogos)return;
 window.__cffYearRankingSheetLogos=true;
-const V='20261104-lyon-gold-logo-v1';
+const V='20261231-logos-serie-b';
 const DEFAULT_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vR6Paknya4E3qRT2mLd0fQMIiBKhuGOPebF0pLK9c0Gk5nRnVWNdY4FxMJV42467JLmwNNumXSc4fCC/pub?gid=1308958099&single=true&output=tsv';
 const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'');
 const map={},aliases={},priorities={};
+// Escudo trocado no repositório vale sobre o link antigo que ainda está na planilha; um link novo na planilha continua valendo.
+let replaced={};
 const LYON_TEAM_LOGO='home-assets/teams/global/lyon-gold.webp';
 let ready=false,loadPromise=null;
 const fallbackLogos={'SIX EIGHT':'https://i.postimg.cc/QNSc7JY0/SIX8.webp'};
@@ -20,7 +22,7 @@ function cleanUrl(value){
 function add(name,url,priority=0){
  name=String(name||'').trim();url=cleanUrl(url);
  const key=norm(name);
- if(name&&url&&priority>=(priorities[key]??-1)){map[key]=url;priorities[key]=priority}
+ if(name&&url&&priority>=(priorities[key]??-1)){map[key]=replaced[url]||url;priorities[key]=priority}
 }
 function parseTsv(text,priority=0){
  const lines=String(text||'').split(/\r?\n/).filter(x=>x.trim());
@@ -58,6 +60,7 @@ async function load(){
    const primary=window.CFF_CONFIG?.sheets?.logosEquipes||DEFAULT_SHEET;
    const secondary=window.CFF_CONFIG?.sheets?.logosOutrasEquipes||'';
    const tasks=[fetch('team-data/logo-map.json?v='+V,{cache:'default'}).then(r=>r.ok?r.json():{}).then(d=>{
+     replaced=d?.replaced||{};for(const key in map)map[key]=replaced[map[key]]||map[key];
      Object.entries(d?.logos||{}).forEach(([n,u])=>add(n,u));
      Object.entries(d?.aliases||{}).forEach(([a,n])=>aliases[norm(a)]=norm(n));notify();
    })];

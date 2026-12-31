@@ -1266,11 +1266,12 @@ window.CFF_CAMPEONATOS_DADOS={
   "teams": 36,
   "podium": [
    {
-    "name": "TEAM ONE"
+    "name": "TEAM ONE",
+    "logo": "https://liquipedia.net/commons/images/thumb/b/bb/Team_oNe_eSports_2016_allmode.png/600px-Team_oNe_eSports_2016_allmode.png"
    },
    {
     "name": "REAL E-SPORTS",
-    "logo": "https://i.postimg.cc/43fYZG4n/real.webp"
+    "logo": "https://liquipedia.net/commons/images/thumb/8/85/Real_e-Sports.png/600px-Real_e-Sports.png"
    },
    {
     "name": "VINCIT GAMING"

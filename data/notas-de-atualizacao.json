@@ -3,6 +3,20 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+      "id": "2026-12-31-logos-serie-b",
+      "date": "2026-12-31",
+      "category": "Equipes",
+      "kind": "improvement",
+      "title": "Escudos de Team One, Real, KPA e NewX",
+      "summary": "Quatro equipes ganharam escudo novo na página, na busca e nas tabelas dos campeonatos.",
+      "items": [
+        "Team One e KPA deixaram o escudo padrão.",
+        "Real e NewX trocaram a imagem antiga."
+      ],
+      "url": "/lbff-serie-b-2020/",
+      "linkLabel": "Ver a Série B de 2020"
+    },
+    {
       "id": "2026-12-31-serie-b-nos-perfis",
       "date": "2026-12-31",
       "category": "Jogadores",
