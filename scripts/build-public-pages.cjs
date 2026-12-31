@@ -70,6 +70,7 @@ const paths = ['/', '/mercado.html', '/ffws-br-s1.html', '/tier-constructor.html
   // Páginas próprias dos torneios, geradas por scripts/build-paginas-torneios.cjs.
   ...fs.readdirSync(root).filter(id => /^(?:wb|lbff|ffws|copa-ff|showmatch|ewc)-/.test(id) && fs.existsSync(path.join(root, id, 'index.html')) &&
     fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').includes('data-cff-torneio')).sort().map(id => '/' + id + '/'),
+  '/laff-2026-s1/', '/laff-2026-s2/', '/raio-x-jogador/', '/raio-x-equipe/', '/bala-de-ouro/',
   ...fs.readdirSync(path.join(root, 'noticias')).sort().map(id => '/noticias/' + id + '/')
 ];
 for (const route of paths) {

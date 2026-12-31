@@ -1,0 +1,15 @@
+name: Check player photo thumbnails
+on:
+  workflow_dispatch:
+  push:
+    paths: ['*.webp', 'player-photos/**', 'scripts/build-photo-thumbs.py']
+  pull_request:
+    paths: ['*.webp', 'player-photos/**', 'scripts/build-photo-thumbs.py']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build-photo-thumbs.py --check
