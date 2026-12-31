@@ -103,7 +103,7 @@ async function unpackStudio(record,decode,element,id){
  let busy=false;
  async function restore(key,name){
    if(busy||stBusy)return;
-   if(stComposition&&active&&!confirm('Substituir a arte atual? Salve uma cópia com nome para manter as duas.'))return;
+   if((stComposition||stPaused)&&active&&!confirm('Substituir a arte atual? Salve uma cópia com nome para manter as duas.'))return;
    busy=true;
    try{
      await flush();
@@ -160,7 +160,7 @@ async function unpackStudio(record,decode,element,id){
    }catch{alert(error)}
  };
  st('projectOpen').onclick=show;
- resume.onclick=()=>restore(draft,'');
+ resume.onclick=()=>stPaused?stResumeComposition():restore(draft,'');
  st('projectClose').onclick=()=>panel.close();
  db('info',draft).then(info=>{if(info)resume.hidden=false}).catch(()=>{status.textContent='Armazenamento indisponível'});
 })();

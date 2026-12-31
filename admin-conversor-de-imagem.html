@@ -2655,8 +2655,10 @@
       document.querySelectorAll('[data-section]').forEach(p=>{const key=p.dataset.section;p.classList.toggle('st-hide',key==='section-input'?false:key==='section-output'? !['convert','batch','optimize','effects'].includes(mode)&&!stComposition:key==='section-batch'?mode!=='batch':!['edit','logos'].includes(mode))});draw();
     }
     document.querySelectorAll('[data-st-mode]').forEach(b=>b.addEventListener('click',()=>{
-      const mode=b.dataset.stMode;stMode(mode);
-      if(mode==='edit'&&!stComposition)stStartComposition(!!image);
+      const mode=b.dataset.stMode;
+      if(stComposition&&mode!=='edit'){stPauseComposition(mode);return;}
+      stMode(mode);
+      if(mode==='edit'&&!stComposition){if(stPaused)stResumeComposition();else stStartComposition(!!image);}
     }));
     function stCanvas(w,h,strict=false){
       w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));const f=Math.min(1,8192/w,8192/h,Math.sqrt(24000000/(w*h)));
@@ -2789,7 +2791,7 @@
 
     // Layer mode owns a fixed transparent document; the original converter stays unchanged.
     const LC=window.CFF_STUDIO_LAYERS,LE=window.CFF_STUDIO_EDGES;
-    let stComposition=null,stLayerUndo=[],stLayerRedo=[],stLayerId=0,stLayerDrag=null,stLayerEpoch=0,stCompositionFromImage=false,stComposePrevName=null;
+    let stComposition=null,stPaused=null,stLayerUndo=[],stLayerRedo=[],stLayerId=0,stLayerDrag=null,stLayerEpoch=0,stCompositionFromImage=false,stComposePrevName=null;
     const lp=st('stLayerPanel'),lc=st('stLayerPreview'),selectedLayer=()=>stComposition?.layers.find(l=>l.id===stComposition.selected);
     const layerId=()=>String(++stLayerId);
     function stLayerRemember(){if(!stComposition)return;stLayerUndo.push(LC.clone(stComposition));if(stLayerUndo.length>20)stLayerUndo.shift();stLayerRedo=[];stHistoryUI();}
@@ -2810,7 +2812,7 @@
     function stStartComposition(fromImage=false,restored=null){
       if(stBusy)return;
       if(fromImage&&!image){st('stLayerIntroStatus').textContent='Selecione uma imagem primeiro.';return;}
-      if(stComposition&&!restored&&!confirm('Criar outra arte? Ao editar, o rascunho anterior será substituído. Salve uma cópia com nome para mantê-lo.'))return;
+      if((stComposition||stPaused)&&!restored&&!confirm('Criar outra arte? Ao editar, o rascunho anterior será substituído. Salve uma cópia com nome para mantê-lo.'))return;
       try{
         let next=restored||LC.documentState(1080,1350);
         if(fromImage){
@@ -2823,7 +2825,7 @@
         if(!stComposition)stComposePrevName=fileName.value;
         // Invalidate any pending original image load or pending export estimate.
         ++loadVersion;++estimateVersion;clearTimeout(estimateTimer);
-        stComposition=next;stCompositionFromImage=fromImage;stLayerEpoch++;stLayerUndo=[];stLayerRedo=[];stLayerDrag=null;
+        stComposition=next;stCompositionFromImage=fromImage;if(!stPaused||restored!==stPaused.composition)stLayerEpoch++;stPaused=null;stLayerUndo=[];stLayerRedo=[];stLayerDrag=null;
         document.body.classList.add('st-layer-active');stage.classList.add('st-layer-active');
         lc.hidden=false;st('stEffectPreview').hidden=true;stage.classList.remove('st-effects-visible');
         lp.hidden=false;st('stLayerIntro').hidden=true;st('stSingleEdit').hidden=true;st('stLayerMeta').hidden=false;
@@ -2831,7 +2833,6 @@
         st('stCompareBox').hidden=true;stFreeCompare();st('stCompare').disabled=!fromImage;
         if(!fromImage)fileName.value='nova-arte';
         st('stView').value='fit';st('stLayerSafe').checked=false;st('stGuide').hidden=true;
-        document.querySelectorAll('[data-st-mode]').forEach(b=>b.disabled=b.dataset.stMode!=='edit');
         stMode('edit');document.querySelector('.side').scrollTop=0;
         downloadBtn.disabled=false;estimateBtn.disabled=false;updateFormatUI();stLayerRefresh();
       }catch(e){setStatus(e.message,'error');st('stLayerIntroStatus').textContent=e.message;}
@@ -2846,9 +2847,22 @@
       st('stGuide').hidden=!st('stGuideOn').checked;st('stCompare').disabled=false;st('stCompareBox').hidden=true;stFreeCompare();
       dropHint.style.display=image?'none':'';downloadBtn.disabled=!image;estimateBtn.disabled=!image;
       fileName.value=stComposePrevName||imageName;stComposePrevName=null;
-      document.querySelectorAll('[data-st-mode]').forEach(b=>b.disabled=false);
       stMode('edit');updateFormatUI();stHistoryUI();updateStageSize();draw();
       if(!image){resetOutputInfo();setStatus('Nenhuma imagem carregada.');}else scheduleEstimate();
+    }
+    // Changing tabs keeps the open art in memory; the Editar tab brings it back with its history.
+    function stPauseComposition(mode){
+      const paused={composition:stComposition,undo:stLayerUndo,redo:stLayerRedo,fromImage:stCompositionFromImage,name:fileName.value,epoch:stLayerEpoch};
+      stCloseComposition(false);
+      stPaused=paused;stLayerEpoch=paused.epoch;stMode(mode);
+    }
+    function stResumeComposition(){
+      const paused=stPaused;
+      stStartComposition(false,paused.composition);
+      if(stComposition!==paused.composition)return;
+      stLayerUndo=paused.undo;stLayerRedo=paused.redo;stCompositionFromImage=paused.fromImage;
+      st('stCompare').disabled=!paused.fromImage;fileName.value=paused.name;
+      stHistoryUI();window.stProjectChange?.();
     }
     async function stAddLayers(files){if(!stComposition||stBusy)return;const epoch=stLayerEpoch;let remembered=false,errors=[];for(const file of Array.from(files)){if(!stComposition||epoch!==stLayerEpoch)return;if(stComposition.layers.length>=12){errors.push('Limite de 12 camadas.');break;}try{const img=await loadImageElementFromFile(file);if(!stComposition||epoch!==stLayerEpoch)return;if(stComposition.layers.length>=12){errors.push('Limite de 12 camadas.');break;}if(!remembered){stLayerRemember();remembered=true}window.stCacheSource?.(img,file);const l=LC.layer(layerId(),img,file.name||'Imagem PIP',stComposition.w,stComposition.h,stComposition.layers.length===0);stComposition.layers.push(l);stComposition.selected=l.id;}catch(e){errors.push(e.message)}}if(stComposition&&epoch===stLayerEpoch){stLayerRefresh();if(errors.length)setStatus(errors.join(' · '),'error');}}
     st('stLayerStart').onclick=()=>stStartComposition(true);
@@ -3014,5 +3028,5 @@
   </script>
 <script src="/js/studio-mask-ui.js?v=20261217-selection-v5"></script>
 <dialog id="projectDialog"><button id="projectClose" type="button">Fechar</button><h2>Meus projetos</h2><p class="small-text">Salvos só neste navegador. Limpar os dados do site apaga os projetos.</p><div id="projectList"></div></dialog>
-<script src="/js/studio-projects.js?v=1"></script></body>
+<script src="/js/studio-projects.js?v=2"></script></body>
 </html>
