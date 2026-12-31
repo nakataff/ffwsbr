@@ -3,6 +3,16 @@
   "updatedAt": "2026-12-31",
   "entries": [
     {
+     "id": "2026-12-31-avenger-coach",
+     "date": "2026-12-31",
+     "category": "Jogadores",
+     "kind": "improvement",
+     "title": "Avenger agora como jogador e coach",
+     "summary": "O Avenger, jogador da KaBuM em 2020, é o AVG que treinou a equipe na LAFF 2026 S2. As duas carreiras estão no mesmo perfil.",
+     "url": "/jogador/avenger",
+     "linkLabel": "Ver o perfil"
+    },
+    {
      "id": "2026-12-31-pagina-comissao",
      "date": "2026-12-31",
      "category": "Jogadores",

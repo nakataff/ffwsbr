@@ -144,6 +144,14 @@
       "role": "analyst",
       "source": "Confirmado pelo administrador em 31/12/2026",
       "name": "Renan"
+    },
+    {
+      "personId": "avenger",
+      "edition": "LAFF 2026 S2",
+      "team": "KABUM! FDS",
+      "role": "coach",
+      "source": "Confirmado pelo administrador em 31/12/2026",
+      "name": "Avenger"
     }
   ]
 }
