@@ -1,6 +1,6 @@
 // Planejador de elencos. Tudo fica salvo neste aparelho (o link compartilhado guarda uma cópia); números e elencos vêm de data/planejador-elencos.json.
-import * as C from './planejador-core.mjs?v=20270102-v10';
-const DATA='/data/planejador-elencos.json?v=20270102-v10',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
+import * as C from './planejador-core.mjs?v=20270102-v11';
+const DATA='/data/planejador-elencos.json?v=20270102-v11',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
 const {STATUS,METRICS,CHANCE,norm}=C,$=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const view=$('pe-view'),dialog=$('pe-dialog');
@@ -100,7 +100,7 @@ function sheetView(){
   return `<td data-drop="${t.id}|${esc(r.role.id)}"><button type="button" class="pe-cell" draggable="true" data-act="edit" data-u="${p.u}" style="--st:${STATUS[p.st].color}" title="${about(p)}"${ui.mode==='photo'?` aria-label="${about(p)}"`:''}>${ui.mode==='name'?'':mug(p)}<span>${ui.mode==='photo'?'':`<b>${esc(p.name)}${p.cap?' <i>(C)</i>':''}</b>`}${sub?`<small>${esc(sub)}</small>`:''}</span></button></td>`;};
  const legend=Object.entries(STATUS).filter(([k])=>used().has(k)).map(([,s])=>`<span class="pe-pill" style="--st:${s.color}">${esc(s.label)}</span>`).join('');
  return warn()+blocks.map(list=>{let last='';return `<div class="pe-sheet is-${ui.mode}${ui.tight?' is-tight':''}" style="--col:${col}px" tabindex="0" role="region" aria-label="Planilha de times"><table><colgroup><col class="pe-col-role">${list.map(()=>'<col>').join('')}</colgroup><thead><tr><th scope="col"><span class="pe-sr">Função</span><img src="/central free fire.webp" alt="" width="56" height="56"></th>${list.map(t=>`<th scope="col" style="background:${t.color};color:${C.ink(t.color)}"><button type="button" data-act="open-team" data-team="${t.id}" title="${esc(t.name)}" aria-label="Abrir ${esc(t.name)}">${logo(t)}</button></th>`).join('')}</tr></thead><tbody>${C.grid(plan,list,{out:ui.out,blank:1,...C.gridLook(ui)}).map(r=>{const kind=r.part,sep=last&&last!==kind;last=kind;return `<tr class="is-${kind}${sep?' is-sep':''}"><th scope="row" data-role-menu="${esc(r.role.id)}"><button type="button" class="pe-rowname" data-act="role-menu" data-role="${esc(r.role.id)}" aria-haspopup="menu" title="Opções da função">${esc(r.role.name)}</button></th>${r.cells.map((c,i)=>cell(r,c,list[i])).join('')}</tr>`;}).join('')}</tbody></table></div>`;}).join('')
-  +`<div class="pe-legend">${legend}</div><p class="pe-hint">Toque em um nome para mudar a situação. Botão direito (ou segurar o dedo) em um nome, escudo ou função abre mais opções. No computador, arraste para trocar de função ou de time. Os elencos seguem o cadastro e o Mercado da Bala sozinhos, sem mudar o que você editou. <button type="button" class="pe-link" data-act="refresh">Atualizar elencos</button></p>`;
+  +`<div class="pe-legend">${legend}</div><p class="pe-hint">Toque em um nome para mudar a situação. Botão direito (ou segurar o dedo) em um nome, escudo ou função abre mais opções. No computador, arraste para trocar de função ou de time. Os elencos seguem o cadastro e o Mercado da Bala sozinhos, sem mudar o que você editou. O botão Atualizar elencos confere todos os times na hora e traz de volta quem você tirou; dá para desfazer.</p>`;
 }
 function sector(list){
  const key=filter.metrics[0];if(!key)return '';const {before,now}=C.compare(list,filter.rumors),value=l=>METRICS[key].value(C.addRows(l.map(rowOf))),b=value(before),n=value(now);if(n===null&&b===null)return '';
@@ -132,7 +132,7 @@ function teamView(){
 function movesView(){
  const m=C.moves(plan,moveKind),item=({team:t,p})=>{const leaving=STATUS[p.st].move==='out'||p.st==='sai',from=leaving?t.name:p.from,to=leaving?p.to:t.name,club=n=>n?img(logoOf(n),'pe-mini',n)||`<span class="pe-mini pe-wordmark">${esc(n)}</span>`:'<span class="pe-mini pe-unknown" title="Não informado">?</span>';
   return `<button type="button" class="pe-move" data-act="edit" data-u="${p.u}" style="--st:${STATUS[p.st].color}">${face(p)}<span><b>${esc(p.name)}</b>${pill(p)}<small>${esc([roleName(p.role),p.note].filter(Boolean).join(' · '))}</small></span><span class="pe-path">${club(from)}<i aria-label="para">→</i>${club(to)}</span></button>`;};
- return `<div class="pe-bar"><label>Time <select data-moves-team><option value="">Todos os times</option>${plan.teams.map(t=>`<option value="${t.id}"${t.id===moveKind?' selected':''}>${esc(t.name)}</option>`).join('')}</select></label><button type="button" data-act="market">Puxar do Mercado da Bala</button><button type="button" data-act="share" data-scope="moves">Compartilhar movimentações</button></div>
+ return `<div class="pe-bar"><label>Time <select data-moves-team><option value="">Todos os times</option>${plan.teams.map(t=>`<option value="${t.id}"${t.id===moveKind?' selected':''}>${esc(t.name)}</option>`).join('')}</select></label><button type="button" data-act="refresh">Puxar do Mercado da Bala</button><button type="button" data-act="share" data-scope="moves">Compartilhar movimentações</button></div>
  <div class="pe-moves">${[['in','Chegadas'],['out','Saídas'],['talk','Rumores e negociações']].map(([k,n])=>`<section><h2>${n} <span>${m[k].length}</span></h2>${m[k].map(item).join('')||'<p class="pe-hint">Nada marcado por enquanto.</p>'}</section>`).join('')}</div>`;
 }
 function ranked(){
@@ -265,7 +265,7 @@ function use(p){shared=false;plan=p;past=[];future=[];store();draw();history.rep
 function fresh(name='Meu planejamento'){const p={...C.newPlan(name),fx:[...data.fixes.map(f=>f.id),'times-ffws-2027']},keep=plan;plan=p;p.teams=data.start.map(makeTeam);plan=keep;return p;}
 
 /* ---------- cadastro e mercado ao vivo ---------- */
-async function api(path){const r=await fetch(API+path,{signal:AbortSignal.timeout(8000)}),d=await r.json();if(!r.ok)throw Error(d.error);return d;}
+async function api(path,now){const r=await fetch(API+path,{cache:now?'no-store':'default',signal:AbortSignal.timeout(8000)}),d=await r.json();if(!r.ok)throw Error(d.error);return d;}
 const busy=()=>dialog.open||!ctx.hidden||dragged||view.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
 let live=null,liveAt=0,loading=null;
 const nickOf=v=>v.replace(/\s*\((?:coach|analista|manager)\)$/i,'');
@@ -273,9 +273,9 @@ const nickOf=v=>v.replace(/\s*\((?:coach|analista|manager)\)$/i,'');
 function addKnown(id,name,role,photo,team){if(people.has(id))return;const url=photoUrl(photo);people.set(id,{i:id,n:name,...(team?{t:team}:{}),...(url?{p:url}:{}),...(role==='player'?{}:{k:1,r:{analyst:'ANALISTA',manager:'MANAGER'}[role]||'COACH'})});}
 // Elencos do cadastro e Mercado da Bala de agora. Os dois precisam responder, para um não desmentir o outro.
 function loadLive(force){
- if(loading)return loading;if(live&&!force&&Date.now()-liveAt<60000)return Promise.resolve(live);
- const entries=async()=>{const list=[];for(let i=0;i<5;i++){const d=await api('/careers/market?limit=100&offset='+list.length);list.push(...d.entries);if(!d.hasMore)break;}return list;};
- return loading=Promise.all([api('/careers/rosters'),entries()]).then(([d,market])=>{
+ if(loading)return force?loading.catch(()=>{}).then(()=>loadLive(true)):loading;if(live&&!force&&Date.now()-liveAt<60000)return Promise.resolve(live);
+ const entries=async()=>{const list=[];for(let i=0;i<5;i++){const d=await api('/careers/market?limit=100&offset='+list.length,force);list.push(...d.entries);if(!d.hasMore)break;}return list;};
+ return loading=Promise.all([api('/careers/rosters',force),entries()]).then(([d,market])=>{
   const rosters=new Map;
   for(const t of Object.values(d.teams)){const c=catalog(t.name);if(!c||rosters.get(c.n)?.length)continue;const seen=new Map;
    for(const [id,raw,role,state,photo] of t.list){const nick=nickOf(raw),old=seen.get(norm(nick));
@@ -300,7 +300,6 @@ async function sync(say=true){
  if(JSON.stringify(plan)===before)return;store();draw();
  if(say&&(moved||n))toast(moved?'A planilha agora tem os times da FFWS Brasil 2027.':n+(n===1?' mudança do cadastro e do Mercado da Bala entrou na planilha.':' mudanças do cadastro e do Mercado da Bala entraram na planilha.'));
 }
-async function market(){try{const target=plan;await loadLive(true);if(target!==plan)return;let n=0;change(()=>{n=C.applyMarket(plan,live.market,people,data.since);});toast(n?n+' movimentações do Mercado da Bala entraram na planilha.':'Nada novo no Mercado da Bala.',n>0);}catch{toast('O Mercado da Bala não respondeu. Tente de novo em instantes.');}}
 /* Foto trocada no admin de carreiras aparece aqui sem gerar o arquivo de novo, tanto link quanto arquivo do repositório. */
 let photosAt=0,photos={};
 function photoUrl(raw){
@@ -317,10 +316,11 @@ async function freshPhotos(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){freshPhotos();sync();}});
 async function refresh(teamId,button){
  const target=plan,label=button?.textContent;if(button){button.disabled=true;button.textContent='Atualizando…';}
- try{await loadLive(true);}catch{toast('O cadastro não respondeu. Tente de novo em instantes.');return;}finally{if(button){button.disabled=false;button.textContent=label;}}
- if(plan!==target)return;let added=0,left=0;
- change(()=>{for(const t of teamId?[teamOf(teamId)]:plan.teams){const roster=live.rosters.get(catalog(t.name)?.n);if(roster){const r=C.refreshTeam(plan,t,roster,people);added+=r.added;left+=r.left;}}});
- toast(added||left?`Cadastro: ${added} entraram e ${left} saíram.`:'Os elencos já batem com o cadastro.',!!(added||left));
+ try{await loadLive(true);}catch{toast('O cadastro e o Mercado da Bala não responderam. Tente de novo em instantes.');return;}finally{if(button){button.disabled=false;button.textContent=label;}}
+ if(plan!==target)return;const sum={added:0,left:0,talk:0,other:0},list=(teamId?[teamOf(teamId)]:plan.teams).filter(t=>t&&live.rosters.has(catalog(t.name)?.n));
+ change(()=>{const fresh=C.autoTeams(plan,list.map(t=>catalog(t.name).n),rosterOf,live.market,people,data.since);list.forEach((t,i)=>{const r=C.refreshTeam(plan,t,fresh[i]);for(const k in sum)sum[k]+=r[k];});});
+ const say=(n,one,many)=>n?n+' '+(n===1?one:many):'',parts=[say(sum.added,'entrou','entraram'),say(sum.left,'saiu','saíram'),say(sum.talk,'rumor novo','rumores novos'),say(sum.other,'mudou de situação','mudaram de situação')].filter(Boolean);
+ toast(parts.length?'Elencos atualizados: '+parts.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':teamId?'O elenco já bate com o cadastro e o Mercado da Bala.':'Os elencos já batem com o cadastro e o Mercado da Bala.',!!parts.length);
 }
 
 /* ---------- compartilhar ---------- */
@@ -346,7 +346,7 @@ const shareTeams=()=>share.scope==='team'?[teamOf(share.team)]:plan.teams.filter
 async function preview(){
  const mine=++drawing,box=$('pe-preview');if(!box)return null;if(!shareTeams().length){box.innerHTML='<p class="pe-hint">Escolha pelo menos um time.</p>';return null;}
  if(!box.firstElementChild)box.innerHTML='<p class="pe-hint">Montando a imagem…</p>';
- try{render||=await import('./planejador-imagem.mjs?v=20270102-v10');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
+ try{render||=await import('./planejador-imagem.mjs?v=20270102-v11');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
  catch(err){console.error(err);if(mine===drawing&&$('pe-preview'))$('pe-preview').innerHTML='<p class="pe-hint">Não consegui montar a imagem. Troque o formato ou tente de novo.</p>';return null;}
 }
 const pickOptions=()=>({scope:share.scope,size:share.size,theme:share.theme,title:share.title.trim()||plan.name,by:plan.by,data:share.data&&!!filter.metrics.length,staff:share.staff,out:share.out,legend:share.legend,look:C.cleanLook(ui)});
@@ -390,7 +390,7 @@ function setStatus(u,st){const {t,p}=entry(u);change(()=>{p.st=st;if(!C.isOut(p)
 const ctx=$('pe-ctx');let ctxFrom=null;
 const item=(act,label,data='',cls='')=>`<button type="button" role="menuitem" tabindex="-1" class="${cls}" data-act="${act}" ${data}>${esc(label)}</button>`;
 function teamItems(id){const d=`data-team="${id}"`,i=plan.teams.findIndex(t=>t.id===id);
- return (ui.view==='team'?'':item('open-team','Abrir o time',d))+item('team-swap','Trocar por outro time',d)+item('team-clear','Limpar time',d)+item('refresh','Atualizar elenco',d)+item('edit-team','Nome, cor e escudo',d)+item('share','Compartilhar só este time',d)+(i?item('team-move','Mover para a esquerda',d+' data-n="-1"'):'')+(i<plan.teams.length-1?item('team-move','Mover para a direita',d+' data-n="1"'):'')+item('team-remove','Tirar time da planilha',d,'is-danger');}
+ return (ui.view==='team'?'':item('open-team','Abrir o time',d))+item('team-swap','Trocar por outro time',d)+item('team-status','Mudar situação de todos',d)+item('team-clear','Limpar time',d)+item('refresh','Atualizar elenco',d)+item('edit-team','Nome, cor e escudo',d)+item('share','Compartilhar só este time',d)+(i?item('team-move','Mover para a esquerda',d+' data-n="-1"'):'')+(i<plan.teams.length-1?item('team-move','Mover para a direita',d+' data-n="1"'):'')+item('team-remove','Tirar time da planilha',d,'is-danger');}
 function personItems(u){const {t,p}=entry(u),d=`data-u="${u}"`,at=C.place(plan,t,p);
  return item('edit','Abrir detalhes',d)+`<div class="pe-ctx-status" role="group" aria-label="Situação">${Object.entries(STATUS).map(([k,s])=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${k===p.st}" data-act="ctx-status" data-st="${k}" ${d} style="--st:${s.color}">${esc(s.label)}</button>`).join('')}</div>`
   +(C.isOut(p)?'':item('ctx-cap',p.cap?'Tirar de capitão':'Marcar como capitão',d))+(STATUS[p.st].kind==='maybe'&&(p.side||at!=='_RUMOR')?item('ctx-side',p.side?'Voltar para a função se houver vaga':'Deixar só em Rumores',d):'')+item('ctx-remove','Tirar da planilha',d,'is-danger');}
@@ -434,6 +434,9 @@ const actions={
  'team-add':b=>putTeam(makeTeam(b.dataset.name)),
  'team-new':()=>putTeam(C.newTeam(current.q.trim().slice(0,40),current.logo)),
  'team-swap':b=>swapDialog(b.dataset.team),
+ 'team-status'(b){const t=teamOf(b.dataset.team);current={type:'team-status',id:t.id};
+  open('Situação de todos · '+t.name,`<p class="pe-hint">Vale para quem está no time agora. Rumores e quem já saiu não mudam.</p><label class="pe-switch"><input type="checkbox" id="pe-with-staff"><span>Mudar a comissão também</span></label>${statusButtons('',Object.keys(STATUS),'team-status-do')}`);},
+ 'team-status-do'(b){const t=teamOf(current.id),st=b.dataset.st,staff=$('pe-with-staff').checked;close();let n=0;change(()=>{n=C.statusAll(plan,t,st,staff);});toast(n?t.name+': '+n+(n===1?' pessoa':staff?' pessoas':' jogadores')+' em "'+STATUS[st].label+'".':'Ninguém para mudar em '+t.name+'.',n>0);},
  'team-clear'(b){const t=teamOf(b.dataset.team);let n=0;change(()=>{n=C.clearTeam(t);});toast(n?t.name+' ficou vazio.':t.name+' já estava vazio.',n>0);},
  'team-move'(b){const i=plan.teams.findIndex(t=>t.id===b.dataset.team),d=Number(b.dataset.n);change(()=>{const [t]=plan.teams.splice(i,1);plan.teams.splice(i+d,0,t);});},
  'team-menu'(b){const q=b.getBoundingClientRect();menuFor(teamItems(b.dataset.team),teamOf(b.dataset.team).name,q.left,q.bottom+4,b);},
@@ -453,7 +456,7 @@ const actions={
  'plan-copy'(){const p=structuredClone(plan);p.id=C.uid();p.name=(p.name+' (cópia)').slice(0,60);use(p);plansDialog();},
  'plan-remove'(b){const p=plans[b.dataset.id];if(!b.dataset.sure){b.dataset.sure='1';b.classList.add('pe-danger');b.textContent='Apagar?';return;}delete plans[p.id];if(p.id===plan.id)use(Object.values(plans)[0]);else store();plansDialog();},
  'keep-shared'(){const at=ui.view;use(plan);ui.view=at;toast('Salvo nos seus planejamentos.');},'leave-shared'(){if(mine){filter=mine.filter;ui=mine.ui;mine=null;scaleCache=new Map;}const all=Object.values(plans);use(all.find(p=>p.id===saved.cur)||all[0]||fresh());},
- refresh:b=>refresh(b.dataset.team,b),market:()=>market(),
+ refresh:b=>refresh(b.dataset.team,b),
  share:b=>plan.teams.length?shareDialog(b.dataset.scope||(b.dataset.team?'team':ui.view==='moves'?'moves':ui.view==='team'?'team':'all'),b.dataset.team):toast('Adicione um time antes de compartilhar.'),
  sort(b){search.sort=b.dataset.key;$('pe-players').innerHTML=playersTable();},more(){search.n+=60;$('pe-players').innerHTML=playersTable();},
  place(b){const p=people.get(b.dataset.id);if(!plan.teams.length)return teamsDialog();current={type:'place',id:p.i};const role=plan.roles.some(r=>r.id===p.r)?p.r:plan.roles[0].id;

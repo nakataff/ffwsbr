@@ -209,7 +209,7 @@ export function autoTeams(plan,names,roster,entries,people,since){
  applyMarket(p,entries,people,since);return p.teams;
 }
 /* Leva para o plano só o que mudou no cadastro e no mercado desde a última vez (`before` vale para time que ainda não tem registro).
-   Quem a pessoa mudou, tirou ou colocou continua como ela deixou; um rumor dela só avança quando a contratação se confirma. */
+   Quem a pessoa mudou, tirou ou colocou continua como ela deixou; um rumor ou "pode sair" dela só avança quando a contratação ou a saída se confirma. */
 export function mergeAuto(plan,next,before){
  let changed=0;plan.auto||={};
  for(const fresh of next){
@@ -218,8 +218,8 @@ export function mergeAuto(plan,next,before){
    const o=old[id],c=now[id];if(o&&c&&o.join('|')===c.join('|'))continue;
    const entry=fresh.people.find(p=>keyOf(p)===id),own=t.people.find(p=>keyOf(p)===id||entry&&samePerson(p,entry)),kind=s=>s&&STATUS[s].kind;
    if(!own){if(c&&(!o||kind(o[0])!=='in'&&kind(c[0])==='in')){t.people.push({...entry,u:uid()});changed++;}continue;}
-   if(!c){if(own.st!==o[0])continue;if(kind(o[0])==='in'){own.st='saiu';if(own.to===o[2])delete own.to;}else t.people.splice(t.people.indexOf(own),1);changed++;continue;}
-   const sure=kind(c[0])==='in'&&c[0]!=='sai',gone=!o&&own.st==='sai'&&c[0]==='saiu';if(gone)delete own.to;
+   if(!c){if(own.st!==o[0]&&!(own.st==='sai'&&kind(o[0])==='in'))continue;if(kind(o[0])==='in'){own.st='saiu';if(own.to===o[2]||o[0]!=='sai')delete own.to;}else t.people.splice(t.people.indexOf(own),1);changed++;continue;}
+   const sure=kind(c[0])==='in'&&c[0]!=='sai',gone=own.st==='sai'&&c[0]==='saiu';if(gone)delete own.to;
    if(!(gone||o&&own.st===o[0]||!o&&own.st==='fica'&&kind(c[0])!=='maybe'||sure&&kind(own.st)==='maybe'||sure&&!o&&isOut(own)))continue;
    const was=JSON.stringify(own);own.st=c[0];if(sure)delete own.side;
    for(const [f,i] of [['from',1],['to',2]])if(!own[f]||own[f]===o?.[i]){if(c[i])own[f]=c[i];else delete own[f];}
@@ -252,12 +252,27 @@ export function applyFixes(plan,fixes,people){
   }}
  return changed;
 }
-// Compara o time com o elenco que está no cadastro agora.
-export function refreshTeam(plan,team,roster,people){
- const fresh=fromRoster(plan,roster,people);let added=0,left=0;
- for(const p of fresh){if(isOut(p))continue;const own=team.people.find(x=>samePerson(x,p));if(!own){p.st='chegou';team.people.push(p);added++;}else if(own.st==='saiu'){own.st='chegou';delete own.to;added++;}}
- for(const p of team.people)if(['fica','renovou'].includes(p.st)&&p.p&&!fresh.some(x=>!isOut(x)&&samePerson(x,p))){p.st='saiu';left++;}
- return {added,left};
+/* Pedido da pessoa: deixa o time como está agora no cadastro e no mercado (`fresh` vem de autoTeams), inclusive quem ela tinha tirado.
+   Rumor e contratação que ela colocou, funções e observações continuam. */
+export function refreshTeam(plan,team,fresh){
+ const n={added:0,left:0,talk:0,other:0},old=plan.auto?.[norm(fresh.name)]||{},kind=st=>STATUS[st].kind,stays=['fica','renovou','sai','indef'];
+ const leave=(p,to='')=>{p.st='saiu';if(to)p.to=to;else delete p.to;n.left++;};
+ for(const f of fresh.people){
+  const own=team.people.find(x=>samePerson(x,f)),sure=kind(f.st)==='in'&&f.st!=='sai';
+  if(!own){team.people.push({...f,u:uid()});n[sure?'added':isOut(f)?'left':'talk']++;}
+  else if(isOut(f)){if(stays.includes(own.st)||own.st==='chegou'&&old[keyOf(own)]?.[0]==='chegou')leave(own,f.to);}
+  else if(sure&&kind(own.st)!=='in'||kind(f.st)==='maybe'&&isOut(own)){own.st=f.st;delete own.to;delete own.side;if(f.from)own.from=f.from;n[sure?'added':'talk']++;}
+  else if(own.st==='fica'&&f.st!=='fica'&&kind(f.st)==='in'){own.st=f.st;for(const k of ['from','to'])if(f[k])own[k]=f[k];n[f.st==='chegou'?'added':'other']++;}
+ }
+ for(const p of team.people)if(p.p&&kind(p.st)==='in'&&(stays.includes(p.st)||old[keyOf(p)]?.[0]===p.st)&&!fresh.people.some(x=>samePerson(x,p)))leave(p);
+ // Rumor ou saída que veio do mercado e não está mais lá.
+ team.people=team.people.filter(p=>{const gone=kind(p.st)!=='in'&&old[keyOf(p)]?.[0]===p.st&&!fresh.people.some(x=>samePerson(x,p))&&!(isOut(p)&&p.p);if(gone)n.other++;return !gone;});
+ (plan.auto||={})[norm(fresh.name)]=autoState(fresh);return n;
+}
+/* Mesma situação para todos que estão no time. Rumores e quem já saiu não mudam. */
+export function statusAll(plan,team,st,staff=false){
+ const list=team.people.filter(p=>STATUS[p.st].kind==='in'&&(staff||!roleOf(plan,p)?.staff)&&p.st!==st);
+ for(const p of list){p.st=st;if(!isOut(p)&&st!=='sai')delete p.to;syncOrigin(plan,team,p);}return list.length;
 }
 
 /* ---------- link ---------- */
