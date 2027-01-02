@@ -1,0 +1,47 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as C from '../js/transfer-row-core.mjs';
+const REF="{{TRef|url=https://x.com/9zTeam/status/2138409816259260720|title=Se ve que este año nos portamos bastante bien…|trans_title=Looks like we behaved pretty well this year…|language={{flag|esmx}} Spanish|author='''9z Team'''}}";
+const EXAMPLE=[`{{Transfer Row|date=2026-12-30|name=Haaxszz|flag=|name2=Joker|flag2=|name3=SoyDella|flag3=|team1=|team2=9z Team|ref=${REF} }}`,`{{Transfer Row|date=2026-12-30|name=BNL|flag=|team1=GunDynasty|team2=9z Team|ref=${REF} }}`,`{{Transfer Row|date=2026-12-30|name=Matyzn|flag=|team1=Estorm DRK|team2=9z Team|ref=${REF} }}`].join('\n');
+const person=(name,lane,move,other='',extra={})=>({name,lane,move,other,flag:'br',prevRole:'',role:'',...extra});
+const gen=(people,extra={})=>C.generate({date:'2027-01-02',team:'LOUD',people,refs:[],...extra}).split('\n').map(l=>l.replace('{{Transfer Row|date=2027-01-02|','').replace('|ref= }}',''));
+test('um anúncio vira uma linha por time de origem, idêntico ao exemplo',()=>{
+ const r=C.importRows(EXAMPLE);assert.equal(r.used,3);assert.equal(r.state.team,'9z Team');assert.deepEqual(r.state.people.map(p=>p.other),['','','','GunDynasty','Estorm DRK']);assert.equal(C.generate(r.state),EXAMPLE);
+});
+test('coach e analista saem em linhas próprias',()=>{
+ assert.deepEqual(gen([person('A','analyst','arrive'),person('B','player','arrive'),person('C','coach','arrive','Fluxo W7M',{prevRole:'Coach'}),person('D','player','arrive')]),[
+  'name=B|flag=br|name2=D|flag2=br|team1=|team2=LOUD','name=C|flag=br|team1=Fluxo W7M|role1=Coach|team2=LOUD|role2=Coach','name=A|flag=br|team1=|team2=LOUD|role2=Analyst']);
+});
+test('saída, empréstimo, volta, inativo, troca de função e aposentadoria',()=>{
+ const one=(...a)=>gen([person('A',...a)])[0].replace('name=A|flag=br|','');
+ assert.equal(one('player','leave'),'team1=LOUD|team2=');assert.equal(one('coach','leave'),'team1=LOUD|role1=Coach|team2=');
+ assert.equal(one('player','loan','INTZ'),'team1=INTZ|team2=LOUD|role2=Loan|team2_2=INTZ|role2_2=Inactive');
+ assert.equal(one('player','loanEnd','INTZ'),'team1=INTZ|role1=Loan|team1_2=LOUD|role1_2=Inactive|team2=LOUD');
+ assert.equal(one('player','inactive'),'team1=LOUD|team2=LOUD|role2=Inactive');
+ assert.equal(one('analyst','role','',{prevRole:'Coach'}),'team1=LOUD|role1=Coach|team2=LOUD|role2=Analyst');
+ assert.equal(one('player','retire'),'team1=LOUD|team2=|role2=Retired');
+});
+test('barra, colchete e quebra de linha no título não quebram a predefinição',()=>{
+ const code=C.refCode({type:'web',url:'https://a.b/c',title:'Oi | [novo]\ntime',author:'LOUD'});
+ assert.equal(code,"{{TRef|url=https://a.b/c|title=Oi {{!}} &#91;novo&#93; time|author='''LOUD'''}}");assert.equal(C.parseRefs(code)[0].title,'Oi | [novo] time');
+});
+test('posts: data pelo link, título sem emoji e nomes com bandeira',()=>{
+ assert.equal(C.postInfo('https://x.com/9zTeam/status/2138409816259260720?s=20').date.toISOString().slice(0,16),'2026-12-30T23:00');
+ assert.equal(C.postInfo('https://www.instagram.com/p/DhjVGgqO0s5/').date.toISOString().slice(0,10),'2026-12-30');
+ assert.equal(C.postTitle('🎅🏻\nBem-vindos… 🎅🏻\nx'),'Bem-vindos…');
+ assert.deepEqual(C.peopleInText('🇦🇷 della\n🇬🇧 Bob (Coach)\nsem bandeira'),[{name:'della',flag:'ar',lane:''},{name:'Bob',flag:'uk',lane:'coach'}]);
+});
+test('elenco segue entradas, saídas, apelidos e páginas renomeadas',()=>{
+ const rows=t=>C.parseRows(t),b=C.createBase({'2026/1':rows('{{Transfer Row|date=2026-02-01|name=Velho|team1=fx|team2=loud}}\n{{Transfer Row|date=2026-01-10|name=Ana|flag=br|name2=Velho|team2=Fluxo}}'),'2026/2':rows('{{Transfer Row|date=2026-04-01|name=Novo|team1=LOUD|role1=|team2=LOUD|role2=Coach}}')},{teams:{fx:'Fluxo W7M',fluxo:'Fluxo W7M',loud:'LOUD'},players:{Velho:'Novo'}});
+ assert.deepEqual(b.roster(b.findTeam('fx')).map(e=>e.person.name),['Ana']);const [e]=b.roster(b.findTeam('Loud'));
+ assert.deepEqual([e.person.page,e.lane,e.since],['Novo','coach','2026-02-01']);assert.equal(b.searchTeams('flu')[0].page,'Fluxo W7M');
+});
+test('a base publicada abre e acha times e jogadores',()=>{
+ const d=JSON.parse(fs.readFileSync(new URL('../data/transfer-row-base.json',import.meta.url))),b=C.createBase(C.unpackPages(d),d);
+ assert(b.moves.length>10000);assert.equal(b.findTeam('fx').page,'Fluxo W7M');assert.equal(b.linkFor('SYAZ',b.players.get('SYAZ (Moroccan Player)')),'SYAZ (Moroccan Player)');
+});
+test('página e painel apontam para os arquivos certos',()=>{
+ const html=fs.readFileSync('admin-transfer-row.html','utf8');assert.match(html,/noindex/);assert.match(fs.readFileSync('admin.html','utf8'),/href="admin-transfer-row\.html"/);
+ const js=fs.readFileSync('js/admin-transfer-row.js','utf8');for(const [,id] of js.matchAll(/\$\('([\w-]+)'\)/g))assert(html.includes(`id="${id}"`),id);
+});
