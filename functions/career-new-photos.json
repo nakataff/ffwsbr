@@ -1,0 +1,12 @@
+{
+ "description": "Gerado por scripts/build-photo-thumbs.py a partir da pasta \"fotos novas\".",
+ "photos": [
+  {
+   "name": "guifox",
+   "photo": "/fotos novas/guifox.webp",
+   "thumb": "/fotos novas/guifox thumb.webp",
+   "hash": "1c2c70975c6771fa",
+   "thumbHash": "2408d45cc1b98ad0"
+  }
+ ]
+}
