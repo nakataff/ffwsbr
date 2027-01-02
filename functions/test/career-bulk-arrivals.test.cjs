@@ -173,3 +173,21 @@ test('reagrupamento ignora com segurança card antigo que foi editado manualment
  assert(feed.entries.every(e=>!e.jogador.includes(', ')));
  sqlite.close();
 });
+test('chegada aceita nome sem cadastro: cria a pessoa junto e não duplica',async()=>{
+ const {core,sqlite}=setup(),input=body(core,[['p0','player']]);input.members.push({isNew:true,name:'Novato7',role:'player'});
+ const first=await core.admin(identity,input);assert.deepEqual(first.affected.map(p=>p.name),['Alpha','Novato7']);
+ const id=first.affected[1].id;assert.deepEqual(person(core,id).current.map(t=>t.teamId),['fluxo']);assert.equal(person(core,id).kind,'player');
+ assert.deepEqual(await core.admin(identity,input),first);assert.equal(core.publicRead('team',{name:'FLUXO W7M',scope:'current'}).total,2);
+ const again=body(core,[['p2','player']]);again.members.push({isNew:true,name:'novato 7',role:'player'});
+ await assert.rejects(core.admin(identity,again),/já está no catálogo/);
+ assert.deepEqual(person(core,'p2').current.map(t=>t.teamId),['loud'],'o erro não move ninguém');
+ const late=body(core,[['p2','player']],{date:'2030-01-01'});late.members.push({isNew:true,name:'Fantasma',role:'player'});
+ await assert.rejects(core.admin(identity,late));assert.equal((await core.admin(identity,{operation:'search',query:'Fantasma'})).total,0,'o cadastro some junto com a operação recusada');
+ const rumor=await core.admin(identity,{operation:'marketPossibleArrivals',nonce:nonce(),teamId:'loud',status:'rumor',publication:'published',members:[{isNew:true,name:'Promessa',role:'player'}]});
+ assert.equal(person(core,rumor.affected[0].id).current.length,0);sqlite.close();
+});
+test('pesquisa sem resultado sugere a grafia parecida',async()=>{
+ const {core,sqlite}=setup(),find=(query,similar=true)=>core.admin(identity,{operation:'search',query,similar});
+ assert.deepEqual((await find('Charrlie')).similar.map(p=>p.id),['p2']);
+ assert.deepEqual((await find('Zzzzzz')).similar,[]);assert.equal((await find('Charlie')).similar,undefined);assert.equal((await find('Charrlie',false)).similar,undefined);sqlite.close();
+});

@@ -387,7 +387,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
   return {ok:true,entry:r.entry,team:{id:t.id,name:t.name},affected:members.map(m=>({id:m.personId,name:m.name}))};
  }
  function possibleArrivals(identity,b){
-  const t=findTeam(b.teamId);if(!t)throw fail(404,'Equipe não encontrada.');const items=b.members;
+  const t=findTeam(b.teamId);if(!t)throw fail(404,'Equipe não encontrada.');const items=withNewPeople(identity,b.members);
   if(!['rumor','negociando','falta-anunciar'].includes(b.status)||!['draft','published'].includes(b.publication))throw fail(400,'Confira status e publicação.');
   if(!Array.isArray(items)||!items.length||items.length>30||new Set(items.map(m=>m?.personId)).size!==items.length||items.some(m=>!Object.hasOwn(ROLES,m?.role)))throw fail(400,'Selecione de 1 a 30 pessoas, com cargo e sem repetições.');
   const members=items.map(m=>{
@@ -469,8 +469,15 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
    sql.exec('INSERT OR IGNORE INTO career_meta VALUES(?,?)',marker,1);
   });
  }
- function createPeople(identity,b){
-  if(!Array.isArray(b.people)||!b.people.length||b.people.length>20)throw fail(400,'Cadastre de 1 a 20 pessoas por vez.');
+ // Arrivals accept names that are not in the catalogue yet ({name,role,isNew:true}): the register is created in the same transaction.
+ function withNewPeople(identity,members){
+  if(!Array.isArray(members)||members.length>30)return members;
+  const fresh=members.filter(m=>m?.isNew===true);if(!fresh.length)return members;
+  const created=createPeople(identity,{people:fresh.map(({name,role})=>({name,role}))},30).people;let next=0;
+  return members.map(m=>{if(m?.isNew!==true)return m;const p=created[next++];return {personId:p.id,revision:p.revision,role:m.role};});
+ }
+ function createPeople(identity,b,max=20){
+  if(!Array.isArray(b.people)||!b.people.length||b.people.length>max)throw fail(400,'Cadastre de 1 a '+max+' pessoas por vez.');
   const mode=b.mode||'none';if(!['none','active','ended'].includes(mode))throw fail(400,'Confira a situação da passagem.');
   const team=mode==='none'?null:findTeam(b.teamId||b.teamName);if(mode!=='none'&&!team)throw fail(400,'Escolha uma equipe cadastrada.');
   const start=boundary(b.start),end=boundary(mode==='ended'?b.end:{});
@@ -540,7 +547,7 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
     // Uma transação para atualizar carreira, equipe e Mercado da Bala em conjunto.
     const target=findTeam(text(b.teamId||b.teamName,100));
     if(!target)throw fail(404,'Equipe de destino não encontrada. Cadastre-a na aba Times.');
-    const members=b.members;
+    const members=withNewPeople(identity,b.members);
     if(!Array.isArray(members)||members.length<1||members.length>30||
       new Set(members.map(m=>m?.personId)).size!==members.length||
       members.some(m=>!m||typeof m.personId!=='string'||!Number.isSafeInteger(m.revision)||!ROLES[m.role]))
