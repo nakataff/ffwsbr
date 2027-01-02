@@ -563,10 +563,22 @@ async function cardExtra(p,period,ids,stage='all'){
  }
  return out;
 }
+/* No celular um arquivo pode nunca responder: o card espera um tempo e segue sem ele. */
+const LATE=Symbol('late');
+function within(promise,ms){let timer;return Promise.race([promise,new Promise(resolve=>{timer=setTimeout(()=>resolve(LATE),ms);})]).finally(()=>clearTimeout(timer));}
+// O decode() às vezes não termina no Safari; o evento de carregamento serve igual.
+function loadedImage(src,cors=true){
+ return new Promise((resolve,reject)=>{const image=new Image(),done=()=>image.naturalWidth?resolve(image):reject(Error('Imagem inválida.'));if(cors)image.crossOrigin='anonymous';image.onload=done;image.onerror=()=>reject(Error('Imagem indisponível.'));image.src=src;if(image.complete&&image.naturalWidth)done();});
+}
 async function cardImage(src){
  if(!src)return null;
- const image=new Image();image.crossOrigin='anonymous';image.src=src;
- try{await image.decode();return image}catch{return null}
+ try{const image=await within(loadedImage(src),15000);return image===LATE?null:image}catch{return null}
+}
+let cardFontLoad,cardFontReady=false,cardFontLate=false;
+async function cardFont(){
+ if(cardFontReady)return;
+ cardFontLoad||=document.fonts.load('80px ProfileDisplay').then(()=>{cardFontReady=true;},()=>{cardFontLoad=null;});
+ if(await within(cardFontLoad,cardFontLate?0:5000)===LATE&&!cardFontLate){cardFontLate=true;cardFontLoad.then(()=>active?.refreshCard?.());}
 }
 /* Foto sem a margem transparente: lado a lado, os jogadores ficam do mesmo tamanho. */
 const portraits=new Map();
@@ -630,7 +642,7 @@ function cardLayout(metrics,story,config={}){
 async function createCard(p,period,story,parent,config){
  const canvas=document.createElement('canvas'),dim=cardDimensions(story,config);canvas.width=dim.w;canvas.height=dim.h;
  const h=dim.logicalHeight,ctx=canvas.getContext('2d'),metrics=config.metrics,style=CARD_STYLES[config.style]||CARD_STYLES.classic,side=dim.wide?null:style.side;
- await document.fonts.load('80px ProfileDisplay').catch(()=>{});
+ await cardFont();
  const measure=(t,size)=>{ctx.font=size+'px Arial, sans-serif';return ctx.measureText(t).width;};
  const table=config.table?.rows.length?config.table:null;config={...config,tableRows:Math.max(table?.rows.length||0,config.tableSlots||0)};
  const first=cardLayout(metrics,story,config),width=960/first.cols-20;
@@ -672,7 +684,7 @@ async function createCard(p,period,story,parent,config){
  if(config.watermark!==false)type(name,52,panelY*.55,side?220:380,'rgba(255,255,255,.12)',976,true);
  if(config.crestWatermark&&team){const crest=await cardImage(window.cffResolveTeamLogo?.(team));if(crest){const max=Math.min(panelY*.9,650),ratio=Math.min(max/crest.naturalWidth,max/crest.naturalHeight),w=crest.naturalWidth*ratio,hh=crest.naturalHeight*ratio;ctx.globalAlpha=.13;ctx.drawImage(crest,(1080-w)/2,(panelY-hh)/2,w,hh);ctx.globalAlpha=1;}}
  const source=config.photo||parent.querySelector('.profile-photo')?.src,photo=config.photoSize==='none'?null:await (config.evenPhotos?portraitImage:cardImage)(source);
- if(source&&!photo&&config.photoSize!=='none')throw Error('A foto não permite exportação. Envie um arquivo no editor do card ou use uma foto hospedada no Cloudinary.');
+ if(source&&!photo&&config.photoSize!=='none')throw Error('A foto não carregou ou não permite exportação. Toque em Ver prévia para tentar de novo. Envie um arquivo no editor do card ou use uma foto hospedada no Cloudinary.');
  const chosenSide=config.photoPosition&&config.photoPosition!=='auto'?config.photoPosition:side||'center';
  if(photo){
   const height=Math.max(100,panelY-(side?15:top)+55),presetFactor=({small:.55,medium:.78,large:1.12})[config.photoSize]||1,scale=Math.min((side?(config.tableRows&&panelY>450?config.evenPhotos?600:640:450):1000)/photo.naturalWidth,height/photo.naturalHeight)*(Number(config.scale)||100)/100*style.photo*presetFactor;
@@ -796,7 +808,7 @@ function compareLayout(count,rows,format='feed',{footer=false}={}){
 async function createCompareCard(people,rows,period,config){
  const format=CARD_FORMATS[config.format]?config.format:'feed',x=compareLayout(people.length,rows.length,format,{footer:!!config.footer});
  const canvas=document.createElement('canvas');canvas.width=x.W;canvas.height=x.H;const ctx=canvas.getContext('2d'),story=format==='story';
- await document.fonts.load('80px ProfileDisplay').catch(()=>{});
+ await cardFont();
  const paper=config.paper||'#f2f0e7',rgb=paper.slice(1).match(/../g)?.map(v=>parseInt(v,16)),dark=rgb?.length===3&&rgb[0]*.299+rgb[1]*.587+rgb[2]*.114<140;
  const ink=dark?'#f4f7fa':'#10161c',muted=dark?'#c0cbd3':'#46515b',bg=config.background||'#10161c';
  const face=(size,display)=>(display?'':'bold ')+size+'px '+(display?'ProfileDisplay, Impact, sans-serif':'Arial, sans-serif');
@@ -893,7 +905,7 @@ function comparisonColors(people){
 }
 async function cardBoard(W,H,config){
  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
- await document.fonts.load('80px ProfileDisplay').catch(()=>{});
+ await cardFont();
  const paper=config.paper||'#f2f0e7',rgb=paper.slice(1).match(/../g)?.map(v=>parseInt(v,16)),dark=rgb?.length===3&&rgb[0]*.299+rgb[1]*.587+rgb[2]*.114<140;
  const ink=dark?'#f4f7fa':'#10161c',muted=dark?'#c0cbd3':'#46515b',bg=config.background||'#10161c';
  const text=(value,px,y,size,color,max,{align='left',display=false}={})=>{value=String(value??'');if(!value)return;const face=n=>(display?'':'bold ')+n+'px '+(display?'ProfileDisplay, Impact, sans-serif':'Arial, sans-serif');ctx.font=face(size);let w=ctx.measureText(value).width;if(w>max){size=Math.max(1,Math.floor(size*max/w));ctx.font=face(size);w=ctx.measureText(value).width;}ctx.fillStyle=color;ctx.fillText(value,align==='right'?px-w:align==='center'?px-w/2:px,y);return w;};
@@ -1091,10 +1103,10 @@ function share(parent,p,{standalone=false}={}){
  }
  /* Um adversário no mesmo período, fases e competições do jogador principal. */
  async function rivalDetails(o,ids){
-  if(!o.data){try{o.data=await window.CFF_CARD_PLAYERS.load(o.id);o.name=o.data.p.name;o.error=false;}catch{o.error=true;return null;}}
-  const {p:who,person,titles:won,photo}=o.data,label=selected().label;await enrich(who);
+  if(!o.data){try{const data=await within(window.CFF_CARD_PLAYERS.load(o.id),20000);if(data===LATE)throw Error();o.data=data;o.name=o.data.p.name;o.error=false;}catch{o.error=true;return null;}}
+  const {p:who,person,titles:won,photo}=o.data,label=selected().label;await within(enrich(who),5000);
   const found=cardPeriods(who,person).find(r=>r.label===label),base=found||{label,rows:[],...cardTotals([])},now=pickContext(base,won),mode=teamMode.value;
-  const extras=found?await loadCardExtras(now.period,ids,who,now.titles):{},details=found?cardStageDetails(now.period,now.titles,scopes,extras,val('stage')):{values:{},legends:{},captions:{}};
+  const loaded=found?await within(loadCardExtras(now.period,ids,who,now.titles),10000):{},extras=loaded===LATE?{}:loaded,details=found?cardStageDetails(now.period,now.titles,scopes,extras,val('stage')):{values:{},legends:{},captions:{}};
   return {id:o.id,color:o.color,who,base,period:now.period,name:o.name,photo,details,team:mode==='none'?'':mode==='period'?base.team||'':confirmedCardTeam(who,person)};
  }
  const shorten=(id,v)=>on('compact-damage')&&['damage','finalDamage'].includes(id)?compactDamage(v):v;
@@ -1163,19 +1175,27 @@ function share(parent,p,{standalone=false}={}){
  };
  function pending(){result=null;download.disabled=true;get('zip').disabled=true;shareButton.disabled=true;status.textContent=url?'Atualizando prévia…':'Gerando prévia…';box.setAttribute('aria-busy','true');}
  function schedule(immediate=false){refresh();pending();queue.schedule(immediate);}
+ /* Espera um dado opcional sem travar: se atrasar, o card sai sem ele e se refaz quando chegar. */
+ const slow=new Set();
+ async function settle(name,promise,token,ms=5000){
+  // Quem já atrasou uma vez não segura as próximas mudanças de opção.
+  const value=await within(promise,slow.has(name)?600:ms);
+  if(value===LATE){slow.add(name);promise.then(()=>{slow.delete(name);if(queue.current(token))dirty();},()=>{});}else slow.delete(name);
+  return value;
+ }
  async function render(token){
   if(!queue.current(token)||!panel.open)return;pending();
   try{
-   await enrich(p);await window.CFF_LOAD_PLAYER_TITLES?.();if(!queue.current(token))return;syncCardPeriods();
+   await settle('enrich',enrich(p),token);await settle('titles',window.CFF_LOAD_PLAYER_TITLES?.(),token);if(!queue.current(token))return;syncCardPeriods();
    const choice=selected(),now=pickContext(choice,latestTitles),ids=activeIds(),key=scopeKey();
-   if(on('comp-table')||rivals.length)await loadTimeline().catch(()=>{});if(!queue.current(token))return;
-   if(extraKey!==key){const nextExtra=await loadCardExtras(now.period,ids,p,now.titles);if(!queue.current(token))return;extra=nextExtra;extraKey=key;}
+   if(on('comp-table')||rivals.length)await settle('timeline',loadTimeline().catch(()=>{}),token);if(!queue.current(token))return;
+   if(extraKey!==key){const nextExtra=await settle('extras',loadCardExtras(now.period,ids,p,now.titles),token,10000);if(!queue.current(token))return;if(nextExtra===LATE){extra={};extraKey='';}else{extra=nextExtra;extraKey=key;}}
    refresh();
    const main={id:p.id,who:p,base:choice,period:now.period,name:val('name')||p.name,team:team(),photo:photoURL,color:val('color-mode')==='custom'?val('color'):null,details:cardStageDetails(now.period,now.titles,scopes,extra,val('stage'))};
    const made=(rivals.length&&await compareSlides(main,token))||(queue.current(token)?[{...await personCard(main,true),label:p.name}]:null);
    if(!made||!queue.current(token))return;
    const many=made.length>1;made.forEach((x,i)=>{x.url=URL.createObjectURL(x.blob);if(many)x.filename=(i+1)+'-'+x.filename;});
-   try{for(const x of made){const decoded=new Image();decoded.src=x.url;await decoded.decode();}if(!queue.current(token)){made.forEach(x=>URL.revokeObjectURL(x.url));return;}}catch(error){made.forEach(x=>URL.revokeObjectURL(x.url));throw error;}
+   try{for(const x of made){await within(loadedImage(x.url,false),8000);}if(!queue.current(token)){made.forEach(x=>URL.revokeObjectURL(x.url));return;}}catch(error){made.forEach(x=>URL.revokeObjectURL(x.url));throw error;}
    const old=slides,keep=many&&old.length===made.length?slide:0;slides=made;box.hidden=false;showSlide(keep);old.forEach(x=>URL.revokeObjectURL(x.url));
    const next={hiddenRows:Math.max(...made.map(x=>x.hiddenRows||0)),truncated:made.some(x=>x.truncated),warning:made.some(x=>x.warning)};
    download.disabled=false;get('zip').disabled=false;shareButton.disabled=false;try{shareButton.hidden=!navigator.canShare?.({files:made.map(x=>new File([x.blob],x.filename,{type:'image/png'}))});}catch{}status.textContent=val('stage')==='final'&&!finalRowsOf(choice.rows).length?'Este período ainda não tem números separados da final. Escolha outro período ou o campeonato completo.':next.hiddenRows?'Prévia pronta. '+(next.hiddenRows===1?'1 competição não coube':next.hiddenRows+' competições não couberam')+': use o formato Story, desmarque competições ou reduza os indicadores.':next.truncated?'Prévia pronta. Uma legenda não coube: escolha quebra automática, menos colunas ou rodapé.':many?'Prévia pronta. '+made.length+' imagens no carrossel.':next.warning?'Prévia pronta. Layout denso: considere reduzir os indicadores.':'Prévia pronta.';
