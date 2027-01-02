@@ -1,5 +1,5 @@
 // Desenha o planejamento em canvas: planilha, um time ou movimentações.
-import {STATUS,METRICS,CHANCE,activeRoles,inRole,outs,slots,grid,moves,statRow,format,ink} from './planejador-core.mjs?v=20270102-v2';
+import {STATUS,METRICS,CHANCE,outs,layout,part,roleOf,grid,moves,statRow,format,ink} from './planejador-core.mjs?v=20270102-v3';
 const FONT='"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif';
 const THEMES={dark:{bg:'#090d17',panel:'#121a2a',cell:'#0f1624',line:'#26324a',text:'#ffffff',muted:'#9fb0c8',gap:'#1a2438',mix:.3},light:{bg:'#eef1f6',panel:'#ffffff',cell:'#ffffff',line:'#cdd5e2',text:'#111827',muted:'#55627a',gap:'#dbe1eb',mix:.3}};
 export const SIZES={auto:{label:'Automático'},feed:{label:'Feed 4:5',w:1080,h:1350},square:{label:'Quadrado',w:1080,h:1080},story:{label:'Story 9:16',w:1080,h:1920},wide:{label:'Paisagem 16:9',w:1920,h:1080}};
@@ -42,7 +42,7 @@ function legend(p,T,used,x,y,W){
 async function drawSheet(o){
  const T=THEMES[o.theme],teams=o.teams,logos=await Promise.all(teams.map(t=>load(t.logo))),pad=30,LW=116,HH=104,sep=12,gap=26,top=112,baseRH=o.data?50:38,size=SIZES[o.size];
  const used=new Set(teams.flatMap(t=>t.people.filter(p=>(o.out||p.st!=='saiu')).map(p=>p.st))),blocksOf=c=>Array.from({length:Math.ceil(teams.length/c)},(_,i)=>teams.slice(i*c,i*c+c));
- const shape=c=>{const blocks=blocksOf(c).map(list=>({list,rows:grid(o.plan,list,{staff:o.staff,out:o.out})}));let n=0,fixed=0;for(const b of blocks){n+=b.rows.length;const kinds=new Set(b.rows.map(r=>r.role.out?'o':r.role.staff?'s':'l'));fixed+=HH+(kinds.size-1)*sep;}fixed+=(blocks.length-1)*gap;return {c,blocks,n,fixed};};
+ const shape=c=>{const blocks=blocksOf(c).map(list=>({list,rows:grid(o.plan,list,{staff:o.staff,out:o.out})}));let n=0,fixed=0;for(const b of blocks){n+=b.rows.length;const kinds=new Set(b.rows.map(r=>r.part));fixed+=HH+(kinds.size-1)*sep;}fixed+=(blocks.length-1)*gap;return {c,blocks,n,fixed};};
  const legendRows=w=>o.legend?Math.ceil([...used].length*135/(w-pad*2)):0,CW=138;
  let s,w,h,k,cw=CW,rh=baseRH;
  if(!size.w){const c=teams.length<=7?teams.length:Math.ceil(teams.length/Math.ceil(teams.length/10));s=shape(c);w=Math.max(pad*2+LW+c*CW,720);cw=(w-pad*2-LW)/c;h=top+s.fixed+s.n*rh+(legendRows(w)?legendRows(w)*26+22:0)+58;k=Math.min(2,7000/Math.max(w,h));}
@@ -54,18 +54,18 @@ async function drawSheet(o){
  const body=s.fixed+s.n*rh,lh=legendRows(w)*26;let y=size.w?Math.max(top,top+(h-top-body-lh-70)/2):top;
  let at=0;
  for(const b of s.blocks){
-  c.save();c.beginPath();const bh=HH+b.rows.length*rh+(new Set(b.rows.map(r=>r.role.out?'o':r.role.staff?'s':'l')).size-1)*sep,bw=LW+b.list.length*cw;c.roundRect(pad,y,bw,bh,10);c.clip();
+  c.save();c.beginPath();const bh=HH+b.rows.length*rh+(new Set(b.rows.map(r=>r.part)).size-1)*sep,bw=LW+b.list.length*cw;c.roundRect(pad,y,bw,bh,10);c.clip();
   p.rect(pad,y,bw,bh,T.gap);p.rect(pad,y,LW,HH,T.panel);const own=await load('/central free fire.webp');p.contain(own,pad+14,y+14,LW-28,HH-28);
   b.list.forEach((t,i)=>{const x=pad+LW+i*cw;p.rect(x,y,cw+.5,HH,t.color);p.logo(logos[at+i],t.name,x+cw*.1,y+10,cw*.8,HH-20,ink(t.color));});at+=b.list.length;
   let cy=y+HH,last=null;
   for(const r of b.rows){
-   const kind=r.role.out?'o':r.role.staff?'s':'l';if(last!==null&&last!==kind)cy+=sep;last=kind;
+   const kind=r.part;if(last!==null&&last!==kind)cy+=sep;last=kind;
    p.rect(pad,cy,LW,rh,T.panel);p.text(r.role.name.toUpperCase(),pad+LW/2,cy+rh/2,{size:15,weight:800,color:T.text,align:'center',max:LW-12});
    r.cells.forEach((cell,i)=>{
     const x=pad+LW+i*cw,st=cell.p&&STATUS[cell.p.st];p.rect(x,cy,cw+.5,rh,st?mixOn(st.color,T.cell,T.mix):T.cell);
-    if(cell.p){const n=cell.p.name+(cell.p.cap?' (C)':''),m=o.data&&METRICS[o.metrics[0]],v=m?m.value(statRow(o.people.get(cell.p.p),o.comps,o.filter)):null,two=v!==null;
+    if(cell.p){const n=cell.p.name+(cell.p.cap?' (C)':''),m=o.data&&METRICS[o.metrics[0]],v=m?m.value(statRow(o.people.get(cell.p.p),o.comps,o.filter)):null,role=(r.part==='rumor'||r.part==='bench'&&cell.p.role!==r.role.id)&&!cell.p.rq?roleOf(o.plan,cell.p)?.name:'',sub=[role,v!==null?format(o.metrics[0],v):''].filter(Boolean).join(' · '),two=!!sub;
      p.rect(x,cy,4,rh,st.color);p.text(n,x+cw/2+2,cy+rh/2-(two?9:0),{size:17,weight:700,color:T.text,align:'center',max:cw-18});
-     if(two)p.text(format(o.metrics[0],v),x+cw/2+2,cy+rh/2+12,{size:14,weight:600,color:T.muted,align:'center',max:cw-18});
+     if(two)p.text(sub,x+cw/2+2,cy+rh/2+12,{size:14,weight:600,color:T.muted,align:'center',max:cw-18});
     }else if(cell.empty)p.text('?',x+cw/2,cy+rh/2,{size:17,weight:700,color:T.muted,align:'center'});
    });
    p.line(pad,cy,bw,1,T.line);cy+=rh;
@@ -79,19 +79,20 @@ async function drawSheet(o){
 
 /* ---------- um time ---------- */
 async function drawTeam(o){
- const T=THEMES[o.theme],team=o.teams[0],roles=activeRoles(o.plan),size=SIZES[o.size],W=size.w||1200,pad=40,gap=16,HB=150;
- const line=roles.filter(r=>!r.staff).flatMap(r=>{const l=inRole(team,r.id);return Array.from({length:r.id==='RESERVA'?l.length:slots(team,r)},(_,i)=>({r,p:l[i]}));});
- const staff=o.staff?roles.filter(r=>r.staff).flatMap(r=>inRole(team,r.id).map(p=>({r,p}))):[],gone=o.out?outs(team):[];
+ const T=THEMES[o.theme],team=o.teams[0],size=SIZES[o.size],shown=layout(o.plan,team),W=size.w||1200,pad=40,gap=16,HB=150;
+ const line=shown.roles.filter(r=>part(r)==='line').flatMap(r=>Array.from({length:shown.seats[r.id]},(_,i)=>({r,p:shown.lists[r.id][i]})));
+ const group=k=>shown.roles.filter(r=>part(r)===k).flatMap(r=>shown.lists[r.id].map(p=>({r,p}))),bench=group('bench'),staff=o.staff?group('staff'):[];
+ const rumors=shown.rumors.filter(p=>o.staff||!roleOf(o.plan,p)?.staff),gone=o.out?outs(team):[];
  const pic=p=>p?.photo||o.people.get(p?.p)?.p||'',metrics=o.data?o.metrics.slice(0,4):[],info=58+metrics.length*25+(o.data?8:0);
- const chipCols=W>1500?4:W>1000?3:2,chipH=62,chips=(n,head)=>n?head+Math.ceil(n/chipCols)*(chipH+10):0,low=chips(staff.length,46)+chips(gone.length,46),legendH=o.legend?44:0;
- const used=new Set([...line,...staff].filter(x=>x.p).map(x=>x.p.st));
+ const chipCols=W>1500?4:W>1000?3:2,chipH=62,chips=(n,head)=>n?head+Math.ceil(n/chipCols)*(chipH+10):0,low=[bench,staff,rumors,gone].reduce((n,l)=>n+chips(l.length,46),0),legendH=o.legend?44:0;
+ const used=new Set([...[...line,...bench,...staff].map(x=>x.p),...rumors,...gone].filter(Boolean).map(p=>p.st));
  let best=null;const H0=size.h;
  for(let cols=2;cols<=Math.min(6,Math.max(2,line.length));cols++){const cw=(W-pad*2-gap*(cols-1))/cols,rows=Math.ceil(line.length/cols);if(!H0){if(cols===Math.min(5,Math.max(3,line.length)))best={cols,cw,rows,ph:cw*.95};continue;}
   const ph=Math.min(cw*1.45,(H0-HB-30-low-legendH-64-rows*(info+gap))/rows);const score=Math.min(ph,cw)-(rows*cols-line.length)*6;if(!best||score>best.score)best={cols,cw,rows,ph,score};}
  best||={cols:3,cw:(W-pad*2-gap*2)/3,rows:Math.ceil(line.length/3),ph:300};best.ph=Math.max(70,best.ph);
  const content=HB+30+best.rows*(best.ph+info+gap)+low+legendH+64,H=H0||content,k=H0?Math.min(1,H0/content):1,extra=H0?Math.max(0,H0-content*k):0,[el,c]=canvas(W,H,size.w?1:1.5),p=pen(c);
  p.rect(0,0,W,H,T.bg);if(k<1){c.translate(W*(1-k)/2,0);c.scale(k,k);}
- const fullH=H0?H0/k:H,[logo,...photos]=await Promise.all([load(team.logo),...[...line,...staff].map(x=>load(pic(x.p)))]),gonePics=await Promise.all(gone.map(x=>load(pic(x)))),fg=ink(team.color);
+ const fullH=H0?H0/k:H,[logo,...photos]=await Promise.all([load(team.logo),...line.map(x=>load(pic(x.p)))]),pics=l=>Promise.all(l.map(x=>load(pic(x)))),fg=ink(team.color);
  p.rect(0,0,W,HB,team.color);p.logo(logo,'',pad,18,150,HB-36,fg);p.text(team.name,pad+(logo?172:0),58,{size:46,weight:800,color:fg,max:W-pad*2-180});
  p.text(o.title+(o.data&&metrics.length?'  ·  '+period(o.comps,o.filter):''),pad+(logo?172:0),104,{size:20,weight:600,color:fg,max:W-pad*2-180});
  let y=HB+30+extra/3;
@@ -108,8 +109,9 @@ async function drawTeam(o){
  y+=best.rows*(best.ph+info+gap);
  const strip=(label,items,imgs,sub)=>{if(!items.length)return;p.text(label,pad,y+20,{size:20,weight:800,color:T.text});y+=46;const cw=(W-pad*2-gap*(chipCols-1))/chipCols;
   items.forEach((m,i)=>{const x=pad+(i%chipCols)*(cw+gap),cy=y+Math.floor(i/chipCols)*(chipH+10),st=STATUS[m.st];p.rect(x,cy,cw,chipH,T.panel,10);p.rect(x,cy,5,chipH,st.color,2);let tx=x+18;if(imgs[i]){p.cover(imgs[i],x+14,cy+8,46,46,23,focus(pic(m)));tx=x+72;}p.text(m.name,tx,cy+22,{size:19,weight:800,color:T.text,max:cw-(tx-x)-12});p.text(sub(m,i),tx,cy+44,{size:14,weight:600,color:T.muted,max:cw-(tx-x)-12});});y+=Math.ceil(items.length/chipCols)*(chipH+10);};
- strip('Comissão',staff.map(s=>s.p),photos.slice(line.length),(m,i)=>staff[i].r.name+(m.st==='fica'?'':' · '+STATUS[m.st].label));
- strip('Saídas',gone,gonePics,m=>m.to?'Foi para '+m.to:'Sem destino informado');
+ const stat=m=>{const k=metrics[0],v=k?METRICS[k].value(statRow(o.people.get(m.p),o.comps,o.filter)):null;return v===null?'':format(k,v)+' '+METRICS[k].short;},says=m=>m.st==='fica'?'':STATUS[m.st].label,join=(...l)=>l.filter(Boolean).join(' · ');
+ const jobs=[['Reserva',bench.map(x=>x.p),m=>join(m.rq?'':m.role==='RESERVA'?'':roleOf(o.plan,m)?.name,says(m),stat(m))],['Comissão',staff.map(x=>x.p),(m,i)=>join(staff[i].r.name,says(m))],['Rumores',rumors,m=>join(m.rq?'':roleOf(o.plan,m)?.name,says(m)+(m.chance?', '+CHANCE[m.chance].toLowerCase():''),m.from&&'ex-'+m.from,stat(m))],['Saídas',gone,m=>m.to?'Foi para '+m.to:'Sem destino informado']];
+ for(const [label,items,sub] of jobs)strip(label,items,await pics(items),sub);
  if(o.legend)legend(p,T,used,pad,y+22,W-pad*2);
  foot(p,T,{...o},W,fullH,pad);return el;
 }

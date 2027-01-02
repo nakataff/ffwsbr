@@ -3,6 +3,22 @@
   "updatedAt": "2027-01-02",
   "entries": [
     {
+      "id": "2027-01-02-planejador-link-rumores",
+      "date": "2027-01-02",
+      "category": "Ferramentas",
+      "kind": "improvement",
+      "title": "Planejador com link curto e parte só de rumores",
+      "summary": "A parte principal de cada time agora tem no máximo 4 jogadores, e um link simples abre o planejamento igual ao seu.",
+      "items": [
+        "Rumores que não cabem na line ficam em uma parte separada.",
+        "Quem abre o link mexe em uma cópia, sem mudar o original.",
+        "Botão direito, ou segurar o dedo, em um nome ou escudo abre opções como limpar o time e trocar por outro.",
+        "LOOPS atualizada: Draxx7 e IguiNmvp saíram e o coach é o Ninja."
+      ],
+      "url": "/planejador-de-elencos.html",
+      "linkLabel": "Abrir o planejador"
+    },
+    {
       "id": "2027-01-02-planejador-de-elencos",
       "date": "2027-01-02",
       "category": "Ferramentas",

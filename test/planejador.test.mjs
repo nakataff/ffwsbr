@@ -49,3 +49,32 @@ test('CSV não deixa nome virar fórmula e XLSX sai como zip',async()=>{
  const b=new Uint8Array(await C.asXLSX(plan(),plan().teams,people,data.comps,C.DEFAULT_FILTER).arrayBuffer());assert.equal(String.fromCharCode(...b.slice(0,2)),'PK');
  if(process.env.XLSX_OUT)fs.writeFileSync(process.env.XLSX_OUT,b);
 });
+test('parte principal nunca passa de 4: rumor que sobra vai para Rumores',()=>{
+ const p=plan(),los=team(p,'LOS'),names=l=>l.map(x=>x.name),before=C.layout(p,los);assert.ok(before.main<=4);
+ const nick=C.newPerson('NICKZ','RUSH','rumor',{p:'nickz'});los.people.push(nick);let l=C.layout(p,los);
+ assert.deepEqual(names(l.rumors),['NICKZ']);assert.equal(l.lists.RUSH.length,2);assert.equal(C.place(p,los,nick),'_RUMOR');
+ const rows=C.grid(p,p.teams,{out:true});assert.equal(rows.filter(r=>r.part==='line').length,4);assert.equal(rows.filter(r=>r.part==='rumor').length,1);assert.match(C.asText(p,[los]),/🟡 Rumores: NICKZ \(rush\)/);
+ // Saiu alguém: o rumor ocupa a vaga, a não ser que esteja marcado para ficar em Rumores.
+ l.lists.RUSH[0].st='saiu';assert.equal(C.place(p,los,nick),'RUSH');nick.side=1;assert.equal(C.place(p,los,nick),'_RUMOR');assert.equal(C.normalize(JSON.parse(JSON.stringify(p))).teams.find(t=>t.name==='LOS').people.at(-1).side,1);
+});
+test('quem está certo e não coube vai para a Reserva, mesmo com vagas demais abertas',()=>{
+ const p=C.newPlan(),t=C.newTeam('T');p.teams.push(t);for(const n of 'ABCDE')t.people.push(C.newPerson(n,'RUSH'));t.extra={RUSH:3};
+ let l=C.layout(p,t);assert.equal(l.main,4);assert.equal(l.lists.RUSH.length+l.lists.RESERVA.length,5);
+ p.roles=p.roles.filter(r=>r.id!=='RESERVA');l=C.layout(p,t);assert.equal(l.lists.RESERVA.length,5-l.lists.RUSH.length);
+ C.clearTeam(t);assert.equal(t.people.length,0);assert.equal(C.layout(p,t).main,4);
+});
+test('link curto passa pelo serviço de links do site e volta igual, com foto enviada',async()=>{
+ const {createTierShare,getTierShare,TIER_SHARE_SCHEMA}=await import('../cloudflare/instagram-community/tier-shares.js'),{DatabaseSync}=await import('node:sqlite'),db=new DatabaseSync(':memory:');for(const q of TIER_SHARE_SCHEMA)db.exec(q);
+ const env={DB:{prepare:q=>({bind:(...v)=>({run:async()=>({meta:{changes:Number(db.prepare(q).run(...v).changes)}}),first:async()=>db.prepare(q).get(...v)||null})})}},url='https://x.test/api/tier-share';
+ const p=plan();p.teams[0].people[0].photo='data:image/webp;base64,'+'AAAA'.repeat(9000);const look={filter:{...C.DEFAULT_FILTER,years:[2025]},out:false};
+ const r=await createTierShare(new Request(url,{method:'POST',headers:{Origin:'https://centralfreefire.com.br','Content-Type':'application/json'},body:JSON.stringify({payload:await C.packShare(p,look)})}),env);assert.equal(r.status,201);
+ const {id}=await r.json(),back=await C.unpackShare((await (await getTierShare(new Request(url+'/'+id),env,id)).json()).payload);
+ assert.deepEqual(back.look,look);assert.deepEqual(back.plan.teams,p.teams);
+});
+test('LOOPS: elenco da LAFF, Ninja de coach e saídas confirmadas, também em plano salvo',()=>{
+ const t=team(plan(),'LOOPS'),on=t.people.filter(p=>!C.isOut(p));assert.deepEqual(on.filter(p=>!['COACH','ANALISTA'].includes(p.role)).map(p=>p.p).sort(),['brota10','laff2-uid-198288938','lost21','pa-o7']);
+ assert.deepEqual(C.inRole(t,'COACH').map(p=>p.name),['Ninja']);assert.deepEqual(C.outs(t).map(p=>p.p).sort(),['draxx7','iguinmvp']);
+ const old=C.newPlan(),l=C.newTeam('LOOPS');old.teams.push(l);l.people=[['draxx7','RUSH','fica'],['iguinmvp','RUSH','renovou'],['staff-s2-vt','COACH','fica']].map(([p,r,st])=>C.newPerson(p,r,st,{p}));
+ assert.ok(C.applyFixes(old,data.fixes,people)>0);assert.deepEqual(l.people.map(p=>p.p+':'+p.st),['draxx7:saiu','iguinmvp:renovou','ninja:fica']);
+ l.people[0].st='fica';assert.equal(C.applyFixes(C.normalize(JSON.parse(JSON.stringify(old))),data.fixes,people),0);
+});

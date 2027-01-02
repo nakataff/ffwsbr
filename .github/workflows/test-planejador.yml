@@ -6,6 +6,7 @@ on:
       - 'js/planejador*.mjs'
       - 'data/planejador-elencos.json'
       - 'test/planejador.test.mjs'
+      - 'cloudflare/instagram-community/tier-shares.js'
       - '.github/workflows/test-planejador.yml'
   workflow_dispatch:
 permissions:

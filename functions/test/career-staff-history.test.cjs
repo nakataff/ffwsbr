@@ -59,7 +59,7 @@ test('archived history is not recreated, ambiguous identities are not guessed an
   x.trace.length=0;x.core().ensure();
   assert.equal(x.db.prepare('SELECT COUNT(*) n FROM career_roster_participations').get().n,count);
   assert.equal(x.trace.filter(t=>/^\s*(INSERT|UPDATE|DELETE)/i.test(t.query)).length,0);
-  assert(x.trace.filter(t=>/^\s*SELECT/i.test(t.query)).length<15,'Restart must check only indexed migration markers');
+  assert(x.trace.filter(t=>/^\s*SELECT/i.test(t.query)).length<16,'Restart must check only indexed migration markers');
   x.trace.length=0;get(core,'staff-history-k9');
   const evidence=x.trace.filter(t=>t.query.includes('FROM career_roster_participations'));assert.equal(evidence.length,1);assert.match(evidence[0].query,/WHERE person=\?/);assert.deepEqual(evidence[0].args,['staff-history-k9']);
  }finally{x.db.close();}

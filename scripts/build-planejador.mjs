@@ -105,6 +105,14 @@ if(process.argv.includes('--elencos')){
  }
  rosterAt=new Date().toISOString().slice(0,10);
 }
+/* Correções confirmadas pelo RYDER em 02/01/2027: o elenco da LOOPS é o que jogou a LAFF 2026 S2 e o coach é o Ninja.
+   `out` vira saída confirmada, `drop` nunca foi do time e `add` entra. Também vale para planos já salvos (uma vez só). */
+const FIXES=[{id:'loops-20270102',team:'LOOPS',out:[['draxx7','Draxx7'],['iguinmvp','IguiNmvp']],drop:['staff-s2-vt'],add:[['ninja','Ninja','head_coach']]}];
+for(const f of FIXES){
+ const skip=new Set([...f.drop,...f.out.map(e=>e[0]),...f.add.map(e=>e[0])]),keep=(rosters[f.team]||[]).filter(e=>!skip.has(e[0]));
+ rosters[f.team]=[...keep,...f.add.map(([id,n,r])=>[id,n,r,'','']),...f.out.map(([id,n])=>[id,n,'player','left',''])];
+ for(const id of f.drop){const p=people.get(id);if(p?.team===f.team)p.team='';}
+}
 // O cadastro tem gente repetida com o mesmo nick no mesmo time: fica o registro que tem números.
 for(const team of Object.keys(rosters)){const best=new Map;for(const e of rosters[team]){const k=norm(e[1]),n=id=>Object.keys(people.get(id)?.stats||{}).length,old=best.get(k);if(!old||n(e[0])>n(old[0]))best.set(k,e);}rosters[team]=[...best.values()];}
 const STAFF={head_coach:'COACH',coach:'COACH',assistant_coach:'COACH',analyst:'ANALISTA',manager:'MANAGER'};
@@ -122,7 +130,7 @@ const list=[...people.values()].filter(p=>p.kind==='staff'||Object.keys(p.stats)
  const s={};for(const [c,[all,final]] of Object.entries(p.stats))s[c]=final[1]?[trim(all),trim(final)]:[trim(all)];if(Object.keys(s).length)o.s=s;return o;
 });
 const out={schema:1,rosterAt,comps:COMPS.map(({id,name,year})=>({id,name,year,final:list.some(p=>p.s?.[id]?.[1])})),start:START,
- teams:[...teams.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(t=>({n:t.name,l:t.logo,...(t.aliases.length?{a:t.aliases}:{}),...(COLORS[t.name]?{c:COLORS[t.name]}:{})})),rosters,people:list};
+ teams:[...teams.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(t=>({n:t.name,l:t.logo,...(t.aliases.length?{a:t.aliases}:{}),...(COLORS[t.name]?{c:COLORS[t.name]}:{})})),rosters,fixes:FIXES,people:list};
 const text=JSON.stringify(out)+'\n';
 if(process.argv.includes('--check')){if(!has(OUT)||fs.readFileSync(path.join(root,OUT),'utf8')!==text){console.error(OUT+' desatualizado: rode node scripts/build-planejador.mjs');process.exit(1);}console.log('planejador em dia');}
 else{fs.writeFileSync(path.join(root,OUT),text);console.log(list.length+' pessoas, '+teams.size+' times, '+Math.round(text.length/1024)+' KB; sem vínculo: '+([...new Set(missed)].join(', ')||'nenhum'));}
