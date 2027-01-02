@@ -30,10 +30,11 @@ test('contratar atualiza o time de origem; rumor só avisa',()=>{
  assert.equal(C.moves(p).in.length,1);assert.equal(C.moves(p).out[0].p.to,'FLUXO W7M');
 });
 test('Mercado da Bala entra uma vez só',()=>{
- const p=plan(),rows=[{jogador:'kauãxp',personId:'kauaxp',status:'rumor',timeOrigem:'INTZ',timeDestino:'LOUD SNICKERS',atualizacao:'31/12/2026',role:'Possível chegada'},{jogador:'NICKZ',personId:'nickz',status:'fechado',timeOrigem:'LOUD SNICKERS',timeDestino:'',atualizacao:'28/12/2026',role:'Jogador'},{jogador:'NICKZ',personId:'nickz',status:'rumor',timeOrigem:'',timeDestino:'LOS',atualizacao:'29/12/2026'},{jogador:'Velho',status:'fechado',timeDestino:'LOS',atualizacao:'01/01/2026'}];
+ const p=plan(),rows=[{jogador:'kauãxp',personId:'kauaxp',status:'rumor',timeOrigem:'INTZ',timeDestino:'LOUD SNICKERS',atualizacao:'31/12/2026',role:'Possível chegada'},{jogador:'NICKZ',personId:'nickz',status:'fechado',timeOrigem:'LOUD SNICKERS',timeDestino:'',atualizacao:'28/12/2026',role:'Jogador'},{jogador:'NICKZ',personId:'nickz',status:'rumor',timeOrigem:'',timeDestino:'LOS',atualizacao:'29/12/2026'},{jogador:'RZN7, NEYAWP',status:'fechado',timeDestino:'VASCO ESPORTS',atualizacao:'11/11/2026'},{jogador:'Velho',status:'fechado',timeDestino:'LOS',atualizacao:'01/01/2026'}];
  C.applyMarket(p,rows,people,'2026-10-01');const before=JSON.stringify(p);assert.equal(C.applyMarket(p,rows,people,'2026-10-01'),0);assert.equal(JSON.stringify(p),before);
  assert.equal(team(p,'LOUD SNICKERS').people.find(x=>x.p==='kauaxp').st,'rumor');assert.equal(team(p,'INTZ').people.find(x=>x.p==='kauaxp').st,'sai');
  assert.equal(team(p,'LOUD SNICKERS').people.find(x=>x.p==='nickz').st,'saiu');assert.equal(team(p,'LOS').people.find(x=>x.p==='nickz').st,'rumor');assert.ok(!team(p,'LOS').people.some(x=>x.name==='Velho'));
+ assert.equal(team(p,'VASCO ESPORTS').people.filter(x=>/^ney/i.test(x.name)).length,1);
 });
 test('link devolve o mesmo plano e recusa conteúdo perigoso',async()=>{
  const p=plan(),code=await C.encodePlan(p),back=await C.decodePlan(code);assert.ok(code.length<6000,'link com '+code.length);

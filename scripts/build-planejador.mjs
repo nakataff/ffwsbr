@@ -114,7 +114,7 @@ for(const [team,list] of Object.entries(rosters))for(const [id,name,r,,ph] of li
 for(const p of people.values())p.photo||=photo((p.kind==='staff'?coachPhoto:photoSet).get(norm(p.name))||'');
 
 // O Mercado da Bala escreve este nick de outro jeito.
-for(const [id,nick] of [['neywp','NEYAWP']])people.get(id)?.aliases.add(nick);
+for(const [id,nick] of [['neyawp','NEYAWP']])people.get(id).aliases.add(nick);
 
 const list=[...people.values()].filter(p=>p.kind==='staff'||Object.keys(p.stats).length||Object.values(rosters).some(l=>l.some(e=>e[0]===p.id))).filter(p=>norm(p.name)&&!/^#/.test(p.name)).sort((a,b)=>a.id.localeCompare(b.id)).map(p=>{
  const o={i:p.id,n:p.name};const al=[...p.aliases].filter(a=>norm(a)!==norm(p.name));if(al.length)o.a=al;
