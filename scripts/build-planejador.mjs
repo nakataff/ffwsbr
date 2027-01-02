@@ -141,6 +141,8 @@ const list=[...people.values()].filter(p=>p.kind==='staff'||Object.keys(p.stats)
  if(p.photo)o.p=p.photo;if(p.role)o.r=p.role;if(p.country&&p.country!=='br')o.c=p.country;if(p.team)o.t=p.team;if(p.kind==='staff')o.k=1;
  const s={};for(const [c,[all,final]] of Object.entries(p.stats))s[c]=final[1]?[trim(all),trim(final)]:[trim(all)];if(Object.keys(s).length)o.s=s;return o;
 });
+// Quem ficou sem time sai dos elencos do cadastro, mas continua aparecendo em Saídas.
+const listed=new Set(list.map(p=>p.i));list.push(...(old.people||[]).filter(p=>!listed.has(p.i)));list.sort((a,b)=>a.i.localeCompare(b.i));
 const out={schema:1,rosterAt,comps:COMPS.map(({id,name,year})=>({id,name,year,final:list.some(p=>p.s?.[id]?.[1])})),start:START,startOld:START_OLD,since:SINCE,
  teams:[...teams.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(t=>({n:t.name,l:t.logo,...(t.aliases.length?{a:t.aliases}:{}),...(COLORS[t.name]?{c:COLORS[t.name]}:{})})),rosters,fixes:FIXES,people:list};
 const text=JSON.stringify(out)+'\n';
