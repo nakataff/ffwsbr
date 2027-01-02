@@ -1,6 +1,6 @@
 // Planejador de elencos. Tudo fica salvo neste aparelho (o link compartilhado guarda uma cópia); números e elencos vêm de data/planejador-elencos.json.
-import * as C from './planejador-core.mjs?v=20270102-v4';
-const DATA='/data/planejador-elencos.json?v=20270102-v4',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
+import * as C from './planejador-core.mjs?v=20270102-v5';
+const DATA='/data/planejador-elencos.json?v=20270102-v5',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
 const {STATUS,METRICS,CHANCE,norm}=C,$=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const view=$('pe-view'),dialog=$('pe-dialog');
@@ -233,6 +233,17 @@ function fresh(name='Meu planejamento'){const p={...C.newPlan(name),fx:data.fixe
 const since=()=>new Date(Date.now()-75*864e5).toISOString().slice(0,10);
 async function api(path){const r=await fetch(API+path,{signal:AbortSignal.timeout(8000)}),d=await r.json();if(!r.ok)throw Error(d.error);return d;}
 async function market(quiet){try{const d=await api('/careers/market?limit=100'),target=plan;let n=0;const run=()=>{n=C.applyMarket(target,d.entries||[],people,since());};if(target!==plan)return;quiet?(run(),store(),draw()):change(run);toast(n?n+' movimentações do Mercado da Bala entraram na planilha.':'Nada novo no Mercado da Bala.',!quiet&&n>0);}catch{if(!quiet)toast('O Mercado da Bala não respondeu. Tente de novo em instantes.');}}
+/* Foto trocada no admin de carreiras aparece aqui sem gerar o arquivo de novo. Link externo vale sempre; arquivo do site, só para quem está sem foto. */
+let photosAt=0;
+async function freshPhotos(){
+ if(!data||Date.now()-photosAt<60000)return;photosAt=Date.now();
+ try{const d=await api('/careers/photos');let n=0;
+  for(const [id,raw] of Object.entries(d.photos||{})){const p=people.get(id),[file,mark]=String(raw).split('#'),m=mark?.match(/^circulo=([\d.]+)_([\d.]+)/),far=/^https:\/\//i.test(file);if(!p||!far&&p.p)continue;
+   const url=C.safeImage(far?file:'/'+encodeURI(file.replace(/^\//,'')))+(m?'#'+m[1]+'_'+m[2]:'');if(url&&!url.startsWith('#')&&url!==p.p){p.p=url;n++;}}
+  if(n&&!dialog.open&&ctx.hidden&&!dragged&&!(view.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))draw();
+ }catch(e){console.warn('Fotos do cadastro',e);}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshPhotos();});
 async function refresh(teamId,button){
  const list=(teamId?[teamOf(teamId)]:plan.teams).filter(t=>catalog(t.name)),target=plan;if(button){button.disabled=true;button.textContent='Atualizando…';}
  const found=[];let failed=0;for(let i=0;i<list.length;i+=5)await Promise.all(list.slice(i,i+5).map(async t=>{try{const d=await api('/careers/team?'+new URLSearchParams({id:catalog(t.name).n,view:'roster-v1',scope:'current'})),seen=new Map;
@@ -265,7 +276,7 @@ const shareTeams=()=>share.scope==='team'?[teamOf(share.team)]:plan.teams.filter
 async function preview(){
  const mine=++drawing,box=$('pe-preview');if(!box)return null;if(!shareTeams().length){box.innerHTML='<p class="pe-hint">Escolha pelo menos um time.</p>';return null;}
  if(!box.firstElementChild)box.innerHTML='<p class="pe-hint">Montando a imagem…</p>';
- try{render||=await import('./planejador-imagem.mjs?v=20270102-v4');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
+ try{render||=await import('./planejador-imagem.mjs?v=20270102-v5');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
  catch(err){console.error(err);if(mine===drawing&&$('pe-preview'))$('pe-preview').innerHTML='<p class="pe-hint">Não consegui montar a imagem. Troque o formato ou tente de novo.</p>';return null;}
 }
 const pickOptions=()=>({scope:share.scope,size:share.size,theme:share.theme,title:share.title.trim()||plan.name,by:plan.by,data:share.data&&!!filter.metrics.length,staff:share.staff,out:share.out,legend:share.legend,look:C.cleanLook(ui)});
@@ -432,6 +443,6 @@ async function start(){
  saved=read(KEY,{});for(const raw of Object.values(saved.plans||{}))try{const p=C.normalize(raw);plans[p.id]=p;}catch{}
  const first=!Object.keys(plans).length;if(!await openLink()){if(first){plan=fresh();store();}else plan=plans[saved.cur]||Object.values(plans)[0];}
  let fixed=0;for(const p of Object.values(plans))fixed+=C.applyFixes(p,data.fixes,people);if(fixed&&!shared)store();
- draw();if(first&&!shared)market(true);
+ draw();freshPhotos();if(first&&!shared)market(true);
 }
 start().catch(e=>{console.error(e);view.innerHTML='<div class="pe-empty"><p>Não consegui carregar os times e jogadores.</p><button type="button" class="pe-primary" onclick="location.reload()">Tentar de novo</button></div>';});

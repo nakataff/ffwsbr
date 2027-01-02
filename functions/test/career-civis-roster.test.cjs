@@ -1,0 +1,19 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),{DatabaseSync}=require('node:sqlite');
+const C=require('../careers');
+function open(){const db=new DatabaseSync(':memory:'),sql={exec(q,...args){let out=[];for(const query of q.split(';').filter(x=>x.trim())){const s=db.prepare(query);out=s.columns().length?s.all(...args):(s.run(...args),[]);}return out;}};
+ return {db,make:()=>C.create({sql,transaction:fn=>fn(),now:()=>Date.parse('2027-01-02T12:30:00Z')})};}
+test('CIVIS keeps who played the LAFF and the four departures are recorded once',()=>{
+ const x=open();try{
+  const ids=x.make().publicRead('team',{id:'CIVIS',view:'roster-v1',scope:'current'}).entries.filter(e=>e.isCurrent&&e.role==='player').map(e=>e.personId).sort();
+  assert.deepEqual(ids,['goabe7','henry10','laff2-5-ryan10','laff2-uid-9748686739','rovex','zetsu9']);
+  for(const id of ['soares','hugo7','destroi7','lukasz']){const p=x.make().publicRead('person',{id}).person;assert.equal(p.availability,'free_agent');assert.equal(p.tenures.find(t=>t.teamId==='civis').end.edition,'WB 2026 S2');}
+ }finally{x.db.close();}
+});
+test('public photo list has only the photos set in the admin and no private data',async()=>{
+ const x=open();try{
+  const core=x.make(),before=core.publicRead('photos',{});assert.equal(before.photos.rojao,undefined);assert(!Object.values(before.photos).some(v=>!v||/^silhueta/.test(v)));
+  const p=core.publicRead('person',{id:'rojao'}).person;
+  await core.admin({uid:'private-admin-id',admin:true},{operation:'savePerson',nonce:crypto.randomUUID(),personId:p.id,revision:p.revision,name:p.name,kind:p.kind,availability:p.availability,aliases:p.aliases,photo:'https://i.postimg.cc/x/rojao.webp'});
+  const after=core.publicRead('photos',{});assert.equal(after.photos.rojao,'https://i.postimg.cc/x/rojao.webp');assert.notEqual(after.version,before.version);assert.deepEqual(Object.keys(after).sort(),['ok','photos','version']);
+ }finally{x.db.close();}
+});
