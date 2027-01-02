@@ -110,9 +110,10 @@ if(process.argv.includes('--elencos')){
  }
  rosterAt=new Date().toISOString().slice(0,10);
 }
-/* Correções confirmadas pelo RYDER em 02/01/2027: o elenco da LOOPS é o que jogou a LAFF 2026 S2 e o coach é o Ninja.
+/* Correções confirmadas pelo RYDER em 02/01/2027: o elenco da LOOPS é o que jogou a LAFF 2026 S2 e o coach é o Ninja; quatro da CIVIS saíram antes da LAFF.
    `out` vira saída confirmada, `drop` nunca foi do time e `add` entra. Também vale para planos já salvos (uma vez só). */
-const FIXES=[{id:'loops-20270102',team:'LOOPS',out:[['draxx7','Draxx7'],['iguinmvp','IguiNmvp']],drop:['staff-s2-vt'],add:[['ninja','Ninja','head_coach']]}];
+const FIXES=[{id:'loops-20270102',team:'LOOPS',out:[['draxx7','Draxx7'],['iguinmvp','IguiNmvp']],drop:['staff-s2-vt'],add:[['ninja','Ninja','head_coach']]},
+ {id:'civis-20270102',team:'CIVIS',out:[['soares','SOARES'],['hugo7','Hugo7'],['destroi7','Destroi7'],['lukasz','LukaSZ']],drop:[],add:[]}];
 for(const f of FIXES){
  const skip=new Set([...f.drop,...f.out.map(e=>e[0]),...f.add.map(e=>e[0])]),keep=(rosters[f.team]||[]).filter(e=>!skip.has(e[0]));
  rosters[f.team]=[...keep,...f.add.map(([id,n,r])=>[id,n,r,'','']),...f.out.map(([id,n])=>[id,n,'player','left',''])];

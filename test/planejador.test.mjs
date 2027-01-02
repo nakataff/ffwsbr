@@ -44,6 +44,7 @@ test('link devolve o mesmo plano e recusa conteúdo perigoso',async()=>{
  assert.equal(C.safeImage('//mal.com/a.webp'),'');await assert.rejects(C.decodePlan('abc'));
 });
 test('silhueta não conta como foto',()=>{for(const id of ['Sbriça','Carioca','LukaSZ'])assert.ok(!data.people.find(p=>p.n===id).p,id);});
+test('CIVIS fica com quem jogou a LAFF',()=>{const t=team(plan(),'CIVIS');assert.deepEqual(C.outs(t).map(p=>p.name).sort(),['Destroi7','Hugo7','LukaSZ','SOARES']);assert.equal(t.people.filter(p=>!C.isOut(p)&&!['COACH','ANALISTA'].includes(p.role)).length,6);});
 test('CSV não deixa nome virar fórmula e XLSX sai como zip',async()=>{
  const p=C.newPlan();const t=C.newTeam('T');t.people.push(C.newPerson('=1+1','RUSH'));p.teams.push(t);
  assert.match(C.asCSV(p,people,data.comps,C.DEFAULT_FILTER),/"'=1\+1"/);
