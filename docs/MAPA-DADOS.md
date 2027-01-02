@@ -282,6 +282,7 @@ aba está em `js/site-shell-fast.min.js` e usa arquivos estáticos.
 | `novos-torneios/index.json` | Índice de “Outros torneios”; indica os arquivos de cada edição |
 | `novos-torneios/lbff-*.json`, `wb-*.json` e `ffws-*.json` | Torneios históricos de LBFF/WB e Mundiais. Consultar o índice para os nomes exatos |
 | `imports/liquipedia-worlds/` e `scripts/import-liquipedia-worlds.py` | Fontes e importador dos Mundiais, com documentação própria |
+| `data/transfer-row-base.json` | Transferências, apelidos de times e páginas renomeadas da Liquipedia, usados só por `admin-transfer-row.html`. Gerado por `scripts/build-transfer-row-base.mjs`; não editar à mão. Os trimestres a partir de `liveFrom` a página busca ao vivo. Não é fonte dos elencos do site |
 | `historico/registro-detalhado/` | Arquivos compactos usados no registro detalhado. Não presumir atualização completa: a cópia da S2 registra data de agosto |
 | `ffws-global-2026/` | Dados da edição Global 2026: formato, equipes, grupos, jogadores e datas; conferir cobertura de resultados antes do início do evento |
 | `ewc 2026/` | EWC 2026: tabelas, abates, equipes, calendário e perfis. O diretório tem espaço no nome |

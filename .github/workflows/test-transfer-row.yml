@@ -1,0 +1,23 @@
+name: Transfer Row generator tests
+on:
+  push:
+    paths:
+      - 'admin-transfer-row.html'
+      - 'js/admin-transfer-row.js'
+      - 'js/transfer-row-core.mjs'
+      - 'data/transfer-row-base.json'
+      - 'test/transfer-row.test.mjs'
+      - '.github/workflows/test-transfer-row.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test/transfer-row.test.mjs
+      - run: node --check js/admin-transfer-row.js
