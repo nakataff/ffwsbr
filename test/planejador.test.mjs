@@ -125,3 +125,23 @@ test('funções: criar, mover, mudar vagas e remover',async()=>{
  p.teams[0].people.push(C.newPerson('Novo',six.id));C.removeRole(p,six.id,'RESERVA');assert.ok(!p.roles.some(r=>r.id===six.id));assert.equal(p.teams[0].people.at(-1).role,'RESERVA');
  C.removeRole(p,'COACH');assert.ok(!rows().includes('COACH'));assert.equal(p.teams.reduce((s,t)=>s+t.people.length,0),n+1);assert.ok(C.showRole(p,'COACH'));assert.ok(rows().includes('COACH'));
 });
+
+test('Atualizar elencos traz as mudanças de todos os times sem apagar rumor, função e contratação da pessoa',()=>{
+ const roster={LOS:[['yago','Yago','player',''],['general','General!','player',''],['raone7','Raone7','player','']],INTZ:[]},p=C.newPlan(),los=C.newTeam('LOS'),intz=C.newTeam('INTZ');p.teams.push(los,intz);
+ los.people=C.fromRoster(p,roster.LOS,people).filter(x=>x.p!=='raone7');los.people.find(x=>x.p==='yago').role='RESERVA';los.people.push(C.newPerson('Rumor meu','RUSH','rumor'),C.newPerson('Reforço meu','RUSH','chegou'));
+ intz.people=['GUS','honeyzL'].map(n=>C.newPerson(n,'RUSH','sai',{p:n==='GUS'?'guszx':'honeyzl'}));
+ const market=[{jogador:'NICKZ',personId:'nickz',status:'rumor',timeDestino:'LOS',atualizacao:'29/12/2026'},{jogador:'GUS',personId:'guszx',status:'fechado',timeOrigem:'INTZ',timeDestino:'LOS',atualizacao:'02/01/2027'}];
+ const go=()=>C.autoTeams(p,['LOS','INTZ'],n=>roster[n],market,people,'2026-10-12').map((f,i)=>C.refreshTeam(p,p.teams[i],f));
+ const [a,b]=go(),st=t=>Object.fromEntries(t.people.map(x=>[x.name,x.st]));assert.deepEqual([a.added,a.talk,b.left],[2,1,2]);
+ assert.deepEqual(st(los),{Yago:'fica','General!':'fica','Rumor meu':'rumor','Reforço meu':'chegou',Raone7:'fica',NICKZ:'rumor',GUS:'chegou'});assert.equal(los.people.find(x=>x.p==='yago').role,'RESERVA');
+ assert.deepEqual(st(intz),{GUS:'saiu',honeyzL:'saiu'});assert.equal(intz.people[0].to,'LOS');
+ const before=JSON.stringify(p);assert.ok(go().every(r=>!Object.values(r).some(Boolean)));assert.equal(JSON.stringify(p),before);
+});
+test('situação de todos muda só quem está no time; comissão é opcional',()=>{
+ const p=plan(),los=team(p,'LOS'),line=los.people.filter(x=>!['COACH','ANALISTA'].includes(x.role)).length;los.people.push(C.newPerson('R','RUSH','rumor'),C.newPerson('S','RUSH','saiu'));
+ assert.equal(C.statusAll(p,los,'sai'),line);assert.equal(los.people.find(x=>x.role==='COACH').st,'fica');assert.equal(C.statusAll(p,los,'sai'),0);assert.equal(C.statusAll(p,los,'sai',true),los.people.length-2-line);assert.deepEqual(los.people.slice(-2).map(x=>x.st),['rumor','saiu']);
+});
+test('quem estava como "pode sair" vira saída quando ela se confirma',()=>{
+ const roster={LOS:[['yago','Yago','player','']]},auto=p=>C.autoTeams(p,['LOS'],n=>roster[n],[],people,'2026-10-12'),p=C.newPlan(),t=C.newTeam('LOS');p.teams.push(t);t.people=C.fromRoster(p,roster.LOS,people);
+ C.mergeAuto(p,auto(p),auto(p));t.people[0].st='sai';t.people[0].to='LOUD';C.mergeAuto(p,auto(p),auto(p));assert.equal(t.people[0].st,'sai');roster.LOS=[];C.mergeAuto(p,auto(p),auto(p));assert.equal(t.people[0].st,'saiu');assert.equal(t.people[0].to,undefined);
+});
