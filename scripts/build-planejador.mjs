@@ -5,6 +5,7 @@
 //   node scripts/build-planejador.mjs --check     só confere
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url),root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),OUT='data/planejador-elencos.json';
@@ -29,7 +30,11 @@ const trim=r=>{const out=r.slice();while(out.length>2&&!out.at(-1))out.pop();ret
 const people=new Map,lookup=new Map;
 const photoSet=new Map(json('data/career-photo-catalog.json').photos.filter(p=>p.kind!=='coach').map(p=>[norm(p.name),p.path]));
 const coachPhoto=new Map(json('data/career-photo-catalog.json').photos.filter(p=>p.kind==='coach').map(p=>[norm(p.name),p.path]));
-function photo(value){
+// Silhueta preta salva como se fosse foto de alguns jogadores: melhor mostrar o nome.
+const blank=createHash('md5').update(fs.readFileSync(path.join(root,'home-assets/players/seven7zk.webp'))).digest('hex');
+const real=p=>p.startsWith('/')&&createHash('md5').update(fs.readFileSync(path.join(root,decodeURI(p)))).digest('hex')===blank?'':p;
+const photo=value=>real(findPhoto(value));
+function findPhoto(value){
  const raw=String(value||'').split('#')[0].replace(/^\//,'');
  if(!raw||/^(silhueta|escudo)\.webp/i.test(raw))return '';
  if(/^https:/i.test(raw)){const focus=String(value).match(/#circulo=([\d.]+)_([\d.]+)/);return raw+(focus?'#'+focus[1]+'_'+focus[2]:'');}
@@ -115,6 +120,7 @@ for(const f of FIXES){
 }
 // O cadastro tem gente repetida com o mesmo nick no mesmo time: fica o registro que tem números.
 for(const team of Object.keys(rosters)){const best=new Map;for(const e of rosters[team]){const k=norm(e[1]),n=id=>Object.keys(people.get(id)?.stats||{}).length,old=best.get(k);if(!old||n(e[0])>n(old[0]))best.set(k,e);}rosters[team]=[...best.values()];}
+for(const e of Object.values(rosters).flat())if(e[4]&&!real(e[4].split('#')[0]))e[4]='';
 const STAFF={head_coach:'COACH',coach:'COACH',assistant_coach:'COACH',analyst:'ANALISTA',manager:'MANAGER'};
 for(const [team,list] of Object.entries(rosters))for(const [id,name,r,,ph] of list){
  const nick=name.replace(/\s*\((?:coach|analista|manager)\)$/i,''),p=person(id,{name:nick});p.name=nick;p.team=team;if(ph)p.photo=ph;if(r!=='player'){p.kind='staff';p.role=STAFF[r]||'COACH';}
