@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050810"><title>Planejador de elencos | Central Free Fire</title><meta name="description" content="Monte a planilha dos times de Free Fire: chegadas, saídas, rumores, comissão e os números de cada jogador. Compartilhe em imagem, PDF, Excel, texto ou link."><link rel="canonical" href="https://centralfreefire.com.br/planejador-de-elencos.html"><meta property="og:title" content="Planejador de elencos | Central Free Fire"><meta property="og:description" content="Chegadas, saídas, rumores e números de cada jogador em uma planilha com todos os times."><meta property="og:image" content="https://centralfreefire.com.br/central%20free%20fire.webp"><link rel="icon" type="image/webp" href="central free fire.webp"><link rel="stylesheet" href="/css/public-shell.css?v=20260901-nav-unified-v11"><link rel="stylesheet" href="/css/shared-navigation.css?v=20261231-checkup2"><link rel="stylesheet" href="/css/planejador.css?v=20270102-v1"><script defer src="/js/config.min.js?v=20261231-checkup2"></script></head><body class="pe-body">
+<a class="pe-skip" href="#planejador">Pular para o conteúdo</a>
+<header class="cff-public-topbar">
+  <div class="cff-public-left">
+    <button class="cff-public-menu-button" id="cff-public-menu-open" type="button" aria-label="Abrir menu">☰</button>
+    <div class="cff-public-teams">
+      <button class="cff-public-teams-button" id="cff-public-teams-toggle" type="button" aria-expanded="false">EQUIPES ▼</button>
+      <div class="cff-public-teams-dropdown" id="cff-public-teams-dropdown">
+        <div class="cff-public-teams-grid" id="cff-public-teams-grid"></div>
+      </div>
+    </div>
+  </div>
+  <a class="cff-public-brand" href="index.html" aria-label="Ir para o início"><img src="central free fire.webp" alt="Central Free Fire"><span>CENTRAL FREE FIRE</span></a>
+  <div class="cff-public-search"><div class="cff-public-search-row"><input id="cff-public-search-input" type="search" placeholder="BUSCAR JOGADOR, EQUIPE OU PÁGINA..." autocomplete="off" aria-label="Buscar no site"><button id="cff-public-search-submit" type="button" aria-label="Buscar">⌕</button></div><div id="cff-public-search-results" class="cff-public-search-results"></div></div>
+</header>
+<div class="cff-public-overlay" id="cff-public-overlay"></div><aside class="cff-public-sidebar" id="cff-public-sidebar" aria-label="Menu lateral"><div class="cff-public-sidebar-head"><span>MENU</span><button class="cff-public-sidebar-close" id="cff-public-menu-close" type="button" aria-label="Fechar menu">✕</button></div><nav class="cff-public-sidebar-nav" id="cff-public-sidebar-nav"></nav></aside>
+<main id="planejador" class="pe">
+<div class="pe-top"><div><h1>Planejador de elencos</h1><p class="pe-plan"><select id="pe-plan" aria-label="Planejamento aberto"></select><button type="button" data-act="plans">Planejamentos</button><span id="pe-saved" role="status"></span></p></div>
+<div class="pe-actions"><button type="button" class="pe-icon" data-act="undo" aria-label="Desfazer" title="Desfazer">↶</button><button type="button" class="pe-icon" data-act="redo" aria-label="Refazer" title="Refazer">↷</button><button type="button" data-act="teams">Times</button><button type="button" data-act="roles">Funções</button><button type="button" class="pe-primary" data-act="share">Compartilhar</button></div></div>
+<div id="pe-shared" class="pe-shared" hidden><span></span><button type="button" class="pe-primary" data-act="keep-shared">Salvar nos meus</button><button type="button" data-act="leave-shared">Voltar ao meu</button></div>
+<div class="pe-tabs" role="tablist" aria-label="Visão"><button type="button" role="tab" data-view="sheet">Todos os times</button><button type="button" role="tab" data-view="team">Um time</button><button type="button" role="tab" data-view="moves">Movimentações</button><button type="button" role="tab" data-view="players">Jogadores</button></div>
+<div class="pe-filters" id="pe-filters" aria-label="Dados dos jogadores"></div>
+<div id="pe-view"><p class="pe-empty" role="status">Carregando times e jogadores…</p></div>
+</main>
+<dialog id="pe-dialog" class="pe-dialog" aria-labelledby="pe-dialog-title"></dialog>
+<div id="pe-toast" class="pe-toast" role="status" hidden></div>
+<noscript><p class="pe-empty">Ative o JavaScript para usar o planejador.</p></noscript>
+<script defer src="/js/shared-navigation.js?v=20270102-planejador"></script>
+<script defer src="/js/public-shell.min.js?v=20261231-foto-busca"></script>
+<script defer src="/js/team-logo-resolver.min.js?v=20261231-logos-serie-b"></script>
+<script type="module" src="/js/planejador.mjs?v=20270102-v1"></script>
+<script type="module" src="/js/public-account.js?v=20261111-account-on-demand-v1"></script>
+</body></html>

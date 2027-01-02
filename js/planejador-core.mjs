@@ -1,0 +1,243 @@
+// Regras do planejador de elencos, sem tela: números, plano, movimentações, link e arquivos.
+export const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+export const uid=()=>Math.random().toString(36).slice(2,9);
+
+/* kind: in = está (ou vai estar) no time; maybe = ainda não fechou; out = saiu. */
+export const STATUS={
+ fica:{label:'No elenco',color:'#2fbf71',kind:'in'},
+ renovou:{label:'Renovou',color:'#4b9dff',kind:'in'},
+ chegou:{label:'Chegou',color:'#19c9c0',kind:'in',move:'in'},
+ acertado:{label:'Falta anunciar',color:'#a48bff',kind:'in',move:'in'},
+ negociando:{label:'Negociando',color:'#f2c230',kind:'maybe',move:'talk'},
+ rumor:{label:'Rumor',color:'#ff9a3d',kind:'maybe',move:'talk'},
+ emprestado:{label:'Emprestado',color:'#f27ab8',kind:'in',move:'in'},
+ sai:{label:'Pode sair',color:'#ff7566',kind:'in',move:'talk'},
+ saiu:{label:'Saiu',color:'#e0434f',kind:'out',move:'out'},
+ indef:{label:'A definir',color:'#93a1b5',kind:'in'}
+};
+export const ROLES=[
+ {id:'RUSH',name:'Rush',n:2,staff:false},{id:'BOMBA',name:'Bomba',n:1,staff:false},{id:'SUP',name:'Sup',n:1,staff:false},{id:'RESERVA',name:'Reserva',n:1,staff:false},
+ {id:'COACH',name:'Coach',n:1,staff:true},{id:'ANALISTA',name:'Analista',n:1,staff:true},{id:'MANAGER',name:'Manager',n:1,staff:true}
+];
+export const CHANCE={baixa:'Chance baixa',media:'Chance média',alta:'Chance alta'};
+
+/* ---------- números ---------- */
+// Cada linha: abates, quedas, dano, quedas com dano, assistências, quedas com assistências, abates do time, próprios nas mesmas quedas.
+const per=(a,b)=>b>0?a/b:null;
+export const METRICS={
+ kq:{label:'Abates por queda',short:'abates/queda',digits:2,value:r=>per(r[0],r[1])},
+ k:{label:'Abates',short:'abates',digits:0,value:r=>r[1]?r[0]:null},
+ q:{label:'Quedas',short:'quedas',digits:0,value:r=>r[1]||null},
+ dq:{label:'Dano por queda',short:'dano/queda',digits:0,value:r=>per(r[2],r[3])},
+ d:{label:'Dano',short:'dano',digits:0,value:r=>r[3]?r[2]:null},
+ aq:{label:'Assistências por queda',short:'assist./queda',digits:2,value:r=>per(r[4],r[5])},
+ a:{label:'Assistências',short:'assist.',digits:0,value:r=>r[5]?r[4]:null},
+ share:{label:'Participação nos abates do time',short:'dos abates do time',digits:1,unit:'%',value:r=>r[6]?100*r[7]/r[6]:null}
+};
+export const DEFAULT_FILTER={years:[2026],comps:[],phase:'all',metrics:['kq','k','q','dq'],rumors:false};
+export function format(key,v){if(v===null||v===undefined||!Number.isFinite(v))return '–';const m=METRICS[key];return v.toLocaleString('pt-BR',{minimumFractionDigits:m.digits&&key!=='share'?m.digits:0,maximumFractionDigits:m.digits})+(m.unit||'');}
+export function compsFor(comps,f){return comps.filter(c=>(!f.years.length||f.years.includes(c.year))&&(!f.comps.length||f.comps.includes(c.id))&&(f.phase!=='final'||c.final));}
+export function statRow(person,comps,f){
+ const out=[0,0,0,0,0,0,0,0];if(!person?.s)return out;
+ for(const c of compsFor(comps,f)){const r=person.s[c.id]?.[f.phase==='final'?1:0];if(r)for(let i=0;i<r.length;i++)out[i]+=r[i];}
+ return out;
+}
+export const addRows=rows=>rows.reduce((a,r)=>a.map((v,i)=>v+r[i]),[0,0,0,0,0,0,0,0]);
+
+/* ---------- plano ---------- */
+const clip=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():'';
+// Só caminhos do próprio site, https ou imagem embutida pequena.
+export function safeImage(v){
+ v=typeof v==='string'?v.trim():'';if(!v||v.length>120000)return '';
+ if(/^data:image\/(?:png|webp|jpeg);base64,[a-z0-9+/=]+$/i.test(v))return v;
+ if(/^https:\/\/[^\s"'<>\\]+$/i.test(v))return v;
+ return /^\/(?!\/)[^"'<>\\:]+\.(?:webp|png|jpe?g)(?:#[\d._]+)?$/i.test(v)&&!v.includes('..')?v:'';
+}
+export const safeLink=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}};
+export const newPlan=(name='Meu planejamento')=>({v:1,id:uid(),name,by:'',at:Date.now(),roles:ROLES.map(r=>({...r,on:true})),teams:[]});
+export const newTeam=(name,logo='',color='#232c3f')=>({id:uid(),name,logo,color,note:'',extra:{},people:[]});
+export const newPerson=(name,role,st='fica',more={})=>({u:uid(),name,role,st,...more});
+export function normalize(raw){
+ if(!raw||typeof raw!=='object'||!Array.isArray(raw.teams))throw Error('Este arquivo não é um planejamento.');
+ const plan=newPlan(clip(raw.name,60)||'Planejamento');plan.id=/^[a-z0-9]{1,20}$/.test(raw.id)?raw.id:uid();plan.by=clip(raw.by,40);plan.at=Number(raw.at)||Date.now();
+ const roles=(Array.isArray(raw.roles)?raw.roles:[]).slice(0,16).filter(r=>r&&/^[A-Z0-9_]{1,20}$/.test(r.id)).map(r=>({id:r.id,name:clip(r.name,18)||r.id,n:Math.max(0,Math.min(8,Number(r.n)||0)),staff:!!r.staff,on:r.on!==false}));
+ if(roles.length)plan.roles=roles.filter((r,i)=>roles.findIndex(x=>x.id===r.id)===i);
+ const known=new Set(plan.roles.map(r=>r.id)),seen=new Set;
+ const id=v=>{let k=/^[a-z0-9]{1,20}$/.test(v)?v:uid();while(seen.has(k))k=uid();seen.add(k);return k;};
+ plan.teams=raw.teams.slice(0,60).filter(t=>t&&typeof t==='object').map(t=>({id:id(t.id),name:clip(t.name,40)||'Time',logo:safeImage(t.logo),color:hex(t.color)||'#232c3f',note:clip(t.note,600),
+  extra:Object.fromEntries(Object.entries(t.extra||{}).filter(([k,v])=>known.has(k)&&Number.isInteger(v)&&Math.abs(v)<=8)),
+  people:(Array.isArray(t.people)?t.people:[]).slice(0,40).filter(p=>p&&typeof p==='object').map(p=>{
+   const o={u:id(p.u),name:clip(p.name,40)||'?',role:known.has(p.role)?p.role:plan.roles[0].id,st:Object.hasOwn(STATUS,p.st)?p.st:'indef'};
+   if(typeof p.p==='string'&&/^[\w.-]{1,80}$/.test(p.p))o.p=p.p;
+   if(p.cap)o.cap=1;if(p.rq)o.rq=1;
+   for(const [k,n] of [['from',40],['to',40],['until',20],['note',300]])if(clip(p[k],n))o[k]=clip(p[k],n);
+   if(Object.hasOwn(CHANCE,p.chance))o.chance=p.chance;const src=safeLink(p.src);if(src)o.src=src.slice(0,300);const ph=safeImage(p.photo);if(ph)o.photo=ph;
+   return o;})}));
+ return plan;
+}
+export const isOut=p=>STATUS[p.st].kind==='out';
+export const inRole=(team,role)=>team.people.filter(p=>p.role===role&&!isOut(p));
+export const outs=team=>team.people.filter(isOut);
+export const activeRoles=plan=>plan.roles.filter(r=>r.on);
+// Vagas de uma função num time: o padrão do plano, mais o que foi aberto ou fechado só nele.
+export const slots=(team,role)=>Math.max(inRole(team,role.id).length,role.n+(team.extra[role.id]||0),0);
+export const sameTeam=(a,b)=>!!norm(a)&&norm(a)===norm(b);
+
+/* Elenco do cadastro -> pessoas do time, já distribuídas por função. */
+const STAFF={head_coach:'COACH',coach:'COACH',assistant_coach:'COACH',analyst:'ANALISTA',manager:'MANAGER'};
+export function fromRoster(plan,roster,people){
+ const has=id=>plan.roles.some(r=>r.id===id),out=[],line=plan.roles.filter(r=>!r.staff&&r.id!=='RESERVA'),count=id=>out.filter(p=>p.role===id).length;
+ const fallback=has('RESERVA')?'RESERVA':line[0]?.id||plan.roles[0].id,weight=id=>{const s=people.get(id)?.s||{};return Object.entries(s).reduce((n,[k,r])=>n+(/2026/.test(k)?r[0][1]:0),0);};
+ const players=roster.filter(e=>e[2]==='player').sort((a,b)=>(a[3]==='substitute')-(b[3]==='substitute')||weight(b[0])-weight(a[0])),unknown=[];
+ for(const [id,name,,state] of players){
+  const role=people.get(id)?.r,slot=line.find(r=>r.id===role),p=newPerson(name,role,state==='loan'?'emprestado':'fica',{p:id});
+  if(state==='substitute'){p.role=fallback;out.push(p);}else if(slot&&count(role)<slot.n)out.push(p);else unknown.push(p);
+ }
+ for(const p of unknown){const free=line.find(r=>count(r.id)<r.n);p.role=free?free.id:fallback;if(free||!people.get(p.p)?.r)p.rq=1;out.push(p);}
+ for(const [id,name,r] of roster)if(r!=='player'){const role=STAFF[r]||'COACH';out.push(newPerson(name,has(role)?role:fallback,'fica',{p:id}));}
+ return out;
+}
+const samePerson=(a,b)=>a.p&&b.p?a.p===b.p:norm(a.name)===norm(b.name);
+/* Quando alguém entra num time, o time de onde ele vem acompanha: saiu se está certo, "pode sair" se é conversa. */
+export function syncOrigin(plan,team,entry){
+ const kind=STATUS[entry.st];if(kind.move!=='in'&&!['rumor','negociando'].includes(entry.st))return null;
+ for(const other of plan.teams){if(other===team)continue;const p=other.people.find(x=>samePerson(x,entry)&&!isOut(x)&&!STATUS[x.st].move);
+  if(p){p.st=kind.move==='in'?'saiu':'sai';p.to=team.name;entry.from||=other.name;return other;}}
+ return null;
+}
+export function duplicates(plan){
+ const seen=new Map,out=[];
+ for(const t of plan.teams)for(const p of t.people)if(STATUS[p.st].kind==='in'&&p.st!=='sai'){const k=p.p||norm(p.name),old=seen.get(k);if(old&&old!==t)out.push({name:p.name,teams:[old.name,t.name]});else seen.set(k,t);}
+ return out;
+}
+export function moves(plan,teamId=''){
+ const out={in:[],out:[],talk:[]};
+ for(const t of plan.teams)if(!teamId||t.id===teamId)for(const p of t.people){const m=STATUS[p.st].move;if(m)out[m].push({team:t,p});}
+ // A mesma conversa aparece uma vez só: vale o lado de quem pode receber.
+ out.talk=out.talk.filter(x=>x.p.st!=='sai'||!out.talk.some(y=>y.p.st!=='sai'&&samePerson(x.p,y.p)));
+ return out;
+}
+// Antes: quem já era do time. Agora: quem fica ou chega (e os rumores, se pedido).
+export function compare(list,rumors){
+ return {before:list.filter(p=>['fica','renovou','sai','saiu','indef'].includes(p.st)),now:list.filter(p=>STATUS[p.st].kind==='in'||rumors&&STATUS[p.st].kind==='maybe')};
+}
+/* Mercado da Bala do site -> movimentações recentes nos times do plano. */
+export function applyMarket(plan,entries,people,since){
+ const byName=new Map;for(const p of people.values())for(const n of [p.n,...(p.a||[])].map(norm))byName.set(n,byName.has(n)&&byName.get(n)!==p?null:p);
+ const find=n=>plan.teams.find(t=>sameTeam(t.name,n)),MAP={rumor:'rumor',negociando:'negociando','falta-anunciar':'acertado','contrato-renovado':'renovou',fechado:'chegou'};let changed=0;
+ const date=e=>String(e.atualizacao||'').split('/').reverse().join('-');
+ const rows=entries.filter(e=>MAP[e.status]&&date(e)>=since).sort((a,b)=>date(a)<date(b)?-1:1);
+ for(const e of rows)for(const raw of String(e.jogador||'').split(',').map(s=>s.trim()).filter(Boolean)){
+  // Conversa antiga não vale mais se depois a pessoa fechou com alguém.
+  if(STATUS[MAP[e.status]].kind==='maybe'&&rows.slice(rows.indexOf(e)+1).some(x=>x.status==='fechado'&&x.timeDestino&&String(x.jogador).split(',').some(n=>norm(n)===norm(raw))))continue;
+  const person=(e.personId&&people.get(e.personId))||byName.get(norm(raw)),entry={name:person?.n||raw,...(person?{p:person.i}:{})};
+  const to=find(e.timeDestino),from=find(e.timeOrigem),st=MAP[e.status],closed=STATUS[st].move==='in';
+  const role=/coach/i.test(e.role)?'COACH':/analista/i.test(e.role)?'ANALISTA':/manager/i.test(e.role)?'MANAGER':person?.r||'RESERVA',slot=plan.roles.some(r=>r.id===role)?role:plan.roles[0].id;
+  if(st==='renovou'){const p=(to||from)?.people.find(x=>samePerson(x,entry));if(p&&p.st==='fica'){p.st='renovou';changed++;}continue;}
+  if(from&&(closed||to)){
+   const p=from.people.find(x=>samePerson(x,entry));
+   if(p){if(p.st==='fica'&&!closed){p.st='sai';p.to=e.timeDestino;changed++;}else if(p.st==='fica'&&e.timeDestino&&!to){p.st='saiu';p.to=e.timeDestino;changed++;}else if(p.st==='saiu'&&e.timeDestino)p.to=e.timeDestino;}
+   else if(closed){from.people.push(newPerson(entry.name,slot,'saiu',{...(entry.p?{p:entry.p}:{}),...(e.timeDestino?{to:e.timeDestino}:{})}));changed++;}
+  }
+  if(to){
+   const p=to.people.find(x=>samePerson(x,entry)),origin=e.timeOrigem||'';
+   if(p){if(p.st==='fica'&&closed||p.st==='saiu'){p.st=st;if(origin)p.from=origin;delete p.to;changed++;}}
+   else {to.people.push(newPerson(entry.name,slot,st,{...(entry.p?{p:entry.p}:{}),...(origin?{from:origin}:{}),...(safeLink(e.sourceUrl)?{src:safeLink(e.sourceUrl)}:{})}));changed++;}
+  }
+ }
+ return changed;
+}
+// Compara o time com o elenco que está no cadastro agora.
+export function refreshTeam(plan,team,roster,people){
+ const fresh=fromRoster(plan,roster,people);let added=0,left=0;
+ for(const p of fresh){const own=team.people.find(x=>samePerson(x,p));if(!own){p.st='chegou';team.people.push(p);added++;}else if(own.st==='saiu'){own.st='chegou';delete own.to;added++;}}
+ for(const p of team.people)if(['fica','renovou'].includes(p.st)&&p.p&&!fresh.some(x=>samePerson(x,p))){p.st='saiu';left++;}
+ return {added,left};
+}
+
+/* ---------- link ---------- */
+const pump=async(bytes,stream)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+const b64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+export function light(plan){
+ // Fotos enviadas do aparelho não cabem num link.
+ return {...plan,teams:plan.teams.map(t=>({...t,logo:t.logo.startsWith('data:')?'':t.logo,people:t.people.map(({u,photo,...p})=>photo&&!photo.startsWith('data:')?{...p,photo}:p)}))};
+}
+export async function encodePlan(plan){return b64(await pump(new TextEncoder().encode(JSON.stringify(light(plan))),new CompressionStream('deflate-raw')));}
+export async function decodePlan(text){
+ if(!/^[\w-]{10,200000}$/.test(text))throw Error('Link incompleto.');
+ const raw=atob(text.replace(/-/g,'+').replace(/_/g,'/'));
+ const reader=new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[];let size=0;
+ for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>2e6){reader.cancel();throw Error('Link grande demais.');}parts.push(value);}
+ return normalize(JSON.parse(await new Blob(parts).text()));
+}
+
+/* ---------- texto e planilhas ---------- */
+const mark=p=>p.name+(p.cap?' (C)':'');
+export function asText(plan,teams,{staff=true,out=true}={}){
+ const roles=activeRoles(plan).filter(r=>staff||!r.staff),icon={in:'🟢',maybe:'🟡',out:'🔴'};
+ return ['*'+plan.name.toUpperCase()+'*',...teams.map(t=>{
+  const lines=['','*'+t.name+'*'];
+  for(const r of roles){const l=inRole(t,r.id);if(!l.length&&r.staff)continue;lines.push(r.name+': '+(l.map(p=>mark(p)+(p.st==='fica'?'':' ('+STATUS[p.st].label.toLowerCase()+(p.from&&STATUS[p.st].kind!=='out'&&STATUS[p.st].move!=='out'&&p.st!=='sai'?', ex-'+p.from:'')+')')).join(', ')||'?'));}
+  if(out&&outs(t).length)lines.push(icon.out+' Saídas: '+outs(t).map(p=>p.name+(p.to?' → '+p.to:'')).join(', '));
+  return lines.join('\n');}),...(plan.by?['','Feito por '+plan.by]:[]),'centralfreefire.com.br'].join('\n');
+}
+// Grade da planilha: uma linha por vaga, uma coluna por time.
+export function grid(plan,teams,{staff=true,out=false}={}){
+ const rows=[];
+ for(const r of activeRoles(plan)){if(!staff&&r.staff)continue;const n=Math.max(0,...teams.map(t=>slots(t,r)));
+  for(let i=0;i<n;i++)rows.push({role:r,i,first:i===0,cells:teams.map(t=>{const l=inRole(t,r.id);return l[i]?{p:l[i]}:{empty:i<slots(t,r)};})});}
+ if(out){const n=Math.max(0,...teams.map(t=>outs(t).length));for(let i=0;i<n;i++)rows.push({role:{id:'_OUT',name:'Saiu',staff:false,out:true},i,first:i===0,cells:teams.map(t=>({p:outs(t)[i],empty:false}))});}
+ return rows;
+}
+const plain=v=>/^[=+\-@\t\r]/.test(v)?"'"+v:v;
+export function asCSV(plan,people,comps,filter){
+ const q=v=>'"'+plain(String(v??'')).replace(/"/g,'""')+'"',names=new Map(plan.roles.map(r=>[r.id,r.name]));
+ const lines=[['Time','Função','Nome','Capitão','Situação','Veio de','Foi para','Chance','Contrato até','Observação','Fonte',...filter.metrics.map(m=>METRICS[m].label)]];
+ for(const t of plan.teams)for(const p of t.people){const row=statRow(people.get(p.p),comps,filter);lines.push([t.name,names.get(p.role),p.name,p.cap?'Sim':'',STATUS[p.st].label,p.from,p.to,p.chance?CHANCE[p.chance]:'',p.until,p.note,p.src,...filter.metrics.map(m=>{const v=METRICS[m].value(row);return v===null?'':v.toFixed(METRICS[m].digits).replace('.',',');})]);}
+ return '\ufeff'+lines.map(l=>l.map(q).join(';')).join('\r\n');
+}
+/* .xlsx mínimo: zip sem compressão, com as cores de cada situação. */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^c>>>1:c>>>1;t[n]=c>>>0;}return t;})();
+function zip(files){
+ const enc=new TextEncoder,parts=[],central=[];let offset=0;
+ for(const [name,text] of files){
+  const n=enc.encode(name),d=enc.encode(text);let crc=-1;for(const b of d)crc=CRC[(crc^b)&255]^crc>>>8;crc=(crc^-1)>>>0;
+  const head=(sig,extra)=>{const v=new DataView(new ArrayBuffer(extra?46:30));let o=0;const u16=x=>{v.setUint16(o,x,true);o+=2;},u32=x=>{v.setUint32(o,x,true);o+=4;};
+   u32(sig);if(extra)u16(20);u16(20);u16(0x800);u16(0);u16(0);u16(0x21);u32(crc);u32(d.length);u32(d.length);u16(n.length);u16(0);if(extra){u16(0);u16(0);u16(0);u32(0);u32(offset);}return new Uint8Array(v.buffer);};
+  const local=head(0x04034b50,false);central.push(head(0x02014b50,true),n);parts.push(local,n,d);offset+=local.length+n.length+d.length;
+ }
+ const size=central.reduce((s,p)=>s+p.length,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,size,true);end.setUint32(16,offset,true);
+ return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xml=v=>String(v??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+export const tint=(color,amount)=>'#'+[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*amount+255*(1-amount)).toString(16).padStart(2,'0')).join('');
+export const ink=color=>{const [r,g,b]=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));return .299*r+.587*g+.114*b>150?'#101521':'#ffffff';};
+const col=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s;};
+export function asXLSX(plan,teams,people,comps,filter){
+ const fills=[],fonts=[],xfs=[],style=(fill,font,bold)=>{const at=(l,v)=>{let i=l.indexOf(v);if(i<0)i=l.push(v)-1;return i;},k=at(fills,fill)+'|'+at(fonts,font+(bold?'b':''));let i=xfs.indexOf(k);if(i<0)i=xfs.push(k)-1;return i+1;};
+ const cell=(c,r,v,s)=>typeof v==='number'?`<c r="${col(c)}${r}" s="${s}"><v>${v}</v></c>`:`<c r="${col(c)}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
+ const sheet=(rows,widths)=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,i)=>`<row r="${i+1}" ht="21" customHeight="1">${r.map(([v,s],c)=>cell(c,i+1,v,s)).join('')}</row>`).join('')}</sheetData></worksheet>`;
+ const head=style('#1b2333','#ffffff',true),label=style('#e6eaf1','#101521',true),blank=style('#ffffff','#101521',false);
+ const board=[[[plan.name.toUpperCase(),head],...teams.map(t=>[t.name,style(t.color,ink(t.color),true)])],...grid(plan,teams,{out:true}).map(r=>[[r.role.name.toUpperCase(),label],...r.cells.map(c=>c.p?[mark(c.p),style(tint(STATUS[c.p.st].color,.32),'#101521',false)]:[c.empty?'?':'',blank])]),[['',blank]],[['Situações',label]],...Object.values(STATUS).map(s=>[[s.label,style(tint(s.color,.32),'#101521',false)]]),...(plan.by?[[['Feito por '+plan.by,blank]]]:[])];
+ const names=new Map(plan.roles.map(r=>[r.id,r.name])),list=[['Time','Função','Nome','Situação','Veio de','Foi para','Chance','Contrato até','Observação','Fonte',...filter.metrics.map(m=>METRICS[m].label)].map(v=>[v,head])];
+ for(const t of teams)for(const p of t.people){const row=statRow(people.get(p.p),comps,filter);list.push([t.name,names.get(p.role)||'',mark(p),STATUS[p.st].label,p.from||'',p.to||'',p.chance?CHANCE[p.chance]:'',p.until||'',p.note||'',p.src||'',...filter.metrics.map(m=>{const v=METRICS[m].value(row);return v===null?'':Number(v.toFixed(METRICS[m].digits));})].map((v,i)=>[v,i===3?style(tint(STATUS[p.st].color,.32),'#101521',false):blank]));}
+ const sheets=[sheet(board,[16,...teams.map(()=>19)]),sheet(list,[20,12,18,16,18,18,14,14,30,30,...filter.metrics.map(()=>16)])],rgb=c=>'FF'+c.slice(1).toUpperCase(),NS='http://schemas.openxmlformats.org/';
+ const border='<borders count="2"><border/><border>'+['left','right','top','bottom'].map(s=>`<${s} style="thin"><color rgb="FFC9D0DC"/></${s}>`).join('')+'</border></borders>';
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${NS}spreadsheetml/2006/main"><fonts count="${fonts.length+1}"><font><sz val="11"/><name val="Calibri"/></font>${fonts.map(f=>`<font>${f.endsWith('b')&&f.length===8?'<b/>':''}<sz val="11"/><color rgb="${rgb(f.slice(0,7))}"/><name val="Calibri"/></font>`).join('')}</fonts><fills count="${fills.length+2}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fills.map(f=>`<fill><patternFill patternType="solid"><fgColor rgb="${rgb(f)}"/></patternFill></fill>`).join('')}</fills>${border}<cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="${xfs.length+1}"><xf/>${xfs.map(k=>{const [a,b]=k.split('|').map(Number);return `<xf fillId="${a+2}" fontId="${b+1}" borderId="1" applyFill="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>`;}).join('')}</cellXfs></styleSheet>`;
+ const names2=['Planilha','Lista'];
+ return zip([['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships"><sheets>${names2.map((n,i)=>`<sheet name="${n}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${NS}package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId9" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',styles],...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,s])]);
+}
+/* PDF de uma página com a imagem em JPEG. */
+export function asPDF(jpeg,w,h){
+ const enc=new TextEncoder,parts=[],at=[];let size=0;const put=v=>{const b=typeof v==='string'?enc.encode(v):v;parts.push(b);size+=b.length;},obj=(n,...v)=>{at[n]=size;put(n+' 0 obj\n');v.forEach(put);put('\nendobj\n');};
+ const k=Math.min(1,1400/Math.max(w,h)),W=(w*k).toFixed(2),H=(h*k).toFixed(2),draw=`q ${W} 0 0 ${H} 0 0 cm /I Do Q`;
+ put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>`);
+ obj(4,`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpeg.length}>>stream\n`,jpeg,'\nendstream');obj(5,`<</Length ${draw.length}>>stream\n${draw}\nendstream`);
+ const x=size;put('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(at[n]).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
