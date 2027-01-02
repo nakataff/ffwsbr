@@ -152,6 +152,22 @@
       "role": "coach",
       "source": "Confirmado pelo administrador em 31/12/2026",
       "name": "Avenger"
+    },
+    {
+      "personId": "ninja",
+      "edition": "FFWS BR 2026 S2",
+      "team": "LOOPS",
+      "role": "head_coach",
+      "source": "Confirmado pelo administrador em 02/01/2027",
+      "name": "Ninja"
+    },
+    {
+      "personId": "ninja",
+      "edition": "LAFF 2026 S2",
+      "team": "LOOPS",
+      "role": "head_coach",
+      "source": "Confirmado pelo administrador em 02/01/2027",
+      "name": "Ninja"
     }
   ]
 }

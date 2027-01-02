@@ -25,7 +25,7 @@ identities={
  'avenger':{'id':'avenger','evidence':'https://liquipedia.net/freefire/Avenger'},
  'vazily':{'id':'vazily','evidence':'https://liquipedia.net/freefire/INTZ'},
  'luuuking':{'id':'luuuking'},'putsgrilo':{'id':'putsgrilo'},
- 'renan':{'id':'renan-staff'},'pereira':{'id':'pereira'},
+ 'renan':{'id':'renan-staff'},'vt':{'id':'staff-s2-vt'},'pereira':{'id':'pereira'},
  'joker':{'key':'joker-coach','id':'joker-coach','name':'JOKER (coach)','aliases':['JOKER (coach)','JokerCoach'],'excludeIds':['joker']},
  'lipaox':{'key':'lipao','id':'staff-s2-lipao','name':'LIPÃO','aliases':['LIPÃO','LIPÃOx']},
  'kadukot':{'key':'kadukot','name':'Kadu KOT','aliases':['KaduKOT','Kadu KOT']},

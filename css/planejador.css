@@ -115,3 +115,15 @@
  .pe-menu{flex:1 1 calc(50% - 4px);min-width:0;max-width:calc(50% - 4px)}.pe-menu summary{min-width:0}.pe-actions button{padding-inline:11px}.pe-toast{bottom:146px}.pe-menu summary{max-width:none}.pe-menu:nth-of-type(even) .pe-menu-list{left:auto;right:0}.pe-tabs button{padding:0 12px}.pe-head-actions{width:100%}
 }
 @media(prefers-reduced-motion:no-preference){.pe-toast{animation:pe-in .18s ease-out}@keyframes pe-in{from{opacity:0;transform:translate(-50%,8px)}}}
+
+/* menu do botão direito e link */
+.pe-sheet .is-rumor th{color:#ffc08a}
+.pe-body .pe-ctx{position:fixed;z-index:2147483000;width:min(290px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:6px;border:1px solid #2f4064;border-radius:10px;background:#111a2c;box-shadow:0 16px 40px #000c;color:#fff}
+.pe-ctx p{margin:0;padding:7px 10px;color:#8fa6c2;font-size:13px;font-weight:700}
+.pe-ctx button{display:block;width:100%;min-height:38px;padding:7px 10px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.pe-ctx button:is(:hover,:focus-visible){background:#1e2c49;outline:none}.pe-ctx button:focus-visible{box-shadow:inset 0 0 0 2px #00c8ff}.pe-ctx .is-danger{color:#ff9aa3}
+.pe-ctx-status{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:4px 0;padding:4px 0;border-block:1px solid #24324f}
+.pe-ctx-status button{display:flex;align-items:center;gap:8px;font-size:13px}.pe-ctx-status button::before{content:"";flex:none;width:11px;height:11px;border-radius:3px;background:var(--st)}.pe-ctx-status [aria-checked=true]{background:#22314f;font-weight:700}
+.pe-sheet :is(.pe-cell,.pe-add,thead button),.pe-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pe-linkbox{flex:1 1 100%;min-width:0;max-width:100%;padding:12px;border:1px solid #1d5870;border-radius:10px;background:#07202c}.pe-linkbox p{margin:8px 0 0;color:#b9cbe0;font-size:13.5px}
+.pe-linkrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pe-linkrow input{flex:1 1 200px;min-width:0;color:#fff}
