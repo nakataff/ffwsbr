@@ -1,5 +1,5 @@
 // Desenha o planejamento em canvas: planilha, um time ou movimentações.
-import {STATUS,METRICS,CHANCE,outs,layout,part,roleOf,LOOK,gridLook,grid,moves,statRow,format,ink} from './planejador-core.mjs?v=20270102-v11';
+import {STATUS,METRICS,CHANCE,outs,layout,part,roleOf,LOOK,gridLook,grid,moves,statRow,format,ink} from './planejador-core.mjs?v=20270102-v12';
 const FONT='"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif';
 const THEMES={dark:{bg:'#090d17',panel:'#121a2a',cell:'#0f1624',line:'#26324a',text:'#ffffff',muted:'#9fb0c8',gap:'#1a2438',mix:.3},light:{bg:'#eef1f6',panel:'#ffffff',cell:'#ffffff',line:'#cdd5e2',text:'#111827',muted:'#55627a',gap:'#dbe1eb',mix:.3}};
 export const SIZES={auto:{label:'Automático'},feed:{label:'Feed 4:5',w:1080,h:1350},square:{label:'Quadrado',w:1080,h:1080},story:{label:'Story 9:16',w:1080,h:1920},wide:{label:'Paisagem 16:9',w:1920,h:1080}};
@@ -43,13 +43,13 @@ async function drawSheet(o){
  const T=THEMES[o.theme],teams=o.teams,look=o.look||LOOK,face=look.mode!=='name',only=look.mode==='photo',pic=p=>p.photo||o.people.get(p.p)?.p||'';
  const pad=30,LW=116,HH=look.tight?84:104,sep=12,gap=26,top=112,CW={name:[138,112],both:[176,146],photo:[112,88]}[look.mode][+look.tight],size=SIZES[o.size],m=o.data&&METRICS[o.metrics[0]];
  const RH=only?(look.tight?60:74)+(m?18:0):face?(look.tight?46:54):m?(look.tight?42:50):look.tight?30:38;
- const used=new Set(teams.flatMap(t=>t.people.filter(p=>(o.out||p.st!=='saiu')).map(p=>p.st))),blocksOf=c=>Array.from({length:Math.ceil(teams.length/c)},(_,i)=>teams.slice(i*c,i*c+c));
+ const used=new Set(teams.flatMap(t=>t.people.filter(p=>(o.out||p.st!=='saiu')&&(o.rumor||STATUS[p.st].kind!=='maybe')).map(p=>p.st))),blocksOf=c=>Array.from({length:Math.ceil(teams.length/c)},(_,i)=>teams.slice(i*c,i*c+c));
  const shown=p=>o.staff||!roleOf(o.plan,p)?.staff,wanted=face?teams.flatMap(t=>t.people.filter(shown)):[],logos=await Promise.all(teams.map(t=>load(t.logo))),shots=new Map(await Promise.all(wanted.map(async p=>[p,await load(pic(p))])));
  // Quadrado com várias pessoas: quebra em linhas como um texto.
  const ruler=pen(document.createElement('canvas').getContext('2d')),TH=only?38:28;
  const tag=p=>{const im=face&&shots.get(p),name=!only||!im;return {p,im,name,w:Math.min(CW-12,(im?(only?34:26):0)+(name?ruler.wide(p.name,14,700)+(im?6:12):0))};};
  const wrap=list=>{const lines=[];let w=0;for(const p of list){const t=tag(p);if(!lines.length||w+t.w+6>CW-12){lines.push([]);w=0;}lines.at(-1).push(t);w+=t.w+6;}return lines;};
- const shape=c=>{let tall=0,fixed=0;const blocks=blocksOf(c).map(list=>{const rows=grid(o.plan,list,{staff:o.staff,out:o.out,...gridLook(look)});
+ const shape=c=>{let tall=0,fixed=0;const blocks=blocksOf(c).map(list=>{const rows=grid(o.plan,list,{staff:o.staff,out:o.out,rumor:o.rumor,...gridLook(look)});
    for(const r of rows){if(r.many)for(const x of r.cells)x.lines=wrap(x.list);r.h=r.many?Math.max(38,10+TH*Math.max(...r.cells.map(x=>x.lines.length))):RH;tall+=r.h;}
    fixed+=HH+Math.max(0,new Set(rows.map(r=>r.part)).size-1)*sep;return {list,rows};});fixed+=(blocks.length-1)*gap;return {c,blocks,tall,fixed};};
  const legendRows=w=>o.legend?Math.ceil([...used].length*135/(w-pad*2)):0,below=w=>(legendRows(w)?legendRows(w)*26+22:0)+58;
@@ -97,7 +97,7 @@ async function drawSheet(o){
 
 /* ---------- um time ---------- */
 async function drawTeam(o){
- const T=THEMES[o.theme],team=o.teams[0],size=SIZES[o.size],shown=layout(o.plan,team),W=size.w||1200,pad=40,gap=16,HB=150;
+ const T=THEMES[o.theme],team=o.teams[0],size=SIZES[o.size],shown=layout(o.plan,team,o.rumor),W=size.w||1200,pad=40,gap=16,HB=150;
  const line=shown.roles.filter(r=>part(r)==='line').flatMap(r=>Array.from({length:shown.seats[r.id]},(_,i)=>({r,p:shown.lists[r.id][i]})));
  const group=k=>shown.roles.filter(r=>part(r)===k).flatMap(r=>shown.lists[r.id].map(p=>({r,p}))),bench=group('bench'),staff=o.staff?group('staff'):[];
  const rumors=shown.rumors.filter(p=>o.staff||!roleOf(o.plan,p)?.staff),gone=o.out?outs(team):[];

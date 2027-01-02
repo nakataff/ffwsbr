@@ -88,7 +88,8 @@ export const MAIN=4,MAX_ROLES=16;
 export const part=r=>r.staff?'staff':r.id==='RESERVA'||r.bench?'bench':'line';
 const ORDER=['line','bench','staff'];
 const maybe=p=>STATUS[p.st].kind==='maybe';
-export function layout(plan,team){
+// Com `rumor` falso, rumores e negociações somem também das vagas, que ficam abertas.
+export function layout(plan,team,rumor=true){
  const roles=activeRoles(plan).sort((a,b)=>ORDER.indexOf(part(a))-ORDER.indexOf(part(b))),seats={},lists={},over=[],rumors=[];
  const sure=Object.fromEntries(roles.map(r=>[r.id,inRole(team,r.id).filter(p=>!maybe(p))]));
  for(const r of roles)seats[r.id]=Math.max(0,r.n+(team.extra[r.id]||0));
@@ -98,7 +99,7 @@ export function layout(plan,team){
  for(const r of line){lists[r.id]=sure[r.id].slice(0,seats[r.id]);over.push(...sure[r.id].slice(seats[r.id]));}
  if(over.length&&!roles.some(r=>r.id==='RESERVA')){roles.splice(line.length,0,{...(plan.roles.find(r=>r.id==='RESERVA')||{id:'RESERVA',name:'Reserva',staff:false}),n:0});sure.RESERVA=[];seats.RESERVA=0;}
  for(const r of roles)if(part(r)!=='line'){lists[r.id]=r.id==='RESERVA'?[...sure[r.id],...over]:sure[r.id];seats[r.id]=Math.max(seats[r.id],lists[r.id].length);}
- for(const p of team.people){if(!maybe(p)||!lists[p.role])continue;if(!p.side&&!p.rq&&lists[p.role].length<seats[p.role])lists[p.role]=[...lists[p.role],p];else rumors.push(p);}
+ for(const p of team.people){if(!rumor||!maybe(p)||!lists[p.role])continue;if(!p.side&&!p.rq&&lists[p.role].length<seats[p.role])lists[p.role]=[...lists[p.role],p];else rumors.push(p);}
  return {roles,seats,lists,rumors,main:total()};
 }
 // Onde a pessoa aparece: uma função, _RUMOR, _OUT ou nada (função desligada).
@@ -252,14 +253,14 @@ export function applyFixes(plan,fixes,people){
   }}
  return changed;
 }
-/* Pedido da pessoa: deixa o time como está agora no cadastro e no mercado (`fresh` vem de autoTeams), inclusive quem ela tinha tirado.
-   Rumor e contratação que ela colocou, funções e observações continuam. */
+/* Atualizar mantendo o que a pessoa mexeu (`fresh` vem de autoTeams): entra só chegada, saída e rumor novo.
+   Rumor e contratação que ela colocou, quem ela tirou, funções e observações continuam. */
 export function refreshTeam(plan,team,fresh){
  const n={added:0,left:0,talk:0,other:0},old=plan.auto?.[norm(fresh.name)]||{},kind=st=>STATUS[st].kind,stays=['fica','renovou','sai','indef'];
  const leave=(p,to='')=>{p.st='saiu';if(to)p.to=to;else delete p.to;n.left++;};
  for(const f of fresh.people){
   const own=team.people.find(x=>samePerson(x,f)),sure=kind(f.st)==='in'&&f.st!=='sai';
-  if(!own){team.people.push({...f,u:uid()});n[sure?'added':isOut(f)?'left':'talk']++;}
+  if(!own){const o=old[keyOf(f)];if(o&&!(sure&&kind(o[0])!=='in'))continue;team.people.push({...f,u:uid()});n[sure?'added':isOut(f)?'left':'talk']++;}
   else if(isOut(f)){if(stays.includes(own.st)||own.st==='chegou'&&old[keyOf(own)]?.[0]==='chegou')leave(own,f.to);}
   else if(sure&&kind(own.st)!=='in'||kind(f.st)==='maybe'&&isOut(own)){own.st=f.st;delete own.to;delete own.side;if(f.from)own.from=f.from;n[sure?'added':'talk']++;}
   else if(own.st==='fica'&&f.st!=='fica'&&kind(f.st)==='in'){own.st=f.st;for(const k of ['from','to'])if(f[k])own[k]=f[k];n[f.st==='chegou'?'added':'other']++;}
@@ -269,6 +270,15 @@ export function refreshTeam(plan,team,fresh){
  team.people=team.people.filter(p=>{const gone=kind(p.st)!=='in'&&old[keyOf(p)]?.[0]===p.st&&!fresh.people.some(x=>samePerson(x,p))&&!(isOut(p)&&p.p);if(gone)n.other++;return !gone;});
  (plan.auto||={})[norm(fresh.name)]=autoState(fresh);return n;
 }
+/* Atualizar tudo: o time volta a ser o do cadastro e do mercado. De quem continua, ficam função, capitão, observações e foto. */
+export function resetTeam(plan,team,fresh){
+ const state=()=>JSON.stringify(Object.entries(autoState(team)).sort(([a],[b])=>a<b?-1:1)),before=state();
+ team.people=fresh.people.map(f=>{const own=team.people.find(x=>samePerson(x,f)),keep={};if(own)for(const k of ['u','role','rq','cap','note','until','photo'])if(own[k]!==undefined)keep[k]=own[k];
+  const p={...f,u:uid(),...keep};if(own&&!own.rq)delete p.rq;return p;});
+ (plan.auto||={})[norm(fresh.name)]=autoState(fresh);return state()!==before;
+}
+// A pessoa mexeu em alguém deste time desde a última atualização? Saída que o próprio planejador marcou não conta.
+export function editedTeam(plan,team){const old=plan.auto?.[norm(team.name)],now=autoState(team);return !!old&&[...new Set([...Object.keys(old),...Object.keys(now)])].some(k=>old[k]?.join('|')!==now[k]?.join('|')&&(old[k]||now[k][0]!=='saiu'));}
 /* Mesma situação para todos que estão no time. Rumores e quem já saiu não mudam. */
 export function statusAll(plan,team,st,staff=false){
  const list=team.people.filter(p=>STATUS[p.st].kind==='in'&&(staff||!roleOf(plan,p)?.staff)&&p.st!==st);
@@ -311,11 +321,11 @@ export async function unpackShare(payload){
 /* ---------- texto e planilhas ---------- */
 export const roleOf=(plan,p)=>plan.roles.find(r=>r.id===p.role);
 const mark=p=>p.name+(p.cap?' (C)':'');
-export function asText(plan,teams,{staff=true,out=true}={}){
+export function asText(plan,teams,{staff=true,out=true,rumor=true}={}){
  const icon={in:'🟢',maybe:'🟡',out:'🔴'};
  return ['*'+plan.name.toUpperCase()+'*',...teams.map(t=>{
   const lines=['','*'+t.name+'*'];
-  const shown=layout(plan,t),rumors=shown.rumors.filter(p=>staff||!roleOf(plan,p)?.staff);
+  const shown=layout(plan,t,rumor),rumors=shown.rumors.filter(p=>staff||!roleOf(plan,p)?.staff);
   for(const r of shown.roles){const l=shown.lists[r.id];if(r.staff&&!staff||!l.length&&part(r)!=='line')continue;lines.push(r.name+': '+(l.map(p=>mark(p)+(p.st==='fica'?'':' ('+STATUS[p.st].label.toLowerCase()+(p.from&&STATUS[p.st].kind!=='out'&&STATUS[p.st].move!=='out'&&p.st!=='sai'?', ex-'+p.from:'')+')')).join(', ')||'?'));}
   if(rumors.length)lines.push(icon.maybe+' Rumores: '+rumors.map(p=>p.name+' ('+[p.rq?'':roleOf(plan,p)?.name.toLowerCase(),p.st==='rumor'?'':STATUS[p.st].label.toLowerCase(),p.from?'ex-'+p.from:''].filter(Boolean).join(', ')+')').join(', ').replace(/ \(\)/g,''));
   if(out&&outs(t).length)lines.push(icon.out+' Saídas: '+outs(t).map(p=>p.name+(p.to?' → '+p.to:'')).join(', '));
@@ -328,14 +338,14 @@ export const COMPACT={mode:'both',oneBench:true,oneRumor:true,oneOut:true,hide:t
 export const cleanLook=v=>Object.fromEntries(Object.entries(LOOK).map(([k,d])=>[k,k==='mode'?(Object.hasOwn(MODES,v?.mode)?v.mode:d):!!v?.[k]]));
 export const gridLook=l=>({hide:l.hide,merge:[l.oneBench&&'bench',l.oneRumor&&'rumor',l.oneOut&&'out'].filter(Boolean)});
 // Grade da planilha: uma linha por vaga, uma coluna por time. `part` separa principal, reserva, comissão, rumores e saídas.
-export function grid(plan,teams,{staff=true,out=false,blank=0,merge=[],hide=false}={}){
- const rows=[],all=teams.map(t=>layout(plan,t)),seen=new Map;
+export function grid(plan,teams,{staff=true,out=false,rumor=true,blank=0,merge=[],hide=false}={}){
+ const rows=[],all=teams.map(t=>layout(plan,t,rumor)),seen=new Map;
  for(const r of [...all].sort((a,b)=>b.roles.length-a.roles.length)[0]?.roles||[])seen.set(r.id,r);
  for(const r of seen.values()){if(!staff&&r.staff)continue;const n=Math.max(0,...all.map(l=>l.seats[r.id]||0));
   if(merge.includes(part(r))&&n){rows.push({role:r,part:part(r),i:0,first:true,many:true,cells:all.map(l=>({list:l.lists[r.id]||[],empty:(l.lists[r.id]||[]).length<(l.seats[r.id]||0)}))});continue;}
   for(let i=0;i<n;i++)rows.push({role:r,part:part(r),i,first:i===0,cells:all.map(l=>l.lists[r.id]?.[i]?{p:l.lists[r.id][i]}:{empty:i<(l.seats[r.id]||0)})});}
  const extra=(id,name,key,lists,min)=>{const n=Math.max(min,...lists.map(l=>l.length));if(merge.includes(key)&&n){rows.push({role:{id,name,staff:false},part:key,i:0,first:true,many:true,cells:lists.map(list=>({list,empty:false}))});return;}for(let i=0;i<n;i++)rows.push({role:{id,name,staff:false},part:key,i,first:i===0,cells:lists.map(l=>({p:l[i],empty:false,next:i===l.length}))});};
- extra('_RUMOR','Rumores','rumor',all.map(l=>l.rumors.filter(p=>staff||!roleOf(plan,p)?.staff)),blank);
+ if(rumor)extra('_RUMOR','Rumores','rumor',all.map(l=>l.rumors.filter(p=>staff||!roleOf(plan,p)?.staff)),blank);
  if(out)extra('_OUT','Saiu','out',teams.map(outs),0);
  return hide?rows.filter(r=>r.cells.some(c=>c.p||c.list?.length)):rows;
 }
