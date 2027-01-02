@@ -3,6 +3,20 @@
   "updatedAt": "2027-01-02",
   "entries": [
     {
+      "id": "2027-01-02-mercado-duas-funcoes",
+      "date": "2027-01-02",
+      "category": "Mercado da Bala",
+      "kind": "fix",
+      "title": "Saída de quem tem duas funções na equipe",
+      "summary": "Quem sai de uma equipe onde tinha duas funções aparece uma vez só no Mercado, com o destino certo.",
+      "items": [
+        "Não aparece mais movimentação com a mesma equipe na origem e no destino por esse motivo.",
+        "PEREIRA deixa de constar como jogador da INTZ e fica com o histórico de comissão técnica."
+      ],
+      "url": "/mercado.html",
+      "linkLabel": "Abrir o Mercado da Bala"
+    },
+    {
       "id": "2027-01-02-planejador-link-rumores",
       "date": "2027-01-02",
       "category": "Ferramentas",
