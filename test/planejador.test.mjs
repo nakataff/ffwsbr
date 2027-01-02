@@ -114,3 +114,14 @@ test('plano com a lista inicial antiga troca de times uma vez, sem tirar time ed
  p=old();C.moveStart(p,data,t=>t.name!=='CIVIS',make);assert.ok(team(p,'CIVIS')&&!team(p,'VASCO ESPORTS'));
  p=old();p.teams.pop();C.moveStart(p,data,()=>true,make);assert.equal(p.teams.length,13);
 });
+test('funções: criar, mover, mudar vagas e remover',async()=>{
+ const p=plan(),ids=()=>C.activeRoles(p).map(r=>r.id),rows=()=>C.grid(p,p.teams).map(r=>r.role.id),n=p.teams.reduce((s,t)=>s+t.people.length,0);
+ const six=C.addRole(p,{name:'Sexto',group:'bench',near:'RESERVA'});assert.equal(ids()[ids().indexOf('RESERVA')+1],six.id);assert.ok(rows().includes(six.id));assert.equal(C.part(six),'bench');
+ // Parte principal cheia: só entra tirando a vaga de outra função, e continua em 4.
+ assert.equal(C.addRole(p,{name:'Flex'}),null);const flex=C.addRole(p,{name:'Flex',near:'RUSH',after:false,from:'RUSH'});assert.equal(ids()[0],flex.id);assert.equal(C.lineFree(p),0);assert.ok(p.teams.every(t=>C.layout(p,t).main===4));
+ assert.equal(C.roleSeats(p,'SUP',1),false);const before=rows().filter(x=>x==='RESERVA').length;assert.ok(C.roleSeats(p,'RESERVA',1));assert.equal(rows().filter(x=>x==='RESERVA').length,before+1);
+ C.moveRole(p,six.id,-1);assert.ok(ids().indexOf(six.id)<ids().indexOf('RESERVA'));assert.equal(C.canMoveRole(p,six.id,-1),false);
+ const back=await C.decodePlan(await C.encodePlan(p));assert.equal(C.part(back.roles.find(r=>r.id===six.id)),'bench');
+ p.teams[0].people.push(C.newPerson('Novo',six.id));C.removeRole(p,six.id,'RESERVA');assert.ok(!p.roles.some(r=>r.id===six.id));assert.equal(p.teams[0].people.at(-1).role,'RESERVA');
+ C.removeRole(p,'COACH');assert.ok(!rows().includes('COACH'));assert.equal(p.teams.reduce((s,t)=>s+t.people.length,0),n+1);assert.ok(C.showRole(p,'COACH'));assert.ok(rows().includes('COACH'));
+});

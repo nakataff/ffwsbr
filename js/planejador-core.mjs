@@ -61,7 +61,7 @@ export const newPerson=(name,role,st='fica',more={})=>({u:uid(),name,role,st,...
 export function normalize(raw){
  if(!raw||typeof raw!=='object'||!Array.isArray(raw.teams))throw Error('Este arquivo não é um planejamento.');
  const plan=newPlan(clip(raw.name,60)||'Planejamento');plan.id=/^[a-z0-9]{1,20}$/.test(raw.id)?raw.id:uid();plan.by=clip(raw.by,40);plan.fx=(Array.isArray(raw.fx)?raw.fx:[]).filter(x=>/^[\w-]{1,40}$/.test(x)).slice(0,50);plan.at=Number(raw.at)||Date.now();plan.auto=cleanAuto(raw.auto);
- const roles=(Array.isArray(raw.roles)?raw.roles:[]).slice(0,16).filter(r=>r&&/^[A-Z0-9_]{1,20}$/.test(r.id)).map(r=>({id:r.id,name:clip(r.name,18)||r.id,n:Math.max(0,Math.min(8,Number(r.n)||0)),staff:!!r.staff,on:r.on!==false}));
+ const roles=(Array.isArray(raw.roles)?raw.roles:[]).slice(0,MAX_ROLES).filter(r=>r&&/^[A-Z0-9_]{1,20}$/.test(r.id)).map(r=>({id:r.id,name:clip(r.name,18)||r.id,n:Math.max(0,Math.min(8,Number(r.n)||0)),staff:!!r.staff,...(r.bench&&!r.staff?{bench:true}:{}),on:r.on!==false}));
  if(roles.length)plan.roles=roles.filter((r,i)=>roles.findIndex(x=>x.id===r.id)===i);
  const known=new Set(plan.roles.map(r=>r.id)),seen=new Set;
  const id=v=>{let k=/^[a-z0-9]{1,20}$/.test(v)?v:uid();while(seen.has(k))k=uid();seen.add(k);return k;};
@@ -84,8 +84,8 @@ export const outs=team=>team.people.filter(isOut);
 export const activeRoles=plan=>plan.roles.filter(r=>r.on);
 /* Como um time aparece. A parte principal nunca passa de 4 jogadores: quem está certo e não coube
    vai para a Reserva; rumor e negociação só ocupam vaga aberta, o resto fica na parte de rumores. */
-export const MAIN=4;
-export const part=r=>r.staff?'staff':r.id==='RESERVA'?'bench':'line';
+export const MAIN=4,MAX_ROLES=16;
+export const part=r=>r.staff?'staff':r.id==='RESERVA'||r.bench?'bench':'line';
 const ORDER=['line','bench','staff'];
 const maybe=p=>STATUS[p.st].kind==='maybe';
 export function layout(plan,team){
@@ -97,19 +97,47 @@ export function layout(plan,team){
  while(total()>MAIN){const free=r=>seats[r.id]?seats[r.id]-sure[r.id].length:-99;seats[line.reduce((a,b)=>free(b)>=free(a)?b:a).id]--;}
  for(const r of line){lists[r.id]=sure[r.id].slice(0,seats[r.id]);over.push(...sure[r.id].slice(seats[r.id]));}
  if(over.length&&!roles.some(r=>r.id==='RESERVA')){roles.splice(line.length,0,{...(plan.roles.find(r=>r.id==='RESERVA')||{id:'RESERVA',name:'Reserva',staff:false}),n:0});sure.RESERVA=[];seats.RESERVA=0;}
- for(const r of roles)if(part(r)!=='line'){lists[r.id]=part(r)==='bench'?[...sure[r.id],...over]:sure[r.id];seats[r.id]=Math.max(seats[r.id],lists[r.id].length);}
+ for(const r of roles)if(part(r)!=='line'){lists[r.id]=r.id==='RESERVA'?[...sure[r.id],...over]:sure[r.id];seats[r.id]=Math.max(seats[r.id],lists[r.id].length);}
  for(const p of team.people){if(!maybe(p)||!lists[p.role])continue;if(!p.side&&!p.rq&&lists[p.role].length<seats[p.role])lists[p.role]=[...lists[p.role],p];else rumors.push(p);}
  return {roles,seats,lists,rumors,main:total()};
 }
 // Onde a pessoa aparece: uma função, _RUMOR, _OUT ou nada (função desligada).
 export function place(plan,team,p){if(isOut(p))return '_OUT';const l=layout(plan,team);return l.rumors.includes(p)?'_RUMOR':l.roles.find(r=>l.lists[r.id].includes(p))?.id||'';}
 export const lineFree=plan=>MAIN-activeRoles(plan).filter(r=>part(r)==='line').reduce((n,r)=>n+r.n,0);
+/* ---------- funções (linhas da planilha), valem para todos os times ---------- */
+export const ownRoleId=id=>!ROLES.some(r=>r.id===id);
+const seatsIn=(plan,id)=>Math.max(0,...plan.teams.map(t=>layout(plan,t).lists[id]?.length||0));
+// Cria ao lado de `near`. Na parte principal cheia, a vaga sai da função `from`. Devolve a função ou null se não couber.
+export function addRole(plan,{name,group='line',near='',after=true,from=''}){
+ name=clip(name,18).trim();if(!name||plan.roles.length>=MAX_ROLES)return null;
+ if(group==='line'&&lineFree(plan)<1){const r=activeRoles(plan).find(r=>r.id===from&&part(r)==='line'&&r.n>0);if(!r)return null;r.n--;}
+ const role={id:'F'+uid().toUpperCase(),name,n:1,staff:group==='staff',...(group==='bench'?{bench:true}:{}),on:true},i=plan.roles.findIndex(r=>r.id===near&&part(r)===group);
+ plan.roles.splice(i<0?plan.roles.length:i+(after?1:0),0,role);return role;
+}
+/* Tira a função da planilha. Com `to`, as pessoas mudam de função; sem `to`, somem junto. As funções do site só
+   ficam escondidas, para o cadastro continuar encaixando as pessoas nelas quando voltarem. */
+export function removeRole(plan,id,to=''){
+ const role=plan.roles.find(r=>r.id===id);if(!role)return;
+ const people=plan.teams.flatMap(t=>t.people.filter(p=>p.role===id));if(to)for(const p of people)p.role=to;
+ if(ownRoleId(id)&&(to||!people.length)){plan.roles=plan.roles.filter(r=>r!==role);for(const t of plan.teams)delete t.extra[id];}else role.on=false;
+}
+// Volta a mostrar; se a parte principal encheu nesse meio tempo, entra só com as vagas que cabem.
+export function showRole(plan,id){const r=plan.roles.find(r=>r.id===id),free=lineFree(plan);if(part(r)==='line'){if(free<1)return false;r.n=Math.min(Math.max(1,r.n),free);}r.on=true;return true;}
+const peer=(plan,id,d)=>{const r=plan.roles.find(r=>r.id===id),l=activeRoles(plan).filter(x=>part(x)===part(r));return l[l.indexOf(r)+d];};
+export const canMoveRole=(plan,id,d)=>!!peer(plan,id,d);
+export function moveRole(plan,id,d){const other=peer(plan,id,d);if(!other)return;const a=plan.roles.findIndex(r=>r.id===id),b=plan.roles.indexOf(other);[plan.roles[a],plan.roles[b]]=[plan.roles[b],plan.roles[a]];}
+// Uma linha a mais ou a menos. Reserva e comissão já crescem com quem está nelas: a linha nova vem depois dessas.
+export function roleSeats(plan,id,d){
+ const r=plan.roles.find(r=>r.id===id);if(d<0){if(r.n<2)return false;r.n--;return true;}
+ if(part(r)==='line'?lineFree(plan)<1:r.n>=8)return false;
+ r.n=part(r)==='line'?r.n+1:Math.min(8,Math.max(r.n,seatsIn(plan,id))+1);return true;
+}
 export const sameTeam=(a,b)=>!!norm(a)&&norm(a)===norm(b);
 
 /* Elenco do cadastro -> pessoas do time, já distribuídas por função. */
 const STAFF={head_coach:'COACH',coach:'COACH',assistant_coach:'COACH',analyst:'ANALISTA',manager:'MANAGER'};
 export function fromRoster(plan,roster,people){
- const has=id=>plan.roles.some(r=>r.id===id),out=[],line=plan.roles.filter(r=>!r.staff&&r.id!=='RESERVA'),count=id=>out.filter(p=>p.role===id).length;
+ const has=id=>plan.roles.some(r=>r.id===id),out=[],line=plan.roles.filter(r=>part(r)==='line'),count=id=>out.filter(p=>p.role===id).length;
  const fallback=has('RESERVA')?'RESERVA':line[0]?.id||plan.roles[0].id,weight=id=>{const s=people.get(id)?.s||{};return Object.entries(s).reduce((n,[k,r])=>n+(/2026/.test(k)?r[0][1]:0),0);};
  const players=roster.filter(e=>e[2]==='player'&&e[3]!=='left').sort((a,b)=>(a[3]==='substitute')-(b[3]==='substitute')||weight(b[0])-weight(a[0])),unknown=[];
  for(const [id,name,,state] of players){
