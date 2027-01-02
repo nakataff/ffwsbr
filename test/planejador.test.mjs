@@ -132,7 +132,7 @@ test('Atualizar elencos traz as mudanças de todos os times sem apagar rumor, fu
  intz.people=['GUS','honeyzL'].map(n=>C.newPerson(n,'RUSH','sai',{p:n==='GUS'?'guszx':'honeyzl'}));
  const market=[{jogador:'NICKZ',personId:'nickz',status:'rumor',timeDestino:'LOS',atualizacao:'29/12/2026'},{jogador:'GUS',personId:'guszx',status:'fechado',timeOrigem:'INTZ',timeDestino:'LOS',atualizacao:'02/01/2027'}];
  const go=()=>C.autoTeams(p,['LOS','INTZ'],n=>roster[n],market,people,'2026-10-12').map((f,i)=>C.refreshTeam(p,p.teams[i],f));
- const [a,b]=go(),st=t=>Object.fromEntries(t.people.map(x=>[x.name,x.st]));assert.deepEqual([a.added,a.talk,b.left],[2,1,2]);
+ const [a,b]=go(),st=t=>Object.fromEntries(t.people.map(x=>[x.name,x.st]));assert.deepEqual([a.added,a.talk,b.left],[2,1,2]);/* Raone7 entra porque ainda não havia registro do time. */
  assert.deepEqual(st(los),{Yago:'fica','General!':'fica','Rumor meu':'rumor','Reforço meu':'chegou',Raone7:'fica',NICKZ:'rumor',GUS:'chegou'});assert.equal(los.people.find(x=>x.p==='yago').role,'RESERVA');
  assert.deepEqual(st(intz),{GUS:'saiu',honeyzL:'saiu'});assert.equal(intz.people[0].to,'LOS');
  const before=JSON.stringify(p);assert.ok(go().every(r=>!Object.values(r).some(Boolean)));assert.equal(JSON.stringify(p),before);
@@ -144,4 +144,18 @@ test('situação de todos muda só quem está no time; comissão é opcional',()
 test('quem estava como "pode sair" vira saída quando ela se confirma',()=>{
  const roster={LOS:[['yago','Yago','player','']]},auto=p=>C.autoTeams(p,['LOS'],n=>roster[n],[],people,'2026-10-12'),p=C.newPlan(),t=C.newTeam('LOS');p.teams.push(t);t.people=C.fromRoster(p,roster.LOS,people);
  C.mergeAuto(p,auto(p),auto(p));t.people[0].st='sai';t.people[0].to='LOUD';C.mergeAuto(p,auto(p),auto(p));assert.equal(t.people[0].st,'sai');roster.LOS=[];C.mergeAuto(p,auto(p),auto(p));assert.equal(t.people[0].st,'saiu');assert.equal(t.people[0].to,undefined);
+});
+
+test('atualizar mantendo respeita quem a pessoa tirou; atualizar tudo volta ao cadastro',()=>{
+ const roster=[['yago','Yago','player',''],['general','General!','player',''],['raone7','Raone7','player','']],p=C.newPlan(),t=C.newTeam('LOS');p.teams.push(t);t.people=C.fromRoster(p,roster,people);p.auto={los:C.autoState(t)};assert.equal(C.editedTeam(p,t),false);
+ const fresh=()=>C.autoTeams(p,['LOS'],()=>roster,[],people,'2026-10-12')[0],st=()=>t.people.map(x=>x.name+':'+x.st).sort();
+ t.people=t.people.filter(x=>x.p!=='raone7');const y=t.people.find(x=>x.p==='yago');y.st='sai';y.role='RESERVA';y.note='obs';t.people.push(C.newPerson('Meu','RUSH','rumor'));assert.ok(C.editedTeam(p,t));
+ const kept=st();assert.ok(!Object.values(C.refreshTeam(p,t,fresh())).some(Boolean));assert.deepEqual(st(),kept);
+ assert.equal(C.resetTeam(p,t,fresh()),true);assert.deepEqual(st(),['General!:fica','Raone7:fica','Yago:fica']);const z=t.people.find(x=>x.p==='yago');assert.deepEqual([z.role,z.note,z.u],['RESERVA','obs',y.u]);assert.equal(C.resetTeam(p,t,fresh()),false);assert.equal(C.editedTeam(p,t),false);
+});
+
+test('esconder rumores tira a parte de rumores e libera a vaga, sem apagar ninguém',()=>{
+ const p=C.newPlan(),t=C.newTeam('T');p.teams.push(t);t.people=[C.newPerson('A','RUSH'),C.newPerson('B','RUSH','rumor'),C.newPerson('D','RUSH','negociando')];
+ const names=o=>C.grid(p,[t],o).flatMap(r=>r.cells.map(c=>c.p?.name)).filter(Boolean);assert.deepEqual(names({}),['A','B','D']);assert.deepEqual(names({rumor:false}),['A']);
+ assert.ok(!C.grid(p,[t],{rumor:false,blank:1}).some(r=>r.part==='rumor'));assert.ok(!/B|Rumores/.test(C.asText(p,[t],{rumor:false}).replace(/Bomba/,'')));assert.equal(t.people.length,3);
 });
