@@ -1,6 +1,6 @@
 // Planejador de elencos. Tudo fica salvo neste aparelho (o link compartilhado guarda uma cópia); números e elencos vêm de data/planejador-elencos.json.
-import * as C from './planejador-core.mjs?v=20270102-v12';
-const DATA='/data/planejador-elencos.json?v=20270102-v12',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
+import * as C from './planejador-core.mjs?v=20270102-v13';
+const DATA='/data/planejador-elencos.json?v=20270102-v13',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
 const {STATUS,METRICS,CHANCE,norm}=C,$=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const view=$('pe-view'),dialog=$('pe-dialog');
@@ -85,7 +85,7 @@ function draw(){
  [...view.querySelectorAll('.pe-sheet')].forEach((x,i)=>{x.scrollLeft=scrolls[i]||0;});view.scrollTop=top;
 }
 const warn=()=>{const d=C.duplicates(plan);return d.length?`<p class="pe-warn">${d.slice(0,4).map(x=>`<b>${esc(x.name)}</b> está em dois times: ${esc(x.teams.join(' e '))}`).join('. ')}.</p>`:'';};
-const used=()=>new Set(plan.teams.flatMap(t=>t.people.map(p=>p.st)));
+const used=()=>C.shownStatus(plan,plan.teams,ui);
 function sheetView(){
  const col={name:[116,92],both:[146,122],photo:[100,72]}[ui.mode][+ui.tight],width=view.clientWidth||innerWidth,narrow=width<700,per=narrow?plan.teams.length:Math.max(3,Math.floor((width-92)/col)),parts=Math.ceil(plan.teams.length/per),each=narrow?per:Math.ceil(plan.teams.length/parts),metric=ui.stats&&filter.metrics[0];
  const blocks=[];for(let i=0;i<plan.teams.length;i+=each)blocks.push(plan.teams.slice(i,i+each));
@@ -98,7 +98,7 @@ function sheetView(){
   if(!c.p)return r.part==='out'?'<td></td>':`<td${c.empty||c.next?'':' class="is-blank"'} data-drop="${t.id}|${r.role.id}">${r.part==='line'&&!c.empty?'':`<button type="button" class="pe-add" data-act="pick" data-team="${t.id}" data-role="${esc(r.role.id)}" aria-label="Adicionar ${esc(r.role.name)} em ${esc(t.name)}">${c.empty?'?':'+'}</button>`}</td>`;
   const p=c.p,num=numOf(p),sub=r.part==='out'?(p.to?'→ '+p.to:''):ui.mode==='photo'?[r.part==='staff'?'':ownRole(p,r.role.id),num].filter(Boolean).join(' · '):[r.part==='staff'?'':ownRole(p,r.role.id),p.st==='fica'||r.part==='rumor'&&p.st==='rumor'?'':STATUS[p.st].label,num].filter(Boolean).join(' · ');
   return `<td data-drop="${t.id}|${esc(r.role.id)}"><button type="button" class="pe-cell" draggable="true" data-act="edit" data-u="${p.u}" style="--st:${STATUS[p.st].color}" title="${about(p)}"${ui.mode==='photo'?` aria-label="${about(p)}"`:''}>${ui.mode==='name'?'':mug(p)}<span>${ui.mode==='photo'?'':`<b>${esc(p.name)}${p.cap?' <i>(C)</i>':''}</b>`}${sub?`<small>${esc(sub)}</small>`:''}</span></button></td>`;};
- const legend=Object.entries(STATUS).filter(([k])=>used().has(k)&&(ui.rumor||STATUS[k].kind!=='maybe')&&(ui.out||k!=='saiu')).map(([,s])=>`<span class="pe-pill" style="--st:${s.color}">${esc(s.label)}</span>`).join('');
+ const legend=Object.entries(STATUS).filter(([k])=>used().has(k)).map(([,s])=>`<span class="pe-pill" style="--st:${s.color}">${esc(s.label)}</span>`).join('');
  return warn()+blocks.map(list=>{let last='';return `<div class="pe-sheet is-${ui.mode}${ui.tight?' is-tight':''}" style="--col:${col}px" tabindex="0" role="region" aria-label="Planilha de times"><table><colgroup><col class="pe-col-role">${list.map(()=>'<col>').join('')}</colgroup><thead><tr><th scope="col"><span class="pe-sr">Função</span><img src="/central free fire.webp" alt="" width="56" height="56"></th>${list.map(t=>`<th scope="col" style="background:${t.color};color:${C.ink(t.color)}"><button type="button" data-act="open-team" data-team="${t.id}" title="${esc(t.name)}" aria-label="Abrir ${esc(t.name)}">${logo(t)}</button></th>`).join('')}</tr></thead><tbody>${C.grid(plan,list,{out:ui.out,rumor:ui.rumor,blank:1,...C.gridLook(ui)}).map(r=>{const kind=r.part,sep=last&&last!==kind;last=kind;return `<tr class="is-${kind}${sep?' is-sep':''}"><th scope="row" data-role-menu="${esc(r.role.id)}"><button type="button" class="pe-rowname" data-act="role-menu" data-role="${esc(r.role.id)}" aria-haspopup="menu" title="Opções da função">${esc(r.role.name)}</button></th>${r.cells.map((c,i)=>cell(r,c,list[i])).join('')}</tr>`;}).join('')}</tbody></table></div>`;}).join('')
   +`<div class="pe-legend">${legend}</div><p class="pe-hint">Toque em um nome para mudar a situação. Botão direito (ou segurar o dedo) em um nome, escudo ou função abre mais opções. No computador, arraste para trocar de função ou de time. Os elencos seguem o cadastro e o Mercado da Bala sozinhos, sem mudar o que você editou. O botão Atualizar elencos confere todos os times na hora.</p>`;
 }
@@ -353,7 +353,7 @@ const shareTeams=()=>share.scope==='team'?[teamOf(share.team)]:plan.teams.filter
 async function preview(){
  const mine=++drawing,box=$('pe-preview');if(!box)return null;if(!shareTeams().length){box.innerHTML='<p class="pe-hint">Escolha pelo menos um time.</p>';return null;}
  if(!box.firstElementChild)box.innerHTML='<p class="pe-hint">Montando a imagem…</p>';
- try{render||=await import('./planejador-imagem.mjs?v=20270102-v12');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
+ try{render||=await import('./planejador-imagem.mjs?v=20270102-v13');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
  catch(err){console.error(err);if(mine===drawing&&$('pe-preview'))$('pe-preview').innerHTML='<p class="pe-hint">Não consegui montar a imagem. Troque o formato ou tente de novo.</p>';return null;}
 }
 const pickOptions=()=>({scope:share.scope,size:share.size,theme:share.theme,title:share.title.trim()||plan.name,by:plan.by,data:share.data&&!!filter.metrics.length,staff:share.staff,out:share.out,rumor:share.rumor,legend:share.legend,look:C.cleanLook(ui)});
@@ -457,7 +457,7 @@ const actions={
  'role-show'(b){let ok;change(()=>{ok=C.showRole(plan,b.dataset.role);});toast(ok?roleName(b.dataset.role)+' voltou para a planilha.':'A parte principal já tem 4 vagas. Tire uma vaga de outra função antes.',ok);},
  'role-move'(b){change(()=>C.moveRole(plan,b.dataset.role,Number(b.dataset.n)));},
  'role-seats'(b){const r=roleBy(b.dataset.role),d=Number(b.dataset.n);let ok;change(()=>{ok=C.roleSeats(plan,r.id,d);});toast(ok?(d>0?'Mais uma vaga em ':'Uma vaga a menos em ')+r.name+'.':C.part(r)==='line'?'A parte principal tem no máximo 4 jogadores. Tire uma vaga de outra função antes.':'O limite é de 8 vagas por função.',ok);},
- 'role-rumors'(){ui.rumor=false;storeUI();draw();toast('Rumores escondidos. Para voltar, marque Rumores nos filtros.');},
+ 'role-rumors'(){ui.rumor=false;storeUI();draw();toast('Linha de rumores escondida. Para voltar, marque Rumores nos filtros.');},
  'role-outs'(){ui.out=false;storeUI();draw();toast('Saídas escondidas. Para voltar, marque Saídas nos filtros.');},
  'plan-open'(b){use(plans[b.dataset.id]);close();},'plan-new'(){use(fresh('Planejamento '+(Object.keys(plans).length+1)));close();},
  'plan-blank'(){use(C.newPlan('Planejamento '+(Object.keys(plans).length+1)));teamsDialog();},
