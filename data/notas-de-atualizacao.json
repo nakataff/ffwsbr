@@ -3,6 +3,21 @@
   "updatedAt": "2027-01-02",
   "entries": [
     {
+      "id": "2027-01-02-planejador-de-elencos",
+      "date": "2027-01-02",
+      "category": "Ferramentas",
+      "kind": "new",
+      "title": "Planejador de elencos",
+      "summary": "Monte a planilha dos times com chegadas, saídas, rumores e a situação de cada jogador, já começando pelos elencos do site.",
+      "items": [
+        "Veja todos os times juntos ou um time por vez, com vagas para cada função, coach, analista e manager.",
+        "Filtre os números dos jogadores por ano, competição e fase, e escolha quais dados aparecem.",
+        "Compartilhe todos os times, um só ou as movimentações em imagem, PDF, Excel, texto ou link."
+      ],
+      "url": "/planejador-de-elencos.html",
+      "linkLabel": "Abrir o planejador"
+    },
+    {
       "id": "2027-01-02-card-celular",
       "date": "2027-01-02",
       "category": "Gerador de card",
