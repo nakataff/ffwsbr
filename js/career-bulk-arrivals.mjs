@@ -7,7 +7,7 @@ export function mountCareerBulkArrivals({call,valid,canOpen,onApplied=()=>{},onR
  '<nav class="career-detail-tabs career-rumor-tabs" aria-label="Tipo de rumor" data-arrival-tabs hidden><button type="button" aria-pressed="true">Possível chegada</button><button type="button" data-rumor-departure aria-pressed="false">Possível saída</button></nav>'+
  '<form id="career-arrivals-form"><div data-arrival-edit>'+
  '<div class="career-form-grid"><label>Equipe de destino<input name="team" required maxlength="100" autocomplete="off" list="career-arrival-teams" placeholder="Ex.: LOUD"><datalist id="career-arrival-teams"></datalist><small data-arrival-team-note>Use uma equipe já cadastrada.</small></label><label data-arrival-confirmed>Data da chegada<input type="date" name="date" required></label><label data-arrival-rumor>Situação do rumor<select name="rumorStatus"><option value="rumor">Rumor</option><option value="negociando">Negociando</option><option value="falta-anunciar">Falta anunciar</option></select></label><label data-arrival-rumor>Mostrar no Mercado<select name="publication"><option value="published">Publicar agora</option><option value="draft">Guardar como rascunho</option></select></label></div>'+
- '<label>Buscar jogadores ou comissão<input name="query" type="search" autocomplete="off" placeholder="Digite o nick ou nome para adicionar"><small>Pesquise e adicione os nomes. Até 30 pessoas por operação.</small></label>'+
+ '<label>Buscar jogadores ou comissão<input name="query" type="search" autocomplete="off" placeholder="Digite o nick ou nome para adicionar"><small>Pesquise e adicione os nomes. Se a pessoa não tiver cadastro, crie na hora. Até 30 por operação.</small></label>'+
  '<div class="career-arrival-results" data-arrival-results></div>'+
  '<div class="career-arrival-picked"><div class="career-arrival-picked-title"><strong data-arrival-count>0 selecionados</strong><button type="button" class="admin-btn admin-btn-ghost" data-arrival-clear>Limpar</button></div><div data-arrival-picked></div></div>'+
  '<div class="career-form-grid"><label>Fonte (opcional)<input name="source" maxlength="250" placeholder="Anúncio oficial da equipe"></label><label>Link da fonte (opcional)<input name="sourceUrl" type="url" maxlength="1500" placeholder="https://..."></label></div>'+
@@ -18,9 +18,10 @@ export function mountCareerBulkArrivals({call,valid,canOpen,onApplied=()=>{},onR
  '<p role="status" class="career-arrival-feedback" data-arrival-message></p><div class="career-dialog-actions"><button type="button" class="admin-btn admin-btn-ghost" data-arrival-back hidden>Voltar</button><button type="button" class="admin-btn admin-btn-ghost" data-arrival-cancel>Cancelar</button><button type="button" class="admin-btn admin-btn-primary" data-arrival-next>Revisar chegadas</button><button type="submit" class="admin-btn admin-btn-primary" data-arrival-submit hidden>Confirmar e registrar</button></div></form>';
  document.body.append(dialog);
  const $=s=>dialog.querySelector(s),form=$('#career-arrivals-form'),chosen=new Map();
- let team=null,matches=[],nonce='',busy=false,reviewing=false,rumor=false,searchSeq=0,teamSeq=0,searchTimer,teamTimer;
+ let team=null,matches=[],similar=[],searched='',nonce='',busy=false,reviewing=false,rumor=false,searchSeq=0,teamSeq=0,searchTimer,teamTimer;
  const message=(text,error=false)=>{const el=$('[data-arrival-message]');el.textContent=text;el.classList.toggle('is-error',error);};
- const current=p=>(p.current||[]).length===1?p.current[0].name:(p.current||[]).length>1?'Vínculos múltiplos':'Sem equipe / F/A';
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const current=p=>p.isNew?'Cadastro novo':(p.current||[]).length===1?p.current[0].name:(p.current||[]).length>1?'Vínculos múltiplos':'Sem equipe / F/A';
  const reason=p=>!rumor&&(p.current||[]).length>1?'Tem mais de um vínculo aberto. Corrija antes no cadastro.':team&&(p.current||[]).some(t=>t.id===team.id)?'Já é integrante desta equipe.':'';
  function syncMode(){
   $('[data-arrival-tabs]').hidden=!rumor;
@@ -53,8 +54,9 @@ export function mountCareerBulkArrivals({call,valid,canOpen,onApplied=()=>{},onR
  }
  function renderResults(){
   const host=$('[data-arrival-results]');host.replaceChildren();
-  if(!matches.length){host.textContent='Nenhuma pessoa encontrada. Digite o nome ou nick.';return;}
-  for(const p of matches){
+  if(!searched){host.textContent='Digite pelo menos 2 caracteres para pesquisar.';return;}
+  if(!matches.length){const note=document.createElement('p');note.className='career-hint';note.textContent=similar.length?'Nenhum nome igual. Seria um destes?':'Nenhuma pessoa encontrada com esse nome.';host.append(note);}
+  for(const p of matches.length?matches:similar){
    const row=document.createElement('div');row.className='career-arrival-search-person';
    const left=document.createElement('div');left.innerHTML='<strong>'+esc(p.name)+'</strong><small>'+esc(current(p))+' · '+(p.kind==='staff'?'Comissão':'Jogador')+'</small>';
    const btn=document.createElement('button');btn.type='button';btn.className='admin-btn admin-btn-ghost';
@@ -63,12 +65,22 @@ export function mountCareerBulkArrivals({call,valid,canOpen,onApplied=()=>{},onR
    btn.addEventListener('click',()=>{if(chosen.has(p.id)||chosen.size>=30)return;chosen.set(p.id,{...p,role:p.current?.[0]?.role||(p.kind==='staff'?'coach':'player')});edit();renderSelected();renderResults();});
    row.append(left,btn);host.append(row);
   }
+  if(norm(searched).length>=2&&!matches.some(p=>norm(p.name)===norm(searched)))host.append(createRow(searched));
+ }
+ // A nick without a register: it is created together with the arrival.
+ function createRow(name){
+  const id='new:'+norm(name),row=document.createElement('div');row.className='career-arrival-search-person';
+  const left=document.createElement('div');left.innerHTML='<strong>'+esc(name)+'</strong><small>Sem cadastro · será criado ao registrar</small>';
+  const btn=document.createElement('button');btn.type='button';btn.className='admin-btn admin-btn-ghost';
+  btn.textContent=chosen.has(id)?'Adicionado':'Criar e adicionar';btn.disabled=chosen.has(id)||chosen.size>=30;
+  btn.addEventListener('click',()=>{if(chosen.has(id)||chosen.size>=30)return;chosen.set(id,{id,name,isNew:true,role:'player',current:[]});edit();renderSelected();renderResults();});
+  row.append(left,btn);return row;
  }
  async function findPeople(){
   const query=form.elements.query.value.trim(),id=++searchSeq;
-  if(query.length<2){matches=[];$('[data-arrival-results]').textContent='Digite pelo menos 2 caracteres para pesquisar.';return;}
+  if(query.length<2){matches=[];similar=[];searched='';renderResults();return;}
   $('[data-arrival-results]').textContent='Buscando no catálogo...';
-  try{const result=await call('search',{query,limit:20});if(id!==searchSeq||!dialog.open)return;matches=result.entries||[];renderResults();}
+  try{const result=await call('search',{query,limit:20,similar:true});if(id!==searchSeq||!dialog.open)return;matches=result.entries||[];similar=result.similar||[];searched=query;renderResults();}
   catch(e){if(id===searchSeq)message(e.message,true);}
  }
  async function findTeams(){
@@ -101,7 +113,7 @@ export function mountCareerBulkArrivals({call,valid,canOpen,onApplied=()=>{},onR
  async function save(event){
   event.preventDefault();if(!reviewing||busy)return;
   if(!form.elements.confirm.checked){message('Marque a confirmação antes de registrar.',true);return;}
-  const members=[...chosen.values()].map(p=>({personId:p.id,revision:p.revision,role:p.role}));
+  const members=[...chosen.values()].map(p=>p.isNew?{isNew:true,name:p.name,role:p.role}:({personId:p.id,revision:p.revision,role:p.role}));
   const data=rumor?{nonce,teamId:team.id,members,status:form.elements.rumorStatus.value,publication:form.elements.publication.value,source:form.elements.source.value.trim(),sourceUrl:form.elements.sourceUrl.value.trim(),notes:form.elements.notes.value.trim()}:{nonce,teamId:team.id,date:form.elements.date.value,publishMarket:form.elements.publishMarket.checked,source:form.elements.source.value.trim(),sourceUrl:form.elements.sourceUrl.value.trim(),notes:form.elements.notes.value.trim(),members};
   lock(true);message(rumor?'Salvando o card…':'Gravando as chegadas e atualizando o time...');
   try{
@@ -115,7 +127,7 @@ export function mountCareerBulkArrivals({call,valid,canOpen,onApplied=()=>{},onR
  }
  async function open({possible=false,teamName='',people=[]}={}){
   if(!valid()||!canOpen())return;form.reset();rumor=possible;syncMode();form.elements.team.value=teamName;form.elements.date.value=day();form.elements.date.max=day();
-  chosen.clear();matches=[];team=null;searchSeq++;teamSeq++;clearTimeout(searchTimer);clearTimeout(teamTimer);
+  chosen.clear();matches=[];similar=[];searched='';team=null;searchSeq++;teamSeq++;clearTimeout(searchTimer);clearTimeout(teamTimer);
   edit();renderSelected();$('[data-arrival-results]').textContent='Digite ao menos 2 caracteres para buscar.';
   $('[data-arrival-team-note]').textContent='Use uma equipe já cadastrada.';message('');
   if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');

@@ -1,5 +1,11 @@
 'use strict';
 const Identity=require('../js/team-identity-history.js');
+// Edit distance that gives up as soon as it passes max.
+function distance(a,b,max){
+ let prev=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++)row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));if(Math.min(...row)>max)return max+1;prev=row;}
+ return prev[b.length];
+}
 // Small indexed directory pages. Full career records stay on the server.
 module.exports=function directory({rows,sql,pagination,key,text,fail,day,now,findTeam,revision,roles}){
  const live=(t='t',p='p')=>`COALESCE(json_extract(${t}.data,'$.deleted'),0)=0 AND json_extract(${t}.data,'$.status') IN ('active','loan','substitute') AND COALESCE(json_extract(${p}.data,'$.availability'),'unknown') NOT IN ('free_agent','retired') AND (COALESCE(json_extract(${t}.data,'$.start.date'),'')='' OR json_extract(${t}.data,'$.start.date')<=substr('${day(now())}',1,length(json_extract(${t}.data,'$.start.date')))) AND (COALESCE(json_extract(${t}.data,'$.end.date'),'')='' OR json_extract(${t}.data,'$.end.date')>=substr('${day(now())}',1,length(json_extract(${t}.data,'$.end.date'))))`;
@@ -19,7 +25,14 @@ module.exports=function directory({rows,sql,pagination,key,text,fail,day,now,fin
   if(checks()[b.review])where.push(checks()[b.review]);
   const filter=where.join(' AND '),total=rows('SELECT COUNT(*) AS n FROM career_people p WHERE '+filter,...args)[0].n;
   const entries=rows('SELECT p.* FROM career_people p WHERE '+filter+' ORDER BY CASE WHEN p.norm=? THEN 0 WHEN p.norm LIKE ? THEN 1 ELSE 2 END,p.norm,p.id LIMIT ? OFFSET ?',...args,key(text(b.query,100)),key(text(b.query,100))+'%',limit,offset).map(p=>{const entry=personSummary(p);if(b.review)entry.issues=Object.entries(checks()).filter(([,check])=>rows('SELECT 1 FROM career_people p WHERE p.id=? AND '+check,p.id).length).map(([id])=>id);return entry;});
-  return {ok:true,entries,total,limit,offset,hasMore:offset+limit<total};
+  // Nothing found: offer close spellings (Cachorrin7 → Cachorin7), so nobody is registered twice.
+  return {ok:true,entries,total,limit,offset,hasMore:offset+limit<total,...(b.similar===true&&!total?{similar:similar(q)}:{})};
+ }
+ function similar(q){
+  if(q.length<4)return [];
+  const max=q.length<6?1:2,best=new Map();
+  for(const r of rows('SELECT person,alias FROM career_aliases WHERE LENGTH(alias) BETWEEN ? AND ?',q.length-max,q.length+max)){const d=distance(q,r.alias,max);if(d<=max&&d<(best.get(r.person)??9))best.set(r.person,d);}
+  return [...best].sort((a,b)=>a[1]-b[1]).slice(0,5).map(([id])=>personSummary(rows('SELECT * FROM career_people WHERE id=?',id)[0]));
  }
  // Public bounded name/alias search backed by current saved career passages.
  function publicSearch(b){
