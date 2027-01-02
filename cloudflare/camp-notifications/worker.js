@@ -109,7 +109,7 @@ export class NotificationHub extends DurableObject {
  }
  rows(query,...args){return this.sql.exec(query,...args).toArray();}
  tasks(){if(!this.tasksService){this.sql.exec("INSERT OR REPLACE INTO meta VALUES('tasks-instance','1')");this.tasksService=adminTasks.create({sql:this.sql,transaction:fn=>this.ctx.storage.transactionSync(fn),setAlarm:at=>this.ctx.storage.setAlarm(at),deleteAlarm:()=>this.ctx.storage.deleteAlarm(),push:async(uid,message)=>{const response=await this.env.NOTIFICATIONS.get(this.env.NOTIFICATIONS.idFromName('cff-v1')).fetch(new Request('https://tasks-internal/private-task-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid,message})}));if(!response.ok)throw Error('Não foi possível enviar o lembrete.');return response.json();}});}return this.tasksService;}
- careers(){if(!this.careerStore)this.careerStore=careerCore.create({sql:this.sql,transaction:fn=>this.ctx.storage.transactionSync(fn)});return this.careerStore;}
+ careers(){if(!this.careerStore)this.careerStore=careerCore.create({newPhotos:careerCore.NEW_PHOTOS,sql:this.sql,transaction:fn=>this.ctx.storage.transactionSync(fn)});return this.careerStore;}
  config(id){const row=this.rows('SELECT data FROM catalog WHERE id=?',id)[0];return row?JSON.parse(row.data):null;}
  catalog(){return Object.fromEntries(this.rows('SELECT id,data FROM catalog').map(r=>[r.id,JSON.parse(r.data)]));}
  vapid(){let row=this.rows("SELECT data FROM meta WHERE id='vapid'")[0];if(!row){const value=webpush.generateVAPIDKeys();this.sql.exec("INSERT INTO meta VALUES('vapid',?)",JSON.stringify(value));return value;}return JSON.parse(row.data);}

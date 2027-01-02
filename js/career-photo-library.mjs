@@ -8,9 +8,9 @@ function photos(){
  return catalog||=fetch('/data/career-photo-catalog.json',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('Galeria indisponível.');return response.json();}).then(data=>Array.isArray(data.photos)?data.photos:[]).catch(error=>{catalog=null;throw error;});
 }
 const thumbOf=async photo=>(await photos()).find(item=>item.path&&item.path===sitePath(photo))?.thumb||'';
-// Foto em uso primeiro, mesmo quando o arquivo tem outro nome (WF9 usa wf.webp).
-export function searchPhotos(items,query,current=''){
- const q=clean(query),used=sitePath(current),found=items.filter(item=>!q||clean(item.name).includes(q)||clean(item.path||item.thumb).includes(q)),inUse=item=>!!used&&[item.path,item.thumb].includes(used);
+// `nicks` traz os outros nomes da pessoa (GUIFOX7 também é Guifox). Foto em uso primeiro, mesmo quando o arquivo tem outro nome (WF9 usa wf.webp).
+export function searchPhotos(items,query,current='',nicks=[]){
+ const q=clean(query),used=sitePath(current),known=new Set(nicks.map(clean).filter(Boolean)),found=items.filter(item=>!q||known.has(clean(item.name))||clean(item.name).includes(q)||clean(item.path||item.thumb).includes(q)),inUse=item=>!!used&&[item.path,item.thumb].includes(used);
  return [...items.filter(inUse),...found.filter(item=>!inUse(item))];
 }
 export function openPhotoPicker(form,{field='photo',current=''}={}){
@@ -26,12 +26,12 @@ export function openPhotoPicker(form,{field='photo',current=''}={}){
   dialog.querySelectorAll('[data-photo-close]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
  }
  const q=s=>dialog.querySelector(s),search=q('[data-photo-search]'),grid=q('[data-photo-options]'),count=q('[data-photo-count]'),more=q('[data-photo-more]'),light=field==='photoThumb',used=sitePath(current);
- let items=[],limit=36;
+ let items=[],limit=36;const own=String(form.elements.name.value||'').trim(),nicks=String(form.elements.aliases?.value||'').split('\n');
  q('h2').textContent=light?'Escolher thumb':'Escolher foto';
  function draw(){
-  const found=searchPhotos(items,search.value,current);
+  const found=searchPhotos(items,search.value,current,search.value.trim()===own?nicks:[]);
   count.textContent=found.length?found.length+' foto(s) encontrada(s)':'Nenhuma foto com esse nome.';
-  grid.innerHTML=found.slice(0,limit).map(item=>{const path=light?item.thumb:item.path,file=path.split('/').pop();return `<button type="button" class="career-photo-option" data-photo-path="${esc(path)}" title="${esc(path)}"><img src="${esc(item.thumb||path)}" loading="lazy" decoding="async" alt="" onerror="this.onerror=null;this.src='/silhueta.webp'"><span>${esc(file)}</span><small>${path===used?'Em uso · ':''}${item.kind==='coach'?'Comissão técnica':'Jogadores e novas'}${!light&&item.thumb?' · com thumb':''}</small></button>`;}).join('');
+  grid.innerHTML=found.slice(0,limit).map(item=>{const path=light?item.thumb:item.path,file=path.split('/').pop();return `<button type="button" class="career-photo-option" data-photo-path="${esc(path)}" title="${esc(path)}"><img src="${esc(item.thumb||path)}" loading="lazy" decoding="async" alt="" onerror="this.onerror=null;this.src='/silhueta.webp'"><span>${esc(file)}</span><small>${path===used?'Em uso · ':''}${item.kind==='coach'?'Comissão técnica':/^\/fotos novas\//.test(path)?'Foto nova':'Jogador'}${!light&&item.thumb?' · com thumb':''}</small></button>`;}).join('');
   more.hidden=found.length<=limit;
  }
  search.oninput=()=>{limit=36;draw();};
@@ -40,7 +40,7 @@ export function openPhotoPicker(form,{field='photo',current=''}={}){
   const choice=event.target.closest('[data-photo-path]');if(!choice||!form.isConnected)return;
   form.elements[field].value=choice.dataset.photoPath;form.elements[field].dispatchEvent(new Event('input',{bubbles:true}));dialog.close();
  };
- search.value=String(form.elements.name.value||'').trim();grid.innerHTML='';more.hidden=true;count.textContent='Carregando as fotos disponíveis…';dialog.showModal();
+ search.value=own;grid.innerHTML='';more.hidden=true;count.textContent='Carregando as fotos disponíveis…';dialog.showModal();
  photos().then(list=>{if(!dialog.open)return;items=list.filter(item=>light?item.thumb:item.path);draw();}).catch(()=>{if(dialog.open)count.textContent='Não foi possível carregar a galeria. Você ainda pode colar o caminho da foto manualmente.';});
 }
 export const thumbField=p=>`<div class="career-wide career-photo-field" data-career-photo-thumb><span>Thumb: versão leve da foto (opcional)</span><div class="career-photo-edit"><img data-thumb-preview src="${esc(p.photoThumb||'/silhueta.webp')}" alt="Prévia da thumb" onerror="this.onerror=null;this.src='/silhueta.webp'"><div><input name="photoThumb" type="text" maxlength="1500" value="${esc(p.photoThumb||'')}" placeholder="https://… ou /player-photos/thumbs/foto.webp" autocomplete="off" aria-label="Endereço da thumb"><small>Usada nos lugares pequenos: cards do Mercado, busca e elenco. Se ficar vazia, o site usa a foto normal.</small><div class="career-toolbar"><button type="button" class="admin-btn admin-btn-ghost career-photo-choose" data-thumb-choose>Escolher thumb do repositório</button><button type="button" class="admin-btn admin-btn-ghost career-photo-choose" data-thumb-send>Enviar thumb</button></div><input type="file" data-thumb-file accept="image/png,image/jpeg,image/webp,image/avif" hidden><p class="career-hint" data-thumb-status role="status" aria-live="polite"></p></div></div></div>`;

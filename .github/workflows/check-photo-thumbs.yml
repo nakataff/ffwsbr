@@ -1,11 +1,11 @@
 name: Check player photo thumbnails
-# Na main, gera as miniaturas e a galeria do admin-carreiras e publica. Nas outras branches, só confere.
+# Na main, gera as miniaturas e a galeria do admin-carreiras e publica; fotos da pasta "fotos novas" vão para o cadastro. Nas outras branches, só confere.
 on:
   workflow_dispatch:
   push:
-    paths: ['*.webp', 'player-photos/**', 'assets/coaches/**', 'home-assets/players/**', 'data/career-photo-catalog.json', 'scripts/build-photo-thumbs.py']
+    paths: ['*.webp', 'player-photos/**', 'fotos novas/**', 'assets/coaches/**', 'home-assets/players/**', 'data/career-photo-catalog.json', 'functions/career-new-photos.json', 'scripts/build-photo-thumbs.py']
   pull_request:
-    paths: ['*.webp', 'player-photos/**', 'assets/coaches/**', 'home-assets/players/**', 'data/career-photo-catalog.json', 'scripts/build-photo-thumbs.py']
+    paths: ['*.webp', 'player-photos/**', 'fotos novas/**', 'assets/coaches/**', 'home-assets/players/**', 'data/career-photo-catalog.json', 'functions/career-new-photos.json', 'scripts/build-photo-thumbs.py']
 permissions:
   contents: read
 jobs:
@@ -21,6 +21,7 @@ jobs:
     permissions:
       contents: write
       pages: write
+      actions: write
     concurrency:
       group: photo-thumbs
       cancel-in-progress: false
@@ -37,10 +38,11 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
             python3 scripts/build-photo-thumbs.py
-            git add player-photos/thumbs data/career-photo-catalog.json
+            git add player-photos/thumbs data/career-photo-catalog.json functions/career-new-photos.json
+            git diff --cached --quiet -- functions/career-new-photos.json || cadastro=true
             if git diff --cached --quiet; then echo 'Em dia.'; exit 0; fi
             git commit -m 'Atualiza miniaturas e galeria de fotos'
-            if git push origin HEAD:main; then echo 'changed=true' >> "$GITHUB_OUTPUT"; exit 0; fi
+            if git push origin HEAD:main; then echo 'changed=true' >> "$GITHUB_OUTPUT"; echo "cadastro=${cadastro:-}" >> "$GITHUB_OUTPUT"; exit 0; fi
             sleep 5
           done
           exit 1
@@ -49,3 +51,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "/repos/${{ github.repository }}/pages/builds"
+      # O push acima, feito pelo próprio GitHub, não inicia outros workflows.
+      - name: Send new photos to the career register
+        if: steps.publish.outputs.cadastro == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-free-camp-notifications.yml --repo "${{ github.repository }}" --ref main

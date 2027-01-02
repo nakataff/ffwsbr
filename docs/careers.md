@@ -211,6 +211,10 @@ O campo `photo` guarda `recorte.webp#circulo=x_y_zoom_original`. A parte depois 
 
 **Thumb** é opcional e fica em `photoThumb`. Ao escolher uma foto que já tem thumb, o campo se preenche. O Mercado, a busca e os elencos usam `photoThumb`; sem ela, seguem com a foto normal. Foto em círculo não usa thumb. Uma thumb enviada à mão para `player-photos/thumbs/`, como `wf9.webp` ou `wf9 - thumb.webp`, vale mais que a gerada.
 
+### Pasta `fotos novas`
+
+Suba `nick.webp` (e, se quiser, `nick thumb.webp`) em `fotos novas/`. O workflow das miniaturas põe a foto na galeria, gera a thumb que faltar e escreve `functions/career-new-photos.json`; depois republica o Worker, e `functions/career-new-photos.js` coloca a foto no cadastro. O nome do arquivo precisa ser igual a um nick ou outro nome de uma pessoa só; senão ele aparece no resumo do admin como "Fotos novas sem dono certo" e pode ser escolhido na galeria. Cada arquivo entra uma vez, trocas feitas depois no admin ficam, e a aba Alterações permite desfazer. Não apague da pasta uma foto em uso: o cadastro aponta para ela.
+
 ## Foto na barra de pesquisa
 
 As buscas mostram primeiro `search-index-lite.json`. Quem está nele com `silhueta.webp` ganha a foto do cadastro central quando a resposta de `/careers/search` chega (cerca de meio segundo depois). Em `js/public-shell.min.js` essa consulta só acontece se faltar o nome ou a foto; em `js/search-fast.min.js` (home) ela já acontecia.

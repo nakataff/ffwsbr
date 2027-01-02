@@ -313,6 +313,12 @@
    "thumb": "/player-photos/thumbs/guaxa.webp"
   },
   {
+   "name": "guifox",
+   "path": "/fotos novas/guifox.webp",
+   "kind": "player",
+   "thumb": "/fotos novas/guifox thumb.webp"
+  },
+  {
    "name": "guimerlq",
    "path": "/home-assets/players/guimerlq.webp",
    "kind": "player"
