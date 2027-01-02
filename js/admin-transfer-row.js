@@ -1,5 +1,6 @@
 // Tela de admin-transfer-row.html. Regras e geração ficam em transfer-row-core.mjs.
-import * as C from './transfer-row-core.mjs?v=20270102-v1';
+import * as C from './transfer-row-core.mjs?v=20270102-mercado1';
+const SITE='https://cff-camp-notifications.nakataffb4.workers.dev/careers/';
 const DRAFT='cff_transfer_row_draft_v1',BATCH='cff_transfer_row_batch_v1',LIVE='cff_transfer_row_live_v1',API='https://liquipedia.net/freefire/api.php?origin=*&format=json&formatversion=2&';
 const $=id=>document.getElementById(id);
 const h=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(v===undefined||v===false||v===null)continue;if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else if(k in n&&k!=='list'&&typeof v!=='string'||k==='value'||k==='textContent'||k==='className')n[k]=v;else n.setAttribute(k,v===true?'':v);}n.append(...kids.flat().filter(x=>x||x===0));return n;};
@@ -7,7 +8,7 @@ const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMon
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
 const newRef=(d={})=>({type:'web',url:'',title:'',trans_title:'',language:'',author:'',credit:'author',...d});
 const blank=()=>({date:today(),date_est:'',team:'',move:'arrive',wholeteam:false,noFlags:false,people:[],refs:[newRef()]});
-let state=blank(),base=C.createBase({}),snapshot=null,live={},pinned=[],dateTouched=false,batch=load(BATCH,[]),suggested=[],uid=0;
+let state=blank(),base=C.createBase({}),snapshot=null,live={},pinned=[],dateTouched=false,batch=load(BATCH,[]),suggested=[],uid=0,market=null,marketAll=false,previous=null;
 const checkedTeams=new Map();
 const countries=new Intl.DisplayNames(['pt-BR'],{type:'region'}),country=f=>{try{return f?countries.of((f==='uk'?'gb':f).toUpperCase()):'';}catch{return f;}};
 const flag=f=>h('span',{className:'tr-flag',title:country(f)||'Sem bandeira'},f||'?');
@@ -43,13 +44,13 @@ const playerOption=p=>{const e=base.current(p);return [flag(p.flag),h('span',{},
 function teamInput(value,set,props={}){
  const input=h('input',{autocomplete:'off',spellcheck:'false',value:value||'',...props});
  const wrap=h('div',{className:'tr-combo'},input);
- combo(input,{search:q=>base.searchTeams(q,8),option:teamOption,pick:t=>{input.value=t.emit;set(t.emit,true);}});
+ combo(input,{search:q=>base.searchTeams(q,8),option:teamOption,pick:t=>{const text=C.teamText(t,input.value);input.value=text;set(text,true);}});
  input.addEventListener('input',()=>set(input.value,false));input.addEventListener('change',()=>set(input.value,true));
  return wrap;
 }
 
 /* ---------- pessoas ---------- */
-const moveUsesOther={arrive:'Vem de',leave:'Vai para',loan:'Time dono do contrato',loanEnd:'Estava emprestado em'};
+const moveUsesOther={arrive:'Vem de',leave:'Vai para',loan:'Time dono do contrato',loanOut:'Emprestado para',loanEnd:'Estava emprestado em'};
 /* Time parado há mais de um ano e meio provavelmente acabou: vira aviso, não preenchimento. */
 const recent=()=>{const d=new Date();d.setMonth(d.getMonth()-18);return iso(d);};
 /* Time atual e função antiga, tirados da base, a menos que já tenham sido editados à mão. */
@@ -61,15 +62,15 @@ function autofill(p){
  }
  if(!p.editedPrev&&p.move!=='custom'){
   const src=p.move==='arrive'||p.move==='loan'?[...player.teams.values()].find(x=>same(x.team.page,p.other)):here,role=src?.role||'';
-  p.prevRole=src&&(p.move==='arrive'||p.move==='loan'||p.move==='role'||p.move==='leave'||p.move==='retire')&&!/^(loan)$/i.test(role)?role.replace(/^./,c=>c.toUpperCase()):'';
+  p.prevRole=src&&(p.move==='arrive'||p.move==='loan'||p.move==='role'||p.move==='leave'||p.move==='retire'||p.move==='loanOut')&&!/^(loan)$/i.test(role)?role.replace(/^./,c=>c.toUpperCase()):'';
  }
 }
 const personPlayer=p=>p.name?base.findPlayer(p.name,p.link,p.link?'':p.flagFromUser?p.flag:''):null;
 function makePerson(name,lane,{player,flag:f='',move,isNew}={}){
  name=name.replace(/^@/,'').trim();player=player||(isNew?null:base.findPlayer(name,'',f));
  const p={id:++uid,name:player?.name||name,link:player?base.linkFor(player.name,player):'',flag:player?.flag||f,lane,role:lane==='other'?'Manager':'',move:move||state.move,other:'',prevRole:''};
- const here=player&&[...player.teams.values()].find(e=>same(e.team.page,state.team));if(p.move==='arrive'&&here&&C.laneOf(here.role)!==lane)p.move='role';
- if(lane==='other'&&player){const e=base.current(player);if(e&&C.laneOf(e.role)==='other')p.role=e.role;}
+ const here=player&&[...player.teams.values()].find(e=>same(e.team.page,state.team));if(p.move==='arrive'&&here&&here.lane!==lane)p.move='role';
+ if(lane==='other'&&player){const e=base.current(player);if(e&&e.lane==='other')p.role=e.role;}
  if(p.move==='custom')p.fields=C.personFields({...p,move:'arrive'},state.team);
  autofill(p);return p;
 }
@@ -115,7 +116,7 @@ function personNotes(){
  for(const p of state.people){const n=document.querySelector(`[data-note="${p.id}"]`);if(!n)continue;
   const x=personPlayer(p),e=x&&base.current(x),twins=p.link?[]:base.namesakes(p.name).filter(y=>y!==x&&y.last&&(!p.flag||!y.flag||y.flag===p.flag));
   const linkInput=()=>{const v=h('input',{value:p.link,placeholder:'Nome da página, ex.: JOKER (Chilean Player)','aria-label':'Link da página de '+p.name,oninput:ev=>{p.link=ev.target.value;refreshOutput();},onchange:()=>{n.replaceChildren();update();}});n.replaceChildren(v);v.focus();};
-  const mover=h('select',{'aria-label':'Função de '+p.name,onchange:ev=>{p.lane=ev.target.value;p.role=p.lane==='other'?'Manager':'';p.editedPrev=false;if(p.move==='arrive'&&x&&[...x.teams.values()].some(e=>same(e.team.page,state.team)&&C.laneOf(e.role)!==p.lane))p.move='role';autofill(p);renderPeople();update();}},...C.LANES.map(([v,l])=>h('option',{value:v,selected:v===p.lane},l)));
+  const mover=h('select',{'aria-label':'Função de '+p.name,onchange:ev=>{p.lane=ev.target.value;p.role=p.lane==='other'?'Manager':'';p.editedPrev=false;if(p.move==='arrive'&&x&&[...x.teams.values()].some(e=>same(e.team.page,state.team)&&e.lane!==p.lane))p.move='role';autofill(p);renderPeople();update();}},...C.LANES.map(([v,l])=>h('option',{value:v,selected:v===p.lane},l)));
   swap(n,[x?h('button',{type:'button',onclick:()=>showPlayer(x)},e?`Hoje: ${e.team.page}${e.role?' ('+e.role+')':''} desde ${br(e.since)}`:'Hoje: sem time. Ver histórico'):h('span',{},'Sem registro na Liquipedia'),
    p.link&&h('span',{},'Página: '+p.link),h('button',{type:'button',onclick:linkInput},p.link?'Trocar página':'Definir página'),
    ...twins.slice(0,3).map(t=>h('button',{type:'button',onclick:()=>{p.name=t.name;p.link=base.linkFor(t.name,t);p.flag=t.flag;p.editedOther=p.editedPrev=false;autofill(p);renderPeople();update();}},`É o ${t.page} (${(t.flag||'?').toUpperCase()})?`)),mover]);
@@ -184,9 +185,9 @@ function checks(){
  if(snapshot)for(const n of names)if(!base.findTeam(n)){const seen=checkedTeams.get(C.norm(n));
   if(seen==='missing')warn(`“${n}” não existe como time na Liquipedia. A linha vai dar erro até criarem a predefinição do time.`);
   else if(seen!=='ok')warn(`“${n}” não está na lista de times.`,['Conferir na Liquipedia',()=>checkTeam(n)]);}
- const urls=new Set(state.refs.map(r=>r.url).filter(Boolean)),used=new Set(),seen=new Set();
+ const fresh=[],urls=new Set(state.refs.map(r=>r.url).filter(Boolean)),used=new Set(),seen=new Set();
  for(const g of groups)for(const p of g.people){
-  const x=personPlayer(p),key=p.link||p.name;if(seen.has(key))warn(p.name+' aparece mais de uma vez.');seen.add(key);if(!x)continue;let known=false;
+  const x=personPlayer(p),key=p.link||p.name;if(seen.has(key))warn(p.name+' aparece mais de uma vez.');seen.add(key);if(!x){fresh.push(p.name);continue;}let known=false;
   for(const m of x.moves){const dup=(g.fields.team2?m.to&&same(m.to.page,g.fields.team2):!m.to&&m.from&&same(m.from.page,g.fields.team1))&&Math.abs(new Date(m.date)-new Date(state.date))<45*864e5;if(dup){used.add(`${p.name} (${br(m.date)})`);known=true;}}
   if(known)continue;
   const from=g.fields.team1,here=[...x.teams.values()],now=base.current(x);
@@ -194,6 +195,7 @@ function checks(){
   else if(!from&&now&&p.move==='arrive'&&!same(now.team.page,state.team))warn(`${p.name} ainda consta em ${now.team.page}.`,['Usar como time de saída',()=>{p.other=now.team.emit;p.editedOther=false;p.editedPrev=false;autofill(p);renderPeople();update();},p.id]);
   if(p.move==='arrive'&&here.some(e=>same(e.team.page,state.team)))warn(`${p.name} já consta no ${state.team}. Se mudou de função, troque o movimento para “Troca de função”.`);
  }
+ if(snapshot&&fresh.length)info('Sem registro na Liquipedia: '+fresh.join(', ')+'. Confira a grafia e a bandeira.');
  if(used.size)warn('Já registrado na Liquipedia: '+[...used].join(', ')+'.');
  else if(urls.size&&base.moves.some(m=>m.refs.some(r=>urls.has(r.url))))info('Esse post já é fonte de outra linha na Liquipedia.');
  if(!out.length)out.push(['good','Tudo certo com os times e os elencos atuais.']);
@@ -202,6 +204,41 @@ function checks(){
 async function checkTeam(name){
  try{const d=await api('action=expandtemplates&prop=wikitext&text='+encodeURIComponent(`{{#teampage:${name.replace(/[{}|]/g,'')}}}`));checkedTeams.set(C.norm(name),/class="error"|class=.?"?error/.test(d.expandtemplates.wikitext)?'missing':'ok');}catch{$('copy-status').textContent='A Liquipedia não respondeu. Tente de novo em alguns segundos.';}
  update();
+}
+
+/* ---------- Mercado da Central ---------- */
+async function site(path){const r=await fetch(SITE+path,{credentials:'omit',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('http '+r.status);return r.json();}
+async function loadMarket(){
+ try{const out=[];for(let offset=0;offset<500;){const d=await site('market?limit=100&offset='+offset);if(!d.ok)throw 0;out.push(...d.entries);offset+=d.entries.length;if(!d.hasMore||!d.entries.length)break;}market=out;}catch{market=market||false;}
+ renderMarket();
+}
+function renderMarket(){
+ const box=$('market-list'),note=$('market-status');if(!snapshot||market===null)return;
+ if(!market){note.textContent='O Mercado não respondeu. Clique em “Atualizar” para tentar de novo.';return;}
+ const items=C.marketItems(base,market).sort((a,b)=>b.date.localeCompare(a.date)),limit=iso(new Date(Date.now()-90*864e5)),late=items.filter(x=>x.missing),open=late.filter(x=>x.date>=limit),older=late.length-open.length,shown=marketAll?items:open,n=open.reduce((s,x)=>s+x.missing,0);
+ note.textContent=n?`${n} ${n>1?'movimentações faltam':'movimentação falta'} na Liquipedia, em ${open.length} ${open.length>1?'anúncios':'anúncio'} dos últimos 90 dias.`:'Tudo que foi fechado nos últimos 90 dias já consta na Liquipedia.';if(older)note.textContent+=` Há ${older} ${older>1?'cards mais antigos':'card mais antigo'} para conferir em “Mostrar todas”.`;
+ $('market-all').setAttribute('aria-pressed',String(marketAll));
+ box.replaceChildren(...shown.map(x=>h('li',{},h('div',{className:'tr-market-head'},h('time',{},br(x.date)),h('strong',{},(x.mixed?'Várias origens':x.from?.site||'Sem time')+' → '+(x.to?.site||'Sem time')),!x.sure&&h('span',{className:'tr-tag wait'},{rumor:'Rumor',negociando:'Negociando','falta-anunciar':'Falta anunciar'}[x.status]||x.status),x.sure&&!x.missing&&h('span',{className:'tr-tag in'},'Já consta')),
+  h('p',{},...x.people.flatMap((p,i)=>[i?', ':'',h('span',{className:p.done?'is-done':'',title:p.done?'Já consta na Liquipedia':p.note||'Falta na Liquipedia'},p.player?.name||p.name,p.note&&x.sure?h('small',{},' ('+p.note+')'):'')])),
+  (x.missing||!x.sure)&&h('button',{type:'button',className:'tr-small',onclick:e=>useMarket(x,e.currentTarget)},x.missing&&x.missing<x.people.length?'Usar os que faltam':'Usar'))));
+}
+async function tenures(name,scope){const out=[];try{for(let i=0;i<5;i++){const d=await site('team?name='+encodeURIComponent(name)+'&scope='+scope+'&offset='+out.length);out.push(...d.entries);if(!d.hasMore||!d.entries.length)break;}}catch{}return out;}
+async function useMarket(x,btn){
+ btn.disabled=true;btn.textContent='Montando…';
+ const leaving=!x.to,anchor=x.to||x.from,list=await tenures(anchor.site,leaving?'all':'current'),urls=new Map();
+ if(state.people.length)previous=JSON.stringify({state,dateTouched});
+ state={...blank(),noFlags:state.noFlags,move:leaving?'leave':'arrive',team:anchor.text,date:x.date||today()};dateTouched=state.date!==today();suggested=[];$('post-text').value='';
+ for(const p of x.people){
+  const t=C.tenureInfo(x,p.name,list,leaving),url=x.sourceUrl||t.url;if(url)urls.set(url,(urls.get(url)||0)+1);if(x.sure&&p.done)continue;
+  const lane=t.lane||p.lane||(p.player?base.lastLane(p.player):'player'),person=makePerson(p.player?.name||p.name,lane,{player:p.player,flag:p.player?'':'br',isNew:!p.player});
+  /* O site sabe a origem; só os cards de várias origens dependem do elenco da Liquipedia. */
+  if(!leaving&&!x.mixed&&person.move==='arrive'&&!(x.from===null&&person.other&&same(person.other,anchor.text))){person.other=x.from?.text||'';person.editedOther=true;person.prevRole='';autofill(person);}
+  state.people.push(person);
+ }
+ const url=[...urls].sort((a,b)=>b[1]-a[1])[0]?.[0];if(url)state.refs=[newRef({url:C.postInfo(url)?.url||url,type:/liquipedia\.net\/freefire\//i.test(url)?'tournament':'web'})];
+ renderSuggestions();renderAll();renderMarket();$('undo').hidden=!previous;
+ const note=$('copy-status');note.textContent='Montado com o Mercado. Confira a data'+(url?' e a fonte.':' e coloque a fonte.');
+ $('people').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 
 /* ---------- saída ---------- */
@@ -217,7 +254,7 @@ function preview(rows){
 function update(force){
  const rows=refreshOutput();preview(rows);
  swap($('checks'),h('ul',{},...checks().map(([kind,text,action])=>h('li',{className:'is-'+kind},text+' ',action&&h('button',{type:'button',className:'tr-link','data-for':action[2],onclick:action[1]},action[0])))));
- personNotes();renderPanels(rows,force===true);if(suggested.length)renderSuggestions();
+ personNotes();renderPanels(rows,force===true);if(force===true)renderMarket();if(suggested.length)renderSuggestions();
  const q=C.quarterPage(state.date||today());$('quarter').href=C.wikiUrl(q.title,'?action=edit');$('quarter').title=q.title;
  document.querySelectorAll('[data-author]').forEach(n=>n.placeholder=state.team||'Nome do time');
  save(DRAFT,{state,dateTouched,day:today()});
@@ -280,6 +317,7 @@ async function copyText(text,message){
  $('copy-status').textContent=message;setTimeout(()=>{if($('copy-status').textContent===message)$('copy-status').textContent='';},4000);
 }
 function renderBatch(){$('batch').hidden=!batch.length;$('batch-list').replaceChildren(...batch.map((b,i)=>h('div',{},h('span',{},`${b.team||'Sem time'} · ${br(b.date)} · ${b.names}`),h('span',{className:'tr-line'},h('button',{type:'button',className:'tr-small',onclick:()=>copyText(b.code,'Código de '+(b.team||'anúncio')+' copiado.')},'Copiar'),h('button',{type:'button',className:'tr-small',onclick:()=>{const r=C.importRows(b.code);if(r)applyImport(r);}},'Abrir'),h('button',{type:'button',className:'tr-small is-danger',onclick:()=>{batch.splice(i,1);save(BATCH,batch);renderBatch();}},'Apagar')))));}
+function undo(){if(!previous)return;const old=JSON.parse(previous);previous=null;state=old.state;dateTouched=old.dateTouched;$('undo').hidden=true;suggested=[];renderSuggestions();renderAll();}
 function applyImport(r){
  state={...blank(),...r.state,people:r.state.people.map(p=>({...p,id:++uid,editedOther:true,editedPrev:true})),refs:r.state.refs.length?r.state.refs.map(newRef):[newRef()]};state.move=state.people[0]?.move==='custom'?'arrive':state.people[0]?.move||'arrive';dateTouched=true;suggested=[];renderSuggestions();renderAll();
 }
@@ -288,7 +326,7 @@ function reset(){state={...blank(),move:state.move,noFlags:state.noFlags};dateTo
 /* ---------- início ---------- */
 $('flags').append(...['br','ar','cl','co','mx','pe','ec','uy','py','bo','ve','cr','do','gt','sv','hn','us','pt','es','fr','th','vn','id','my','sg','ph','tw','in','bd','np','pk','ma','dz','tn','eg','sa','iq','ae','kw','tr','ru'].map(f=>h('option',{value:f},country(f))));
 $('roles').append(...C.ROLES.map(r=>h('option',{value:r})));
-combo($('team'),{search:q=>base.searchTeams(q),option:teamOption,pick:t=>{$('team').value=t.emit;setTeam(t.emit);}});
+combo($('team'),{search:q=>base.searchTeams(q),option:teamOption,pick:t=>{const text=C.teamText(t,$('team').value);$('team').value=text;setTeam(text);}});
 $('team').addEventListener('input',()=>{state.team=$('team').value;update();});$('team').addEventListener('change',()=>setTeam($('team').value.trim()));
 combo($('panel-search'),{search:q=>base.searchTeams(q),option:teamOption,pick:t=>{$('panel-search').value='';if(!pinned.includes(t.emit))pinned.unshift(t.emit);update();}});
 $('date').addEventListener('input',()=>{state.date=$('date').value;dateTouched=state.date!==today();update();dateHint();});
@@ -304,11 +342,12 @@ $('batch-clear').addEventListener('click',()=>{if($('batch-clear').dataset.sure)
 $('import-open').addEventListener('click',()=>{$('import-card').hidden=false;$('import-code').focus();});$('import-close').addEventListener('click',()=>{$('import-card').hidden=true;});
 $('import-run').addEventListener('click',()=>{const r=C.importRows($('import-code').value);if(!r){$('import-card').querySelector('p').textContent='Não encontrei nenhuma {{Transfer Row}} nesse código.';return;}applyImport(r);$('import-card').hidden=true;$('import-code').value='';
  $('copy-status').textContent=[`${r.used} linha(s) importada(s).`,r.skipped?`${r.skipped} ficaram de fora por terem outra data ou fonte.`:'',r.unknown.length?'Campos não mantidos: '+r.unknown.join(', ')+'.':''].filter(Boolean).join(' ');});
+$('market-all').addEventListener('click',()=>{marketAll=!marketAll;renderMarket();});$('market-refresh').addEventListener('click',async e=>{e.currentTarget.disabled=true;const b=$('market-refresh');await loadMarket();b.disabled=false;});$('undo').addEventListener('click',undo);
 $('clear-all').addEventListener('click',reset);$('base-refresh').addEventListener('click',()=>refresh(true));
 $('player-dialog').addEventListener('click',e=>{if(e.target===$('player-dialog'))$('player-dialog').close();});
 /* A data acompanha o dia atual enquanto não for escolhida outra. */
 const keepToday=()=>{if(!dateTouched&&state.date!==today()){state.date=today();$('date').value=state.date;update();}};addEventListener('focus',keepToday);document.addEventListener('visibilitychange',keepToday);
 const draft=load(DRAFT,null);if(draft?.state?.people){state={...blank(),...draft.state};state.people.forEach(p=>{p.id=++uid;});dateTouched=!!draft.dateTouched&&draft.day===today();if(!dateTouched)state.date=today();}
 buildLanes();renderBatch();renderAll();
-try{const r=await fetch('data/transfer-row-base.json?v=20270102');if(!r.ok)throw 0;snapshot=await r.json();snapshot.rows=C.unpackPages(snapshot);rebuild();status();await refresh(false);}
+try{loadMarket();const r=await fetch('data/transfer-row-base.json?v=20270102');if(!r.ok)throw 0;snapshot=await r.json();snapshot.rows=C.unpackPages(snapshot);rebuild();status();await refresh(false);}
 catch{$('base-status').textContent='Não consegui carregar a lista de times. O gerador funciona, mas sem sugestões. Recarregue a página para tentar de novo.';}

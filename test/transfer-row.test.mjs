@@ -45,3 +45,19 @@ test('página e painel apontam para os arquivos certos',()=>{
  const html=fs.readFileSync('admin-transfer-row.html','utf8');assert.match(html,/noindex/);assert.match(fs.readFileSync('admin.html','utf8'),/href="admin-transfer-row\.html"/);
  const js=fs.readFileSync('js/admin-transfer-row.js','utf8');for(const [,id] of js.matchAll(/\$\('([\w-]+)'\)/g))assert(html.includes(`id="${id}"`),id);
 });
+
+test('empréstimo a outro time, volta e saída de quem ficou inativo, como no caso do Lipe7w',()=>{
+ const one=p=>gen([person('Lipe7w','coach',p.move,p.other||'',p)],{team:'sx gg'})[0].replace('name=Lipe7w|flag=br|','');
+ assert.equal(one({move:'loanOut',other:'line 10 (sx gaming)'}),'team1=sx gg|role1=Coach|team2=sx gg|role2=Inactive|team2_2=line 10 (sx gaming)|role2_2=Loan');
+ assert.equal(one({move:'loanEnd',other:'line 10 (sx gaming)'}),'team1=line 10 (sx gaming)|role1=Loan|team1_2=sx gg|role1_2=Inactive|team2=sx gg|role2=Coach');
+ const code="{{Transfer Row|date=2026-01-25|name=Lipe7w|flag=br|team1=sx gg|role1=coach|role2=inactive|team2=sx gg|role2_2=loan|team2_2=line 10 (sx gaming)|ref=}}";
+ const r=C.importRows(code);assert.equal(r.state.people[0].move,'loanOut');
+ const b=C.createBase({'2026/1':C.parseRows(code)});assert.deepEqual(['sx gg','line 10 (sx gaming)'].map(t=>b.roster(b.findTeam(t))[0].lane),['coach','coach']);
+});
+test('Mercado: separa o que já consta, o que falta e os rumores',()=>{
+ const b=C.createBase({'2026/4':C.parseRows('{{Transfer Row|date=2026-12-20|name=Redxz7|flag=br|name2=Ana|flag2=br|team2=Team X}}\n{{Transfer Row|date=2026-12-01|name=Mexico|flag=mx|team2=Team Y}}\n{{Transfer Row|date=2026-11-01|name=MEXICO|link=Mexico (BR)|flag=br|team2=Team Z}}')},{teams:{'team x':'Team X','team y':'Team Y'}});
+ const e=(jogador,timeOrigem,timeDestino,extra={})=>({jogador,timeOrigem,timeDestino,status:'fechado',role:'Jogador',atualizacao:'22/12/2026',...extra}),[a,c,d,r]=C.marketItems(b,[e('Redxzzz, Novato','Várias origens','TEAM X'),e('Ana','TEAM X',''),e('Mexico','TEAM Y','Sem equipe / F/A'),e('Ana','','TEAM Y',{status:'rumor'})]);
+ assert.deepEqual(a.people.map(p=>[p.player?.name,p.done]),[['Redxz7',true],[undefined,false]]);assert(a.mixed);assert.equal(a.missing,1);assert.equal(a.date,'2026-12-22');
+ assert.equal(c.missing,1);assert.equal(d.people[0].player.flag,'mx');assert.equal(d.to,null);assert.equal(r.missing,0);
+ const info=C.tenureInfo(a,'Novato',[{name:'novato',role:'analyst',start:{date:'2026-12-22'},sourceUrl:'https://www.instagram.com/p/abc12345/'}],false);assert.deepEqual(info,{lane:'analyst',url:'https://www.instagram.com/p/abc12345/'});
+});
