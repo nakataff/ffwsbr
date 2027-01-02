@@ -1,7 +1,20 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-02",
   "entries": [
+    {
+      "id": "2027-01-02-card-celular",
+      "date": "2027-01-02",
+      "category": "Gerador de card",
+      "kind": "fix",
+      "title": "Card do jogador não fica mais preso em \"Gerando prévia\"",
+      "summary": "Quando um dado ou arquivo demorava a responder no celular, a prévia esperava para sempre. Agora ela sai com o que já chegou e se completa depois.",
+      "items": [
+        "Vale para a página do jogador e para o gerador de card, inclusive na comparação."
+      ],
+      "url": "/gerador-de-card.html",
+      "linkLabel": "Abrir o gerador de card"
+    },
     {
      "id": "2026-12-31-avenger-coach",
      "date": "2026-12-31",
