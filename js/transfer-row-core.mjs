@@ -75,7 +75,7 @@ export function createBase(pages,names={}){
  for(const r of rows){
   const t1=team(r.team1),t2=team(r.team2),t1b=team(r.team1_2),t2b=team(r.team2_2),date=when(r);
   for(const who of r.people){
-   const p=player(who.name,who.link,who.flag),m={date,person:p,name:who.name,from:t1,to:t2,from2:t1b,to2:t2b,role1:r.role1,role2:r.role2,refs:r.refs||[]};
+   const p=player(who.name,who.link,who.flag),m={date,person:p,name:who.name,from:t1,to:t2,from2:t1b,to2:t2b,role1:r.role1,role2:r.role2,refs:r.refs||[],pending:r.pending||''};
    moves.push(m);p.moves.push(m);p.last=date;
    for(const t of new Set([t1,t2,t1b,t2b]))if(t){t.moves.push(m);if(date>t.last)t.last=date;}
    const since=t=>p.teams.get(t)?.since;
@@ -83,7 +83,7 @@ export function createBase(pages,names={}){
    for(const t of [t1,t1b])if(t){p.teams.delete(t);t.roster.delete(p);}
    if(/retired|passed away/i.test(r.role2))for(const t of [...p.teams.keys()]){p.teams.delete(t);t.roster.delete(p);}
    for(const [t,role] of [[t2,r.role2],[t2b,r.role2_2]])if(t){const bare=/^(inactive|loan|inactivity)$/i.test(role||'');if(!bare)p.lane=laneOf(role);else if(r.role1&&!/^(inactive|loan|inactivity)$/i.test(r.role1))p.lane=laneOf(r.role1);
-    const e={person:p,team:t,role:role||'',lane:p.lane||'player',since:keep.get(t)||date,date};p.teams.set(t,e);t.roster.set(p,e);}
+    const e={person:p,team:t,role:role||'',lane:p.lane||'player',since:keep.get(t)||date,date,pending:r.pending||''};p.teams.set(t,e);t.roster.set(p,e);}
   }
  }
  const today=new Date().toISOString().slice(0,10),old=String(+today.slice(0,4)-4)+today.slice(4);
@@ -219,12 +219,35 @@ export function peopleInText(text){
  }
  return out;
 }
-export const quarterPage=date=>{const [y,m]=String(date).split('-').map(Number),q=Math.ceil((m||1)/3);return {key:`${y}/${q}`,title:`Player Transfers/${y}/${['1st','2nd','3rd','4th'][q-1]} Quarter`};};
+/* A Liquipedia dividiu as transferências por trimestre até 2026 e por mês a partir de 2027. */
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+export const transferPage=date=>{const [y,month]=String(date).split('-').map(Number),m=month||1;if(y>=2027)return {key:`${y}/${String(m).padStart(2,'0')}`,title:`Player Transfers/${y}/${MONTHS[m-1]}`};const q=Math.ceil(m/3);return {key:`${y}/${q}`,title:`Player Transfers/${y}/${['1st','2nd','3rd','4th'][q-1]} Quarter`};};
+/* Todas as páginas de uma chave ("2026/3" é trimestre, "2027/03" é mês) até a data. */
+export function transferPages(from,until){
+ const out=[],last=String(until).slice(0,7);let [y,m]=from.split('/').map(Number);if(y<2027)m=m*3-2;
+ for(let d;(d=`${y}-${String(m).padStart(2,'0')}`)<=last;++m>12&&(y++,m=1)){const p=transferPage(d);if(out.at(-1)?.key!==p.key)out.push(p);}
+ return out;
+}
 export const wikiUrl=(title,query='')=>'https://liquipedia.net/freefire/'+encodeURIComponent(title.replace(/ /g,'_')).replace(/%2F/g,'/').replace(/%3A/g,':')+query;
+
+/* ---------- anúncios montados aqui que a Liquipedia ainda não tem ---------- */
+/* A mesma movimentação: mesmos times e função, com até 45 dias de diferença. */
+export function sameMove(base,m,f,date){
+ const t=n=>n?base.findTeam(n)?.page||pageName(n):'',gap=Math.abs(new Date(m.date)-new Date(date));
+ const to=t(f.team2),from=t(f.team1);if(!(gap<=45*864e5))return false;
+ return (to?m.to?.page===to&&(m.to2?.page||'')===t(f.team2_2):!m.to&&!!from&&m.from?.page===from)&&norm(m.role2)===norm(f.role2);
+}
+/* Separa o que já chegou à Liquipedia do que só existe no gerador. */
+export function pendingRows(base,entry){
+ const all=parseRows(entry.code),rows=all.map(r=>({...r,pending:entry.id,people:r.people.filter(p=>!base.findPlayer(p.name,p.link,p.link?'':p.flag)?.moves.some(m=>sameMove(base,m,r,r.date_est||r.date)))})).filter(r=>r.people.length);
+ const count=x=>x.reduce((n,r)=>n+r.people.length,0);return {rows,total:count(all),left:count(rows)};
+}
 
 /* ---------- Mercado da Bala ---------- */
 /* Nomes do site que a Liquipedia registra de outro jeito. */
 const SITE_TEAMS={'loud snickers':'LOUD','alpha7':'Alpha7 Esports','rush gaming':'RUSH Gaming (Mobile)','afrogames':'AFG E-Sports','axs fusion':'AXS','virtus pro':'Virtus.pro','vikings e-sports':'Vikings','movistar koi':'KOI'};
+/* Nomes com que o site pode conhecer um time da Liquipedia, para achar o escudo. */
+export const siteNames=t=>[...Object.entries(SITE_TEAMS).filter(([,v])=>norm(v)===norm(t.page)||norm(v)===norm(t.emit)||t.aliases.has(norm(v))).map(([k])=>k),norm(t.page),norm(t.emit),...t.aliases];
 const noTeam=s=>/^(|sem (clube|equipe|time)( ?\/ ?f\/?a)?|f\/?a|free agent)$/.test(norm(s)),many=s=>/^varias origens$/.test(norm(s));
 const letters=s=>norm(s).replace(/[^a-z0-9]/g,''),LEET={0:'o',1:'i',3:'e',4:'a',5:'s'},loose=s=>letters(s).replace(/(?<=[a-z])[01345](?=[a-z])/g,d=>LEET[d]).replace(/\d+/g,'').replace(/(.)\1+/g,'$1');
 /* Nome do time no código: o que foi digitado vale quando é um apelido de outra fase da organização (SX GG, hoje SX Elite). */

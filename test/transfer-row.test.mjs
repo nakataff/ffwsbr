@@ -61,3 +61,20 @@ test('Mercado: separa o que já consta, o que falta e os rumores',()=>{
  assert.equal(c.missing,1);assert.equal(d.people[0].player.flag,'mx');assert.equal(d.to,null);assert.equal(r.missing,0);
  const info=C.tenureInfo(a,'Novato',[{name:'novato',role:'analyst',start:{date:'2026-12-22'},sourceUrl:'https://www.instagram.com/p/abc12345/'}],false);assert.deepEqual(info,{lane:'analyst',url:'https://www.instagram.com/p/abc12345/'});
 });
+test('páginas da Liquipedia: trimestre até 2026 e mês a partir de 2027',()=>{
+ assert.equal(C.transferPage('2026-12-31').title,'Player Transfers/2026/4th Quarter');assert.equal(C.transferPage('2027-01-02').title,'Player Transfers/2027/January');
+ assert.deepEqual(C.transferPages('2026/3','2027-02-10').map(p=>p.key),['2026/3','2026/4','2027/01','2027/02']);assert.deepEqual(C.transferPages('2027/11','2028-01-01').map(p=>p.key),['2027/11','2027/12','2028/01']);
+});
+const names={teams:{'pain gaming':'paiN Gaming',axs:'AXS','team solid':'Team Solid'}},move=(date,name,f)=>({date,team1:'',team2:'',refs:[],...f,people:[{name,flag:'br',link:''}]});
+const site={'2026/4':[move('2026-10-01','Correia',{team2:'AXS'}),move('2026-10-01','Treta',{team2:'paiN Gaming',role2:'Coach'})]};
+const note=(code,id='a1')=>({id,code}),overlay=(pages,entry)=>{const real=C.createBase(pages,names);return C.createBase({...pages,'9999/9':C.pendingRows(real,entry).rows},names);};
+test('o que foi montado no gerador já muda o elenco e a pessoa',()=>{
+ const left=note('{{Transfer Row|date=2027-01-02|name=Treta|flag=br|team1=paiN Gaming|role1=Coach|team2=|ref= }}'),b=overlay(site,left),p=b.findPlayer('Treta');
+ assert.equal(b.roster(b.findTeam('paiN Gaming')).length,0);assert.equal(b.current(p),null);assert.equal(p.moves.at(-1).pending,'a1');
+ const c=overlay(site,note('{{Transfer Row|date=2027-01-02|name=Correia|flag=br|team1=AXS|team2=|ref= }}'));assert.equal(c.current(c.findPlayer('Correia')),null);
+});
+test('o anotado sai da lista quando a Liquipedia registra, e mudar de função não conta como repetido',()=>{
+ const entry=note('{{Transfer Row|date=2027-01-02|name=Correia|flag=br|team1=AXS|team2=|ref= }}');assert.equal(C.pendingRows(C.createBase(site,names),entry).left,1);
+ const now={...site,'2027/01':[move('2027-01-03','Correia',{team1:'AXS'})]};assert.equal(C.pendingRows(C.createBase(now,names),entry).left,0);
+ const role=note('{{Transfer Row|date=2026-10-20|name=Treta|flag=br|team1=paiN Gaming|role1=Coach|team2=paiN Gaming|role2=Analyst|ref= }}');assert.equal(C.pendingRows(C.createBase(site,names),role).left,1);
+});

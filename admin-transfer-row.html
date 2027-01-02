@@ -1,44 +1,46 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://liquipedia.net https://api.fxtwitter.com https://cff-camp-notifications.nakataffb4.workers.dev; form-action 'none'; base-uri 'none'"><title>Transfer Row | Admin Central Free Fire</title><link rel="icon" href="central free fire.webp"><link rel="stylesheet" href="css/admin.css?v=20261008-tools-v1"><link rel="stylesheet" href="css/admin-transfer-row.css?v=20270102-mercado1"><script type="module" src="js/admin-transfer-row.js?v=20270102-mercado1"></script></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; font-src 'self'; connect-src 'self' https://liquipedia.net https://api.fxtwitter.com https://cff-camp-notifications.nakataffb4.workers.dev; form-action 'none'; base-uri 'none'"><title>Transfer Row | Admin Central Free Fire</title><link rel="icon" href="central free fire.webp"><link rel="stylesheet" href="css/admin.css?v=20261008-tools-v1"><link rel="stylesheet" href="css/admin-transfer-row.css?v=20270102-tela2"><script type="module" src="js/admin-transfer-row.js?v=20270102-tela2"></script></head>
 <body><main class="admin-shell tr-shell">
-<header class="admin-header"><a href="admin.html" class="admin-brand"><img src="central free fire.webp" alt=""><span>Central Free Fire</span></a><div class="admin-header-actions"><a href="admin-liquipedia.html" class="admin-btn admin-btn-ghost">Códigos de campeonato</a><a href="admin.html" class="admin-btn admin-btn-ghost">← Painel</a></div></header>
-<div class="tr-title"><div><h1>Transfer Row</h1><p class="admin-muted" id="base-status" role="status">Carregando times e jogadores…</p></div><div class="tr-title-actions"><button type="button" class="admin-btn admin-btn-ghost" id="base-refresh">Atualizar da Liquipedia</button><button type="button" class="admin-btn admin-btn-ghost" id="import-open">Importar código</button><button type="button" class="admin-btn admin-btn-ghost" id="clear-all">Limpar tudo</button></div></div>
+<header class="tr-top"><a href="admin.html" class="tr-back" aria-label="Voltar ao painel"><img src="central free fire.webp" alt=""></a><div class="tr-top-text"><h1>Transfer Row</h1><p id="base-status" role="status">Carregando times e jogadores…</p></div><div class="tr-line"><button type="button" class="tr-btn" id="base-refresh">Atualizar dados</button><button type="button" class="tr-btn" id="import-open">Importar código</button><a href="admin.html" class="tr-btn">Painel</a></div></header>
 
-<section class="tr-card" id="import-card" hidden><h2>Importar código</h2><p class="admin-muted">Cole uma ou mais Transfer Rows do mesmo anúncio. Isso substitui o que está na tela.</p><textarea id="import-code" rows="6" spellcheck="false" aria-label="Código para importar"></textarea><div class="tr-line"><button type="button" class="admin-btn admin-btn-primary" id="import-run">Ler código</button><button type="button" class="admin-btn admin-btn-ghost" id="import-close">Fechar</button></div></section>
-
-<section class="tr-card" id="market-card"><div class="tr-head"><div><h2>Mercado da Central</h2><p class="admin-muted" id="market-status" role="status">Comparando o Mercado do site com a Liquipedia…</p></div><div class="tr-line"><button type="button" class="tr-small" id="market-all" aria-pressed="false">Mostrar todas</button><button type="button" class="tr-small" id="market-refresh">Atualizar</button></div></div><ul id="market-list" class="tr-market"></ul></section>
-
-<div class="tr-grid"><div class="tr-main">
-<section class="tr-card"><h2>Post do anúncio</h2>
-<div id="refs"></div>
-<div class="tr-line"><button type="button" class="tr-small" id="ref-add">+ Outra fonte</button><button type="button" class="tr-small" id="post-toggle" aria-expanded="false" aria-controls="post-box">Colar o texto do post</button></div>
-<div id="post-box" hidden><label class="tr-field"><span>Texto do post</span><textarea id="post-text" rows="5" placeholder="Cole aqui o texto do Instagram ou Facebook. Nomes com bandeira viram sugestões."></textarea></label></div>
-<div id="suggestions" class="tr-suggest" hidden></div>
+<div class="tr-grid">
+<section class="tr-card tr-picker" aria-label="Escolher movimentações">
+<div class="tr-tabs" role="tablist" aria-label="De onde puxar"><button type="button" role="tab" id="tab-market" aria-controls="pane-market" aria-selected="true">Mercado <span id="count-market" class="tr-count" hidden></span></button><button type="button" role="tab" id="tab-teams" aria-controls="pane-teams" aria-selected="false" tabindex="-1">Times</button><button type="button" role="tab" id="tab-done" aria-controls="pane-done" aria-selected="false" tabindex="-1">Feitos <span id="count-done" class="tr-count" hidden></span></button></div>
+<div id="pane-market" role="tabpanel" aria-labelledby="tab-market"><div class="tr-seg" role="group" aria-label="Filtro do Mercado"><button type="button" id="market-missing" aria-pressed="true">Faltam na Liquipedia</button><button type="button" id="market-all" aria-pressed="false">Todas</button></div><p class="tr-hint" id="market-status" role="status">Comparando o Mercado com a Liquipedia…</p><div id="market-list" class="tr-market"></div></div>
+<div id="pane-teams" role="tabpanel" aria-labelledby="tab-teams" hidden><div class="tr-combo"><input id="panel-search" autocomplete="off" spellcheck="false" placeholder="Buscar time" aria-label="Buscar time"></div><div id="team-chips" class="tr-chips"></div><div id="panel"></div></div>
+<div id="pane-done" role="tabpanel" aria-labelledby="tab-done" hidden><p class="tr-hint">O que você copia ou guarda fica anotado aqui. Os elencos do gerador já contam com isso, mesmo antes de a Liquipedia mudar. Fica salvo só neste navegador.</p><div id="done-actions" class="tr-line"></div><div id="done-list"></div></div>
 </section>
 
-<section class="tr-card"><h2>Anúncio</h2>
-<div class="tr-fields"><div class="tr-field tr-wide"><label for="team">Time do anúncio</label><div class="tr-combo"><input id="team" autocomplete="off" spellcheck="false" placeholder="Comece a digitar: 9z, Fluxo, LOUD…"></div></div>
-<label class="tr-field"><span>Data</span><input type="date" id="date"></label>
-<label class="tr-field"><span>Data estimada <small>opcional</small></span><input type="date" id="date-est"></label></div>
+<section class="tr-card tr-builder" id="builder" aria-label="Anúncio">
+<div class="tr-head"><h2>Anúncio</h2><div class="tr-line"><button type="button" class="tr-text" id="undo" hidden>Voltar ao anterior</button><button type="button" class="tr-text" id="clear-all">Limpar</button></div></div>
+<div class="tr-announce"><span id="team-logo"></span><div class="tr-field"><label for="team">Time</label><div class="tr-combo"><input id="team" autocomplete="off" spellcheck="false" placeholder="Comece a digitar: 9z, Fluxo, LOUD…"></div></div><label class="tr-field"><span>Data</span><input type="date" id="date"></label></div>
 <div id="date-hint" class="tr-line"></div>
-<fieldset class="tr-moves"><legend>O que aconteceu</legend><div id="moves"></div></fieldset>
-<div class="tr-line tr-checks"><label><input type="checkbox" id="wholeteam"> Elenco inteiro <small>(wholeteam)</small></label><label><input type="checkbox" id="no-flags"> Deixar bandeiras vazias</label></div>
+<div class="tr-moves" id="moves" role="group" aria-label="O que aconteceu"></div>
+
+<h3>Fonte</h3>
+<div id="refs"></div>
+<div class="tr-line"><button type="button" class="tr-text" id="post-toggle" aria-expanded="false" aria-controls="post-box">Colar texto do post</button><button type="button" class="tr-text" id="ref-add">Outra fonte</button></div>
+<div id="post-box" hidden><label class="tr-field"><span>Texto do post</span><textarea id="post-text" rows="4" placeholder="Nomes com bandeira viram sugestões."></textarea></label></div>
+<div id="suggestions" class="tr-suggest" hidden></div>
+
+<h3>Pessoas</h3>
+<div class="tr-add"><div class="tr-combo"><input id="add-person" autocomplete="off" spellcheck="false" placeholder="Adicionar pessoa, ou vários nomes com vírgula" aria-label="Adicionar pessoa"></div><select id="add-lane" aria-label="Função de quem entra"><option value="">Função auto</option></select></div>
+<div id="people"></div>
+
+<details class="tr-more"><summary>Mais opções</summary><div class="tr-more-in"><label class="tr-field"><span>Data estimada</span><input type="date" id="date-est"></label><label class="tr-check"><input type="checkbox" id="wholeteam"> Elenco inteiro (wholeteam)</label><label class="tr-check"><input type="checkbox" id="no-flags"> Deixar bandeiras vazias</label></div></details>
 </section>
 
-<section class="tr-card" id="people"><h2>Pessoas</h2><p class="admin-muted">Cada função sai em uma Transfer Row própria. Digite e aperte Enter, ou cole vários nomes separados por vírgula.</p><div id="lanes"></div></section>
-</div>
-
-<div class="tr-side"><section class="tr-card tr-output"><div class="tr-head"><h2>Código</h2><span id="row-count" class="admin-muted"></span></div>
+<section class="tr-card tr-output" id="code" aria-label="Código"><div class="tr-head"><h2>Código</h2><span id="row-count" class="tr-hint"></span></div>
 <div id="checks" aria-live="polite"></div>
-<textarea id="output" rows="12" readonly spellcheck="false" aria-label="Código gerado"></textarea>
-<div class="tr-line"><button type="button" class="admin-btn admin-btn-primary" id="copy">Copiar código</button><a class="admin-btn admin-btn-ghost" id="quarter" target="_blank" rel="noopener noreferrer">Abrir página do trimestre</a><button type="button" class="admin-btn admin-btn-ghost" id="store">Guardar e fazer outro</button></div>
-<p id="copy-status" class="tr-ok" role="status"></p><button type="button" class="tr-small" id="undo" hidden>Voltar ao anúncio anterior</button>
-<h3>Como vai aparecer</h3><div id="preview" class="tr-preview"></div>
-<div id="batch" hidden><div class="tr-head"><h3>Guardados</h3><div class="tr-line"><button type="button" class="tr-small" id="batch-copy">Copiar todos</button><button type="button" class="tr-small" id="batch-clear">Apagar todos</button></div></div><div id="batch-list"></div></div>
-</section></div></div>
-
-<section class="tr-card" id="panels-card"><div class="tr-head"><div><h2>Painel dos times</h2><p class="admin-muted">Elenco calculado pelas transferências registradas na Liquipedia. Os times do anúncio aparecem sozinhos.</p></div><div class="tr-field"><label for="panel-search">Ver outro time</label><div class="tr-combo"><input id="panel-search" autocomplete="off" spellcheck="false" placeholder="Nome do time"></div></div></div><div id="panels"></div></section>
-<p class="admin-muted tr-credit">Dados de times e transferências: <a href="https://liquipedia.net/freefire/Main_Page" target="_blank" rel="noopener noreferrer">Liquipedia Free Fire</a>, CC BY-SA 3.0. Texto e tradução dos posts do X: FxTwitter.</p>
+<div id="preview" class="tr-preview"></div>
+<textarea id="output" rows="9" readonly spellcheck="false" aria-label="Código gerado"></textarea>
+<button type="button" class="tr-btn is-main" id="copy">Copiar código</button>
+<div class="tr-line tr-two"><button type="button" class="tr-btn" id="store">Guardar e fazer outro</button><a class="tr-btn" id="quarter" target="_blank" rel="noopener noreferrer">Abrir na Liquipedia</a></div>
+<p id="copy-status" class="tr-ok" role="status"></p></section>
+</div>
+<p class="tr-credit">Times e transferências: <a href="https://liquipedia.net/freefire/Main_Page" target="_blank" rel="noopener noreferrer">Liquipedia Free Fire</a>, CC BY-SA 3.0. Posts do X: FxTwitter.</p>
+<a href="#code" class="tr-float" id="float" hidden>Ver código</a>
 <dialog id="player-dialog" class="tr-dialog" aria-labelledby="player-dialog-title"></dialog>
+<dialog id="import-dialog" class="tr-dialog" aria-labelledby="import-title"><div class="tr-head"><h2 id="import-title">Importar código</h2><button type="button" class="tr-text" id="import-close">Fechar</button></div><p class="tr-hint" id="import-note">Cole uma ou mais Transfer Rows do mesmo anúncio.</p><textarea id="import-code" rows="8" spellcheck="false" aria-label="Código para importar"></textarea><button type="button" class="tr-btn is-main" id="import-run">Ler código</button></dialog>
 <datalist id="flags"></datalist><datalist id="roles"></datalist>
 </main></body></html>
