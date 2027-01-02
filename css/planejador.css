@@ -146,3 +146,5 @@
 .pe-squad{margin-bottom:22px}.pe-squad h3{margin:0;font-size:18px;font-weight:800}.pe-mate{min-width:0;border-radius:12px}.pe-mate :is(.pe-card,.pe-slot){width:100%}
 .pe-over{display:block;margin-bottom:6px;color:#cfe0f5;font-size:13px;font-weight:800;letter-spacing:.03em;text-align:center;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:900px){.pe-squad .pe-cards{grid-template-columns:repeat(auto-fill,minmax(166px,196px))}}
+.pe-sheet tbody th:has(.pe-rowname){height:46px;padding:0}.pe-rowname{display:block;width:100%;min-height:46px;padding:4px 6px;border:0;background:none;font-weight:700!important;line-height:1.2;overflow-wrap:anywhere;cursor:pointer}.is-tight tbody th:has(.pe-rowname){height:36px}.is-tight .pe-rowname{min-height:36px}.pe-rowname:hover{background:#22314f}.pe .pe-rowname:focus-visible{outline-offset:-3px}
+.pe [data-role-menu]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.pe-fields small{color:var(--muted);font-size:13px;line-height:1.4}

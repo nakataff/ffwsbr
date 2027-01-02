@@ -3,6 +3,22 @@
   "updatedAt": "2027-01-02",
   "entries": [
     {
+      "id": "2027-01-02-planejador-funcoes",
+      "date": "2027-01-02",
+      "category": "Ferramentas",
+      "kind": "improvement",
+      "title": "Funções do planejador com botão direito",
+      "summary": "Botão direito, toque ou segurar o dedo no nome de uma função, como Reserva, abre as opções dela no Planejador de elencos.",
+      "items": [
+        "Dá para adicionar, renomear, mover e remover funções sem sair da planilha.",
+        "Cada função pode ganhar ou perder vagas em todos os times de uma vez.",
+        "Uma função nova pode ficar na parte principal, nas reservas ou na comissão.",
+        "Ao remover uma função com gente nela, você escolhe para onde as pessoas vão."
+      ],
+      "url": "/planejador-de-elencos.html",
+      "linkLabel": "Abrir o planejador"
+    },
+    {
       "id": "2027-01-02-mercado-duas-funcoes",
       "date": "2027-01-02",
       "category": "Mercado da Bala",
