@@ -17,7 +17,7 @@ resumos, dados ao vivo e arquivos antigos com nomes parecidos.
 - No `index.html`, módulos entram como `<script type="text/plain" data-cff-module="...">`, carregados por
   `js/home-modules.js`. Não use `<script type="module" src>` ali: ele segura as notícias até o Firebase responder.
 - Ao adicionar ou trocar foto em `player-photos/s2/`, ou foto de jogador na raiz, rode
-  `python3 scripts/build-photo-thumbs.py`.
+  `python3 scripts/build-photo-thumbs.py` (miniaturas e galeria do admin-carreiras; na `main` roda sozinho).
 
 ## Notas de atualização públicas
 
