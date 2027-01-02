@@ -17,3 +17,10 @@ test('public photo list has only the photos set in the admin and no private data
   const after=core.publicRead('photos',{});assert.equal(after.photos.rojao,'https://i.postimg.cc/x/rojao.webp');assert.notEqual(after.version,before.version);assert.deepEqual(Object.keys(after).sort(),['ok','photos','version']);
  }finally{x.db.close();}
 });
+test('public roster list has the current members of every team, like the team page',()=>{
+ const x=open();try{
+  const core=x.make(),all=core.publicRead('rosters',{}).teams;
+  for(const id of ['loops','civis','phoenixhawk']){const page=core.publicRead('team',{id,scope:'current',limit:20}).entries;assert.deepEqual(all[id].list.map(e=>e[0]).sort(),[...new Set(page.map(e=>e.personId))].sort());assert(all[id].list.length);}
+  assert(!Object.values(all).some(t=>t.list.some(e=>e.length!==5||/^silhueta/.test(e[4]))));
+ }finally{x.db.close();}
+});

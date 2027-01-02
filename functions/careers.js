@@ -649,7 +649,16 @@ function create({sql,transaction,seed=DEFAULT_SEED,registration=seed===DEFAULT_S
  // Photos set after the import, for pages that keep their own copy of the directory.
  const seedPhotos=new Map(seed.people.map(p=>[p.id,p.photo||'']));
  function photos(){const list={};for(const r of rows("SELECT id,json_extract(data,'$.photo') AS photo FROM career_people"))if(r.photo&&!/^\/?silhueta\./i.test(r.photo)&&r.photo!==seedPhotos.get(r.id))list[r.id]=r.photo;return {ok:true,photos:list,version:revision()};}
- function publicRead(kind,query){ensure();if(kind==='photos')return photos();if(kind==='supporters')return supporters.publicRead();if(kind==='tournaments')return tournamentAssets.publicRead();if(kind==='amateurs')return amateurs.publicRead();if(kind==='search')return directory.publicSearch(query);if(kind==='market'){const result=market.list(query,true);return {...result,version:result.version+'-'+revision()};}if(kind!=='person')return team(query);const {birth,...p}=findPerson(query),entries=p.current.length?team({id:p.current[0].teamId,scope:'current',limit:20}).entries:[];p.age=ageFrom(birth,day(now()));p.teammates=entries.filter(t=>t.personId!==p.id).filter((t,i,a)=>a.findIndex(x=>x.personId===t.personId)===i).map(t=>({id:t.personId,name:t.name,photo:t.photo,role:t.role,teamId:t.teamId,teamName:t.teamName}));return {ok:true,person:p};}
+ // Current roster of every team in one small read: [person, name, role, status, photo].
+ function rosters(){const teams={};for(const t of rows('SELECT id,name FROM career_teams'))teams[t.id]={name:t.name,list:[]};
+  for(const r of rows('SELECT t.person,t.data,p.name,p.data AS profile FROM career_tenures t JOIN career_people p ON p.id=t.person ORDER BY p.norm,t.ord')){
+   const t=JSON.parse(r.data),team=teams[t.teamId];if(!team||!active(t)||team.list.some(e=>e[0]===r.person))continue;
+   const p=JSON.parse(r.profile);if(['free_agent','retired'].includes(p.availability))continue;
+   team.list.push([r.person,r.name,t.role,t.status==='active'?'':t.status,/^\/?silhueta\./i.test(p.photo||'')?'':p.photo||'']);
+  }
+  return {ok:true,teams,version:revision()};
+ }
+ function publicRead(kind,query){ensure();if(kind==='photos')return photos();if(kind==='rosters')return rosters();if(kind==='supporters')return supporters.publicRead();if(kind==='tournaments')return tournamentAssets.publicRead();if(kind==='amateurs')return amateurs.publicRead();if(kind==='search')return directory.publicSearch(query);if(kind==='market'){const result=market.list(query,true);return {...result,version:result.version+'-'+revision()};}if(kind!=='person')return team(query);const {birth,...p}=findPerson(query),entries=p.current.length?team({id:p.current[0].teamId,scope:'current',limit:20}).entries:[];p.age=ageFrom(birth,day(now()));p.teammates=entries.filter(t=>t.personId!==p.id).filter((t,i,a)=>a.findIndex(x=>x.personId===t.personId)===i).map(t=>({id:t.personId,name:t.name,photo:t.photo,role:t.role,teamId:t.teamId,teamName:t.teamName}));return {ok:true,person:p};}
  return {admin,publicRead,ensure,logo(id){ensure();if(!/^[a-f0-9-]{36}$/.test(id||''))return null;const value=rows('SELECT data FROM career_team_logos WHERE id=?',id)[0]?.data;if(!value)return null;const [header,base64]=value.split(',');return {type:header.includes('webp')?'image/webp':'image/png',base64};}};
 }
 module.exports={create,init,key,boundary,bounds,day,ROLES,STATUS};

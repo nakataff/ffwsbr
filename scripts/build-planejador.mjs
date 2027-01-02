@@ -13,10 +13,15 @@ const has=p=>fs.existsSync(path.join(root,p)),json=p=>JSON.parse(fs.readFileSync
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const API='https://cff-camp-notifications.nakataffb4.workers.dev/careers/team';
 
-/* Times que já começam no planejamento e a cor do cabeçalho de cada um. */
-const START=['LOUD SNICKERS','FLUXO W7M','LOS','INFLUENCE RAGE','TEAM SOLID','ALPHA7','INTZ','RUSH GAMING','RISE GAMING','LOOPS','CIVIS','CPT VOX','AFROGAMES','SX TET','VASCO ESPORTS'];
-const EXTRA=['E1 SPORTS','ANGELS OUTPLAY','VIRTUS PRO','AXS FUSION','TL RISE','PHOENIX HAWK','KABUM! FDS','ANTISOCIAL TEAM','DUX INVICTUS','TEAM APEX GAMING'];
-const COLORS={'LOUD SNICKERS':'#3f7d2c',LOUD:'#3f7d2c','FLUXO W7M':'#2a2a2e',LOS:'#2c1a12','INFLUENCE RAGE':'#7b3fa0','TEAM SOLID':'#c9971c',ALPHA7:'#3b5323',INTZ:'#35363b','RUSH GAMING':'#2b2527','RISE GAMING':'#d3a007',LOOPS:'#1f5f8f',CIVIS:'#2f4f8f','CPT VOX':'#5a3a86',AFROGAMES:'#1f6b4f','SX TET':'#7a2340','VASCO ESPORTS':'#33343a','E1 SPORTS':'#2f62b0','ANGELS OUTPLAY':'#a01f63','VIRTUS PRO':'#c75a12','PAIN GAMING':'#8c1f2b'};
+/* FFWS Brasil 2027: os 12 primeiros da WB 2026 S2 e os 2 da LAFF 2026 S2 que subiram (LOOPS e PHOENIX HAWK).
+   Times que já começam no planejamento e a cor do cabeçalho de cada um. */
+const START=['LOUD SNICKERS','FLUXO W7M','LOS','INFLUENCE RAGE','TEAM SOLID','ALPHA7','INTZ','RUSH GAMING','RISE GAMING','LOOPS','PHOENIX HAWK','CPT VOX','AFROGAMES','SX TET'];
+// Lista inicial anterior: plano salvo que ainda tem só ela passa para a nova.
+const START_OLD=['LOUD SNICKERS','FLUXO W7M','LOS','INFLUENCE RAGE','TEAM SOLID','ALPHA7','INTZ','RUSH GAMING','RISE GAMING','LOOPS','CIVIS','CPT VOX','AFROGAMES','VASCO ESPORTS'];
+// Movimentações do Mercado da Bala contam a partir do fim da WB 2026 S2.
+const SINCE='2026-10-12';
+const EXTRA=['CIVIS','VASCO ESPORTS','E1 SPORTS','ANGELS OUTPLAY','VIRTUS PRO','AXS FUSION','TL RISE','KABUM! FDS','ANTISOCIAL TEAM','DUX INVICTUS','TEAM APEX GAMING'];
+const COLORS={'LOUD SNICKERS':'#3f7d2c',LOUD:'#3f7d2c','FLUXO W7M':'#2a2a2e',LOS:'#2c1a12','INFLUENCE RAGE':'#7b3fa0','TEAM SOLID':'#c9971c',ALPHA7:'#3b5323',INTZ:'#35363b','RUSH GAMING':'#2b2527','RISE GAMING':'#d3a007',LOOPS:'#1f5f8f',CIVIS:'#2f4f8f','CPT VOX':'#5a3a86',AFROGAMES:'#1f6b4f','SX TET':'#7a2340','VASCO ESPORTS':'#33343a','E1 SPORTS':'#2f62b0','ANGELS OUTPLAY':'#a01f63','VIRTUS PRO':'#c75a12','PHOENIX HAWK':'#243a63','PAIN GAMING':'#8c1f2b'};
 // Siglas soltas e nomes repetidos do catálogo de escudos.
 const SKIP=new Set(['AG','ARG','AUR','AVD','BRU','FL','FLCN','HV','SE','TM','MQ','WAG','KBM! FDS','TEAM ANTISOCIAL','LOUD','RS TET','TET','FLAMENGO B4','GOW ADVANCED7','BTR'].map(norm));
 
@@ -136,7 +141,7 @@ const list=[...people.values()].filter(p=>p.kind==='staff'||Object.keys(p.stats)
  if(p.photo)o.p=p.photo;if(p.role)o.r=p.role;if(p.country&&p.country!=='br')o.c=p.country;if(p.team)o.t=p.team;if(p.kind==='staff')o.k=1;
  const s={};for(const [c,[all,final]] of Object.entries(p.stats))s[c]=final[1]?[trim(all),trim(final)]:[trim(all)];if(Object.keys(s).length)o.s=s;return o;
 });
-const out={schema:1,rosterAt,comps:COMPS.map(({id,name,year})=>({id,name,year,final:list.some(p=>p.s?.[id]?.[1])})),start:START,
+const out={schema:1,rosterAt,comps:COMPS.map(({id,name,year})=>({id,name,year,final:list.some(p=>p.s?.[id]?.[1])})),start:START,startOld:START_OLD,since:SINCE,
  teams:[...teams.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(t=>({n:t.name,l:t.logo,...(t.aliases.length?{a:t.aliases}:{}),...(COLORS[t.name]?{c:COLORS[t.name]}:{})})),rosters,fixes:FIXES,people:list};
 const text=JSON.stringify(out)+'\n';
 if(process.argv.includes('--check')){if(!has(OUT)||fs.readFileSync(path.join(root,OUT),'utf8')!==text){console.error(OUT+' desatualizado: rode node scripts/build-planejador.mjs');process.exit(1);}console.log('planejador em dia');}
