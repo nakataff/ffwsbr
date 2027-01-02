@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as C from '../js/planejador-core.mjs';
 const data=JSON.parse(fs.readFileSync(new URL('../data/planejador-elencos.json',import.meta.url),'utf8')),people=new Map(data.people.map(p=>[p.i,p]));
-const plan=()=>{const p=C.newPlan('Teste');for(const n of data.start)if(data.rosters[n].length){const t=C.newTeam(n);t.people=C.fromRoster(p,data.rosters[n],people);p.teams.push(t);}return p;};
+const plan=()=>{const p=C.newPlan('Teste');for(const n of new Set([...data.start,...data.startOld])){const t=C.newTeam(n);t.people=C.fromRoster(p,data.rosters[n],people);p.teams.push(t);}return p;};
 const team=(p,n)=>p.teams.find(t=>t.name===n);
 
 test('números batem com as fontes do site',()=>{
@@ -30,7 +30,7 @@ test('contratar atualiza o time de origem; rumor só avisa',()=>{
  assert.equal(C.moves(p).in.length,1);assert.equal(C.moves(p).out[0].p.to,'FLUXO W7M');
 });
 test('Mercado da Bala entra uma vez só',()=>{
- const p=plan(),rows=[{jogador:'kauãxp',personId:'kauaxp',status:'rumor',timeOrigem:'INTZ',timeDestino:'LOUD SNICKERS',atualizacao:'31/12/2026',role:'Possível chegada'},{jogador:'NICKZ',personId:'nickz',status:'fechado',timeOrigem:'LOUD SNICKERS',timeDestino:'',atualizacao:'28/12/2026',role:'Jogador'},{jogador:'NICKZ',personId:'nickz',status:'rumor',timeOrigem:'',timeDestino:'LOS',atualizacao:'29/12/2026'},{jogador:'RZN7, NEYAWP',status:'fechado',timeDestino:'VASCO ESPORTS',atualizacao:'11/11/2026'},{jogador:'Velho',status:'fechado',timeDestino:'LOS',atualizacao:'01/01/2026'}];
+ const p=plan();team(p,'INTZ').people=[C.newPerson('kauãxp','RUSH','fica',{p:'kauaxp'})];const rows=[{jogador:'kauãxp',personId:'kauaxp',status:'rumor',timeOrigem:'INTZ',timeDestino:'LOUD SNICKERS',atualizacao:'31/12/2026',role:'Possível chegada'},{jogador:'NICKZ',personId:'nickz',status:'fechado',timeOrigem:'LOUD SNICKERS',timeDestino:'',atualizacao:'28/12/2026',role:'Jogador'},{jogador:'NICKZ',personId:'nickz',status:'rumor',timeOrigem:'',timeDestino:'LOS',atualizacao:'29/12/2026'},{jogador:'RZN7, NEYAWP',status:'fechado',timeDestino:'VASCO ESPORTS',atualizacao:'11/11/2026'},{jogador:'Velho',status:'fechado',timeDestino:'LOS',atualizacao:'01/01/2026'}];
  C.applyMarket(p,rows,people,'2026-10-01');const before=JSON.stringify(p);assert.equal(C.applyMarket(p,rows,people,'2026-10-01'),0);assert.equal(JSON.stringify(p),before);
  assert.equal(team(p,'LOUD SNICKERS').people.find(x=>x.p==='kauaxp').st,'rumor');assert.equal(team(p,'INTZ').people.find(x=>x.p==='kauaxp').st,'sai');
  assert.equal(team(p,'LOUD SNICKERS').people.find(x=>x.p==='nickz').st,'saiu');assert.equal(team(p,'LOS').people.find(x=>x.p==='nickz').st,'rumor');assert.ok(!team(p,'LOS').people.some(x=>x.name==='Velho'));
@@ -85,4 +85,32 @@ test('modo compacto junta reservas, rumores e saídas e esconde linha vazia sem 
  const all=C.grid(p,p.teams,{out:true}),few=C.grid(p,p.teams,{out:true,...C.gridLook(C.COMPACT)}),who=rows=>rows.flatMap(r=>r.cells.flatMap(c=>c.list||(c.p?[c.p]:[]))).map(x=>x.u).sort();
  assert.ok(few.length<all.length);assert.deepEqual(who(few),who(all));for(const k of ['bench','rumor','out'])assert.equal(few.filter(r=>r.part===k).length,1);
  assert.deepEqual(C.cleanLook({mode:'<x>',hide:1,x:2}),{...C.LOOK,hide:true});
+});
+
+test('planilha padrão tem só os 14 times da FFWS Brasil 2027',()=>{
+ assert.equal(data.start.length,14);for(const n of ['LOOPS','PHOENIX HAWK'])assert.ok(data.start.includes(n));for(const n of ['CIVIS','VASCO ESPORTS'])assert.ok(!data.start.includes(n));
+});
+test('atualização automática traz só o que mudou e respeita o que a pessoa editou',()=>{
+ const roster={LOS:[['yago','Yago','player',''],['general','General!','player',''],['mtsexy','mtsexy.','player',''],['raone7','Raone7','player','']]},get=n=>roster[n],none=[];
+ const auto=(p,market=none)=>C.autoTeams(p,['LOS'],get,market,people,'2026-10-12'),p=C.newPlan(),t=C.newTeam('LOS');p.teams.push(t);t.people=C.fromRoster(p,roster.LOS,people);
+ const go=m=>C.mergeAuto(p,auto(p,m),auto(p)),st=id=>t.people.find(x=>x.p===id)?.st;assert.equal(go(),0);
+ // A pessoa marcou um como "Pode sair" e tirou outro da planilha.
+ t.people.find(x=>x.p==='general').st='sai';t.people=t.people.filter(x=>x.p!=='raone7');assert.equal(go(),0);assert.equal(st('raone7'),undefined);
+ const rumor={jogador:'NICKZ',personId:'nickz',status:'rumor',timeDestino:'LOS',atualizacao:'29/12/2026'};assert.equal(go([rumor]),1);assert.equal(st('nickz'),'rumor');
+ // Rumor apagado pela pessoa não volta; contratação confirmada entra.
+ const kept=t.people;t.people=t.people.filter(x=>x.p!=='nickz');assert.equal(go([rumor]),0);assert.equal(st('nickz'),undefined);t.people=kept;
+ roster.LOS=[['general','General!','player',''],['nickz','NICKZ','player','']];assert.equal(go([{...rumor,status:'fechado',atualizacao:'03/01/2027'},rumor]),3);
+ assert.deepEqual(['nickz','yago','mtsexy','general','raone7'].map(st),['chegou','saiu','saiu','sai',undefined]);
+ const back=C.normalize(JSON.parse(JSON.stringify(p)));assert.deepEqual(back.auto,p.auto);assert.equal(C.light(p).auto,undefined);
+});
+test('mesmo time na origem e no destino não conta como contratação, e saída do dia vale',()=>{
+ const p=C.newPlan(),t=C.newTeam('INTZ');p.teams.push(t);
+ C.applyMarket(p,[{jogador:'PEREIRA',personId:'pereira',status:'fechado',timeOrigem:'INTZ',timeDestino:'INTZ',atualizacao:'02/01/2027'},{jogador:'GUS, PEREIRA',status:'fechado',timeOrigem:'INTZ',timeDestino:'',atualizacao:'02/01/2027'}],people,'2026-10-12');
+ assert.deepEqual(t.people.map(x=>x.name+x.st),['GUSsaiu','PEREIRAsaiu']);
+});
+test('plano com a lista inicial antiga troca de times uma vez, sem tirar time editado',()=>{
+ const make=n=>C.newTeam(n),old=()=>{const p=C.newPlan();p.teams=data.startOld.map(make);return p;};let p=old();
+ C.moveStart(p,data,()=>true,make);assert.deepEqual(p.teams.map(t=>t.name).sort(),[...data.start].sort());assert.equal(C.moveStart(p,data,()=>true,make),0);
+ p=old();C.moveStart(p,data,t=>t.name!=='CIVIS',make);assert.ok(team(p,'CIVIS')&&!team(p,'VASCO ESPORTS'));
+ p=old();p.teams.pop();C.moveStart(p,data,()=>true,make);assert.equal(p.teams.length,13);
 });

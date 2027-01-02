@@ -1,6 +1,6 @@
 // Planejador de elencos. Tudo fica salvo neste aparelho (o link compartilhado guarda uma cópia); números e elencos vêm de data/planejador-elencos.json.
-import * as C from './planejador-core.mjs?v=20270102-v6';
-const DATA='/data/planejador-elencos.json?v=20270102-v6',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
+import * as C from './planejador-core.mjs?v=20270102-v7';
+const DATA='/data/planejador-elencos.json?v=20270102-v7',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
 const {STATUS,METRICS,CHANCE,norm}=C,$=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const view=$('pe-view'),dialog=$('pe-dialog');
@@ -100,7 +100,7 @@ function sheetView(){
   return `<td data-drop="${t.id}|${esc(r.role.id)}"><button type="button" class="pe-cell" draggable="true" data-act="edit" data-u="${p.u}" style="--st:${STATUS[p.st].color}" title="${about(p)}"${ui.mode==='photo'?` aria-label="${about(p)}"`:''}>${ui.mode==='name'?'':mug(p)}<span>${ui.mode==='photo'?'':`<b>${esc(p.name)}${p.cap?' <i>(C)</i>':''}</b>`}${sub?`<small>${esc(sub)}</small>`:''}</span></button></td>`;};
  const legend=Object.entries(STATUS).filter(([k])=>used().has(k)).map(([,s])=>`<span class="pe-pill" style="--st:${s.color}">${esc(s.label)}</span>`).join('');
  return warn()+blocks.map(list=>{let last='';return `<div class="pe-sheet is-${ui.mode}${ui.tight?' is-tight':''}" style="--col:${col}px" tabindex="0" role="region" aria-label="Planilha de times"><table><colgroup><col class="pe-col-role">${list.map(()=>'<col>').join('')}</colgroup><thead><tr><th scope="col"><span class="pe-sr">Função</span><img src="/central free fire.webp" alt="" width="56" height="56"></th>${list.map(t=>`<th scope="col" style="background:${t.color};color:${C.ink(t.color)}"><button type="button" data-act="open-team" data-team="${t.id}" title="${esc(t.name)}" aria-label="Abrir ${esc(t.name)}">${logo(t)}</button></th>`).join('')}</tr></thead><tbody>${C.grid(plan,list,{out:ui.out,blank:1,...C.gridLook(ui)}).map(r=>{const kind=r.part,sep=last&&last!==kind;last=kind;return `<tr class="is-${kind}${sep?' is-sep':''}"><th scope="row">${esc(r.role.name)}</th>${r.cells.map((c,i)=>cell(r,c,list[i])).join('')}</tr>`;}).join('')}</tbody></table></div>`;}).join('')
-  +`<div class="pe-legend">${legend}</div><p class="pe-hint">Toque em um nome para mudar a situação. Botão direito (ou segurar o dedo) em um nome ou escudo abre mais opções. No computador, arraste para trocar de função ou de time. Elencos do cadastro em ${esc(data.rosterAt.split('-').reverse().join('/'))}. <button type="button" class="pe-link" data-act="refresh">Atualizar elencos</button></p>`;
+  +`<div class="pe-legend">${legend}</div><p class="pe-hint">Toque em um nome para mudar a situação. Botão direito (ou segurar o dedo) em um nome ou escudo abre mais opções. No computador, arraste para trocar de função ou de time. Os elencos seguem o cadastro e o Mercado da Bala sozinhos, sem mudar o que você editou. <button type="button" class="pe-link" data-act="refresh">Atualizar elencos</button></p>`;
 }
 function sector(list){
  const key=filter.metrics[0];if(!key)return '';const {before,now}=C.compare(list,filter.rumors),value=l=>METRICS[key].value(C.addRows(l.map(rowOf))),b=value(before),n=value(now);if(n===null&&b===null)return '';
@@ -225,7 +225,9 @@ function putTeam(next){
 }
 function teamResults(){const q=norm(current.q),have=new Set(plan.teams.map(t=>norm(t.name))),rows=data.teams.filter(t=>!have.has(norm(t.n))&&(q?[t.n,...(t.a||[])].some(n=>norm(n).includes(q)):data.rosters[t.n]));
  $('pe-team-results').innerHTML=(current.q.trim()?`<div class="pe-new-team"><b>Criar "${esc(current.q.trim())}"</b><label class="pe-file">Escudo<input type="file" accept="image/*" data-file="logo"></label><button type="button" class="pe-primary" data-act="team-new">Criar time</button></div>`:'')+rows.slice(0,24).map(t=>`<button type="button" class="pe-result" data-act="team-add" data-name="${esc(t.n)}"><span class="pe-chip" style="background:${t.c||'#232c3f'}">${img(t.l,'pe-logo')}</span><span><b>${esc(t.n)}</b><small>${data.rosters[t.n]?.length?data.rosters[t.n].length+' no cadastro':'sem elenco salvo'}</small></span></button>`).join('');}
-function makeTeam(name){const c=catalog(name),t=C.newTeam(c?.n||name,c?.l||'',c?.c);if(c&&data.rosters[c.n])t.people=C.fromRoster(plan,data.rosters[c.n],people);return t;}
+const rosterOf=name=>{const c=catalog(name);return c?live?.rosters.get(c.n)||data.rosters[c.n]||null:null;};
+function makeTeam(name){const c=catalog(name),t=C.newTeam(c?.n||name,c?.l||'',c?.c);
+ if(c){t.people=C.autoTeams(plan,[c.n],rosterOf,live?.market||[],people,data.since)[0].people;(plan.auto||={})[norm(c.n)]=C.autoState(t);}return t;}
 function teamEditor(id){const t=teamOf(id);if(!t)return close();current={type:'team',id};
  open('Editar '+t.name,`<div class="pe-edit-top"><span class="pe-chip is-big" style="background:${t.color}">${logo(t)}</span></div><div class="pe-fields"><label>Nome <input data-field="name" maxlength="40" value="${esc(t.name)}"></label><label>Cor do cabeçalho <input type="color" data-field="color" value="${esc(t.color)}"></label></div><div class="pe-line"><label class="pe-file">Trocar escudo<input type="file" accept="image/*" data-file="logo"></label><button type="button" class="pe-danger" data-act="team-remove" data-team="${t.id}">Tirar time da planilha</button></div>`);}
 function rolesDialog(){current={type:'roles'};
@@ -233,13 +235,42 @@ function rolesDialog(){current={type:'roles'};
 function plansDialog(){current={type:'plans'};
  open('Planejamentos',`<div class="pe-fields"><label>Nome deste <input data-field="plan-name" maxlength="60" value="${esc(plan.name)}"></label><label>Feito por <input data-field="by" maxlength="40" value="${esc(plan.by)}" placeholder="Ex.: @seuperfil"></label></div><p class="pe-label">Salvos neste aparelho</p>${Object.values(plans).sort((a,b)=>b.at-a.at).map(p=>`<div class="pe-order"><b>${esc(p.name)}</b><small>${p.teams.length} times</small><button type="button" data-act="plan-open" data-id="${esc(p.id)}"${p.id===plan.id&&!shared?' disabled':''}>Abrir</button><button type="button" class="pe-icon" data-act="plan-remove" data-id="${esc(p.id)}" aria-label="Apagar ${esc(p.name)}"${Object.keys(plans).length<2?' disabled':''}>✕</button></div>`).join('')}<div class="pe-line"><button type="button" class="pe-primary" data-act="plan-new">Novo com os elencos atuais</button><button type="button" data-act="plan-blank">Novo em branco</button><button type="button" data-act="plan-copy">Duplicar este</button><label class="pe-file">Abrir backup<input type="file" accept="application/json,.json" data-backup></label></div>`);}
 dialog.addEventListener('change',async e=>{if(!e.target.matches('[data-backup]')||!e.target.files[0])return;try{const p=C.normalize(JSON.parse(await e.target.files[0].text()));p.id=C.uid();use(p);close();toast('Backup aberto.');}catch{toast('Este arquivo não é um backup do planejador.');}});
-function use(p){shared=false;plan=p;past=[];future=[];store();draw();history.replaceState(null,'',location.pathname);}
-function fresh(name='Meu planejamento'){const p={...C.newPlan(name),fx:data.fixes.map(f=>f.id)},keep=plan;plan=p;p.teams=data.start.filter(n=>data.rosters[n]?.length).map(makeTeam);plan=keep;return p;}
+function use(p){shared=false;plan=p;past=[];future=[];store();draw();history.replaceState(null,'',location.pathname);sync();}
+function fresh(name='Meu planejamento'){const p={...C.newPlan(name),fx:[...data.fixes.map(f=>f.id),'times-ffws-2027']},keep=plan;plan=p;p.teams=data.start.map(makeTeam);plan=keep;return p;}
 
-/* ---------- cadastro e mercado ao vivo, só quando a pessoa pede ---------- */
-const since=()=>new Date(Date.now()-75*864e5).toISOString().slice(0,10);
+/* ---------- cadastro e mercado ao vivo ---------- */
 async function api(path){const r=await fetch(API+path,{signal:AbortSignal.timeout(8000)}),d=await r.json();if(!r.ok)throw Error(d.error);return d;}
-async function market(quiet){try{const d=await api('/careers/market?limit=100'),target=plan;let n=0;const run=()=>{n=C.applyMarket(target,d.entries||[],people,since());};if(target!==plan)return;quiet?(run(),store(),draw()):change(run);toast(n?n+' movimentações do Mercado da Bala entraram na planilha.':'Nada novo no Mercado da Bala.',!quiet&&n>0);}catch{if(!quiet)toast('O Mercado da Bala não respondeu. Tente de novo em instantes.');}}
+const busy=()=>dialog.open||!ctx.hidden||dragged||view.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+let live=null,liveAt=0,loading=null;
+// Elencos do cadastro e Mercado da Bala de agora. Os dois precisam responder, para um não desmentir o outro.
+function loadLive(force){
+ if(loading)return loading;if(live&&!force&&Date.now()-liveAt<60000)return Promise.resolve(live);
+ const entries=async()=>{const list=[];for(let i=0;i<5;i++){const d=await api('/careers/market?limit=100&offset='+list.length);list.push(...d.entries);if(!d.hasMore)break;}return list;};
+ return loading=Promise.all([api('/careers/rosters'),entries()]).then(([d,market])=>{
+  const rosters=new Map;
+  for(const t of Object.values(d.teams)){const c=catalog(t.name);if(!c||rosters.get(c.n)?.length)continue;const seen=new Map;
+   for(const [id,raw,role,state,photo] of t.list){const nick=raw.replace(/\s*\((?:coach|analista|manager)\)$/i,''),old=seen.get(norm(nick));
+    if(!people.has(id)){const staff={analyst:'ANALISTA',manager:'MANAGER'}[role]||'COACH',url=C.safeImage(/^https:/i.test(photo)?photo:photo?'/'+encodeURI(photo.split('#')[0].replace(/^\//,'')):'').replace(/#.*/,'');people.set(id,{i:id,n:nick,t:c.n,...(url?{p:url}:{}),...(role==='player'?{}:{k:1,r:staff})});}
+    if(!old||people.get(id)?.s&&!people.get(old[0])?.s)seen.set(norm(nick),[id,nick,role,state]);}
+   // Saídas confirmadas que o cadastro não lista continuam valendo.
+   const list=[...seen.values()];for(const e of data.rosters[c.n]||[])if(e[3]==='left'&&!list.some(x=>x[0]===e[0]))list.push(e);rosters.set(c.n,list);}
+  liveAt=Date.now();return live={rosters,market};
+ }).finally(()=>{loading=null;});
+}
+// Passa para o plano aberto o que mudou no cadastro e no mercado, sem mexer no que a pessoa editou.
+let syncTimer;
+async function sync(say=true){
+ clearTimeout(syncTimer);if(!data||!plan||shared)return;
+ try{await loadLive();}catch(e){console.warn('Cadastro e mercado',e);return;}
+ if(shared)return;if(busy()){syncTimer=setTimeout(()=>sync(say),4000);return;}
+ const before=JSON.stringify(plan),names=()=>[...new Set(plan.teams.map(t=>catalog(t.name)?.n).filter(n=>n&&live.rosters.has(n)))];
+ const untouched=t=>{const auto=C.autoState(makeTeam(t.name));return !t.note&&!Object.keys(t.extra).length&&t.people.every(p=>!p.note&&!p.cap&&!p.chance&&!p.photo&&!p.until&&(p.st==='fica'||auto[p.p||norm(p.name)]?.[0]===p.st));};
+ const keep={...plan.auto},moved=C.moveStart(plan,data,untouched,makeTeam);for(const t of plan.teams)if(data.startOld.includes(t.name)){const k=norm(t.name);if(keep[k])plan.auto[k]=keep[k];else delete plan.auto[k];}
+ const list=names(),n=C.mergeAuto(plan,C.autoTeams(plan,list,rosterOf,live.market,people,data.since),C.autoTeams(plan,list,n=>data.rosters[n],[],people,data.since));
+ if(JSON.stringify(plan)===before)return;store();draw();
+ if(say&&(moved||n))toast(moved?'A planilha agora tem os times da FFWS Brasil 2027.':n+(n===1?' mudança do cadastro e do Mercado da Bala entrou na planilha.':' mudanças do cadastro e do Mercado da Bala entraram na planilha.'));
+}
+async function market(){try{const target=plan;await loadLive(true);if(target!==plan)return;let n=0;change(()=>{n=C.applyMarket(plan,live.market,people,data.since);});toast(n?n+' movimentações do Mercado da Bala entraram na planilha.':'Nada novo no Mercado da Bala.',n>0);}catch{toast('O Mercado da Bala não respondeu. Tente de novo em instantes.');}}
 /* Foto trocada no admin de carreiras aparece aqui sem gerar o arquivo de novo. Link externo vale sempre; arquivo do site, só para quem está sem foto. */
 let photosAt=0;
 async function freshPhotos(){
@@ -247,17 +278,16 @@ async function freshPhotos(){
  try{const d=await api('/careers/photos');let n=0;
   for(const [id,raw] of Object.entries(d.photos||{})){const p=people.get(id),[file,mark]=String(raw).split('#'),m=mark?.match(/^circulo=([\d.]+)_([\d.]+)/),far=/^https:\/\//i.test(file);if(!p||!far&&p.p)continue;
    const url=C.safeImage(far?file:'/'+encodeURI(file.replace(/^\//,'')))+(m?'#'+m[1]+'_'+m[2]:'');if(url&&!url.startsWith('#')&&url!==p.p){p.p=url;n++;}}
-  if(n&&!dialog.open&&ctx.hidden&&!dragged&&!(view.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))draw();
+  if(n&&!busy())draw();
  }catch(e){console.warn('Fotos do cadastro',e);}
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshPhotos();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){freshPhotos();sync();}});
 async function refresh(teamId,button){
- const list=(teamId?[teamOf(teamId)]:plan.teams).filter(t=>catalog(t.name)),target=plan;if(button){button.disabled=true;button.textContent='Atualizando…';}
- const found=[];let failed=0;for(let i=0;i<list.length;i+=5)await Promise.all(list.slice(i,i+5).map(async t=>{try{const d=await api('/careers/team?'+new URLSearchParams({id:catalog(t.name).n,view:'roster-v1',scope:'current'})),seen=new Map;
-   for(const e of d.entries.filter(e=>e.isCurrent)){const nick=e.name.replace(/\s*\((?:coach|analista|manager)\)$/i,''),old=seen.get(norm(nick));if(!old||people.get(e.personId)?.s&&!people.get(old[0])?.s)seen.set(norm(nick),[e.personId,nick,e.role,e.status==='active'?'':e.status]);}
-   if(seen.size)found.push([t.id,[...seen.values()]]);}catch{failed++;}}));
- if(plan!==target)return;let added=0,left=0;change(()=>{for(const [id,roster] of found){const t=teamOf(id);if(t){const r=C.refreshTeam(plan,t,roster,people);added+=r.added;left+=r.left;}}});
- toast(failed&&!found.length?'O cadastro não respondeu. Tente de novo em instantes.':added||left?`Cadastro: ${added} entraram e ${left} saíram.`:'Os elencos já batem com o cadastro.'+(failed?' '+failed+' times não responderam.':''),!!(added||left));
+ const target=plan,label=button?.textContent;if(button){button.disabled=true;button.textContent='Atualizando…';}
+ try{await loadLive(true);}catch{toast('O cadastro não respondeu. Tente de novo em instantes.');return;}finally{if(button){button.disabled=false;button.textContent=label;}}
+ if(plan!==target)return;let added=0,left=0;
+ change(()=>{for(const t of teamId?[teamOf(teamId)]:plan.teams){const roster=live.rosters.get(catalog(t.name)?.n);if(roster){const r=C.refreshTeam(plan,t,roster,people);added+=r.added;left+=r.left;}}});
+ toast(added||left?`Cadastro: ${added} entraram e ${left} saíram.`:'Os elencos já batem com o cadastro.',!!(added||left));
 }
 
 /* ---------- compartilhar ---------- */
@@ -283,7 +313,7 @@ const shareTeams=()=>share.scope==='team'?[teamOf(share.team)]:plan.teams.filter
 async function preview(){
  const mine=++drawing,box=$('pe-preview');if(!box)return null;if(!shareTeams().length){box.innerHTML='<p class="pe-hint">Escolha pelo menos um time.</p>';return null;}
  if(!box.firstElementChild)box.innerHTML='<p class="pe-hint">Montando a imagem…</p>';
- try{render||=await import('./planejador-imagem.mjs?v=20270102-v6');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
+ try{render||=await import('./planejador-imagem.mjs?v=20270102-v7');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
  catch(err){console.error(err);if(mine===drawing&&$('pe-preview'))$('pe-preview').innerHTML='<p class="pe-hint">Não consegui montar a imagem. Troque o formato ou tente de novo.</p>';return null;}
 }
 const pickOptions=()=>({scope:share.scope,size:share.size,theme:share.theme,title:share.title.trim()||plan.name,by:plan.by,data:share.data&&!!filter.metrics.length,staff:share.staff,out:share.out,legend:share.legend,look:C.cleanLook(ui)});
@@ -375,12 +405,12 @@ const actions={
  'ctx-remove'(b){const {t,p}=entry(b.dataset.u);change(()=>t.people.splice(t.people.indexOf(p),1));toast(p.name+' saiu da planilha.',true);},
  'role-new'(b){change(()=>plan.roles.push({id:'F'+C.uid().toUpperCase(),name:'Nova função',n:b.dataset.staff?1:Math.max(0,Math.min(1,C.lineFree(plan))),staff:!!b.dataset.staff,on:true}));rolesDialog();const all=dialog.querySelectorAll('.pe-role-row input[data-field="name"]');all[all.length-1].select();},
  'role-remove'(b){const id=b.dataset.role;if(plan.teams.some(t=>t.people.some(p=>p.role===id)))return toast('Tire ou mude a função de quem está nela antes de apagar.');change(()=>{plan.roles=plan.roles.filter(r=>r.id!==id);for(const t of plan.teams)delete t.extra[id];});rolesDialog();},
- 'plan-open'(b){use(plans[b.dataset.id]);close();},'plan-new'(){use(fresh('Planejamento '+(Object.keys(plans).length+1)));close();market(true);},
+ 'plan-open'(b){use(plans[b.dataset.id]);close();},'plan-new'(){use(fresh('Planejamento '+(Object.keys(plans).length+1)));close();},
  'plan-blank'(){use(C.newPlan('Planejamento '+(Object.keys(plans).length+1)));teamsDialog();},
  'plan-copy'(){const p=structuredClone(plan);p.id=C.uid();p.name=(p.name+' (cópia)').slice(0,60);use(p);plansDialog();},
  'plan-remove'(b){const p=plans[b.dataset.id];if(!b.dataset.sure){b.dataset.sure='1';b.classList.add('pe-danger');b.textContent='Apagar?';return;}delete plans[p.id];if(p.id===plan.id)use(Object.values(plans)[0]);else store();plansDialog();},
  'keep-shared'(){const at=ui.view;use(plan);ui.view=at;toast('Salvo nos seus planejamentos.');},'leave-shared'(){if(mine){filter=mine.filter;ui=mine.ui;mine=null;scaleCache=new Map;}const all=Object.values(plans);use(all.find(p=>p.id===saved.cur)||all[0]||fresh());},
- refresh:b=>refresh(b.dataset.team,b),market:()=>market(false),
+ refresh:b=>refresh(b.dataset.team,b),market:()=>market(),
  share:b=>plan.teams.length?shareDialog(b.dataset.scope||(b.dataset.team?'team':ui.view==='moves'?'moves':ui.view==='team'?'team':'all'),b.dataset.team):toast('Adicione um time antes de compartilhar.'),
  sort(b){search.sort=b.dataset.key;$('pe-players').innerHTML=playersTable();},more(){search.n+=60;$('pe-players').innerHTML=playersTable();},
  place(b){const p=people.get(b.dataset.id);if(!plan.teams.length)return teamsDialog();current={type:'place',id:p.i};const role=plan.roles.some(r=>r.id===p.r)?p.r:plan.roles[0].id;
@@ -450,6 +480,6 @@ async function start(){
  saved=read(KEY,{});for(const raw of Object.values(saved.plans||{}))try{const p=C.normalize(raw);plans[p.id]=p;}catch{}
  const first=!Object.keys(plans).length;if(!await openLink()){if(first){plan=fresh();store();}else plan=plans[saved.cur]||Object.values(plans)[0];}
  let fixed=0;for(const p of Object.values(plans))fixed+=C.applyFixes(p,data.fixes,people);if(fixed&&!shared)store();
- draw();freshPhotos();if(first&&!shared)market(true);
+ draw();freshPhotos();sync(!first);
 }
 start().catch(e=>{console.error(e);view.innerHTML='<div class="pe-empty"><p>Não consegui carregar os times e jogadores.</p><button type="button" class="pe-primary" onclick="location.reload()">Tentar de novo</button></div>';});

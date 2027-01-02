@@ -60,7 +60,7 @@ export const newTeam=(name,logo='',color='#232c3f')=>({id:uid(),name,logo,color,
 export const newPerson=(name,role,st='fica',more={})=>({u:uid(),name,role,st,...more});
 export function normalize(raw){
  if(!raw||typeof raw!=='object'||!Array.isArray(raw.teams))throw Error('Este arquivo não é um planejamento.');
- const plan=newPlan(clip(raw.name,60)||'Planejamento');plan.id=/^[a-z0-9]{1,20}$/.test(raw.id)?raw.id:uid();plan.by=clip(raw.by,40);plan.fx=(Array.isArray(raw.fx)?raw.fx:[]).filter(x=>/^[\w-]{1,40}$/.test(x)).slice(0,50);plan.at=Number(raw.at)||Date.now();
+ const plan=newPlan(clip(raw.name,60)||'Planejamento');plan.id=/^[a-z0-9]{1,20}$/.test(raw.id)?raw.id:uid();plan.by=clip(raw.by,40);plan.fx=(Array.isArray(raw.fx)?raw.fx:[]).filter(x=>/^[\w-]{1,40}$/.test(x)).slice(0,50);plan.at=Number(raw.at)||Date.now();plan.auto=cleanAuto(raw.auto);
  const roles=(Array.isArray(raw.roles)?raw.roles:[]).slice(0,16).filter(r=>r&&/^[A-Z0-9_]{1,20}$/.test(r.id)).map(r=>({id:r.id,name:clip(r.name,18)||r.id,n:Math.max(0,Math.min(8,Number(r.n)||0)),staff:!!r.staff,on:r.on!==false}));
  if(roles.length)plan.roles=roles.filter((r,i)=>roles.findIndex(x=>x.id===r.id)===i);
  const known=new Set(plan.roles.map(r=>r.id)),seen=new Set;
@@ -76,6 +76,8 @@ export function normalize(raw){
    return o;})}));
  return plan;
 }
+// Última situação que veio do cadastro e do mercado, por time e pessoa: [situação, de, para].
+const cleanAuto=v=>v&&typeof v==='object'?Object.fromEntries(Object.entries(v).slice(0,80).filter(([k,t])=>/^[a-z0-9]{1,40}$/.test(k)&&t&&typeof t==='object').map(([k,t])=>[k,Object.fromEntries(Object.entries(t).slice(0,80).filter(([id,s])=>/^[\w.-]{1,80}$/.test(id)&&Array.isArray(s)&&Object.hasOwn(STATUS,s[0])).map(([id,s])=>[id,[s[0],clip(s[1],40),clip(s[2],40)]]))])):{};
 export const isOut=p=>STATUS[p.st].kind==='out';
 export const inRole=(team,role)=>team.people.filter(p=>p.role===role&&!isOut(p));
 export const outs=team=>team.people.filter(isOut);
@@ -119,7 +121,7 @@ export function fromRoster(plan,roster,people){
  for(const [id,name,,state] of roster)if(state==='left'){const r=people.get(id)?.r;out.push(newPerson(name,has(r)?r:fallback,'saiu',{p:id}));}
  return out;
 }
-const samePerson=(a,b)=>a.p&&b.p?a.p===b.p:norm(a.name)===norm(b.name);
+export const samePerson=(a,b)=>a.p&&b.p?a.p===b.p:norm(a.name)===norm(b.name);
 /* Quando alguém entra num time, o time de onde ele vem acompanha: saiu se está certo, "pode sair" se é conversa. */
 export function syncOrigin(plan,team,entry){
  const kind=STATUS[entry.st];if(kind.move!=='in'&&!['rumor','negociando'].includes(entry.st))return null;
@@ -148,7 +150,8 @@ export function applyMarket(plan,entries,people,since){
  const byName=new Map;for(const p of people.values())for(const n of [p.n,...(p.a||[])].map(norm))byName.set(n,byName.has(n)&&byName.get(n)!==p?null:p);
  const find=n=>plan.teams.find(t=>sameTeam(t.name,n)),MAP={rumor:'rumor',negociando:'negociando','falta-anunciar':'acertado','contrato-renovado':'renovou',fechado:'chegou'};let changed=0;
  const date=e=>String(e.atualizacao||'').split('/').reverse().join('-');
- const rows=entries.filter(e=>MAP[e.status]&&date(e)>=since).sort((a,b)=>date(a)<date(b)?-1:1);
+ // A lista vem do mais novo para o mais antigo: no mesmo dia, vale essa ordem. Time igual na origem e no destino só vale como renovação.
+ const rows=entries.filter(e=>MAP[e.status]&&date(e)>=since&&(e.status==='contrato-renovado'||!sameTeam(e.timeOrigem,e.timeDestino))).reverse().sort((a,b)=>date(a)<date(b)?-1:date(a)>date(b)?1:0);
  for(const e of rows)for(const raw of String(e.jogador||'').split(',').map(s=>s.trim()).filter(Boolean)){
   // Conversa antiga não vale mais se depois a pessoa fechou com alguém.
   if(STATUS[MAP[e.status]].kind==='maybe'&&rows.slice(rows.indexOf(e)+1).some(x=>x.status==='fechado'&&x.timeDestino&&String(x.jogador).split(',').some(n=>norm(n)===norm(raw))))continue;
@@ -158,7 +161,7 @@ export function applyMarket(plan,entries,people,since){
   if(st==='renovou'){const p=(to||from)?.people.find(x=>samePerson(x,entry));if(p&&p.st==='fica'){p.st='renovou';changed++;}continue;}
   if(from&&(closed||to)){
    const p=from.people.find(x=>samePerson(x,entry));
-   if(p){if(p.st==='fica'&&!closed){p.st='sai';p.to=e.timeDestino;changed++;}else if(p.st==='fica'&&e.timeDestino&&!to){p.st='saiu';p.to=e.timeDestino;changed++;}else if(p.st==='saiu'&&e.timeDestino)p.to=e.timeDestino;}
+   if(p){if(p.st==='fica'&&!closed){p.st='sai';p.to=e.timeDestino;changed++;}else if(p.st==='fica'&&e.timeDestino){p.st='saiu';p.to=e.timeDestino;changed++;}else if(p.st==='saiu'&&e.timeDestino)p.to=e.timeDestino;}
    else if(closed){from.people.push(newPerson(entry.name,slot,'saiu',{...(entry.p?{p:entry.p}:{}),...(e.timeDestino?{to:e.timeDestino}:{})}));changed++;}
   }
   if(to){
@@ -168,6 +171,43 @@ export function applyMarket(plan,entries,people,since){
   }
  }
  return changed;
+}
+/* ---------- atualização automática ---------- */
+const keyOf=p=>p.p||norm(p.name);
+export const autoState=team=>Object.fromEntries(team.people.filter(keyOf).map(p=>[keyOf(p),[p.st,p.from||'',p.to||'']]));
+// Como os times estariam só com o cadastro e o mercado, sem nada da pessoa. `roster(nome)` devolve o elenco ou null.
+export function autoTeams(plan,names,roster,entries,people,since){
+ const p={...newPlan(),roles:plan.roles,teams:names.map(n=>{const t=newTeam(n);t.people=fromRoster(plan,roster(n)||[],people);return t;})};
+ applyMarket(p,entries,people,since);return p.teams;
+}
+/* Leva para o plano só o que mudou no cadastro e no mercado desde a última vez (`before` vale para time que ainda não tem registro).
+   Quem a pessoa mudou, tirou ou colocou continua como ela deixou; um rumor dela só avança quando a contratação se confirma. */
+export function mergeAuto(plan,next,before){
+ let changed=0;plan.auto||={};
+ for(const fresh of next){
+  const k=norm(fresh.name),now=autoState(fresh),prev=before.find(t=>sameTeam(t.name,fresh.name)),old=plan.auto[k]||(prev?autoState(prev):now);
+  for(const t of plan.teams.filter(t=>sameTeam(t.name,fresh.name)))for(const id of new Set([...Object.keys(old),...Object.keys(now)])){
+   const o=old[id],c=now[id];if(o&&c&&o.join('|')===c.join('|'))continue;
+   const entry=fresh.people.find(p=>keyOf(p)===id),own=t.people.find(p=>keyOf(p)===id||entry&&samePerson(p,entry)),kind=s=>s&&STATUS[s].kind;
+   if(!own){if(c&&(!o||kind(o[0])!=='in'&&kind(c[0])==='in')){t.people.push({...entry,u:uid()});changed++;}continue;}
+   if(!c){if(own.st!==o[0])continue;if(kind(o[0])==='in'){own.st='saiu';if(own.to===o[2])delete own.to;}else t.people.splice(t.people.indexOf(own),1);changed++;continue;}
+   const sure=kind(c[0])==='in'&&c[0]!=='sai',gone=!o&&own.st==='sai'&&c[0]==='saiu';if(gone)delete own.to;
+   if(!(gone||o&&own.st===o[0]||!o&&own.st==='fica'&&kind(c[0])!=='maybe'||sure&&kind(own.st)==='maybe'||sure&&!o&&isOut(own)))continue;
+   const was=JSON.stringify(own);own.st=c[0];if(sure)delete own.side;
+   for(const [f,i] of [['from',1],['to',2]])if(!own[f]||own[f]===o?.[i]){if(c[i])own[f]=c[i];else delete own[f];}
+   if(entry.src&&!own.src)own.src=entry.src;if(JSON.stringify(own)!==was)changed++;
+  }
+  plan.auto[k]=now;
+ }
+ return changed;
+}
+/* Plano que ainda tem exatamente a lista inicial antiga passa para a nova. Time em que a pessoa mexeu fica. */
+export function moveStart(plan,data,untouched,make){
+ const id='times-ffws-2027',done=plan.fx||=[];if(done.includes(id))return 0;done.push(id);
+ if(plan.teams.length!==data.startOld.length||!data.startOld.every(n=>plan.teams.some(t=>sameTeam(t.name,n))))return 0;
+ plan.teams=plan.teams.filter(t=>data.start.some(n=>sameTeam(n,t.name))||!untouched(t));
+ data.start.forEach((n,i)=>{if(!plan.teams.some(t=>sameTeam(t.name,n)))plan.teams.splice(Math.min(i,plan.teams.length),0,make(n));});
+ return 1;
 }
 /* Tira todo mundo do time. Quem era dele continua com a situação que tem nos outros. */
 export function clearTeam(team){const n=team.people.length;team.people=[];team.extra={};return n;}
@@ -197,7 +237,7 @@ const pump=async(bytes,stream)=>new Uint8Array(await new Response(new Blob([byte
 const b64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
 export function light(plan){
  // Fotos enviadas do aparelho não cabem num link.
- return {...plan,teams:plan.teams.map(t=>({...t,logo:t.logo.startsWith('data:')?'':t.logo,people:t.people.map(({u,photo,...p})=>photo&&!photo.startsWith('data:')?{...p,photo}:p)}))};
+ const {auto,...rest}=plan;return {...rest,teams:plan.teams.map(t=>({...t,logo:t.logo.startsWith('data:')?'':t.logo,people:t.people.map(({u,photo,...p})=>photo&&!photo.startsWith('data:')?{...p,photo}:p)}))};
 }
 export async function encodePlan(plan){return b64(await pump(new TextEncoder().encode(JSON.stringify(light(plan))),new CompressionStream('deflate-raw')));}
 async function inflate(text,format){
