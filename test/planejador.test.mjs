@@ -154,8 +154,8 @@ test('atualizar mantendo respeita quem a pessoa tirou; atualizar tudo volta ao c
  assert.equal(C.resetTeam(p,t,fresh()),true);assert.deepEqual(st(),['General!:fica','Raone7:fica','Yago:fica']);const z=t.people.find(x=>x.p==='yago');assert.deepEqual([z.role,z.note,z.u],['RESERVA','obs',y.u]);assert.equal(C.resetTeam(p,t,fresh()),false);assert.equal(C.editedTeam(p,t),false);
 });
 
-test('esconder rumores tira a parte de rumores e libera a vaga, sem apagar ninguém',()=>{
+test('esconder rumores tira só a linha de rumores; quem ocupa vaga na line fica',()=>{
  const p=C.newPlan(),t=C.newTeam('T');p.teams.push(t);t.people=[C.newPerson('A','RUSH'),C.newPerson('B','RUSH','rumor'),C.newPerson('D','RUSH','negociando')];
- const names=o=>C.grid(p,[t],o).flatMap(r=>r.cells.map(c=>c.p?.name)).filter(Boolean);assert.deepEqual(names({}),['A','B','D']);assert.deepEqual(names({rumor:false}),['A']);
- assert.ok(!C.grid(p,[t],{rumor:false,blank:1}).some(r=>r.part==='rumor'));assert.ok(!/B|Rumores/.test(C.asText(p,[t],{rumor:false}).replace(/Bomba/,'')));assert.equal(t.people.length,3);
+ const names=o=>C.grid(p,[t],o).flatMap(r=>r.cells.map(c=>c.p?.name)).filter(Boolean);assert.deepEqual(names({}),['A','B','D']);assert.deepEqual(names({rumor:false}),['A','B']);assert.deepEqual([...C.shownStatus(p,[t],{rumor:false})],['fica','rumor']);
+ assert.ok(!C.grid(p,[t],{rumor:false,blank:1}).some(r=>r.part==='rumor'));const text=C.asText(p,[t],{rumor:false});assert.match(text,/Rush: A, B \(rumor\)/);assert.ok(!/Rumores|D \(/.test(text));assert.equal(t.people.length,3);
 });

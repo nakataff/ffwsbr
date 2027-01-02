@@ -88,8 +88,7 @@ export const MAIN=4,MAX_ROLES=16;
 export const part=r=>r.staff?'staff':r.id==='RESERVA'||r.bench?'bench':'line';
 const ORDER=['line','bench','staff'];
 const maybe=p=>STATUS[p.st].kind==='maybe';
-// Com `rumor` falso, rumores e negociações somem também das vagas, que ficam abertas.
-export function layout(plan,team,rumor=true){
+export function layout(plan,team){
  const roles=activeRoles(plan).sort((a,b)=>ORDER.indexOf(part(a))-ORDER.indexOf(part(b))),seats={},lists={},over=[],rumors=[];
  const sure=Object.fromEntries(roles.map(r=>[r.id,inRole(team,r.id).filter(p=>!maybe(p))]));
  for(const r of roles)seats[r.id]=Math.max(0,r.n+(team.extra[r.id]||0));
@@ -99,9 +98,11 @@ export function layout(plan,team,rumor=true){
  for(const r of line){lists[r.id]=sure[r.id].slice(0,seats[r.id]);over.push(...sure[r.id].slice(seats[r.id]));}
  if(over.length&&!roles.some(r=>r.id==='RESERVA')){roles.splice(line.length,0,{...(plan.roles.find(r=>r.id==='RESERVA')||{id:'RESERVA',name:'Reserva',staff:false}),n:0});sure.RESERVA=[];seats.RESERVA=0;}
  for(const r of roles)if(part(r)!=='line'){lists[r.id]=r.id==='RESERVA'?[...sure[r.id],...over]:sure[r.id];seats[r.id]=Math.max(seats[r.id],lists[r.id].length);}
- for(const p of team.people){if(!rumor||!maybe(p)||!lists[p.role])continue;if(!p.side&&!p.rq&&lists[p.role].length<seats[p.role])lists[p.role]=[...lists[p.role],p];else rumors.push(p);}
+ for(const p of team.people){if(!maybe(p)||!lists[p.role])continue;if(!p.side&&!p.rq&&lists[p.role].length<seats[p.role])lists[p.role]=[...lists[p.role],p];else rumors.push(p);}
  return {roles,seats,lists,rumors,main:total()};
 }
+// Situações que aparecem quando a parte de rumores ou a de saídas está escondida. Rumor que ocupa vaga continua à vista.
+export const shownStatus=(plan,teams,{out=true,rumor=true}={})=>new Set(teams.flatMap(t=>{const side=rumor?[]:layout(plan,t).rumors;return t.people.filter(p=>(out||!isOut(p))&&!side.includes(p)).map(p=>p.st);}));
 // Onde a pessoa aparece: uma função, _RUMOR, _OUT ou nada (função desligada).
 export function place(plan,team,p){if(isOut(p))return '_OUT';const l=layout(plan,team);return l.rumors.includes(p)?'_RUMOR':l.roles.find(r=>l.lists[r.id].includes(p))?.id||'';}
 export const lineFree=plan=>MAIN-activeRoles(plan).filter(r=>part(r)==='line').reduce((n,r)=>n+r.n,0);
@@ -325,7 +326,7 @@ export function asText(plan,teams,{staff=true,out=true,rumor=true}={}){
  const icon={in:'🟢',maybe:'🟡',out:'🔴'};
  return ['*'+plan.name.toUpperCase()+'*',...teams.map(t=>{
   const lines=['','*'+t.name+'*'];
-  const shown=layout(plan,t,rumor),rumors=shown.rumors.filter(p=>staff||!roleOf(plan,p)?.staff);
+  const shown=layout(plan,t),rumors=shown.rumors.filter(p=>rumor&&(staff||!roleOf(plan,p)?.staff));
   for(const r of shown.roles){const l=shown.lists[r.id];if(r.staff&&!staff||!l.length&&part(r)!=='line')continue;lines.push(r.name+': '+(l.map(p=>mark(p)+(p.st==='fica'?'':' ('+STATUS[p.st].label.toLowerCase()+(p.from&&STATUS[p.st].kind!=='out'&&STATUS[p.st].move!=='out'&&p.st!=='sai'?', ex-'+p.from:'')+')')).join(', ')||'?'));}
   if(rumors.length)lines.push(icon.maybe+' Rumores: '+rumors.map(p=>p.name+' ('+[p.rq?'':roleOf(plan,p)?.name.toLowerCase(),p.st==='rumor'?'':STATUS[p.st].label.toLowerCase(),p.from?'ex-'+p.from:''].filter(Boolean).join(', ')+')').join(', ').replace(/ \(\)/g,''));
   if(out&&outs(t).length)lines.push(icon.out+' Saídas: '+outs(t).map(p=>p.name+(p.to?' → '+p.to:'')).join(', '));
@@ -339,7 +340,7 @@ export const cleanLook=v=>Object.fromEntries(Object.entries(LOOK).map(([k,d])=>[
 export const gridLook=l=>({hide:l.hide,merge:[l.oneBench&&'bench',l.oneRumor&&'rumor',l.oneOut&&'out'].filter(Boolean)});
 // Grade da planilha: uma linha por vaga, uma coluna por time. `part` separa principal, reserva, comissão, rumores e saídas.
 export function grid(plan,teams,{staff=true,out=false,rumor=true,blank=0,merge=[],hide=false}={}){
- const rows=[],all=teams.map(t=>layout(plan,t,rumor)),seen=new Map;
+ const rows=[],all=teams.map(t=>layout(plan,t)),seen=new Map;
  for(const r of [...all].sort((a,b)=>b.roles.length-a.roles.length)[0]?.roles||[])seen.set(r.id,r);
  for(const r of seen.values()){if(!staff&&r.staff)continue;const n=Math.max(0,...all.map(l=>l.seats[r.id]||0));
   if(merge.includes(part(r))&&n){rows.push({role:r,part:part(r),i:0,first:true,many:true,cells:all.map(l=>({list:l.lists[r.id]||[],empty:(l.lists[r.id]||[]).length<(l.seats[r.id]||0)}))});continue;}
