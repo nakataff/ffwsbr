@@ -35,7 +35,7 @@ module.exports=function directory({rows,sql,pagination,key,text,fail,day,now,fin
     return {id:p.id,name:p.name,kind:p.kind==='staff'?'staff':'player',
       team:current.map(x=>x.name).join(' · '),
       role:current[0]?.role||data.defaultRole||'',
-      status,photo:typeof data.photo==='string'&&data.photo.length<500?data.photo:'silhueta.webp',
+      status,photo:[data.photoThumb,data.photo].find(v=>typeof v==='string'&&v&&v.length<500)||'silhueta.webp',
       managed:p.revision>1};
    });
   return {ok:true,entries,total:entries.length,version:revision()};

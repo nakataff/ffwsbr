@@ -205,6 +205,12 @@ No Cadastro da pessoa, **Formato da foto** oferece *Normal* (fundo transparente)
 
 O campo `photo` guarda `recorte.webp#circulo=x_y_zoom_original`. A parte depois do `#` serve para reabrir o enquadramento e para o CSS (`img[src*="#circulo="]`, em `css/careers.css`). Não use vírgulas nela: os cards coletivos do Mercado separam as fotos por vírgula. Salvar sem mexer na foto não envia outra imagem. Teste: `test/career-photo-circle.test.mjs`.
 
+## Foto e thumb do repositório
+
+**Escolher foto do repositório** lê `data/career-photo-catalog.json` (`js/career-photo-library.mjs`). O arquivo é gerado por `scripts/build-photo-thumbs.py` com tudo de `assets/coaches`, `home-assets/players` e `player-photos`, e a mesma pessoa pode ter várias fotos. Quando uma foto entra na `main`, `.github/workflows/check-photo-thumbs.yml` refaz a galeria e as miniaturas e publica, em cerca de dois minutos.
+
+**Thumb** é opcional e fica em `photoThumb`. Ao escolher uma foto que já tem thumb, o campo se preenche. O Mercado, a busca e os elencos usam `photoThumb`; sem ela, seguem com a foto normal. Foto em círculo não usa thumb. Uma thumb enviada à mão para `player-photos/thumbs/`, como `wf9.webp` ou `wf9 - thumb.webp`, vale mais que a gerada.
+
 ## Foto na barra de pesquisa
 
 As buscas mostram primeiro `search-index-lite.json`. Quem está nele com `silhueta.webp` ganha a foto do cadastro central quando a resposta de `/careers/search` chega (cerca de meio segundo depois). Em `js/public-shell.min.js` essa consulta só acontece se faltar o nome ou a foto; em `js/search-fast.min.js` (home) ela já acontecia.
