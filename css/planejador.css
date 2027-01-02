@@ -141,3 +141,8 @@
 .pe-tag{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .is-tight :is(tbody td){height:36px}.is-tight :is(.pe-cell,.pe-add,.pe-many){min-height:36px;padding-block:2px}.is-tight thead :is(th,button){height:68px}.is-tight thead th:first-child img{width:42px;height:42px}.is-tight.is-photo .pe-cell .pe-mug{width:44px;height:44px}.is-tight .pe-cell b{font-size:13px}.is-tight .pe-cell small{font-size:11px}.is-tight.is-both .pe-mug{width:30px;height:30px}.is-tight .pe-tag .pe-mug{width:22px!important;height:22px!important}.is-tight.is-photo .pe-tag .pe-mug{width:30px!important;height:30px!important}
 .is-tight .is-sep>*{border-top-width:6px!important}
+
+/* um time, todos juntos */
+.pe-squad{margin-bottom:22px}.pe-squad h3{margin:0;font-size:18px;font-weight:800}.pe-mate{min-width:0;border-radius:12px}.pe-mate :is(.pe-card,.pe-slot){width:100%}
+.pe-over{display:block;margin-bottom:6px;color:#cfe0f5;font-size:13px;font-weight:800;letter-spacing:.03em;text-align:center;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:900px){.pe-squad .pe-cards{grid-template-columns:repeat(auto-fill,minmax(166px,196px))}}

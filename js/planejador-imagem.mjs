@@ -1,5 +1,5 @@
 // Desenha o planejamento em canvas: planilha, um time ou movimentações.
-import {STATUS,METRICS,CHANCE,outs,layout,part,roleOf,LOOK,gridLook,grid,moves,statRow,format,ink} from './planejador-core.mjs?v=20270102-v5';
+import {STATUS,METRICS,CHANCE,outs,layout,part,roleOf,LOOK,gridLook,grid,moves,statRow,format,ink} from './planejador-core.mjs?v=20270102-v6';
 const FONT='"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif';
 const THEMES={dark:{bg:'#090d17',panel:'#121a2a',cell:'#0f1624',line:'#26324a',text:'#ffffff',muted:'#9fb0c8',gap:'#1a2438',mix:.3},light:{bg:'#eef1f6',panel:'#ffffff',cell:'#ffffff',line:'#cdd5e2',text:'#111827',muted:'#55627a',gap:'#dbe1eb',mix:.3}};
 export const SIZES={auto:{label:'Automático'},feed:{label:'Feed 4:5',w:1080,h:1350},square:{label:'Quadrado',w:1080,h:1080},story:{label:'Story 9:16',w:1080,h:1920},wide:{label:'Paisagem 16:9',w:1920,h:1080}};
