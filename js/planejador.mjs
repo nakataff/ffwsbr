@@ -1,10 +1,10 @@
 // Planejador de elencos. Tudo fica salvo neste aparelho (o link compartilhado guarda uma cópia); números e elencos vêm de data/planejador-elencos.json.
-import * as C from './planejador-core.mjs?v=20270102-v3';
-const DATA='/data/planejador-elencos.json?v=20270102-v3',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
+import * as C from './planejador-core.mjs?v=20270102-v4';
+const DATA='/data/planejador-elencos.json?v=20270102-v4',API='https://cff-camp-notifications.nakataffb4.workers.dev',LINKS='https://cff-instagram-community.nakataffb4.workers.dev/api/tier-share',KEY='cff_planejador_v1',FKEY='cff_planejador_filtro_v1';
 const {STATUS,METRICS,CHANCE,norm}=C,$=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const view=$('pe-view'),dialog=$('pe-dialog');
-let data,people,plans={},plan,shared=false,ui={view:'sheet',team:'',stats:true,out:true},filter={...C.DEFAULT_FILTER},past=[],future=[],search={q:'',role:'',team:'',min:10,sort:'kq',n:60},moveKind='';
+let data,people,plans={},plan,shared=false,ui={view:'sheet',team:'',stats:true,out:true,...C.LOOK},filter={...C.DEFAULT_FILTER},past=[],future=[],search={q:'',role:'',team:'',min:10,sort:'kq',n:60},moveKind='';
 
 /* ---------- guardar ---------- */
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f;}catch{return f;}};
@@ -49,6 +49,7 @@ function level(role,key,value){
 /* ---------- filtros ---------- */
 function menu(id,label,value,options){return `<details class="pe-menu" data-menu="${id}"><summary><small>${esc(label)}</small><b>${esc(value)}</b></summary><div class="pe-menu-list" role="group" aria-label="${esc(label)}">${options}</div></details>`;}
 const check=(name,value,label,on,type='checkbox')=>`<label><input type="${type}" name="${name}" value="${esc(value)}"${on?' checked':''}><span>${esc(label)}</span></label>`;
+const isCompact=()=>Object.keys(C.COMPACT).filter(k=>k!=='mode').every(k=>ui[k]);
 function drawFilters(){
  const open=$('pe-filters').querySelector('details[open]')?.dataset.menu,years=[...new Set(data.comps.map(c=>c.year))].sort((a,b)=>b-a),avail=data.comps.filter(c=>!filter.years.length||filter.years.includes(c.year)).slice().reverse();
  const names=(list,all,many)=>!list.length?all:list.length<3?list.join(' + '):list.length+' '+many;
@@ -56,7 +57,7 @@ function drawFilters(){
   +menu('comps','Competição',names(filter.comps.map(id=>data.comps.find(c=>c.id===id)?.name),'Todas','competições'),check('comps','','Todas as competições',!filter.comps.length)+avail.map(c=>check('comps',c.id,c.name,filter.comps.includes(c.id))).join(''))
   +menu('phase','Fase',filter.phase==='final'?'Só finais':'Todas',check('phase','all','Todas as fases',filter.phase==='all','radio')+check('phase','final','Só finais (2026)',filter.phase==='final','radio'))
   +menu('metrics','Dados à mostra',filter.metrics.length?filter.metrics.map(m=>METRICS[m].short).slice(0,2).join(', ')+(filter.metrics.length>2?' +'+(filter.metrics.length-2):''):'Nenhum',Object.entries(METRICS).map(([k,m])=>check('metrics',k,m.label,filter.metrics.includes(k))).join('')+'<p>O primeiro marcado aparece na planilha.</p>')
-  +(ui.view==='sheet'?`<label class="pe-switch"><input type="checkbox" name="stats"${ui.stats?' checked':''}><span>Dados na planilha</span></label><label class="pe-switch"><input type="checkbox" name="out"${ui.out?' checked':''}><span>Saídas</span></label>`:ui.view==='team'?`<label class="pe-switch"><input type="checkbox" name="rumors"${filter.rumors?' checked':''}><span>Contar rumores na média</span></label>`:'');
+  +(ui.view==='sheet'?menu('look','Visual',C.MODES[ui.mode],Object.entries(C.MODES).map(([k,n])=>check('mode',k,n,ui.mode===k,'radio')).join('')+'<hr>'+[['tight','Quadrados menores'],['oneOut','Juntar saídas em um quadrado'],['oneRumor','Juntar rumores em um quadrado'],['oneBench','Juntar reservas em um quadrado'],['hide','Esconder linhas vazias']].map(([k,n])=>check(k,'1',n,ui[k])).join('')+`<hr><button type="button" data-act="compact">${isCompact()?'Voltar ao normal':'Deixar tudo compacto'}</button><p>A imagem compartilhada sai igual.</p>`)+`<label class="pe-switch"><input type="checkbox" name="stats"${ui.stats?' checked':''}><span>Dados na planilha</span></label><label class="pe-switch"><input type="checkbox" name="out"${ui.out?' checked':''}><span>Saídas</span></label>`:ui.view==='team'?`<label class="pe-switch"><input type="checkbox" name="rumors"${filter.rumors?' checked':''}><span>Contar rumores na média</span></label>`:'');
  if(open)$('pe-filters').querySelector(`[data-menu="${open}"]`)?.setAttribute('open','');
 }
 $('pe-filters').addEventListener('change',e=>{
@@ -64,7 +65,7 @@ $('pe-filters').addEventListener('change',e=>{
  if(name==='years'){filter.years=value?toggle(filter.years,Number(value)):[];filter.comps=filter.comps.filter(id=>{const c=data.comps.find(x=>x.id===id);return !filter.years.length||filter.years.includes(c.year);});}
  else if(name==='comps')filter.comps=value?toggle(filter.comps,value):[];
  else if(name==='phase')filter.phase=value;else if(name==='metrics')filter.metrics=toggle(filter.metrics,value);
- else if(name==='rumors')filter.rumors=checked;else ui[name]=checked;
+ else if(name==='rumors')filter.rumors=checked;else if(name==='mode')ui.mode=value;else ui[name]=checked;
  scaleCache=new Map;storeUI();draw();$('pe-filters').querySelector(`[name="${name}"][value="${CSS.escape(value)}"]`)?.focus();
 });
 document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.pe-menu[open]'))if(!d.contains(e.target))d.open=false;});
@@ -86,14 +87,19 @@ function draw(){
 const warn=()=>{const d=C.duplicates(plan);return d.length?`<p class="pe-warn">${d.slice(0,4).map(x=>`<b>${esc(x.name)}</b> está em dois times: ${esc(x.teams.join(' e '))}`).join('. ')}.</p>`:'';};
 const used=()=>new Set(plan.teams.flatMap(t=>t.people.map(p=>p.st)));
 function sheetView(){
- const width=view.clientWidth||innerWidth,narrow=width<700,per=narrow?plan.teams.length:Math.max(3,Math.floor((width-92)/116)),parts=Math.ceil(plan.teams.length/per),each=narrow?per:Math.ceil(plan.teams.length/parts),metric=ui.stats&&filter.metrics[0];
+ const col={name:[116,92],both:[146,122],photo:[100,72]}[ui.mode][+ui.tight],width=view.clientWidth||innerWidth,narrow=width<700,per=narrow?plan.teams.length:Math.max(3,Math.floor((width-92)/col)),parts=Math.ceil(plan.teams.length/per),each=narrow?per:Math.ceil(plan.teams.length/parts),metric=ui.stats&&filter.metrics[0];
  const blocks=[];for(let i=0;i<plan.teams.length;i+=each)blocks.push(plan.teams.slice(i,i+each));
+ const numOf=p=>{const v=metric?METRICS[metric].value(rowOf(p)):null;return v===null?'':C.format(metric,v);},about=p=>esc([p.name,STATUS[p.st].label,p.from&&!C.isOut(p)?'veio de '+p.from:'',p.to?'foi para '+p.to:''].filter(Boolean).join(' · '));
+ // Foto da planilha; sem foto, o nome continua aparecendo no modo só foto.
+ const mug=p=>photoOf(p)?img(photoOf(p),'pe-mug').replace('<img ','<img data-name="'+esc(ui.mode==='photo'?p.name:p.name.slice(0,2))+'" '):ui.mode==='photo'?`<b>${esc(p.name)}</b>`:`<span class="pe-mug pe-initials" aria-hidden="true">${esc(p.name.slice(0,2))}</span>`;
+ const many=(r,c,t)=>`<td data-drop="${t.id}|${esc(r.role.id)}"><div class="pe-many">${c.list.map(p=>`<button type="button" class="pe-tag" draggable="true" data-act="edit" data-u="${p.u}" style="--st:${STATUS[p.st].color}" title="${about(p)}"${ui.mode==='photo'?` aria-label="${about(p)}"`:''}>${ui.mode==='name'?'':mug(p)}${ui.mode==='photo'?'':`<b>${esc(p.name)}</b>`}</button>`).join('')}${r.part==='out'?'':`<button type="button" class="pe-tag is-add" data-act="pick" data-team="${t.id}" data-role="${esc(r.role.id)}" aria-label="Adicionar ${esc(r.role.name)} em ${esc(t.name)}">${c.empty&&!c.list.length?'?':'+'}</button>`}</div></td>`;
  const cell=(r,c,t)=>{
+  if(r.many)return many(r,c,t);
   if(!c.p)return r.part==='out'?'<td></td>':`<td${c.empty||c.next?'':' class="is-blank"'} data-drop="${t.id}|${r.role.id}">${r.part==='line'&&!c.empty?'':`<button type="button" class="pe-add" data-act="pick" data-team="${t.id}" data-role="${esc(r.role.id)}" aria-label="Adicionar ${esc(r.role.name)} em ${esc(t.name)}">${c.empty?'?':'+'}</button>`}</td>`;
-  const p=c.p,v=metric?METRICS[metric].value(rowOf(p)):null,sub=r.part==='out'?(p.to?'→ '+p.to:''):[r.part==='staff'?'':ownRole(p,r.role.id),p.st==='fica'||r.part==='rumor'&&p.st==='rumor'?'':STATUS[p.st].label,metric&&v!==null?C.format(metric,v):''].filter(Boolean).join(' · ');
-  return `<td data-drop="${t.id}|${esc(r.role.id)}"><button type="button" class="pe-cell" draggable="true" data-act="edit" data-u="${p.u}" style="--st:${STATUS[p.st].color}" title="${esc(p.name+' · '+STATUS[p.st].label+(p.from?' · veio de '+p.from:''))}"><b>${esc(p.name)}${p.cap?' <i>(C)</i>':''}</b>${sub?`<small>${esc(sub)}</small>`:''}</button></td>`;};
+  const p=c.p,num=numOf(p),sub=r.part==='out'?(p.to?'→ '+p.to:''):ui.mode==='photo'?[r.part==='staff'?'':ownRole(p,r.role.id),num].filter(Boolean).join(' · '):[r.part==='staff'?'':ownRole(p,r.role.id),p.st==='fica'||r.part==='rumor'&&p.st==='rumor'?'':STATUS[p.st].label,num].filter(Boolean).join(' · ');
+  return `<td data-drop="${t.id}|${esc(r.role.id)}"><button type="button" class="pe-cell" draggable="true" data-act="edit" data-u="${p.u}" style="--st:${STATUS[p.st].color}" title="${about(p)}"${ui.mode==='photo'?` aria-label="${about(p)}"`:''}>${ui.mode==='name'?'':mug(p)}<span>${ui.mode==='photo'?'':`<b>${esc(p.name)}${p.cap?' <i>(C)</i>':''}</b>`}${sub?`<small>${esc(sub)}</small>`:''}</span></button></td>`;};
  const legend=Object.entries(STATUS).filter(([k])=>used().has(k)).map(([,s])=>`<span class="pe-pill" style="--st:${s.color}">${esc(s.label)}</span>`).join('');
- return warn()+blocks.map(list=>{let last='';return `<div class="pe-sheet" tabindex="0" role="region" aria-label="Planilha de times"><table><colgroup><col class="pe-col-role">${list.map(()=>'<col>').join('')}</colgroup><thead><tr><th scope="col"><span class="pe-sr">Função</span><img src="/central free fire.webp" alt="" width="56" height="56"></th>${list.map(t=>`<th scope="col" style="background:${t.color};color:${C.ink(t.color)}"><button type="button" data-act="open-team" data-team="${t.id}" title="${esc(t.name)}" aria-label="Abrir ${esc(t.name)}">${logo(t)}</button></th>`).join('')}</tr></thead><tbody>${C.grid(plan,list,{out:ui.out,blank:1}).map(r=>{const kind=r.part,sep=last&&last!==kind;last=kind;return `<tr class="is-${kind}${sep?' is-sep':''}"><th scope="row">${esc(r.role.name)}</th>${r.cells.map((c,i)=>cell(r,c,list[i])).join('')}</tr>`;}).join('')}</tbody></table></div>`;}).join('')
+ return warn()+blocks.map(list=>{let last='';return `<div class="pe-sheet is-${ui.mode}${ui.tight?' is-tight':''}" style="--col:${col}px" tabindex="0" role="region" aria-label="Planilha de times"><table><colgroup><col class="pe-col-role">${list.map(()=>'<col>').join('')}</colgroup><thead><tr><th scope="col"><span class="pe-sr">Função</span><img src="/central free fire.webp" alt="" width="56" height="56"></th>${list.map(t=>`<th scope="col" style="background:${t.color};color:${C.ink(t.color)}"><button type="button" data-act="open-team" data-team="${t.id}" title="${esc(t.name)}" aria-label="Abrir ${esc(t.name)}">${logo(t)}</button></th>`).join('')}</tr></thead><tbody>${C.grid(plan,list,{out:ui.out,blank:1,...C.gridLook(ui)}).map(r=>{const kind=r.part,sep=last&&last!==kind;last=kind;return `<tr class="is-${kind}${sep?' is-sep':''}"><th scope="row">${esc(r.role.name)}</th>${r.cells.map((c,i)=>cell(r,c,list[i])).join('')}</tr>`;}).join('')}</tbody></table></div>`;}).join('')
   +`<div class="pe-legend">${legend}</div><p class="pe-hint">Toque em um nome para mudar a situação. Botão direito (ou segurar o dedo) em um nome ou escudo abre mais opções. No computador, arraste para trocar de função ou de time. Elencos do cadastro em ${esc(data.rosterAt.split('-').reverse().join('/'))}. <button type="button" class="pe-link" data-act="refresh">Atualizar elencos</button></p>`;
 }
 function sector(list){
@@ -259,17 +265,17 @@ const shareTeams=()=>share.scope==='team'?[teamOf(share.team)]:plan.teams.filter
 async function preview(){
  const mine=++drawing,box=$('pe-preview');if(!box)return null;if(!shareTeams().length){box.innerHTML='<p class="pe-hint">Escolha pelo menos um time.</p>';return null;}
  if(!box.firstElementChild)box.innerHTML='<p class="pe-hint">Montando a imagem…</p>';
- try{render||=await import('./planejador-imagem.mjs?v=20270102-v3');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
+ try{render||=await import('./planejador-imagem.mjs?v=20270102-v4');const el=await render.render({plan,teams:shareTeams(),people,comps:data.comps,filter,metrics:filter.metrics,logoOf,...pickOptions()});if(mine!==drawing)return ready;el.setAttribute('role','img');el.setAttribute('aria-label','Prévia da imagem');$('pe-preview')?.replaceChildren(el);return el;}
  catch(err){console.error(err);if(mine===drawing&&$('pe-preview'))$('pe-preview').innerHTML='<p class="pe-hint">Não consegui montar a imagem. Troque o formato ou tente de novo.</p>';return null;}
 }
-const pickOptions=()=>({scope:share.scope,size:share.size,theme:share.theme,title:share.title.trim()||plan.name,by:plan.by,data:share.data&&!!filter.metrics.length,staff:share.staff,out:share.out,legend:share.legend});
+const pickOptions=()=>({scope:share.scope,size:share.size,theme:share.theme,title:share.title.trim()||plan.name,by:plan.by,data:share.data&&!!filter.metrics.length,staff:share.staff,out:share.out,legend:share.legend,look:C.cleanLook(ui)});
 const fileName=ext=>(norm((share.scope==='team'?teamOf(share.team).name+' ':'')+(share.title||plan.name)).slice(0,50)||'planejamento')+'.'+ext;
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);}
 async function copyText(text){try{await navigator.clipboard.writeText(text);return true;}catch{const a=document.createElement('textarea');a.value=text;dialog.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok;}}
 const scoped=()=>({...plan,teams:shareTeams()});
 let lastLink={};
 async function makeLink(){
- const look={filter,stats:ui.stats,out:ui.out,view:share.scope==='team'?'team':share.scope==='moves'?'moves':'sheet'},payload=await C.packShare(scoped(),look);
+ const look={filter,stats:ui.stats,out:ui.out,...C.cleanLook(ui),view:share.scope==='team'?'team':share.scope==='moves'?'moves':'sheet'},payload=await C.packShare(scoped(),look);
  if(lastLink.payload===payload)return lastLink;
  try{
   const r=await fetch(LINKS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({payload}),signal:AbortSignal.timeout(15000)}),d=await r.json();
@@ -327,6 +333,7 @@ ctx.addEventListener('keydown',e=>{const all=[...ctx.querySelectorAll('button')]
 const actions={
  undo(){travel(past,future);toastBox.hidden=true;if(dialog.open){if(current?.type==='edit')editor(current.u);else if(current?.type==='teams')teamsDialog();}},redo:()=>travel(future,past),
  close,teams:teamsDialog,roles:rolesDialog,plans:plansDialog,
+ compact(){Object.assign(ui,isCompact()?C.LOOK:C.COMPACT);storeUI();draw();$('pe-filters').querySelector('[data-act="compact"]')?.focus();},
  'open-team'(b){ui.team=b.dataset.team;ui.view='team';storeUI();draw();},
  edit:b=>editor(b.dataset.u),pick:b=>picker(b.dataset.team,b.dataset.role),'edit-team':b=>teamEditor(b.dataset.team),
  status(b){setStatus(current.u,b.dataset.st);editor(current.u);},
@@ -393,7 +400,7 @@ view.addEventListener('drop',e=>{const z=zone(e);if(!z)return;e.preventDefault()
   change(()=>{q=C.newPerson(p.name,talk?p.role:role,talk?'rumor':'chegou',{...(p.p?{p:p.p}:{}),...(p.photo?{photo:p.photo}:{}),...(talk?{side:1,...(p.rq?{rq:1}:{})}:{}),from:t.name});to.people=to.people.filter(x=>!(C.isOut(x)&&(p.p?x.p===p.p:norm(x.name)===norm(p.name))));to.people.push(q);if(STATUS[p.st].move==='in'||STATUS[p.st].kind==='maybe'){q.from=p.from||'';t.people.splice(t.people.indexOf(p),1);}else if(!C.isOut(p)){p.st=talk?'sai':'saiu';p.to=to.name;}});toast(p.name+(talk?' virou rumor em '+to.name:' foi de '+t.name+' para '+to.name)+landed(to,q,role)+'.',true);}
 });
 let width=innerWidth,resizing;addEventListener('resize',()=>{if(innerWidth===width||!plan||ui.view!=='sheet')return;width=innerWidth;clearTimeout(resizing);resizing=setTimeout(draw,150);});
-document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest?.('.pe,.pe-dialog')&&!i.dataset.failed){i.dataset.failed='1';if(i.classList.contains('pe-face')||i.classList.contains('pe-big')){const s=document.createElement('span');s.className=i.className+' pe-initials';s.textContent=i.dataset.name||'';i.replaceWith(s);}else i.style.visibility='hidden';}},true);
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest?.('.pe,.pe-dialog')&&!i.dataset.failed){i.dataset.failed='1';if(i.classList.contains('pe-face')||i.classList.contains('pe-big')||i.classList.contains('pe-mug')){const s=document.createElement('span');s.className=i.className+' pe-initials';s.textContent=i.dataset.name||'';i.replaceWith(s);}else i.style.visibility='hidden';}},true);
 
 /* ---------- início ---------- */
 let saved={};
@@ -412,7 +419,7 @@ async function openLink(){
   }
   // Sempre com identidade própria: abrir um link nunca mexe em um plano já salvo aqui.
   got.id=C.uid();plan=got;shared=true;past=[];future=[];
-  if(look){mine||={filter,ui:{...ui}};filter=cleanFilter(look.filter||{});ui={...ui,stats:look.stats!==false,out:look.out!==false,view:['sheet','team','moves'].includes(look.view)?look.view:'sheet',team:plan.teams[0]?.id||''};scaleCache=new Map;}
+  if(look){mine||={filter,ui:{...ui}};filter=cleanFilter(look.filter||{});ui={...ui,...C.cleanLook(look),stats:look.stats!==false,out:look.out!==false,view:['sheet','team','moves'].includes(look.view)?look.view:'sheet',team:plan.teams[0]?.id||''};scaleCache=new Map;}
   return true;
  }catch(e){toast(m[1]==='s'?e.message:'Este link de planejamento está incompleto.');history.replaceState(null,'',location.pathname);return false;}
 }
@@ -420,7 +427,7 @@ addEventListener('hashchange',async()=>{if(await openLink())draw();});
 async function start(){
  const r=await fetch(DATA);if(!r.ok)throw Error();data=await r.json();people=new Map(data.people.map(p=>[p.i,p]));data.byTeam=new Map;
  for(const t of data.teams)for(const n of [...(t.a||[]),t.n].map(norm))if(n===norm(t.n)||!data.byTeam.has(n))data.byTeam.set(n,t);
- const pref=read(FKEY,{}),f=pref.filter||{};ui={...ui,...pref.ui};if(!['sheet','team','moves','players'].includes(ui.view))ui.view='sheet';
+ const pref=read(FKEY,{}),f=pref.filter||{};ui={...ui,...pref.ui,...C.cleanLook(pref.ui)};if(!['sheet','team','moves','players'].includes(ui.view))ui.view='sheet';
  filter=cleanFilter(f);
  saved=read(KEY,{});for(const raw of Object.values(saved.plans||{}))try{const p=C.normalize(raw);plans[p.id]=p;}catch{}
  const first=!Object.keys(plans).length;if(!await openLink()){if(first){plan=fresh();store();}else plan=plans[saved.cur]||Object.values(plans)[0];}

@@ -39,7 +39,7 @@
 /* planilha */
 .pe-sheet{overflow-x:auto;border:1px solid #26334d;border-radius:10px;margin-bottom:18px;background:#0a101c}
 .pe-sheet table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
-.pe-col-role{width:92px}.pe-sheet col:not(.pe-col-role){width:116px}
+.pe-col-role{width:92px}.pe-sheet col:not(.pe-col-role){width:var(--col,116px)}
 .pe-sheet thead th{height:92px;padding:0;border-right:1px solid #0006}.pe-sheet thead th:first-child{background:#141d30;text-align:center}.pe-sheet thead th:first-child img{display:block;margin:auto}
 .pe-sheet thead button{display:grid;place-items:center;width:100%;height:92px;padding:9px;border:0;background:none;cursor:pointer}
 .pe-logo{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;min-height:0}.pe-wordmark{display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1.1;overflow-wrap:anywhere;text-align:center}
@@ -127,3 +127,17 @@
 .pe-sheet :is(.pe-cell,.pe-add,thead button),.pe-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .pe-linkbox{flex:1 1 100%;min-width:0;max-width:100%;padding:12px;border:1px solid #1d5870;border-radius:10px;background:#07202c}.pe-linkbox p{margin:8px 0 0;color:#b9cbe0;font-size:13.5px}
 .pe-linkrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pe-linkrow input{flex:1 1 200px;min-width:0;color:#fff}
+
+/* jeitos de mostrar a planilha */
+.pe-menu-list hr{height:1px;margin:6px 4px;border:0;background:#24324f}.pe-menu-list button{width:calc(100% - 8px);min-height:40px;margin:2px 4px;border:1px solid #2a3957;border-radius:8px;background:#1a2640;font-size:14px;font-weight:700;cursor:pointer}
+.pe-cell{height:100%}.pe-cell>span:not(.pe-mug){display:block;max-width:100%;min-width:0}.pe-cell>span:not(.pe-mug) :is(b,small){display:block}
+.pe-mug{display:block;flex:none;width:36px;height:36px;border-radius:7px;object-fit:cover;object-position:50% 6%;background:#ffffff12}.pe-mug.pe-initials{display:grid;place-items:center;font-size:12px;font-weight:800;color:#b9cbe0;text-transform:uppercase}
+.is-both .pe-cell{flex-direction:row;justify-content:flex-start;gap:8px;text-align:left;padding-left:11px}.is-both .pe-cell>span:not(.pe-mug){flex:1}
+.is-photo .pe-cell{gap:2px;padding:5px 5px 4px 9px}.is-photo .pe-cell .pe-mug{width:54px;height:54px}.is-photo .pe-cell>b,.is-photo .pe-initials{max-width:100%;font-size:12px;overflow-wrap:anywhere;white-space:normal;line-height:1.15}.is-photo .pe-mug.pe-initials{width:auto!important;height:auto!important;background:none;color:#fff;font-weight:700;text-transform:none}
+.pe-many{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;min-height:46px;padding:5px 4px}
+.pe-tag{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:28px;padding:2px 7px;border:0;border-radius:6px;box-shadow:inset 0 -2px var(--st);background:color-mix(in srgb,var(--st) 30%,#0c1322);cursor:pointer}.pe-tag b{min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pe-tag:hover{background:color-mix(in srgb,var(--st) 45%,#0c1322)}
+.pe-tag .pe-mug{width:24px;height:24px;border-radius:5px;margin-left:-4px}.is-photo .pe-tag{padding:2px}.is-photo .pe-tag .pe-mug{width:36px;height:36px;margin:0}.is-photo .pe-tag>b,.is-photo .pe-tag .pe-initials{padding:0 5px;font-size:12px}
+.pe-tag.is-add{min-width:28px;justify-content:center;box-shadow:none;background:none;color:#8fa6c2;font-weight:700}.pe-tag.is-add:hover{background:#15203a}
+.pe-tag{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.is-tight :is(tbody td){height:36px}.is-tight :is(.pe-cell,.pe-add,.pe-many){min-height:36px;padding-block:2px}.is-tight thead :is(th,button){height:68px}.is-tight thead th:first-child img{width:42px;height:42px}.is-tight.is-photo .pe-cell .pe-mug{width:44px;height:44px}.is-tight .pe-cell b{font-size:13px}.is-tight .pe-cell small{font-size:11px}.is-tight.is-both .pe-mug{width:30px;height:30px}.is-tight .pe-tag .pe-mug{width:22px!important;height:22px!important}.is-tight.is-photo .pe-tag .pe-mug{width:30px!important;height:30px!important}
+.is-tight .is-sep>*{border-top-width:6px!important}

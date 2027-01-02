@@ -43,6 +43,7 @@ test('link devolve o mesmo plano e recusa conteúdo perigoso',async()=>{
  assert.equal(bad.teams[0].logo,'');assert.equal(bad.teams[0].color,'#232c3f');assert.equal(bad.teams[0].people[0].st,'indef');assert.equal(bad.teams[0].people[0].src,undefined);assert.equal(bad.teams[0].people[0].photo,undefined);
  assert.equal(C.safeImage('//mal.com/a.webp'),'');await assert.rejects(C.decodePlan('abc'));
 });
+test('silhueta não conta como foto',()=>{for(const id of ['Sbriça','Carioca','LukaSZ'])assert.ok(!data.people.find(p=>p.n===id).p,id);});
 test('CSV não deixa nome virar fórmula e XLSX sai como zip',async()=>{
  const p=C.newPlan();const t=C.newTeam('T');t.people.push(C.newPerson('=1+1','RUSH'));p.teams.push(t);
  assert.match(C.asCSV(p,people,data.comps,C.DEFAULT_FILTER),/"'=1\+1"/);
@@ -77,4 +78,10 @@ test('LOOPS: elenco da LAFF, Ninja de coach e saídas confirmadas, também em pl
  const old=C.newPlan(),l=C.newTeam('LOOPS');old.teams.push(l);l.people=[['draxx7','RUSH','fica'],['iguinmvp','RUSH','renovou'],['staff-s2-vt','COACH','fica']].map(([p,r,st])=>C.newPerson(p,r,st,{p}));
  assert.ok(C.applyFixes(old,data.fixes,people)>0);assert.deepEqual(l.people.map(p=>p.p+':'+p.st),['draxx7:saiu','iguinmvp:renovou','ninja:fica']);
  l.people[0].st='fica';assert.equal(C.applyFixes(C.normalize(JSON.parse(JSON.stringify(old))),data.fixes,people),0);
+});
+test('modo compacto junta reservas, rumores e saídas e esconde linha vazia sem perder ninguém',()=>{
+ const p=plan(),los=team(p,'LOS');for(const n of ['R1','R2','R3'])los.people.push(C.newPerson(n,'RUSH','rumor'));
+ const all=C.grid(p,p.teams,{out:true}),few=C.grid(p,p.teams,{out:true,...C.gridLook(C.COMPACT)}),who=rows=>rows.flatMap(r=>r.cells.flatMap(c=>c.list||(c.p?[c.p]:[]))).map(x=>x.u).sort();
+ assert.ok(few.length<all.length);assert.deepEqual(who(few),who(all));for(const k of ['bench','rumor','out'])assert.equal(few.filter(r=>r.part===k).length,1);
+ assert.deepEqual(C.cleanLook({mode:'<x>',hide:1,x:2}),{...C.LOOK,hide:true});
 });

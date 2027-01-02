@@ -238,16 +238,23 @@ export function asText(plan,teams,{staff=true,out=true}={}){
   if(out&&outs(t).length)lines.push(icon.out+' Saídas: '+outs(t).map(p=>p.name+(p.to?' → '+p.to:'')).join(', '));
   return lines.join('\n');}),...(plan.by?['','Feito por '+plan.by]:[]),'centralfreefire.com.br'].join('\n');
 }
+/* Jeito de mostrar a planilha: nome, foto com nome ou só foto; partes juntas em um quadrado; linhas vazias; quadrados menores. */
+export const MODES={name:'Só nome',both:'Foto e nome',photo:'Só foto'};
+export const LOOK={mode:'name',oneBench:false,oneRumor:false,oneOut:false,hide:false,tight:false};
+export const COMPACT={mode:'both',oneBench:true,oneRumor:true,oneOut:true,hide:true,tight:true};
+export const cleanLook=v=>Object.fromEntries(Object.entries(LOOK).map(([k,d])=>[k,k==='mode'?(Object.hasOwn(MODES,v?.mode)?v.mode:d):!!v?.[k]]));
+export const gridLook=l=>({hide:l.hide,merge:[l.oneBench&&'bench',l.oneRumor&&'rumor',l.oneOut&&'out'].filter(Boolean)});
 // Grade da planilha: uma linha por vaga, uma coluna por time. `part` separa principal, reserva, comissão, rumores e saídas.
-export function grid(plan,teams,{staff=true,out=false,blank=0}={}){
+export function grid(plan,teams,{staff=true,out=false,blank=0,merge=[],hide=false}={}){
  const rows=[],all=teams.map(t=>layout(plan,t)),seen=new Map;
  for(const r of [...all].sort((a,b)=>b.roles.length-a.roles.length)[0]?.roles||[])seen.set(r.id,r);
  for(const r of seen.values()){if(!staff&&r.staff)continue;const n=Math.max(0,...all.map(l=>l.seats[r.id]||0));
+  if(merge.includes(part(r))&&n){rows.push({role:r,part:part(r),i:0,first:true,many:true,cells:all.map(l=>({list:l.lists[r.id]||[],empty:(l.lists[r.id]||[]).length<(l.seats[r.id]||0)}))});continue;}
   for(let i=0;i<n;i++)rows.push({role:r,part:part(r),i,first:i===0,cells:all.map(l=>l.lists[r.id]?.[i]?{p:l.lists[r.id][i]}:{empty:i<(l.seats[r.id]||0)})});}
- const extra=(id,name,key,lists,min)=>{const n=Math.max(min,...lists.map(l=>l.length));for(let i=0;i<n;i++)rows.push({role:{id,name,staff:false},part:key,i,first:i===0,cells:lists.map(l=>({p:l[i],empty:false,next:i===l.length}))});};
+ const extra=(id,name,key,lists,min)=>{const n=Math.max(min,...lists.map(l=>l.length));if(merge.includes(key)&&n){rows.push({role:{id,name,staff:false},part:key,i:0,first:true,many:true,cells:lists.map(list=>({list,empty:false}))});return;}for(let i=0;i<n;i++)rows.push({role:{id,name,staff:false},part:key,i,first:i===0,cells:lists.map(l=>({p:l[i],empty:false,next:i===l.length}))});};
  extra('_RUMOR','Rumores','rumor',all.map(l=>l.rumors.filter(p=>staff||!roleOf(plan,p)?.staff)),blank);
  if(out)extra('_OUT','Saiu','out',teams.map(outs),0);
- return rows;
+ return hide?rows.filter(r=>r.cells.some(c=>c.p||c.list?.length)):rows;
 }
 const plain=v=>/^[=+\-@\t\r]/.test(v)?"'"+v:v;
 export function asCSV(plan,people,comps,filter){
