@@ -626,6 +626,12 @@
    "thumb": "/player-photos/thumbs/nikeboy.webp"
   },
   {
+   "name": "noda",
+   "path": "/player-photos/s2/noda.webp",
+   "kind": "player",
+   "thumb": "/player-photos/thumbs/noda.webp"
+  },
+  {
    "name": "pao7",
    "path": "/home-assets/players/pao7.webp",
    "kind": "player"
